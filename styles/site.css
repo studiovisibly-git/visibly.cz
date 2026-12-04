@@ -3137,15 +3137,7 @@ a.circle-chip:hover small {
   color: var(--muted);
 }
 
-/* Nastavení cookies je <button>, ne odkaz — ať vypadá stejně jako sousedi. */
-.footer__legal-link {
-  font: inherit;
-  color: inherit;
-  background: none;
-}
-
-.footer__legal a:hover,
-.footer__legal-link:hover {
+.footer__legal a:hover {
   color: var(--ink);
 }
 

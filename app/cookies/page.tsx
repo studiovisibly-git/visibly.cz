@@ -24,6 +24,14 @@ export default function CookiesPage() {
             služeb. Sám od sebe si pamatuje jen zvolený vzhled a to, jak jste se rozhodli.
           </p>
 
+          <h2>Vaše volba</h2>
+          <p>
+            Souhlas s měřením návštěvnosti a vloženým obsahem můžete kdykoli změnit nebo odvolat.
+          </p>
+          <p>
+            <CookieSettingsButton />
+          </p>
+
           <h2>Co si web pamatuje i bez souhlasu</h2>
           <p>
             Tohle zůstává jen ve vašem prohlížeči, v místním úložišti, a nikam se to neodesílá.
@@ -91,15 +99,6 @@ export default function CookiesPage() {
             Na stránce Kontakt je vložená mapa Google. Je to okno do cizí služby: jakmile se načte,
             Google se dozví vaši IP adresu a může si uložit vlastní cookies. Proto ji bez svolení
             nenačítáme vůbec — místo ní uvidíte tlačítko a rozhodnete se sami.
-          </p>
-
-          <h2>Jak volbu změnit</h2>
-          <p>
-            Kdykoli a bez vysvětlování. Souhlas jde stejně snadno vzít zpět — měření se pak přestane
-            načítat. Odkaz na nastavení najdete taky dole v patičce, na každé stránce.
-          </p>
-          <p>
-            <CookieSettingsButton />
           </p>
 
           <h2>Kdo za tím stojí</h2>
