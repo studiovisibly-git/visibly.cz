@@ -67,13 +67,6 @@
 
 /* ---------- Header ---------- */
 
-.header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: var(--paper);
-}
-
 /* Grid 1:1 živý web: logo | nav (střed) | CTA (vpravo) */
 .header__inner {
   display: grid;
@@ -4678,4 +4671,30 @@ a.stitek:focus-visible {
   .mobile-cta .mobile-cta__inquiry {
     box-shadow: none;
   }
+}
+
+/* Edge-to-edge iOS: keep controls clear of the cutout and home indicator. */
+@media (hover: none) and (pointer: coarse) {
+  body {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .header {
+    top: env(safe-area-inset-top, 0px);
+  }
+
+  .mobile-menu {
+    padding-top: calc(1.25rem + env(safe-area-inset-top, 0px));
+  }
+
+  .cookies {
+    bottom: calc(var(--gutter) + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--paper);
 }

@@ -84,6 +84,8 @@ export const metadata: Metadata = {
 /* Barva lišty prohlížeče podle režimu zařízení. Ruční volbu v menu tady
    zohlednit nejde — metadata se generují na serveru — ale výchozí stav sedí. */
 export const viewport: Viewport = {
+  // Stejně jako PS Green necháme obsah pokračovat pod plovoucí adresní řádek iOS.
+  viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
     { media: "(prefers-color-scheme: dark)", color: "#0f0f0e" },
