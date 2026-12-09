@@ -4673,21 +4673,8 @@ a.stitek:focus-visible {
   }
 }
 
-/* Mobilní kontakt až k okraji viewportu, se zachováním safe area. */
+/* Bez stínu na tlačítku uvnitř plovoucí kontaktní lišty. */
 @media (max-width: 760px) {
-  nav.mobile-cta {
-    inset-inline: 0;
-    bottom: 0;
-    max-width: none;
-    margin-inline: 0;
-    padding-inline: max(0.5rem, env(safe-area-inset-left))
-      max(0.5rem, env(safe-area-inset-right));
-    padding-bottom: calc(0.3125rem + env(safe-area-inset-bottom));
-    border-top: 1px solid var(--line);
-    border-radius: 0;
-    box-shadow: none;
-  }
-
   .mobile-cta .mobile-cta__inquiry {
     box-shadow: none;
   }
