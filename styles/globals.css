@@ -161,6 +161,15 @@ html {
   scroll-behavior: smooth;
 }
 
+/* iOS Safari can still pan the viewport with clipping only on body.
+   Keep the root horizontally bounded without making body a scroll container. */
+@media (max-width: 1080px), (hover: none) and (pointer: coarse) {
+  html {
+    overflow-x: hidden;
+    overscroll-behavior-x: none;
+  }
+}
+
 body {
   margin: 0;
   /* Parallaxové řádky nadpisu a full-bleed pás (100vw vs. šířka bez scrollbaru)

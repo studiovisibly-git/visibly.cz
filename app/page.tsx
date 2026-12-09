@@ -72,6 +72,7 @@ export default function HomePage() {
 
       {/* Proof */}
       <ProofStrip
+        equalHeight
         items={[
           { title: "Tiskárna a výrobní studio v Opavě" },
           { title: "Klíčové výrobní kroky držíme u sebe" },

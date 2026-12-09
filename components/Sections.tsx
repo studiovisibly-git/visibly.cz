@@ -31,10 +31,16 @@ export function SectionHead({
 
 /* ---------- Proof strip (01–04 pod hero) ---------- */
 
-export function ProofStrip({ items }: { items: { title: string; text?: string }[] }) {
+export function ProofStrip({
+  items,
+  equalHeight = false,
+}: {
+  items: { title: string; text?: string }[];
+  equalHeight?: boolean;
+}) {
   return (
     <section className="proof" aria-label="Proč Visibly">
-      <div className="container proof__grid">
+      <div className={`container proof__grid${equalHeight ? " proof__grid--equal" : ""}`}>
         {items.map((item, i) => (
           <div className="proof__item" key={item.title} data-reveal>
             <span className="proof__num" aria-hidden="true">
