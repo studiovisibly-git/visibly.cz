@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { onScrollFrame } from "@/lib/motion";
 import { poptavkaUrl, tematStranky } from "@/lib/poptavka";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/site";
 
@@ -18,33 +17,50 @@ export function MobileCta() {
     const bar = ref.current;
     if (!bar) return;
 
+    // PS Green MobileInquiryBar.astro (b6c2a04), adapted to Visibly's anchors.
     const mobile = window.matchMedia(MOBILE_BREAKPOINT);
     const content = document.getElementById("obsah");
     const intro = content?.querySelector(".hero__actions");
     const closing = content?.querySelector(".final__actions") ?? document.querySelector("footer");
+    let frame = 0;
 
-    const update = (scrollY: number, viewportHeight: number) => {
-      // Rozestup před opětovným zobrazením zabraňuje blikání na hraně.
-      const gap = bar.inert ? 24 : 0;
-      const passedIntro = mobile.matches &&
-        scrollY > Math.min(viewportHeight * 0.28, 180) + gap &&
-        (!intro || intro.getBoundingClientRect().bottom <= -gap);
-      const atClosing = closing !== null && passedIntro &&
-        closing.getBoundingClientRect().top <= viewportHeight + 60 + gap;
-      const hidden = !passedIntro || atClosing;
-      if (bar.inert !== hidden) bar.inert = hidden;
-    };
+    function update() {
+      frame = 0;
+      if (!bar) return;
+      const height = document.documentElement.clientHeight;
+      const revealGap = bar.inert ? 24 : 0;
+      const offerEdge = height + 56 + revealGap;
+      const passedIntro = window.scrollY > Math.min(height * 0.28, 180) + revealGap &&
+        (!intro || intro.getBoundingClientRect().bottom <= -revealGap);
+      const atClosing = closing && closing.getBoundingClientRect().top <= offerEdge;
+      const hidden = !mobile.matches || !passedIntro || Boolean(atClosing);
+      if (hidden !== bar.inert) bar.inert = hidden;
+    }
 
-    const refresh = () => update(window.scrollY, window.innerHeight);
-    const stop = onScrollFrame(update);
-    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(refresh);
-    if (content) observer?.observe(content);
-    window.addEventListener("pageshow", refresh);
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+
+    function watch() {
+      if (mobile.matches) window.addEventListener("scroll", schedule, { passive: true });
+      else window.removeEventListener("scroll", schedule);
+      schedule();
+    }
+
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(schedule);
+    observer?.observe(document.body);
+    window.addEventListener("resize", schedule);
+    window.addEventListener("pageshow", schedule);
+    mobile.addEventListener("change", watch);
+    watch();
 
     return () => {
-      stop();
       observer?.disconnect();
-      window.removeEventListener("pageshow", refresh);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("pageshow", schedule);
+      mobile.removeEventListener("change", watch);
+      if (frame) cancelAnimationFrame(frame);
       bar.inert = true;
     };
   }, [pathname]);

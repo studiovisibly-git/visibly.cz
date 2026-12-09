@@ -161,21 +161,8 @@ html {
   scroll-behavior: smooth;
 }
 
-/* iOS Safari can still pan the viewport with clipping only on body.
-   Keep the root horizontally bounded without making body a scroll container. */
-@media (max-width: 1080px), (hover: none) and (pointer: coarse) {
-  html {
-    overflow-x: hidden;
-    overscroll-behavior-x: none;
-  }
-}
-
 body {
   margin: 0;
-  /* Parallaxové řádky nadpisu a full-bleed pás (100vw vs. šířka bez scrollbaru)
-     přetékají doprava. `clip` je odřízne, ale na rozdíl od `hidden` nevytvoří
-     scroll kontejner, takže sticky hlavička dál funguje. */
-  overflow-x: clip;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
@@ -184,6 +171,12 @@ body {
   line-height: 1.3;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+/* Keep the root scroll surface unrestricted (as on PS Green); clip only
+   content paint so parallax and full-bleed rows cannot widen the page. */
+main {
+  overflow-x: clip;
 }
 
 h1,
