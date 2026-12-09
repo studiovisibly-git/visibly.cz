@@ -1,5 +1,10 @@
 # dependencies
 /node_modules
+/inquiry-worker/node_modules
+/inquiry-worker/.cf
+/inquiry-worker/.cloudflare
+/inquiry-worker/.wrangler
+/inquiry-worker/.dev.vars*
 /.pnp
 .pnp.*
 
@@ -35,3 +40,5 @@ yarn-error.log*
 # editor
 .idea
 .vscode
+.vinext/
+.cloudflare/

@@ -5,45 +5,85 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { onScrollFrame } from "@/lib/motion";
 import { poptavkaUrl, tematStranky } from "@/lib/poptavka";
+import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/site";
 
-/** Práh zobrazení; rozdílné hodnoty pro nájezd a schování = žádné blikání na hraně. */
-const SHOW_AT = 320;
-const HIDE_AT = 220;
+const MOBILE_BREAKPOINT = "(max-width: 760px)";
 
-/**
- * Sticky CTA na mobilu. Nezobrazuje se hned — plynule vyjede až po kousku
- * scrollu, ať nepřekrývá hero. Text se mění podle tématu stránky.
- */
 export function MobileCta() {
   const pathname = usePathname();
-  /* Text i cíl podle tématu stránky: tlačítko říká, co se poptává,
-     a formulář to pak nemusí nechat vybírat znovu. */
   const tema = tematStranky(pathname);
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
+    const bar = ref.current;
+    if (!bar) return;
 
-    let shown = false;
-    return onScrollFrame((scrollY) => {
-      // Třídu přepínáme přímo, ať scroll nespouští překreslení Reactu.
-      const next = shown ? scrollY > HIDE_AT : scrollY > SHOW_AT;
-      if (next !== shown) {
-        shown = next;
-        el.classList.toggle("is-shown", next);
-      }
-    });
-  }, []);
+    const mobile = window.matchMedia(MOBILE_BREAKPOINT);
+    const content = document.getElementById("obsah");
+    const intro = content?.querySelector(".hero__actions");
+    const closing = content?.querySelector(".final__actions") ?? document.querySelector("footer");
 
-  // Na kontaktu je formulář rovnou na stránce — tam by CTA jen překáželo.
+    const update = (scrollY: number, viewportHeight: number) => {
+      // Rozestup před opětovným zobrazením zabraňuje blikání na hraně.
+      const gap = bar.inert ? 24 : 0;
+      const passedIntro = mobile.matches &&
+        scrollY > Math.min(viewportHeight * 0.28, 180) + gap &&
+        (!intro || intro.getBoundingClientRect().bottom <= -gap);
+      const atClosing = closing !== null && passedIntro &&
+        closing.getBoundingClientRect().top <= viewportHeight + 60 + gap;
+      const hidden = !passedIntro || atClosing;
+      if (bar.inert !== hidden) bar.inert = hidden;
+    };
+
+    const refresh = () => update(window.scrollY, window.innerHeight);
+    const stop = onScrollFrame(update);
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(refresh);
+    if (content) observer?.observe(content);
+    window.addEventListener("pageshow", refresh);
+
+    return () => {
+      stop();
+      observer?.disconnect();
+      window.removeEventListener("pageshow", refresh);
+      bar.inert = true;
+    };
+  }, [pathname]);
+
   if (pathname === "/kontakt") return null;
 
   return (
-    <div className="mobile-cta" ref={ref}>
-      <Link href={poptavkaUrl(tema.slug)} className="btn">
-        {tema.label}
+    <nav className="mobile-cta" aria-label="Rychlý kontakt" ref={ref} inert>
+      <Link
+        href={poptavkaUrl(tema.slug)}
+        className="btn btn--solid mobile-cta__inquiry"
+        data-contact-action="inquiry"
+        data-contact-placement="mobile_bar"
+      >
+        <span>{tema.label}</span>
+        <span className="mobile-cta__arrow" aria-hidden="true">↗</span>
       </Link>
-    </div>
+      <a
+        href={PHONE_HREF}
+        className="mobile-cta__call"
+        aria-label={`Zavolat na ${PHONE_DISPLAY}`}
+        data-contact-action="phone"
+        data-contact-placement="mobile_bar"
+      >
+        <svg
+          width="17"
+          height="17"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M7.1 3.8 9.5 8l-1.7 2a14 14 0 0 0 6.2 6.2l2-1.7 4.2 2.4v2.2a1.8 1.8 0 0 1-2 1.8A17.2 17.2 0 0 1 3.1 5.8a1.8 1.8 0 0 1 1.8-2z" />
+        </svg>
+        Zavolat
+      </a>
+    </nav>
   );
 }

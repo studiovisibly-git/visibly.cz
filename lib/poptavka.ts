@@ -20,6 +20,25 @@ export const OBLASTI = {
 
 export type Oblast = (typeof OBLASTI)[keyof typeof OBLASTI];
 
+export const POPTAVKA_FIELD_LIMITS = {
+  oblast: 100,
+  source: 220,
+  popis: 4000,
+  rozmer: 100,
+  pocet: 100,
+  termin: 100,
+  odkaz: 1500,
+  jmeno: 120,
+  firma: 120,
+  email: 254,
+  telefon: 40,
+} as const;
+
+// Text in all valid fields still fits if JSON escapes each UTF-16 code unit.
+export const POPTAVKA_MAX_BODY_BYTES = 48 * 1024;
+
+export const POPTAVKA_REQUIRED_FIELDS = ["oblast", "popis", "jmeno", "email"] as const;
+
 /** Co formulář předvyplní: oblast do selectu, název stránky do e-mailu. */
 export type PoptavkaSluzba = { oblast: Oblast; label: string };
 

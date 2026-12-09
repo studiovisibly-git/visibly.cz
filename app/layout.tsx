@@ -93,7 +93,9 @@ export const viewport: Viewport = {
 /* Měřicí ID datového proudu GA4. Není to tajemství — ve zdroji stránky ho
    vidí každý — proto může být v kódu. Proměnná prostředí ho přebije, kdyby
    bylo potřeba měřit jinam (nebo v náhledu neměřit vůbec). */
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "G-CC6REV52KJ";
+const GA_ID = process.env.NEXT_PUBLIC_VISIBLY_PREVIEW === "1"
+  ? ""
+  : (process.env.NEXT_PUBLIC_GA_ID ?? "G-CC6REV52KJ");
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

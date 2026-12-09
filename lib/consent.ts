@@ -19,11 +19,13 @@ export const CONSENT_OPEN = "visibly:consent-open";
 /* Když přibude kategorie, zvedneme verzi a zeptáme se znovu — jinak by
    nová věc jela na starý souhlas, který o ní nevěděl. */
 const VERSION = 1;
+let sessionConsent: Consent | undefined;
 
 export const VSE_ANO: Consent = { analytics: true, embeds: true };
 export const VSE_NE: Consent = { analytics: false, embeds: false };
 
 export function readConsent(): Consent | null {
+  if (sessionConsent) return sessionConsent;
   try {
     const raw = localStorage.getItem(CONSENT_KEY);
     if (!raw) return null;
@@ -36,6 +38,7 @@ export function readConsent(): Consent | null {
 }
 
 export function writeConsent(c: Consent) {
+  sessionConsent = c;
   try {
     localStorage.setItem(CONSENT_KEY, JSON.stringify({ ...c, v: VERSION, ts: Date.now() }));
   } catch {
@@ -59,8 +62,17 @@ export function useConsent(): Consent | null | undefined {
   useEffect(() => {
     setConsent(readConsent());
     const sync = (e: Event) => setConsent((e as CustomEvent<Consent>).detail);
+    const syncOtherTab = (e: StorageEvent) => {
+      if (e.key !== CONSENT_KEY && e.key !== null) return;
+      sessionConsent = undefined;
+      setConsent(readConsent());
+    };
     window.addEventListener(CONSENT_CHANGED, sync);
-    return () => window.removeEventListener(CONSENT_CHANGED, sync);
+    window.addEventListener("storage", syncOtherTab);
+    return () => {
+      window.removeEventListener(CONSENT_CHANGED, sync);
+      window.removeEventListener("storage", syncOtherTab);
+    };
   }, []);
 
   return consent;

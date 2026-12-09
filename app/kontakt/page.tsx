@@ -91,6 +91,9 @@ export default function KontaktPage() {
           title="Stačí začít tím, co už víte."
           text="Nevíte rozměr nebo materiál? Nevadí. Pošlete fotografii a napište, kde má výsledek fungovat."
         />
+        {process.env.NEXT_PUBLIC_VISIBLY_PREVIEW === "1" && (
+          <p>Testovací náhled. Pro zkušební poptávku použijte <strong>studiovisibly@gmail.com</strong> a zadejte smyšlené údaje.</p>
+        )}
         <div className="lead-form">
           {/* Panel je v kódu před formulářem schválně: na mobilu je jednosloupcová
               sazba a kdo chce zavolat, nemá se prokousávat celým formulářem.
@@ -105,7 +108,7 @@ export default function KontaktPage() {
               <strong>Napsat e-mail</strong>
               <span className="val">{EMAIL}</span>
             </a>
-            <a href={MAPS_URL} target="_blank" rel="noopener">
+            <a href={MAPS_URL} target="_blank" rel="noopener" data-contact-action="maps">
               <strong>Navštívit studio</strong>
               <span className="val">{ADDRESS_FULL} ↗</span>
             </a>
@@ -117,6 +120,7 @@ export default function KontaktPage() {
           <Suspense fallback={null}>
             <LeadForm sluzby={sluzbyProFormular} />
           </Suspense>
+          <noscript><p>Pro odeslání formuláře povolte JavaScript nebo napište na <a href={EMAIL_HREF}>{EMAIL}</a>.</p></noscript>
         </div>
       </section>
 
@@ -150,7 +154,7 @@ export default function KontaktPage() {
               {ADDRESS_FULL} · {PHONE_DISPLAY} · {EMAIL}
             </p>
             <p>
-              <a href={MAPS_URL} target="_blank" rel="noopener" className="btn">
+              <a href={MAPS_URL} target="_blank" rel="noopener" className="btn" data-contact-action="maps">
                 Navigovat
               </a>
             </p>

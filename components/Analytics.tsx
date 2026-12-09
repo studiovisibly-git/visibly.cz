@@ -1,14 +1,15 @@
 "use client";
 
 import Script from "next/script";
-import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
-import { useConsent } from "@/lib/consent";
+import { useEffect } from "react";
+import { CONSENT_CHANGED, type Consent, useConsent } from "@/lib/consent";
+import { isAnalyticsHost, reportContactClick } from "@/lib/contact-analytics";
 
 declare global {
   interface Window {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
+    [disableFlag: `ga-disable-${string}`]: boolean | undefined;
   }
 }
 
@@ -21,35 +22,53 @@ declare global {
  * a měření se s ním nespustí.
  */
 export function Analytics({ gaId }: { gaId: string }) {
-  const pathname = usePathname();
   const consent = useConsent();
-  const prvni = useRef(true);
-  const povoleno = consent?.analytics === true;
+  const enabled = consent?.analytics === true && isAnalyticsHost() && /^G-[A-Z0-9]+$/.test(gaId);
 
   useEffect(() => {
-    /* První zobrazení odešle sám `config` níž. Tady dohlašujeme jen přechody
-       mezi stránkami — ty se v App Routeru dějí bez nového načtení dokumentu,
-       takže by o nich GA jinak nevědělo. */
-    if (!povoleno) return;
-    if (prvni.current) {
-      prvni.current = false;
-      return;
+    if (!isAnalyticsHost()) return;
+    const disabledKey = `ga-disable-${gaId}` as const;
+    const disable = () => {
+      window[disabledKey] = true;
+      window.gtag?.("consent", "update", { analytics_storage: "denied" });
+    };
+    const changed = (event: Event) => {
+      if (!(event as CustomEvent<Consent>).detail.analytics) disable();
+    };
+
+    if (enabled) {
+      window[disabledKey] = false;
+      if (!window.gtag) {
+        window.dataLayer ??= [];
+        window.gtag = function () { window.dataLayer?.push(arguments); };
+        window.gtag("consent", "default", {
+          analytics_storage: "granted",
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied",
+        });
+        window.gtag("js", new Date());
+        // The stream's enhanced measurement tracks page loads and history
+        // changes. Sending page_view here as well would count navigation twice.
+        window.gtag("config", gaId, {
+          allow_google_signals: false,
+          allow_ad_personalization_signals: false,
+        });
+      } else {
+        window.gtag("consent", "update", { analytics_storage: "granted" });
+      }
+      document.addEventListener("click", reportContactClick, true);
+    } else {
+      disable();
     }
-    window.gtag?.("event", "page_view", { page_path: pathname });
-  }, [pathname, povoleno]);
+    window.addEventListener(CONSENT_CHANGED, changed);
+    return () => {
+      window.removeEventListener(CONSENT_CHANGED, changed);
+      document.removeEventListener("click", reportContactClick, true);
+    };
+  }, [enabled, gaId]);
 
-  if (!povoleno) return null;
-
-  return (
-    <>
-      <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />
-      <Script id="ga-init" strategy="afterInteractive">
-        {`window.dataLayer=window.dataLayer||[];
-function gtag(){dataLayer.push(arguments)}
-window.gtag=gtag;
-gtag('js',new Date());
-gtag('config','${gaId}');`}
-      </Script>
-    </>
-  );
+  return enabled
+    ? <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />
+    : null;
 }

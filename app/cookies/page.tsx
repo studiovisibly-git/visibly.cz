@@ -59,11 +59,20 @@ export default function CookiesPage() {
             </tbody>
           </table>
 
+          <h2>Poptávkový formulář</h2>
+          <p>
+            Údaje z formuláře použijeme k vyřízení poptávky a k zaslání potvrzení.
+            Aby opakování po výpadku nevytvořilo další poptávku, záložka si dočasně
+            pamatuje náhodný identifikátor pokusu a jeho kontrolní otisk. Údaje
+            vyplněné ve formuláři do úložiště prohlížeče neukládáme.
+          </p>
+
           <h2>Měření návštěvnosti — jen se souhlasem</h2>
           <p>
             Používáme Google Analytics 4. Zajímá nás, které stránky lidé čtou a kudy na web
-            přicházejí, abychom věděli, co má smysl psát dál. Jména ani kontakty se tam nedostanou.
-            Dokud v liště nekliknete, skript se vůbec nenačte.
+            přicházejí. Se souhlasem měříme také využití kontaktních tlačítek, jednotlivé
+            kroky formuláře a potvrzené přijetí poptávky. Do Analytics neposíláme jména,
+            kontakty, obsah zadání ani číslo poptávky.
           </p>
           <table>
             <thead>

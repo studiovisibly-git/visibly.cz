@@ -1,56 +1,137 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
-import { EMAIL } from "@/lib/site";
-import { OBLASTI, type PoptavkaSluzba } from "@/lib/poptavka";
+import { trackAcceptedLead, trackLeadStep } from "@/lib/contact-analytics";
+import { EMAIL_HREF } from "@/lib/site";
+import { OBLASTI, POPTAVKA_FIELD_LIMITS as LIMITS, type PoptavkaSluzba } from "@/lib/poptavka";
+
+const EMPTY_FIELDS = {
+  rozmer: "",
+  pocet: "",
+  termin: "",
+  odkaz: "",
+  jmeno: "",
+  firma: "",
+  email: "",
+  telefon: "",
+};
+
+const FIELD_LABELS = {
+  oblast: "Co řešíte",
+  popis: "Popis poptávky",
+  rozmer: "Rozměr",
+  pocet: "Počet",
+  termin: "Termín",
+  odkaz: "Odkaz na data",
+  jmeno: "Jméno",
+  firma: "Firma",
+  email: "E-mail",
+  telefon: "Telefon",
+};
+
+type FieldName = keyof typeof FIELD_LABELS;
+type FormError = { message: string; field?: FieldName; fallback?: boolean };
+type Attempt = { body: string; key: string };
+type SavedAttempt = { key: string; time: number; fingerprint: string };
+type LeadResponse = { reference?: string; analyticsClaim?: string; field?: string };
+
+const ATTEMPT_STORAGE_KEY = "visibly:poptavka:attempt";
+const ATTEMPT_MAX_AGE = 2 * 60 * 60 * 1000;
+const CONTACT_FIELDS: FieldName[] = ["jmeno", "firma", "email", "telefon"];
+const UNCONFIRMED = "Přijetí poptávky se nepodařilo ověřit. Údaje zůstaly ve formuláři. Zkuste odeslání znovu.";
+
+async function attemptKey(body: string, previous: Attempt | null) {
+  if (previous?.body === body) return previous.key;
+
+  const key = crypto.randomUUID();
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(ATTEMPT_STORAGE_KEY) ?? "null") as Partial<SavedAttempt> | null;
+    // Po obnovení záložky lze zopakovat stejnou žádost. Kontaktní údaje
+    // se do prohlížečového úložiště neukládají, jen otisk a náhodný klíč.
+    const fingerprint = async (salt: string) => {
+      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(salt + body));
+      return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+    };
+    if (
+      typeof saved?.key === "string" &&
+      typeof saved.time === "number" &&
+      Date.now() - saved.time < ATTEMPT_MAX_AGE &&
+      saved.fingerprint === (await fingerprint(saved.key))
+    ) {
+      return saved.key;
+    }
+
+    sessionStorage.setItem(ATTEMPT_STORAGE_KEY, JSON.stringify({
+      key,
+      time: Date.now(),
+      fingerprint: await fingerprint(key),
+    }));
+  } catch {
+    // I se zakázaným úložištěm zůstává klíč po dobu práce s formulářem v paměti.
+  }
+  return key;
+}
 
 /**
- * Dvoukrokový poptávkový formulář podle wireframu.
- * Web je statický — odeslání zatím skládá připravený e-mail (mailto).
- * Až bude backend/formulářová služba, stačí vyměnit handleSubmit.
- *
  * `sluzby` staví kontaktní stránka na serveru z dat služeb — do klienta se
  * tak dostane jen mapa slug → oblast, ne celý obsah pětadvaceti stránek.
  */
 export function LeadForm({ sluzby = {} }: { sluzby?: Record<string, PoptavkaSluzba> }) {
   const [step, setStep] = useState<1 | 2>(1);
+  const [sending, setSending] = useState(false);
+  const [receipt, setReceipt] = useState<string | null>(null);
+  const [error, setError] = useState<FormError | null>(null);
+  const inFlight = useRef(false);
+  const attempt = useRef<Attempt | null>(null);
+  const started = useRef(false);
+  const firstStepCompleted = useRef(false);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const errorSummary = useRef<HTMLParagraphElement>(null);
+  const focusHeading = useRef(false);
+
+  useEffect(() => {
+    if (focusHeading.current) {
+      heading.current?.focus();
+      focusHeading.current = false;
+    }
+  }, [step, receipt]);
+
+  useEffect(() => {
+    if (error) errorSummary.current?.focus();
+  }, [error]);
+
   /* Oblast a popis se předvyplňují z URL, a proto nejsou v `data`: drží se
      jako „null = zatím nesaháno". Hodnota do pole se pak skládá až při
-     vykreslení z toho, co víme z odkazu.
-
-     Přes useEffect to nešlo. Kontaktní stránka je staticky generovaná
-     a formulář čte parametry, takže React ten podstrom po jejich doplnění
-     přemountuje — a co efekt stihl uložit do useState, je pryč. Odvozená
-     hodnota přemount přežije, protože se nedrží nikde. (Stejnou chybu měl
-     i starší předvyplňovač z katalogu, jen si toho nikdo nevšiml: fungoval
-     při prokliku z webu, ne při otevření odkazu.) */
+     vykreslení z toho, co víme z odkazu. */
   const [oblastRucne, setOblastRucne] = useState<string | null>(null);
   const [popisRucne, setPopisRucne] = useState<string | null>(null);
-  const [data, setData] = useState({
-    rozmer: "",
-    pocet: "",
-    termin: "",
-    odkaz: "",
-    jmeno: "",
-    firma: "",
-    email: "",
-    telefon: "",
-  });
+  const [data, setData] = useState(EMPTY_FIELDS);
 
-  const set = (key: keyof typeof data) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
-    setData((d) => ({ ...d, [key]: e.target.value }));
+  const fieldError = (field: FieldName) =>
+    error?.field === field ? { "aria-invalid": true, "aria-describedby": "poptavka-chyba" } : {};
+  const inputProps = (name: keyof typeof data) => ({
+    name,
+    maxLength: LIMITS[name],
+    value: data[name],
+    onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
+      const { value } = e.currentTarget;
+      setData((fields) => ({ ...fields, [name]: value }));
+    },
+    ...fieldError(name),
+  });
 
   const params = useSearchParams();
 
   /* Vybraný kus z katalogu textilu: /kontakt?produkt=…#poptavka.
      Zákazník tak nemusí kód produktu nikam opisovat. */
-  const produkt = params.get("produkt");
+  const produkt = params.get("produkt")?.replace(/\s+/g, " ").trim().slice(0, 200);
 
   /* Stránka, ze které člověk přišel: /kontakt?sluzba=polepy-aut#poptavka.
      Kdo na podstránce klikne na „Poptat polep auta", nemá co vybírat —
      už to řekl tím klikem. Neznámý slug se prostě nenajde a nic se nestane. */
-  const sluzba = sluzby[params.get("sluzba") ?? ""];
+  const slug = params.get("sluzba") ?? "";
+  const sluzba = Object.hasOwn(sluzby, slug) ? sluzby[slug] : undefined;
 
   /* Katalog má přednost: ví o zakázce víc než jméno stránky. */
   const predvyplneno = produkt
@@ -64,153 +145,310 @@ export function LeadForm({ sluzby = {} }: { sluzby?: Record<string, PoptavkaSluz
   const oblast = oblastRucne ?? predvyplneno.oblast;
   const popis = popisRucne ?? predvyplneno.popis;
 
-  /* Aby v e-mailu stálo „Polepy aut", ne jen široká oblast ze selectu.
-     Drží se, i když si člověk v selectu vybere jinak — je to informace
-     o tom, odkud přišel, ne o tom, co vyplnil. */
   const zdroj = predvyplneno.zdroj;
 
-  function handleSubmit(e: React.FormEvent) {
+  function startForm() {
+    if (started.current) return;
+    started.current = true;
+    trackLeadStep("lead_form_start", { step });
+  }
+
+  function validateStep(form: HTMLFormElement) {
+    const requiredText = form.elements.namedItem(step === 1 ? "popis" : "jmeno");
+    if (requiredText instanceof HTMLInputElement || requiredText instanceof HTMLTextAreaElement) {
+      requiredText.setCustomValidity(requiredText.value.trim() ? "" : "Vyplňte prosím toto pole.");
+    }
+    const link = form.elements.namedItem("odkaz");
+    if (link instanceof HTMLInputElement) {
+      link.setCustomValidity(
+        !link.value || /^https?:\/\//i.test(link.value)
+          ? ""
+          : "Zadejte úplný odkaz začínající https:// nebo http://.",
+      );
+    }
+    return form.reportValidity();
+  }
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const subject = `Poptávka z webu — ${zdroj || oblast || "výroba"}`;
-    const body = [
-      `Co řeším: ${oblast}`,
-      zdroj && `Ze stránky: ${zdroj}`,
-      "",
-      popis,
-      "",
-      data.rozmer && `Rozměr: ${data.rozmer}`,
-      data.pocet && `Počet / rozsah: ${data.pocet}`,
-      data.termin && `Termín: ${data.termin}`,
-      data.odkaz && `Odkaz na podklady: ${data.odkaz}`,
-      "",
-      `Jméno: ${data.jmeno}`,
-      data.firma && `Firma: ${data.firma}`,
-      `E-mail: ${data.email}`,
-      data.telefon && `Telefon: ${data.telefon}`,
-    ]
-      .filter(Boolean)
-      .join("\n");
-    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    if (inFlight.current) return;
+
+    const form = e.currentTarget;
+    startForm();
+    setError(null);
+    if (!validateStep(form)) {
+      trackLeadStep("lead_form_error", { step, reason: "validation" });
+      return;
+    }
+
+    if (step === 1) {
+      if (!firstStepCompleted.current) {
+        firstStepCompleted.current = true;
+        trackLeadStep("lead_form_step_complete", { step: 1 });
+      }
+      focusHeading.current = true;
+      setStep(2);
+      return;
+    }
+
+    const payload = {
+      oblast,
+      popis: popis.trim(),
+      rozmer: data.rozmer.trim(),
+      pocet: data.pocet.trim(),
+      termin: data.termin.trim(),
+      odkaz: data.odkaz.trim(),
+      jmeno: data.jmeno.trim(),
+      firma: data.firma.trim(),
+      email: data.email.trim(),
+      telefon: data.telefon.trim(),
+      source: zdroj?.slice(0, LIMITS.source) ?? "",
+    };
+    const website = String(new FormData(form).get("website") ?? "");
+    const body = JSON.stringify(payload);
+    inFlight.current = true;
+    setSending(true);
+
+    let response: Response;
+    let result: LeadResponse | null;
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 20_000);
+    try {
+      const key = await attemptKey(body, attempt.current);
+      attempt.current = { body, key };
+      response = await fetch("/api/poptavka", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
+        body: JSON.stringify({ ...payload, website, idempotencyKey: key }),
+      });
+      result = await response.json().catch(() => null);
+    } catch {
+      setError({ message: UNCONFIRMED, fallback: true });
+      trackLeadStep("lead_form_error", { step: 2, reason: "network" });
+      return;
+    } finally {
+      window.clearTimeout(timeout);
+      inFlight.current = false;
+      setSending(false);
+    }
+
+    if (response.ok && typeof result?.reference === "string" && result.reference.trim()) {
+      focusHeading.current = true;
+      setReceipt(result.reference);
+      const claim = result.analyticsClaim;
+      if (typeof claim === "string" && claim) {
+        void Promise.resolve().then(() => trackAcceptedLead(claim)).catch(() => {});
+      }
+      return;
+    }
+
+    if ([400, 422].includes(response.status) && result?.field && Object.hasOwn(FIELD_LABELS, result.field)) {
+      const field = result.field as FieldName;
+      const fieldStep = CONTACT_FIELDS.includes(field) ? 2 : 1;
+      setStep(fieldStep);
+      setError({ message: `Zkontrolujte prosím pole „${FIELD_LABELS[field]}“ a zkuste to znovu.`, field });
+      trackLeadStep("lead_form_error", { step: fieldStep, reason: "validation" });
+      return;
+    }
+
+    if (response.status === 409) {
+      setError({
+        message: "Tento pokus nelze zopakovat se stejnými údaji. Zkontrolujte prosím zadání nebo nás kontaktujte.",
+        fallback: true,
+      });
+      trackLeadStep("lead_form_error", { step: 2, reason: "server" });
+      return;
+    }
+
+    const rateLimited = response.status === 429;
+    setError({
+      message: rateLimited ? "Odesílání je dočasně omezené. Zkuste to za chvíli." : UNCONFIRMED,
+      fallback: true,
+    });
+    trackLeadStep("lead_form_error", { step: 2, reason: rateLimited ? "rate_limit" : "server" });
+  }
+
+  function newInquiry() {
+    try {
+      sessionStorage.removeItem(ATTEMPT_STORAGE_KEY);
+    } catch {
+      // Formulář lze vyplnit i se zakázaným prohlížečovým úložištěm.
+    }
+    attempt.current = null;
+    started.current = false;
+    firstStepCompleted.current = false;
+    focusHeading.current = true;
+    setOblastRucne(null);
+    setPopisRucne(null);
+    setData(EMPTY_FIELDS);
+    setStep(1);
+    setReceipt(null);
+  }
+
+  if (receipt) {
+    return (
+      <section className="form-card form-receipt" aria-labelledby="poptavka-nadpis">
+        <p className="form-step-note">Poptávka přijata</p>
+        <h3 id="poptavka-nadpis" ref={heading} tabIndex={-1}>Děkujeme za poptávku.</h3>
+        <p>Potvrzení vám pošleme e-mailem a ozveme se k zadání.</p>
+        <p className="form-reference">Číslo poptávky <strong>{receipt}</strong></p>
+        <div className="form-actions">
+          <button type="button" className="arrow-link" onClick={newInquiry}>Poslat další poptávku</button>
+        </div>
+      </section>
+    );
   }
 
   return (
-    <form className="form-card" onSubmit={handleSubmit}>
-      {step === 1 ? (
-        <>
-          <p className="form-step-note">Krok 1 ze 2 · Zakázka a podklady</p>
-          <h3>Nezávazná poptávka</h3>
-
-          <label className="field">
-            <span>Co řešíte? *</span>
-            <select required value={oblast} onChange={(e) => setOblastRucne(e.target.value)}>
-              <option value="">Vyberte oblast…</option>
-              <option>Tisk (banner, samolepky, plakáty, tiskoviny…)</option>
-              <option>Polep (auto, výloha, interiér…)</option>
-              <option>Reklama (cedule, světelná reklama, 3D logo…)</option>
-              <option>Reklamní textil (potisk trik, mikin…)</option>
-              <option>Logo / identita / web</option>
-              <option>Nevím — potřebuji poradit</option>
-            </select>
-          </label>
-
-          {/* Tiché předvyplnění mate — člověk musí vidět, že za něj někdo
-              rozhodl, a že to smí přepsat. */}
-          {zdroj && (
-            <p className="form-prefill">
-              Vyplnili jsme podle toho, odkud jdete: <strong>{zdroj}</strong>. Když se
-              netrefili, přepněte to výš.
-            </p>
+    <form className="form-card" method="post" noValidate onSubmit={handleSubmit} aria-labelledby="poptavka-nadpis">
+      {error && (
+        <p className="form-error" id="poptavka-chyba" role="alert" ref={errorSummary} tabIndex={-1}>
+          {error.message}{" "}
+          {error.fallback && (
+            <a href={EMAIL_HREF} data-contact-action="email" data-contact-placement="form_fallback">
+              Nebo nám napište e-mailem.
+            </a>
           )}
+        </p>
+      )}
+      <p className="sr-only" role="status">{sending ? "Odesíláme poptávku." : ""}</p>
+      <fieldset
+        className="form-fields"
+        disabled={sending}
+        aria-busy={sending}
+        onChange={(e) => {
+          const field = e.target;
+          if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) field.setCustomValidity("");
+          if (field instanceof HTMLInputElement && field.name === "website") return;
+          if (error) setError(null);
+          startForm();
+        }}
+      >
+        <div className="form-honeypot" aria-hidden="true">
+          <label htmlFor="poptavka-website">Webová stránka</label>
+          <input id="poptavka-website" type="text" name="website" tabIndex={-1} autoComplete="off" />
+        </div>
+        {step === 1 ? (
+          <>
+            <p className="form-step-note">Krok 1 ze 2 · Zakázka a podklady</p>
+            <h3 id="poptavka-nadpis" ref={heading} tabIndex={-1}>Nezávazná poptávka</h3>
 
-          <label className="field">
-            <span>
-              Napište, co už víte * <small>— klidně jen pár vět</small>
-            </span>
-            <textarea
-              required
-              value={popis}
-              onChange={(e) => setPopisRucne(e.target.value)}
-              placeholder="Např.: Potřebuji polepit dodávku, logo mám v PDF. Auto je bílý Transporter."
-            />
-          </label>
-
-          <div className="form-grid-2">
             <label className="field">
-              <span>
-                Rozměr <small>— stačí orientačně</small>
-              </span>
-              <input value={data.rozmer} onChange={set("rozmer")} placeholder="např. 3 × 1 m" />
-            </label>
-            <label className="field">
-              <span>
-                Počet <small>— kusy, plocha, rozsah</small>
-              </span>
-              <input value={data.pocet} onChange={set("pocet")} placeholder="např. 2 ks" />
-            </label>
-            <label className="field">
-              <span>
-                Termín <small>— kdy výsledek potřebujete</small>
-              </span>
-              <input value={data.termin} onChange={set("termin")} placeholder="např. do konce měsíce" />
-            </label>
-            <label className="field">
-              <span>
-                Odkaz na data <small>— volitelné</small>
-              </span>
-              <input value={data.odkaz} onChange={set("odkaz")} placeholder="úschovna, Drive…" />
-            </label>
-          </div>
-
-          <div className="form-actions">
-            <button type="button" className="btn" onClick={() => setStep(2)}>
-              Pokračovat ke kontaktu
-            </button>
-            <span className="hero__note">Fotku nebo podklady můžete přiložit do e-mailu.</span>
-          </div>
-        </>
-      ) : (
-        <>
-          <p className="form-step-note">Krok 2 ze 2 · Kontakt</p>
-          <h3>Kam se vám máme ozvat?</h3>
-
-          <div className="form-grid-2">
-            <label className="field">
-              <span>Jméno *</span>
-              <input required value={data.jmeno} onChange={set("jmeno")} autoComplete="name" />
-            </label>
-            <label className="field">
-              <span>Firma</span>
-              <input value={data.firma} onChange={set("firma")} autoComplete="organization" />
-            </label>
-            <label className="field">
-              <span>E-mail *</span>
-              <input
+              <span>Co řešíte? *</span>
+              <select
+                name="oblast"
                 required
-                type="email"
-                value={data.email}
-                onChange={set("email")}
-                autoComplete="email"
+                value={oblast}
+                onChange={(e) => setOblastRucne(e.target.value)}
+                {...fieldError("oblast")}
+              >
+                <option value="">Vyberte oblast…</option>
+                {Object.values(OBLASTI).map((value) => <option key={value}>{value}</option>)}
+              </select>
+            </label>
+
+            {/* Tiché předvyplnění mate — člověk musí vidět, že za něj někdo
+                rozhodl, a že to smí přepsat. */}
+            {zdroj && (
+              <p className="form-prefill">
+                Předvyplněno podle vašeho výběru: <strong>{zdroj}</strong>. Oblast můžete změnit výše.
+              </p>
+            )}
+
+            <label className="field">
+              <span>
+                Napište, co už víte * <small>— klidně jen pár vět</small>
+              </span>
+              <textarea
+                name="popis"
+                required
+                maxLength={LIMITS.popis}
+                value={popis}
+                onChange={(e) => setPopisRucne(e.target.value)}
+                {...fieldError("popis")}
+                placeholder="Např.: Potřebuji polepit dodávku, logo mám v PDF. Auto je bílý Transporter."
               />
             </label>
-            <label className="field">
-              <span>Telefon</span>
-              <input value={data.telefon} onChange={set("telefon")} autoComplete="tel" />
-            </label>
-          </div>
 
-          <div className="form-actions">
-            <button type="submit" className="btn">
-              Odeslat nezávaznou poptávku
-            </button>
-            <button type="button" className="arrow-link" onClick={() => setStep(1)}>
-              ← Zpět k zadání
-            </button>
-          </div>
-          <p className="hero__note" style={{ marginTop: "1rem" }}>
-            Odesláním se otevře připravený e-mail ve vašem poštovním klientovi.
-          </p>
-        </>
-      )}
+            <div className="form-grid-2">
+              <label className="field">
+                <span>
+                  Rozměr <small>— stačí orientačně</small>
+                </span>
+                <input {...inputProps("rozmer")} placeholder="např. 3 × 1 m" />
+              </label>
+              <label className="field">
+                <span>
+                  Počet <small>— kusy, plocha, rozsah</small>
+                </span>
+                <input {...inputProps("pocet")} placeholder="např. 2 ks" />
+              </label>
+              <label className="field">
+                <span>
+                  Termín <small>— kdy výsledek potřebujete</small>
+                </span>
+                <input {...inputProps("termin")} placeholder="např. do konce měsíce" />
+              </label>
+              <label className="field">
+                <span>
+                  Odkaz na data <small>— volitelné</small>
+                </span>
+                <input {...inputProps("odkaz")} type="url" placeholder="https://…" />
+              </label>
+            </div>
+
+            <div className="form-actions">
+              <button type="submit" className="btn">
+                Pokračovat ke kontaktu
+              </button>
+              <span className="hero__note">Fotky a podklady můžete doplnit odpovědí na potvrzovací e-mail.</span>
+            </div>
+          </>
+        ) : (
+          <>
+            <p className="form-step-note">Krok 2 ze 2 · Kontakt</p>
+            <h3 id="poptavka-nadpis" ref={heading} tabIndex={-1}>Kam se vám máme ozvat?</h3>
+
+            <div className="form-grid-2">
+              <label className="field">
+                <span>Jméno *</span>
+                <input {...inputProps("jmeno")} required autoComplete="name" />
+              </label>
+              <label className="field">
+                <span>Firma</span>
+                <input {...inputProps("firma")} autoComplete="organization" />
+              </label>
+              <label className="field">
+                <span>E-mail *</span>
+                <input {...inputProps("email")} required type="email" autoComplete="email" />
+              </label>
+              <label className="field">
+                <span>Telefon</span>
+                <input {...inputProps("telefon")} type="tel" autoComplete="tel" />
+              </label>
+            </div>
+
+            <div className="form-actions">
+              <button type="submit" className="btn">
+                {sending ? "Odesíláme…" : "Odeslat nezávaznou poptávku"}
+              </button>
+              <button
+                type="button"
+                className="arrow-link"
+                onClick={() => {
+                  setError(null);
+                  focusHeading.current = true;
+                  setStep(1);
+                }}
+              >
+                ← Zpět k zadání
+              </button>
+            </div>
+            <p className="hero__note form-privacy-note">Údaje použijeme k vyřízení poptávky.</p>
+          </>
+        )}
+      </fieldset>
     </form>
   );
 }
