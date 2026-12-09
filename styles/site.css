@@ -4698,3 +4698,28 @@ a.stitek:focus-visible {
     bottom: calc(var(--gutter) + env(safe-area-inset-bottom, 0px));
   }
 }
+
+/* Diagnostic branch only: do not merge. */
+.ios-probe-switch { display:none; }
+html[data-safari-test] .ios-probe-switch {
+  display:block; border:1px solid var(--line); padding:12px; margin-block-end:24px;
+  font-size:14px; scroll-margin-top:100px;
+}
+.ios-probe-switch div { display:flex; flex-wrap:wrap; gap:7px; margin-block:8px; }
+.ios-probe-switch a { display:inline-block; padding:7px 9px; border:1px solid var(--line); border-radius:8px; }
+.ios-probe-switch p { margin:0; }
+html[data-safari-test="same"] .ios-probe-switch [data-variant="same"],
+html[data-safari-test="gradient"] .ios-probe-switch [data-variant="gradient"],
+html[data-safari-test="without"] .ios-probe-switch [data-variant="without"],
+html[data-safari-test="root"] .ios-probe-switch [data-variant="root"] { background:var(--ink); color:var(--paper); }
+html[data-safari-test="without"] .mobile-cta { display:none !important; }
+@media (max-width:760px) {
+  /* Same solid visible color, but no computed background-color for WebKit to sample. */
+  html[data-safari-test="gradient"] .mobile-cta {
+    background: linear-gradient(var(--paper), var(--paper));
+  }
+  html[data-safari-test="root"] {
+    overflow-x:clip;
+    overscroll-behavior-x:auto;
+  }
+}

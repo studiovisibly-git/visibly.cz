@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { Analytics } from "@/components/Analytics";
 import { CookieBar } from "@/components/CookieBar";
 import { themeBootScript } from "@/components/ThemeToggle";
 import { Header } from "@/components/Header";
@@ -62,11 +61,7 @@ export const metadata: Metadata = {
     description: "Tisk, polepy a reklamní výroba pro firmy v Opavě, Ostravě a celém MS kraji.",
     images: ["/images/visibly-home-hero-colors.jpg"],
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
-  },
+  robots: { index: false, follow: false },
   /* Značka (obrácené „y" v kruhu) — čitelná i na 16 px, kde ji Google
      zobrazuje ve výsledcích. SVG pro moderní prohlížeče, ICO jako záloha,
      96 px PNG kvůli doporučení Googlu (násobek 48). */
@@ -95,9 +90,7 @@ export const viewport: Viewport = {
 /* Měřicí ID datového proudu GA4. Není to tajemství — ve zdroji stránky ho
    vidí každý — proto může být v kódu. Proměnná prostředí ho přebije, kdyby
    bylo potřeba měřit jinam (nebo v náhledu neměřit vůbec). */
-const GA_ID = process.env.NEXT_PUBLIC_VISIBLY_PREVIEW === "1"
-  ? ""
-  : (process.env.NEXT_PUBLIC_GA_ID ?? "G-CC6REV52KJ");
+
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -108,6 +101,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Musí běžet dřív, než se cokoli vykreslí, jinak stránka blikne
             světlá a teprve pak ztmavne. */}
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+        <script dangerouslySetInnerHTML={{ __html: '(()=>{const v=new URLSearchParams(location.search).get("safari-test");if(v==="same"||v==="gradient"||v==="without"||v==="root")document.documentElement.dataset.safariTest=v})()' }} />
+
       </head>
       <body>
         {/* Bez JS by prvky čekající na reveal zůstaly neviditelné. */}
@@ -125,7 +120,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <CursorDot />
         <CookieBar />
         {/* Skript se načte až po souhlasu v liště — viz Analytics. */}
-        {GA_ID && <Analytics gaId={GA_ID} />}
+        {/* Analytics disabled on this diagnostic preview. */}
       </body>
     </html>
   );

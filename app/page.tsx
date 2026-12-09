@@ -83,6 +83,17 @@ export default function HomePage() {
 
       {/* Rozcestník služeb — vlajková showcase sekce (vzor work-2) */}
       <section className="section container" id="rozcestnik">
+        <aside className="ios-probe-switch" aria-label="Náhled Safari">
+          <strong>Test ve skutečném Safari</strong>
+          <div>
+            <a data-variant="same" href="/?safari-test=same#rozcestnik">A · Stejné jako produkce</a>
+            <a data-variant="gradient" href="/?safari-test=gradient#rozcestnik">B · Oprava pozadí</a>
+            <a data-variant="without" href="/?safari-test=without#rozcestnik">C · Bez lišty</a>
+            <a data-variant="root" href="/?safari-test=root#rozcestnik">D · Jiný okraj</a>
+          </div>
+          <p>Po přepnutí sjeď k fotce. Sleduj, jestli je vidět i za adresním řádkem.</p>
+        </aside>
+
         <SectionHead
           eyebrow="Rozcestník"
           title="Co potřebujete dostat do světa?"
