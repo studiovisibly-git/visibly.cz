@@ -6,7 +6,7 @@ type LeadStep = "lead_form_start" | "lead_form_step_complete" | "lead_form_error
 type ContactEvent = "contact_cta_click" | "contact_phone_click" | "contact_email_click" | "contact_maps_click";
 type Details = { step?: number; reason?: "validation" | "network" | "server" | "rate_limit" };
 const HOSTS = new Set(["www.visibly.cz", "visibly.cz"]);
-const PLACEMENTS = new Set(["mobile_bar", "header", "footer", "contact_panel", "content", "navigation", "form_fallback"]);
+const PLACEMENTS = new Set(["mobile_bar", "desktop_bar", "header", "footer", "contact_panel", "content", "navigation", "form_fallback"]);
 const CATEGORIES = new Set(["tisk", "polep", "reklama", "textil", "studio", "poradit", "other"]);
 const acceptedInProgress = new Set<string>();
 
@@ -65,7 +65,10 @@ export function reportContactClick(event: MouseEvent) {
   if (!(anchor instanceof HTMLAnchorElement)) return;
   const eventName = clickEvent(anchor);
   if (!eventName) return;
-  const explicit = anchor.dataset.contactPlacement;
+  let explicit = anchor.dataset.contactPlacement;
+  if (explicit === "floating_bar") {
+    explicit = window.matchMedia("(max-width: 760px)").matches ? "mobile_bar" : "desktop_bar";
+  }
   const placement = explicit && PLACEMENTS.has(explicit) ? explicit
     : anchor.closest(".contact-panel") ? "contact_panel"
     : anchor.closest("header") ? "header"

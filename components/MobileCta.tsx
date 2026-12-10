@@ -6,8 +6,6 @@ import { useEffect, useRef } from "react";
 import { poptavkaUrl, tematStranky } from "@/lib/poptavka";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/site";
 
-const MOBILE_BREAKPOINT = "(max-width: 760px)";
-
 export function MobileCta() {
   const pathname = usePathname();
   const tema = tematStranky(pathname);
@@ -18,7 +16,6 @@ export function MobileCta() {
     if (!bar) return;
 
     // PS Green MobileInquiryBar.astro (b6c2a04), adapted to Visibly's anchors.
-    const mobile = window.matchMedia(MOBILE_BREAKPOINT);
     const content = document.getElementById("obsah");
     const intro = content?.querySelector(".hero__actions");
     const closing = content?.querySelector(".final__actions") ?? document.querySelector("footer");
@@ -33,7 +30,7 @@ export function MobileCta() {
       const passedIntro = window.scrollY > Math.min(height * 0.28, 180) + revealGap &&
         (!intro || intro.getBoundingClientRect().bottom <= -revealGap);
       const atClosing = closing && closing.getBoundingClientRect().top <= offerEdge;
-      const hidden = !mobile.matches || !passedIntro || Boolean(atClosing);
+      const hidden = !passedIntro || Boolean(atClosing);
       if (hidden !== bar.inert) bar.inert = hidden;
     }
 
@@ -41,25 +38,18 @@ export function MobileCta() {
       if (!frame) frame = requestAnimationFrame(update);
     }
 
-    function watch() {
-      if (mobile.matches) window.addEventListener("scroll", schedule, { passive: true });
-      else window.removeEventListener("scroll", schedule);
-      schedule();
-    }
-
     const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(schedule);
     observer?.observe(document.body);
+    window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     window.addEventListener("pageshow", schedule);
-    mobile.addEventListener("change", watch);
-    watch();
+    schedule();
 
     return () => {
       observer?.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       window.removeEventListener("pageshow", schedule);
-      mobile.removeEventListener("change", watch);
       if (frame) cancelAnimationFrame(frame);
       bar.inert = true;
     };
@@ -73,7 +63,7 @@ export function MobileCta() {
         href={poptavkaUrl(tema.slug)}
         className="btn btn--solid mobile-cta__inquiry"
         data-contact-action="inquiry"
-        data-contact-placement="mobile_bar"
+        data-contact-placement="floating_bar"
       >
         <span>{tema.label}</span>
         <span className="mobile-cta__arrow" aria-hidden="true">↗</span>
@@ -83,7 +73,7 @@ export function MobileCta() {
         className="mobile-cta__call"
         aria-label={`Zavolat na ${PHONE_DISPLAY}`}
         data-contact-action="phone"
-        data-contact-placement="mobile_bar"
+        data-contact-placement="floating_bar"
       >
         <svg
           width="17"
