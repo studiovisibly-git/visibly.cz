@@ -216,6 +216,7 @@ export function LeadForm({ sluzby = {} }: { sluzby?: Record<string, PoptavkaSluz
     try {
       const key = await attemptKey(body, attempt.current);
       attempt.current = { body, key };
+      trackLeadStep("lead_form_submit_attempt", { step: 2 });
       response = await fetch("/api/poptavka", {
         method: "POST",
         headers: { "Content-Type": "application/json" },

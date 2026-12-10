@@ -2,7 +2,7 @@
 
 import { readConsent } from "./consent";
 
-type LeadStep = "lead_form_start" | "lead_form_step_complete" | "lead_form_error";
+type LeadStep = "lead_form_start" | "lead_form_step_complete" | "lead_form_submit_attempt" | "lead_form_error";
 type ContactEvent = "contact_cta_click" | "contact_phone_click" | "contact_email_click" | "contact_maps_click";
 type Details = { step?: number; reason?: "validation" | "network" | "server" | "rate_limit" };
 const HOSTS = new Set(["www.visibly.cz", "visibly.cz"]);
@@ -19,11 +19,15 @@ function canTrack() {
 }
 
 export function trackLeadStep(name: LeadStep, details: Details = {}) {
-  if (!canTrack()) return;
-  const params: Record<string, string> = {};
-  if (details.step === 1 || details.step === 2) params.lead_step = String(details.step);
-  if (details.reason) params.lead_error_reason = details.reason;
-  window.gtag?.("event", name, params);
+  try {
+    if (!canTrack()) return;
+    const params: Record<string, string> = {};
+    if (details.step === 1 || details.step === 2) params.lead_step = String(details.step);
+    if (details.reason) params.lead_error_reason = details.reason;
+    window.gtag?.("event", name, params);
+  } catch {
+    // Analytics must never interrupt a form interaction.
+  }
 }
 
 export async function trackAcceptedLead(analyticsClaim: string) {
