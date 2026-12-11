@@ -7,6 +7,7 @@ import { LinkLabel } from "@/components/LinkLabel";
 import { Media } from "@/components/Media";
 import { ParallaxHeading } from "@/components/ParallaxHeading";
 import { WorkCard } from "@/components/Sections";
+import { getCatalog } from "@/lib/malfini";
 import { poptavkaUrl } from "@/lib/poptavka";
 import { serviceSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
@@ -62,7 +63,13 @@ function QuoteLink() {
   return <Link className="btn btn--solid" href={quote.href}>{quote.label}<span aria-hidden="true">↗</span></Link>;
 }
 
-export default function TextileServicePage() {
+export default async function TextileServicePage() {
+  const catalog = await getCatalog();
+  const modelCodes = catalog?.groups.flatMap((group) => group.products.map((product) => product.code.toLowerCase())) ?? [];
+  const modelCount = new Set(modelCodes.filter(Boolean)).size;
+  const categoryCount = catalog?.facets.find((facet) => facet.code === "category")?.options.length ?? 0;
+  const brandCount = catalog?.facets.find((facet) => facet.code === "trademark")?.options.length ?? 0;
+
   return (
     <div className={styles.page}>
       <section className={styles.frame}>
@@ -110,6 +117,11 @@ export default function TextileServicePage() {
         </ul>
         <div className={styles.catalogueCopy}>
           <p>Vybraný model i barvu přeneseme do poptávky. Doplníte počty, velikosti a umístění potisku.</p>
+          <ul className="feature__points" aria-label="Nabídka katalogu" role="list">
+            <li>{modelCount > 0 && categoryCount > 0 ? <><strong>{modelCount} modelů</strong> ve {categoryCount} kategoriích</> : "Od triček po pracovní oděvy"}</li>
+            <li>{brandCount > 0 ? <><strong>{brandCount} značek</strong> · filtr podle typu a barvy</> : "Filtry podle typu, značky a barvy"}</li>
+            <li>Fotky, barevné varianty a složení materiálu</li>
+          </ul>
           <div className={styles.actions}>
             <Link className="btn btn--invert" href={catalogPath} prefetch={false}>Otevřít katalog MALFINI <span aria-hidden="true">↗</span></Link>
             <Link className="arrow-link" href={quote.href}><LinkLabel>Pomoci s výběrem textilu</LinkLabel></Link>
