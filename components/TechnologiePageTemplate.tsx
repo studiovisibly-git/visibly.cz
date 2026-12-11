@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { VYROBCI } from "@/components/TechStrip";
-import { TechnologyMotion } from "@/components/technologie/TechnologyMotion";
-import { TechnologyBreadcrumbs, TechnologyClose, TechnologyCta, TechnologyFaq, TechnologyLink, TechnologyLogo } from "@/components/technologie/TechnologyElements";
+import { CircleMotion } from "@/components/CircleMotion";
+import { CircleFaq } from "@/components/CircleFaq";
+import { TechnologyBreadcrumbs, TechnologyClose, TechnologyCta, TechnologyLink, TechnologyLogo } from "@/components/technologie/TechnologyElements";
 import { ArtworkPreparation, DetailHighlights, MaterialChoices, ReferenceWork, SpecificationSheet } from "@/components/technologie/TechnologyDetailSections";
 import { SolventInks } from "@/components/technologie/SolventInks";
 import { ManufacturerFilm } from "@/components/technologie/ManufacturerFilm";
@@ -100,7 +101,7 @@ export function TechnologiePageTemplate({ tech }: { tech: Technologie }) {
   const detail = tech.slug === "solventni-tisk" ? solventDetail : technologyDetails[tech.slug];
   const questions = detailQuestions(tech, detail);
   return (
-    <TechnologyMotion className="tech-pilot tech-solvent">
+    <CircleMotion className="tech-pilot tech-solvent">
       <MachineOpening tech={tech} detail={detail} />
       {detail.highlight ? <DetailHighlights highlight={detail.highlight} /> : <SolventInks />}
       <MaterialChoices detail={detail} />
@@ -109,7 +110,7 @@ export function TechnologiePageTemplate({ tech }: { tech: Technologie }) {
       <div className={`tech-section tech-frame solvent-lower ${detail.reference ? "" : styles.faqAlone}`}>
         <section className="tech-faq solvent-faq" id="otazky" data-pilot-sequence="" aria-labelledby="faq-title">
           <h2 id="faq-title" data-pilot-enter="heading">Před poptávkou.</h2>
-          <TechnologyFaq items={questions} name="technologie-otazka" />
+          <CircleFaq items={questions} name="technologie-otazka" />
         </section>
         {detail.reference
           ? <ReferenceWork work={detail.reference} />
@@ -124,6 +125,6 @@ export function TechnologiePageTemplate({ tech }: { tech: Technologie }) {
         "@context": "https://schema.org", "@type": "FAQPage",
         mainEntity: questions.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
       }} />
-    </TechnologyMotion>
+    </CircleMotion>
   );
 }

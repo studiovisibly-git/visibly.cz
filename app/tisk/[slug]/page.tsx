@@ -4,7 +4,7 @@ import { buildMetadata } from "@/lib/seo";
 import { tiskServices } from "@/lib/services";
 
 export function generateStaticParams() {
-  return tiskServices.map((s) => ({ slug: s.slug }));
+  return tiskServices.filter((service) => service.slug !== "bannery-a-plachty").map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {

@@ -3,8 +3,9 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, type ReactNode } from "react";
 import { documentTop, LERP, onScrollFrame } from "@/lib/motion";
+import "@/styles/circle-motion.css";
 
-function animateTechnologyPage(root: HTMLElement) {
+function animateCircle(root: HTMLElement) {
   const elements = Array.from(root.querySelectorAll<HTMLElement>("[data-pilot-enter]"));
   const headings = Array.from(root.querySelectorAll<HTMLElement>("[data-pilot-drift]"), element => ({
     element,
@@ -132,7 +133,7 @@ function animateTechnologyPage(root: HTMLElement) {
   };
 }
 
-export function TechnologyMotion({ children, className }: { children: ReactNode; className: string }) {
+export function CircleMotion({ children, className }: { children: ReactNode; className: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   useEffect(() => {
@@ -142,7 +143,7 @@ export function TechnologyMotion({ children, className }: { children: ReactNode;
     let stop: (() => void) | undefined;
     const configure = (reduced: boolean) => {
       stop?.();
-      stop = reduced ? undefined : animateTechnologyPage(root);
+      stop = reduced ? undefined : animateCircle(root);
     };
     const change = (event: MediaQueryListEvent) => configure(event.matches);
     configure(preference.matches);

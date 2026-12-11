@@ -1,0 +1,57 @@
+/* Nástupy a posun řádků podle původního Circle. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-pilot-drift] { --pilot-travel: clamp(7px, 1.8vw, 26px); }
+  [data-pilot-drift="hero"], :is(.final, .tech-close) [data-pilot-drift] {
+    --pilot-travel: clamp(10px, 3.8vw, 56px);
+  }
+  [data-pilot-line] {
+    display: inline-block;
+    max-width: 100%;
+    --pilot-direction: -1;
+    translate: calc(var(--pilot-direction) * var(--pilot-travel) * var(--pilot-drift, 0)) 0;
+  }
+  [data-pilot-line] ~ [data-pilot-line] { --pilot-direction: 1; }
+  .pilot-motion-ready [data-pilot-drift="hero"] > [data-pilot-line] {
+    animation: pilot-title-in 1s cubic-bezier(.165,.84,.44,1) backwards;
+  }
+  .pilot-motion-ready [data-pilot-drift="hero"] > [data-pilot-line] ~ [data-pilot-line] { animation-delay: .16s; }
+  .pilot-motion-ready [data-pilot-enter]:not(.pilot-entered) { opacity: 0; }
+  :is(.overview-opening, .solvent-opening, .product-opening) { --pilot-opening-delay: .2s; }
+  .pilot-entering {
+    --pilot-in-x: 0px;
+    --pilot-in-y: 50px;
+    --pilot-time: .8s;
+    --pilot-easing: cubic-bezier(.22,1,.36,1);
+    --pilot-delay: calc(var(--pilot-entry-delay, 0ms) + var(--pilot-opening-delay, 0s));
+    animation: pilot-copy-in var(--pilot-time) var(--pilot-easing) var(--pilot-delay) backwards;
+  }
+  .pilot-entering[data-pilot-enter="heading"], summary .pilot-entering {
+    --pilot-time: 1s;
+    --pilot-easing: cubic-bezier(.165,.84,.44,1);
+  }
+  .pilot-entering[data-pilot-enter="heading"] { --pilot-in-x: -100px; --pilot-in-y: 0px; }
+  .pilot-motion-ready summary:has([data-pilot-enter]) { overflow: clip; }
+  summary .pilot-entering { --pilot-in-y: 100px; }
+  .pilot-entering[data-pilot-enter="circle"] { animation-name: pilot-circle-in; }
+  .pilot-entering[data-pilot-mask] > img { animation: pilot-photo var(--pilot-time) var(--pilot-easing) var(--pilot-delay) backwards; }
+  @media (max-width: 700px) {
+    [data-pilot-inline] > [data-pilot-line] { --pilot-direction: -1; }
+  }
+}
+
+@keyframes pilot-title-in {
+  from { opacity: 0; transform: translateY(.52em); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pilot-copy-in {
+  from { opacity: 0; transform: translate(var(--pilot-in-x), var(--pilot-in-y)); }
+  to { opacity: 1; transform: translate(0, 0); }
+}
+@keyframes pilot-circle-in {
+  from { opacity: 0; scale: .75; }
+  to { opacity: 1; scale: 1; }
+}
+@keyframes pilot-photo {
+  from { scale: 1.055; }
+  to { scale: 1; }
+}

@@ -4,11 +4,11 @@ import {
   TechnologyBreadcrumbs,
   TechnologyClose,
   TechnologyCta,
-  TechnologyFaq,
   TechnologyLink,
   TechnologyLogo,
 } from "@/components/technologie/TechnologyElements";
-import { TechnologyMotion } from "@/components/technologie/TechnologyMotion";
+import { CircleMotion } from "@/components/CircleMotion";
+import { CircleFaq } from "@/components/CircleFaq";
 import { buildMetadata } from "@/lib/seo";
 import { INQUIRY_URL, SITE_URL } from "@/lib/site";
 import { getTechnologie } from "@/lib/technologie";
@@ -132,7 +132,7 @@ function MachineRow({ choice, initial }: { choice: MachineChoice; initial: boole
 
 export default function TechnologiePage() {
   return (
-    <TechnologyMotion className="tech-pilot tech-overview">
+    <CircleMotion className="tech-pilot tech-overview">
       <section className="tech-frame overview-opening" data-pilot-sequence aria-labelledby="vyroba-title">
         <TechnologyBreadcrumbs />
         <h1 id="vyroba-title" data-pilot-drift="hero">
@@ -208,7 +208,7 @@ export default function TechnologiePage() {
 
       <section className="tech-frame tech-section tech-faq" id="otazky" data-pilot-sequence aria-labelledby="otazky-title">
         <h2 id="otazky-title" data-pilot-enter="heading">Než zadáte výrobu.</h2>
-        <TechnologyFaq name="prehled-otazka" items={faq} />
+        <CircleFaq name="prehled-otazka" items={faq} />
       </section>
 
       <section className="tech-frame tech-section tech-ref" id="realizace" aria-labelledby="prehled-reference-title">
@@ -237,6 +237,6 @@ export default function TechnologiePage() {
           "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a },
         })),
       }} />
-    </TechnologyMotion>
+    </CircleMotion>
   );
 }

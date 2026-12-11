@@ -3,7 +3,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ZnackaVyrobce, type VYROBCI } from "@/components/TechStrip";
-import type { Faq } from "@/lib/types";
 
 export function TechnologyBreadcrumbs(props: { current: string; slug: string } | { current?: never; slug?: never }) {
   const overview = { label: "Technologie", href: "/technologie" };
@@ -15,22 +14,6 @@ export function TechnologyBreadcrumbs(props: { current: string; slug: string } |
 
 export function TechnologyLogo({ brand, decorative = false }: { brand: keyof typeof VYROBCI; decorative?: boolean }) {
   return <ZnackaVyrobce brand={brand} className={`tech-maker tech-maker--${brand}`} decorative={decorative} />;
-}
-
-export function TechnologyFaq({ items, name }: { items: readonly (Faq & { content?: ReactNode })[]; name: string }) {
-  return (
-    <div className="faq">
-      {items.map(({ q, a, content }) => (
-        <details className="faq__item" name={name} key={q}>
-          <summary className="faq__q">
-            <span data-pilot-enter>{q}</span>
-            <span className="faq__icon" aria-hidden="true">+</span>
-          </summary>
-          {content ? <div className="faq__a-inner">{content}</div> : <p className="faq__a-inner">{a}</p>}
-        </details>
-      ))}
-    </div>
-  );
 }
 
 type TechnologyLinkProps = { href: string; children: ReactNode };
