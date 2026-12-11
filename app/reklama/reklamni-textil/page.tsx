@@ -3,6 +3,7 @@ import { Accordion } from "@/components/Accordion";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FinalCta } from "@/components/FinalCta";
 import { JsonLd } from "@/components/JsonLd";
+import { LinkLabel } from "@/components/LinkLabel";
 import { Media } from "@/components/Media";
 import { ParallaxHeading } from "@/components/ParallaxHeading";
 import { WorkCard } from "@/components/Sections";
@@ -14,6 +15,11 @@ import styles from "./textile-service.module.css";
 
 const path = "/reklama/reklamni-textil";
 const catalogPath = `${path}/katalog-malfini`;
+const categories = [
+  { name: "Trička", slug: "tricka", image: "katalog-tricko", style: styles.shirt, sizes: "(max-width: 700px) 25vw, 330px" },
+  { name: "Polokošile", slug: "polokosile", image: "katalog-polokosile", style: styles.polo, sizes: "(max-width: 700px) 25vw, 166px" },
+  { name: "Mikiny", slug: "mikiny", image: "katalog-mikina", style: styles.hoodie, sizes: "(max-width: 700px) 25vw, 166px" },
+];
 const quote = { label: "Nacenit textil s potiskem", href: poptavkaUrl("reklamni-textil") };
 const description = "Trička, mikiny a pracovní oblečení s vaším logem. Vyberte textil MALFINI nebo nám popište zadání. V Opavě připravíme potisk a cenu celé zakázky.";
 
@@ -70,7 +76,7 @@ export default function TextileServicePage() {
             <p className={styles.help}>Pomůžeme vybrat oděv i potisk. Pro první nabídku stačí počet kusů a představa, co budete nosit.</p>
             <div className={styles.actions}>
               <QuoteLink />
-              <Link className={styles.link} href={catalogPath}>Vybrat model v katalogu MALFINI <span aria-hidden="true">↗</span></Link>
+              <a className={styles.link} href="#katalog">Prohlédnout nabídku MALFINI <span aria-hidden="true">↓</span></a>
             </div>
           </div>
           <figure className={styles.openingPhoto} data-reveal>
@@ -79,8 +85,36 @@ export default function TextileServicePage() {
           </figure>
         </div>
         <nav className={styles.index} aria-label="Na této stránce">
-          <a href="#pouziti">Pro koho</a><a href="#cena">Co tvoří cenu</a><a href="#realizace">Opavské realizace</a><a href="#katalog">Výběr textilu</a>
+          <a href="#katalog">Výběr textilu</a><a href="#pouziti">Pro koho</a><a href="#cena">Co tvoří cenu</a><a href="#realizace">Opavské realizace</a>
         </nav>
+      </section>
+
+      <section className={`${styles.frame} ${styles.catalogue}`} id="katalog" aria-labelledby="katalog-title">
+        <div className={styles.catalogueHeading}>
+          <span className="eyebrow">Katalog MALFINI</span>
+          <h2 id="katalog-title">Vyberte model.<br />Pak svou barvu.</h2>
+        </div>
+        <ul className={styles.catalogueCategories}>
+          {categories.map(({ name, slug, image, style, sizes }) => (
+            <li className={style} key={slug}>
+              <Link className={styles.catalogueCategory} href={`${catalogPath}?typ=${slug}#katalog`} prefetch={false}>
+                <Media
+                  media={{ src: `/images/textil/${image}.webp`, alt: "", label: name, variant: "circle", blend: true }}
+                  className={styles.cataloguePhoto}
+                  sizes={sizes}
+                />
+                <span className={styles.categoryLabel}><LinkLabel>{name}</LinkLabel></span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className={styles.catalogueCopy}>
+          <p>Vybraný model i barvu přeneseme do poptávky. Doplníte počty, velikosti a umístění potisku.</p>
+          <div className={styles.actions}>
+            <Link className="btn btn--invert" href={catalogPath} prefetch={false}>Otevřít katalog MALFINI <span aria-hidden="true">↗</span></Link>
+            <Link className="arrow-link" href={quote.href}><LinkLabel>Pomoci s výběrem textilu</LinkLabel></Link>
+          </div>
+        </div>
       </section>
 
       <section className={`${styles.frame} ${styles.section}`} id="pouziti">
@@ -115,18 +149,6 @@ export default function TextileServicePage() {
           <ol className={styles.steps}>{steps.map(([title, text]) => <li key={title} data-reveal><h3>{title}</h3><p>{text}</p></li>)}</ol>
         </div>
         <p className={styles.processNote}>Způsob potisku vybereme podle oděvu, motivu a používání. <Link className={styles.link} href="/pruvodce/jak-vybrat-potisk-textilu-pro-firmu">Jak vybrat potisk <span aria-hidden="true">↗</span></Link></p>
-      </section>
-
-      <section className={`${styles.frame} ${styles.section} ${styles.catalogue}`} id="katalog">
-        <div><span className="eyebrow">Katalog MALFINI</span><h2>Vyberte model.<br /> Pak svou barvu.</h2></div>
-        <div className={styles.catalogueCopy}>
-          <p>Trička, polokošile, mikiny a pracovní oděvy. U modelu vyberte barvu a přejděte k nacenění s potiskem.</p>
-          <p className={styles.catalogueNote}>Model i barvu přeneseme do poptávky. Počty a velikosti doplníte tam.</p>
-          <div className={styles.actions}>
-            <Link className="btn btn--solid" href={catalogPath}>Otevřít katalog MALFINI <span aria-hidden="true">↗</span></Link>
-            <Link className={styles.link} href={quote.href}>Pomoci s výběrem textilu <span aria-hidden="true">↗</span></Link>
-          </div>
-        </div>
       </section>
 
       <section className={`${styles.frame} ${styles.section} ${styles.faq}`} id="otazky">
