@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { replaceUrl } from "@/lib/katalog-url";
+import { registerProductInquiry } from "@/lib/product-inquiry";
 import {
   PRIMARY_VIEW,
   fileUrl,
@@ -11,20 +12,11 @@ import {
   productPath,
   type MalfiniColor,
   type MalfiniDetail,
-  type MalfiniPrice,
   type MalfiniProduct,
 } from "@/lib/malfini";
 
-const czk = new Intl.NumberFormat("cs-CZ", {
-  style: "currency",
-  currency: "CZK",
-  maximumFractionDigits: 0,
-});
-
-type Loaded = { detail: MalfiniDetail | null; prices: MalfiniPrice[] | null };
-
 /**
- * Tělo produktu — fotky, barvy, ceník, parametry. Stejné v modálu nad mřížkou
+ * Tělo produktu — fotky, barvy, podklady k potisku a parametry. Stejné v modálu nad mřížkou
  * i na samostatné stránce; liší se jen rám okolo.
  *
  * Data pro výchozí barvu chodí ze serveru (`initial*`), takže stránka je má
@@ -38,7 +30,6 @@ export function ProductView({
   brand,
   initialColor,
   initialDetail,
-  initialPrices,
   /* V modálu je nadpisem stránky pořád katalog, na vlastní stránce produkt. */
   heading: Title = "h2",
 }: {
@@ -48,62 +39,56 @@ export function ProductView({
   brand?: string;
   initialColor: string;
   initialDetail?: MalfiniDetail | null;
-  initialPrices?: MalfiniPrice[] | null;
   heading?: "h1" | "h2";
 }) {
   const [color, setColor] = useState(initialColor);
   const [view, setView] = useState(initialDetail?.views?.[0] ?? PRIMARY_VIEW);
   const [detail, setDetail] = useState<MalfiniDetail | null>(initialDetail ?? null);
-  const [prices, setPrices] = useState<MalfiniPrice[] | null>(initialPrices ?? null);
   const [failed, setFailed] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const cache = useRef<Map<string, Loaded> | null>(null);
+  const cache = useRef<Map<string, MalfiniDetail> | null>(null);
   if (cache.current === null) {
     cache.current = new Map();
-    if (initialDetail !== undefined) {
-      cache.current.set(initialColor, { detail: initialDetail, prices: initialPrices ?? null });
+    if (initialDetail) {
+      cache.current.set(initialColor, initialDetail);
     }
   }
 
   useEffect(() => {
     const hit = cache.current?.get(color);
     if (hit) {
-      setDetail(hit.detail);
-      setPrices(hit.prices);
-      setView(hit.detail?.views?.[0] ?? PRIMARY_VIEW);
+      setDetail(hit);
+      setView(hit.views?.[0] ?? PRIMARY_VIEW);
       setFailed(false);
       return;
     }
 
     let alive = true;
     setDetail(null);
-    setPrices(null);
     setFailed(false);
     setView(PRIMARY_VIEW);
 
     const q = `code=${encodeURIComponent(product.code)}&color=${encodeURIComponent(color)}`;
-    Promise.all([
-      fetch(`/api/katalog?${q}`).then((r) => (r.ok ? r.json() : null)),
-      fetch(`/api/katalog/ceny?${q}`).then((r) => (r.ok ? r.json() : null)),
-    ])
-      .then(([d, p]: [MalfiniDetail | null, MalfiniPrice[] | null]) => {
+    const controller = new AbortController();
+    fetch(`/api/katalog?${q}`, { signal: controller.signal })
+      .then((r) => r.ok ? r.json() : Promise.reject())
+      .then((d: MalfiniDetail) => {
         if (!alive) return;
-        cache.current?.set(color, { detail: d, prices: p });
+        cache.current?.set(color, d);
         setDetail(d);
-        setPrices(p);
-        setView(d?.views?.[0] ?? PRIMARY_VIEW);
-        setFailed(!d);
+        setView(d.views?.[0] ?? PRIMARY_VIEW);
       })
       .catch(() => alive && setFailed(true));
 
     return () => {
       alive = false;
+      controller.abort();
     };
   }, [color, product.code]);
 
   /* Adresa musí ukazovat na barvu, kterou má návštěvník před sebou — jinak by
-     zkopírovaný odkaz vedl na jinou cenu. `replaceState` schválně: 48 barev
+     zkopírovaný odkaz vedl na jinou variantu. `replaceState` schválně: 48 barev
      by v historii znamenalo 48 kroků zpátky, než se člověk vrátí do katalogu. */
   useEffect(() => {
     const path = productPath(product.code, color);
@@ -112,7 +97,8 @@ export function ProductView({
   }, [product.code, color]);
 
   const colorName = colors[color]?.name ?? "";
-  const from = prices && prices.length > 0 ? Math.min(...prices.map((p) => p.value)) : null;
+  const inquiry = inquiryHref(product, colorName, color);
+  useEffect(() => registerProductInquiry(inquiry), [inquiry]);
 
   const copyLink = async () => {
     try {
@@ -166,15 +152,6 @@ export function ProductView({
           {colorName && <> · barva {colorName}</>}
         </p>
 
-        {from !== null && (
-          <p className="prod__price">
-            od <strong>{czk.format(from)}</strong> bez DPH / kus
-            <span className="prod__price-note">
-              {colorName ? `samotný textil bez potisku, barva ${colorName}` : "samotný textil, bez potisku"}
-            </span>
-          </p>
-        )}
-
         <div className="prod__colors">
           <span className="prod__label">Barvy ({product.colors.length})</span>
           <div className="prod__swatches">
@@ -182,9 +159,9 @@ export function ProductView({
               <button
                 key={c}
                 className={`prod__swatch${c === color ? " is-on" : ""}`}
-                onClick={() => setColor(c)}
-                title={colors[c]?.name ?? c}
-                aria-label={colors[c]?.name ?? c}
+                onClick={() => { if (c !== color) { setColor(c); setView(PRIMARY_VIEW); setDetail(null); } }}
+                title={`${colors[c]?.name ?? c} · ${c}`}
+                aria-label={`${colors[c]?.name ?? c} (${c})`}
                 aria-pressed={c === color}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -198,38 +175,19 @@ export function ProductView({
               </button>
             ))}
           </div>
-          {product.colors.length > 1 && (
-            <p className="prod__colors-note">Ceny se podle barvy liší — tabulka platí pro vybranou.</p>
-          )}
+          <p className="prod__selected-color" aria-live="polite">Vybraná barva {colorName || color} · {color}</p>
         </div>
 
-        {prices && prices.length > 0 && (
-          <div className="prod__sizes">
-            <span className="prod__label">Velikosti, ceny a sklad</span>
-            <div className="prod__table-wrap">
-              <table className="prod__table">
-                <thead>
-                  <tr>
-                    <th>Velikost</th>
-                    <th>Bez DPH</th>
-                    <th>S DPH</th>
-                    <th>Skladem</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {prices.map((p) => (
-                    <tr key={p.size}>
-                      <td>{p.size}</td>
-                      <td>{czk.format(p.value)}</td>
-                      <td>{czk.format(p.valueWithVat)}</td>
-                      <td>{p.availability > 0 ? `${p.availability.toLocaleString("cs-CZ")} ks` : "—"}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        )}
+        <p className="prod__inquiry-note">Model a barva se přenesou do poptávky. Velikosti, počty kusů a umístění potisku doplníte v dalším kroku.</p>
+        <div className="prod__cta">
+          <Link href={inquiry} data-product-inquiry className="btn btn--solid">
+            Nacenit tento model s potiskem <span aria-hidden="true">↗</span>
+          </Link>
+          <button className="prod__share" onClick={copyLink}>
+            {copied ? "Odkaz zkopírován" : "Zkopírovat odkaz na model"}
+          </button>
+        </div>
+        <p className="prod__price-note">Cenu hotového textilu připravíme podle oděvu a rozsahu potisku.</p>
 
         {failed && <p className="prod__note">Podrobnosti se teď nepodařilo načíst — kód produktu ale platí.</p>}
 
@@ -266,16 +224,6 @@ export function ProductView({
           </>
         )}
 
-        <div className="prod__cta">
-          <Link href={inquiryHref(product, colorName)} className="btn btn--solid">
-            Přidat do poptávky
-          </Link>
-          {/* Odkaz vede přesně na tenhle produkt v téhle barvě — ať jde výběr
-              poslat kolegovi nebo rovnou nám, bez opisování kódů. */}
-          <button className="prod__share" onClick={copyLink}>
-            {copied ? "Odkaz zkopírován" : "Zkopírovat odkaz"}
-          </button>
-        </div>
       </div>
     </>
   );

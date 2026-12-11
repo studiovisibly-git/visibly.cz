@@ -139,7 +139,7 @@ export async function getCatalog(filters: CatalogFilters = {}): Promise<MalfiniC
     if (filters.color) qs.set("color", filters.color);
     const url = `${API}/product${qs.toString() ? `?${qs}` : ""}`;
 
-    const res = await fetch(url, { next: { revalidate: CATALOG_REVALIDATE } });
+    const res = await fetch(url, { next: { revalidate: CATALOG_REVALIDATE }, signal: AbortSignal.timeout(10_000) });
     if (!res.ok) return null;
     const raw = await res.json();
 
@@ -298,7 +298,7 @@ export async function getProductDetail(
   try {
     const res = await fetch(
       `${API}/product/${encodeURIComponent(apiCode(code))}/detail?colorCode=${encodeURIComponent(apiCode(colorCode))}`,
-      { next: { revalidate: CATALOG_REVALIDATE } },
+      { next: { revalidate: CATALOG_REVALIDATE }, signal: AbortSignal.timeout(10_000) },
     );
     if (!res.ok) return null;
     const d = await res.json();
@@ -335,10 +335,11 @@ export async function getProductDetail(
 }
 
 /** Odkaz do poptávky s předvyplněným produktem. */
-export function inquiryHref(product: { code: string; name: string; subName: string }, colorName?: string): string {
+export function inquiryHref(product: { code: string; name: string; subName: string }, colorName?: string, colorCode?: string): string {
   const parts = [`${product.subName} ${product.name}`.trim(), `kód ${product.code}`];
-  if (colorName) parts.push(`barva ${colorName}`);
-  return `/kontakt?produkt=${encodeURIComponent(parts.join(", "))}#poptavka`;
+  if (colorName || colorCode) parts.push(`barva ${colorName ?? ""}${colorCode ? ` (${colorCode})` : ""}`.trim());
+  const query = new URLSearchParams({ sluzba: "reklamni-textil", produkt: parts.join(", ") });
+  return `/kontakt?${query}#poptavka`;
 }
 
 export const CATALOG_PATH = "/reklama/reklamni-textil/katalog-malfini";
@@ -362,11 +363,10 @@ export type ProductPage = {
   /** Barva, kterou stránka opravdu ukazuje — z adresy, nebo první v řadě. */
   color: string;
   detail: MalfiniDetail | null;
-  prices: MalfiniPrice[] | null;
 };
 
 /**
- * Produkt podle kódu z adresy. Katalog, značky i ceny jsou v cache, takže je
+ * Produkt podle kódu z adresy. Katalog, značky i detaily jsou v cache, takže je
  * to prakticky zdarma — a data jdou rovnou do HTML, ne až po doběhnutí JS.
  * Vrací null, když kód nesedí; stránka na to odpoví 404.
  */
@@ -385,11 +385,10 @@ export async function getProductPage(code: string, colorCode?: string): Promise<
   const asked = colorCode ? apiCode(colorCode) : "";
   const color = asked && product.colors.includes(asked) ? asked : (product.colors[0] ?? "");
 
-  const [brands, detail, prices] = await Promise.all([
+  const [brands, detail] = await Promise.all([
     getBrandIndex(catalog),
     getProductDetail(product.code, color),
-    getPrices(product.code, color),
   ]);
 
-  return { product, colors: catalog.colors, brand: brands[product.code], color, detail, prices };
+  return { product, colors: catalog.colors, brand: brands[product.code], color, detail };
 }

@@ -5,12 +5,13 @@ import { Hero } from "@/components/Hero";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { LeadForm } from "@/components/LeadForm";
+import { TextileContact } from "@/components/TextileContact";
 import { MapCircle } from "@/components/MapCircle";
 import { Process, SectionHead } from "@/components/Sections";
 import { buildMetadata } from "@/lib/seo";
 import { localBusinessSchema } from "@/lib/schema";
 import { allServices } from "@/lib/services";
-import { OSTATNI_STRANKY, oblastSluzby, type PoptavkaSluzba } from "@/lib/poptavka";
+import { OSTATNI_STRANKY, oblastSluzby, normalizeTextileProduct, type PoptavkaSluzba } from "@/lib/poptavka";
 import {
   ADDRESS_FULL,
   COMPANY_BANK,
@@ -70,7 +71,15 @@ const sluzbyProFormular: Record<string, PoptavkaSluzba> = {
   ),
 };
 
-export default function KontaktPage() {
+export default async function KontaktPage({ searchParams }: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const query = await searchParams;
+  const product = normalizeTextileProduct(Array.isArray(query.produkt) ? query.produkt[0] : query.produkt);
+  const service = Array.isArray(query.sluzba) ? query.sluzba[0] : query.sluzba;
+  if (service === "reklamni-textil" || product) {
+    return <><TextileContact product={product} sluzby={sluzbyProFormular} /><JsonLd data={localBusinessSchema} /></>;
+  }
   return (
     <>
       <Breadcrumbs items={[{ label: "Kontakt", href: "/kontakt" }]} />

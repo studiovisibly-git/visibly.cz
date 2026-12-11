@@ -19,6 +19,7 @@ const staticPages = [
   { label: "O nás", href: "/o-nas" },
   { label: "Kontakt", href: "/kontakt" },
   { label: "Průvodce", href: "/pruvodce" },
+  { label: "Katalog textilu MALFINI", href: "/reklama/reklamni-textil/katalog-malfini" },
   { label: "Pro agentury", href: "/pro-agentury" },
   { label: "Reklamní plochy Opava", href: "/reklamni-plochy-opava" },
   { label: "Cookies", href: "/cookies" },

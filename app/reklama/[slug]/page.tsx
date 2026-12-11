@@ -4,7 +4,7 @@ import { buildMetadata } from "@/lib/seo";
 import { reklamaServices } from "@/lib/services";
 
 export function generateStaticParams() {
-  return reklamaServices.map((s) => ({ slug: s.slug }));
+  return reklamaServices.filter((s) => s.slug !== "reklamni-textil").map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {

@@ -1,0 +1,83 @@
+/* Rodina textilních stránek: stejné osy a rytmus jako schválený pilot. */
+.textile-catalog {
+  --catalog-section-space: clamp(84px, 9.45vw, 136px);
+  --catalog-title-gap: clamp(34px, 4.55vw, 66px);
+  --catalog-gap: clamp(26px, 4vw, 60px);
+  padding-bottom: var(--catalog-section-space);
+}
+.textile-catalog__frame { width: 90%; max-width: 1200px; margin-inline: auto; }
+.textile-catalog__opening { padding-top: 18px; }
+.textile-catalog__opening .breadcrumbs { padding: 0; margin: 0; }
+.textile-catalog__opening .breadcrumbs .container { width: 100%; max-width: none; padding: 0; }
+.textile-catalog__title { margin: clamp(24px, 3vw, 42px) 0; font-size: clamp(54px, 7.6vw, 104px); line-height: .96; letter-spacing: -.055em; font-weight: 500; }
+.textile-catalog__title .tline { --amp: clamp(6px, 1.4vw, 20px); }
+.textile-catalog__opening-foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--catalog-gap); align-items: start; }
+.textile-catalog__opening-foot > p { max-width: 31ch; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.24; letter-spacing: -.025em; }
+.textile-catalog__actions { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.textile-catalog__models { margin-top: var(--catalog-section-space); scroll-margin-top: 125px; }
+.textile-catalog__section-title { font-size: clamp(30px, 3.3vw, 46px); font-weight: 500; line-height: 1.03; letter-spacing: -.04em; }
+.textile-catalog__intro { margin: 20px 0 var(--catalog-title-gap); max-width: 52ch; }
+.textile-catalog .cat__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 26px; }
+.textile-catalog .cat-card { border: 0; overflow: visible; }
+.textile-catalog .cat-card:hover { transform: none; }
+.textile-catalog .cat-card__img { padding: 18px; aspect-ratio: 4 / 5; }
+.textile-catalog .cat-card__body { border: 0; padding: 18px 0 0; }
+.textile-catalog .cat-card__sub { text-transform: none; letter-spacing: 0; font-size: 15px; }
+.textile-catalog .cat-card__name { margin-top: 4px; font-size: 30px; line-height: 1.1; font-weight: 500; letter-spacing: -.03em; }
+.textile-catalog .cat-card__meta { margin-top: 7px; font-size: 13px; }
+.textile-catalog .cat-card__choose { display: flex; justify-content: space-between; gap: 16px; margin-top: 14px; font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: .22em; }
+.textile-catalog .cat__field select, .textile-catalog .cat__field input { border-radius: 0; min-height: 44px; }
+.textile-catalog .cat__field > span { text-transform: none; letter-spacing: 0; }
+.textile-catalog .cat__side-title { text-transform: none; letter-spacing: 0; font-size: 20px; }
+.textile-catalog .catalog__source { margin-top: 34px; font-size: 13px; }
+.textile-catalog__help { margin-top: var(--catalog-section-space); display: grid; grid-template-columns: 1fr 1fr; gap: var(--catalog-gap); align-items: start; }
+.textile-catalog__help p { max-width: 34ch; font-size: 21px; line-height: 1.4; margin-bottom: 24px; }
+.textile-catalog__back { display: flex; width: fit-content; margin-top: 20px; }
+.textile-catalog__unavailable { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding-block: 28px; }
+.textile-catalog__unavailable p { flex-basis: 100%; max-width: 52ch; }
+.textile-catalog__filter-error { margin-bottom: 24px; padding: 16px; border: 1px solid var(--ink); }
+.textile-catalog__filter-error :is(button,a) { border: 0; padding: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+.textile-catalog__product-page { padding-top: 16px; }
+.textile-catalog .prod__title { font-size: clamp(36px, 4vw, 54px); font-weight: 500; line-height: 1.04; letter-spacing: -.04em; }
+.textile-catalog .prod__attrs strong { min-width: 0; flex: 0 0 45%; }
+.textile-catalog .prod__attrs li { overflow-wrap: anywhere; }
+.textile-catalog .prod__selected-color { margin-top: 12px; font-size: 14px; }
+.textile-catalog .prod__inquiry-note { font-size: 15px; line-height: 1.45; margin-top: 22px; max-width: 40ch; }
+.textile-catalog .prod__cta { margin-top: 16px; gap: 18px; }
+.textile-catalog .prod__cta .btn { width: 100%; justify-content: space-between; gap: 12px; font-size: 16px; }
+.textile-catalog .prod__price-note { margin-top: 15px; font-size: 13px; line-height: 1.4; color: var(--muted); }
+.textile-catalog .prod__swatches { max-height: 176px; }
+.textile-catalog .prod__swatch:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.catalog-dialog { border: 0; padding: 0; width: min(1050px, calc(100vw - 48px)); max-width: none; max-height: calc(100dvh - 48px); margin: auto; overflow: auto; background: var(--paper); color: var(--ink); box-shadow: var(--shadow); }
+.catalog-dialog::backdrop { background: rgb(0 0 0 / .6); }
+.catalog-dialog__top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 28px; background: var(--paper); border-bottom: 1px solid var(--line); font-size: 14px; }
+.catalog-dialog__top button { min-height: 44px; display: inline-flex; gap: 16px; align-items: center; padding: 8px 0 8px 12px; color: var(--ink); background: transparent; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.catalog-dialog__top button span { font-size: 26px; line-height: 1; }
+.catalog-dialog__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; padding: 28px; align-items: start; }
+.catalog-dialog .prod__stage { padding: 24px; }
+@media (max-width: 1100px) {
+  .textile-catalog .cat { grid-template-columns: minmax(0, 210px) minmax(0, 1fr); }
+  .textile-catalog .cat__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .textile-catalog .cat { grid-template-columns: 1fr; }
+  .textile-catalog .cat__side-inner { position: static; max-height: none; overflow: visible; padding: 0; }
+}
+@media (max-width: 760px) {
+  .textile-catalog__title { font-size: clamp(47px, 10.2vw, 74px); }
+  .textile-catalog__opening-foot, .textile-catalog__help { grid-template-columns: 1fr; gap: 25px; }
+  .catalog-dialog { width: calc(100vw - 24px); max-height: calc(100dvh - 24px); }
+  .catalog-dialog__body { gap: 24px; padding: 20px; grid-template-columns: 1fr; }
+  .catalog-dialog__top { padding: 8px 20px; }
+  .catalog-dialog .prod__stage { aspect-ratio: auto; height: 240px; padding: 14px; }
+  .catalog-dialog .prod__views { max-height: 72px; overflow: auto; }
+  .textile-catalog .prod__cta .btn { white-space: normal; }
+}
+@media (max-width: 479px) {
+  .textile-catalog .cat__grid { grid-template-columns: 1fr; }
+  .textile-catalog .cat-card__img { aspect-ratio: 1; }
+  .textile-catalog .cat-card__img img { max-height: 320px; }
+  .textile-catalog__help p { font-size: 19px; }
+  .catalog-dialog { width: 100vw; max-height: 100dvh; height: 100dvh; }
+  .catalog-dialog .prod__stage { height: 200px; }
+}

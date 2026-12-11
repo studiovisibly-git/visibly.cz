@@ -25,7 +25,6 @@ export default async function ProduktModal({ params }: { params: Promise<Params>
       brand={data.brand}
       color={data.color}
       detail={data.detail}
-      prices={data.prices}
     />
   );
 }

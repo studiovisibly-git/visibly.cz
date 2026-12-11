@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/tisk",
     "/polepy",
     "/reklama",
+    "/reklama/reklamni-textil/katalog-malfini",
     "/realizace",
     "/technologie",
     "/o-nas",

@@ -8,6 +8,7 @@ import { LERP, onScrollFrame } from "@/lib/motion";
 import { mainNav, studioLinks } from "@/lib/nav";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/site";
 import { poptavkaUrl, tematStranky } from "@/lib/poptavka";
+import { useProductInquiry } from "@/lib/product-inquiry";
 
 /** Logo (černý kruh „visibly") + tagline, který se scrollem mizí a logo se zmenšuje.
     Řízeno CSS proměnnou --logo-progress (0 nahoře → 1 po odscrollování), stejně jako živý web. */
@@ -44,7 +45,9 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   /* I tlačítko v hlavičce nese, na které stránce se kliklo. */
-  const poptat = poptavkaUrl(tematStranky(pathname).slug);
+  const productInquiry = useProductInquiry();
+  const poptat = pathname.startsWith("/reklama/reklamni-textil/katalog-malfini") && productInquiry
+    ? productInquiry : poptavkaUrl(tematStranky(pathname).slug);
   const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {

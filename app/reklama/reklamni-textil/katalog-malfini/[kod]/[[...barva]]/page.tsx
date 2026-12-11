@@ -2,7 +2,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ProductView } from "@/components/ProductView";
-import { Band } from "@/components/Sections";
 import {
   CATALOG_PATH,
   PRIMARY_VIEW,
@@ -12,7 +11,6 @@ import {
   type ProductPage,
 } from "@/lib/malfini";
 import { buildMetadata } from "@/lib/seo";
-import { INQUIRY_URL } from "@/lib/site";
 
 /**
  * Produkt z katalogu na vlastní adrese — `…/katalog-malfini/129/13`.
@@ -21,18 +19,11 @@ import { INQUIRY_URL } from "@/lib/site";
  * trasa vedle), ale adresa je pořád tahle, takže jde zkopírovat a poslat.
  * Kdo ji otevře napřímo nebo obnoví stránku, dostane rovnou tuhle stránku.
  *
- * Barva je součástí adresy schválně — ceny se po barvách liší, takže odkaz
- * bez ní by ukazoval jiné číslo, než jaké odesílatel viděl.
+ * Barva je součástí adresy, aby sdílený odkaz otevřel vybranou variantu.
  */
 export const revalidate = 43200;
 
 type Params = { kod: string; barva?: string[] };
-
-const czk = new Intl.NumberFormat("cs-CZ", {
-  style: "currency",
-  currency: "CZK",
-  maximumFractionDigits: 0,
-});
 
 /** Adresa je platná jen ve tvaru kód nebo kód/barva — nic delšího. */
 async function load(params: Promise<Params>): Promise<ProductPage | null> {
@@ -45,16 +36,14 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
   const data = await load(params);
   if (!data) return {};
 
-  const { product, color, colors, prices } = data;
+  const { product, color, colors } = data;
   const colorName = colors[color]?.name ?? "";
-  const from = prices && prices.length > 0 ? Math.min(...prices.map((p) => p.value)) : null;
   const nazev = `${product.subName} ${product.name}`.trim();
 
   return buildMetadata({
     title: `${nazev}${colorName ? ` — ${colorName}` : ""} | Katalog textilu Visibly`,
     description:
       `${nazev}, kód ${product.code}${colorName ? `, barva ${colorName}` : ""}. ` +
-      `${from !== null ? `Od ${czk.format(from)} bez DPH za kus, samotný textil bez potisku. ` : ""}` +
       "Potisk doporučíme a naceníme.",
     path: productPath(product.code, color),
     /* Do náhledu při sdílení patří ta barva, na kterou odkaz vede. */
@@ -69,7 +58,7 @@ export default async function ProduktPage({ params }: { params: Promise<Params> 
   const data = await load(params);
   if (!data) notFound();
 
-  const { product, colors, brand, color, detail, prices } = data;
+  const { product, colors, brand, color, detail } = data;
 
   return (
     <>
@@ -82,38 +71,30 @@ export default async function ProduktPage({ params }: { params: Promise<Params> 
         ]}
       />
 
-      <section className="section--tight container container--wide">
+      <section className="textile-catalog__frame textile-catalog__product-page">
         <Link href={CATALOG_PATH} className="prod-back">
           ← Zpět do katalogu
         </Link>
 
         <div className="prod prod--page">
           <ProductView
+            key={`${product.code}:${color}`}
             product={product}
             colors={colors}
             brand={brand}
             initialColor={color}
             initialDetail={detail}
-            initialPrices={prices}
             heading="h1"
           />
         </div>
 
         <p className="catalog__source">
           Produktová data a fotografie: <strong>MALFINI®</strong>, značka a dodavatel textilu,
-          se kterým dlouhodobě pracujeme. Sortiment, ceny i dostupnost se řídí jeho katalogem.
+          se kterým dlouhodobě pracujeme. Sortiment a dostupnost se řídí jeho katalogem.
           Potisk, kalkulaci a předání zajišťuje Visibly.
         </p>
       </section>
 
-      <section className="section--tight container">
-        <Band
-          eyebrow="Máte vybráno?"
-          title="Pošlete nám kód produktu a počty."
-          text="Doporučíme vhodný způsob potisku a připravíme přesnou kalkulaci."
-          cta={{ label: "Poslat výběr", href: INQUIRY_URL }}
-        />
-      </section>
     </>
   );
 }

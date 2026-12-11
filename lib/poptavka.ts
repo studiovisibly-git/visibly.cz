@@ -39,6 +39,35 @@ export const POPTAVKA_MAX_BODY_BYTES = 48 * 1024;
 
 export const POPTAVKA_REQUIRED_FIELDS = ["oblast", "popis", "jmeno", "email"] as const;
 
+/** Textilní doplňky putují v popisu; backend tak používá stejné ověřené schéma. */
+export const TEXTILE_FIELD_LIMITS = { produkt: 600, umisteni: 180, velikosti: 240 } as const;
+const TEXTILE_LABELS = {
+  produkt: "Vybraný textil z katalogu: ",
+  umisteni: "Umístění potisku: ",
+  velikosti: "Velikosti a počty: ",
+  popis: "Zadání:\n",
+};
+// Rezerva pro všechny doplňky brání oříznutí modelu nebo zákazníkova zadání.
+export const TEXTILE_DESCRIPTION_LIMIT = POPTAVKA_FIELD_LIMITS.popis
+  - Object.values(TEXTILE_FIELD_LIMITS).reduce((sum, length) => sum + length, 0)
+  - Object.values(TEXTILE_LABELS).join("").length - 6;
+
+export function normalizeTextileProduct(value?: string | null): string {
+  return value?.replace(/\s+/g, " ").trim().slice(0, TEXTILE_FIELD_LIMITS.produkt) ?? "";
+}
+
+export function textileInquiryDescription(fields: {
+  produkt?: string;
+  umisteni: string;
+  velikosti: string;
+  popis: string;
+}): string {
+  return (Object.keys(TEXTILE_LABELS) as (keyof typeof TEXTILE_LABELS)[])
+    .filter((name) => fields[name]?.trim())
+    .map((name) => `${TEXTILE_LABELS[name]}${fields[name]?.trim()}`)
+    .join("\n\n");
+}
+
 /** Co formulář předvyplní: oblast do selectu, název stránky do e-mailu. */
 export type PoptavkaSluzba = { oblast: Oblast; label: string };
 
@@ -132,7 +161,7 @@ const STRANKY: Stranka[] = [
   { prefix: "/reklama/venkovni-reklama", label: "Poptat venkovní reklamu" },
   { prefix: "/reklama/interierova-reklama", label: "Poptat interiérovou reklamu" },
   { prefix: "/reklama/orientacni-systemy", label: "Poptat orientační systém" },
-  { prefix: "/reklama/reklamni-textil", label: "Poptat potisk textilu" },
+  { prefix: "/reklama/reklamni-textil", label: "Nacenit textil s potiskem" },
   { prefix: "/reklama/reklamni-predmety", label: "Poptat reklamní předměty" },
   { prefix: "/reklamni-plochy-opava", label: "Poptat plochu" },
   { prefix: "/reklama-ostrava", label: "Poptat reklamu" },

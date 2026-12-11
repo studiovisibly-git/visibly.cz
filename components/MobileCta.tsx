@@ -4,11 +4,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { poptavkaUrl, tematStranky } from "@/lib/poptavka";
+import { useProductInquiry } from "@/lib/product-inquiry";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/site";
 
 export function MobileCta() {
   const pathname = usePathname();
   const tema = tematStranky(pathname);
+  const productInquiry = useProductInquiry();
+  const selectedProduct = pathname.startsWith("/reklama/reklamni-textil/katalog-malfini") ? productInquiry : null;
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -60,12 +63,12 @@ export function MobileCta() {
   return (
     <nav className="mobile-cta" aria-label="Rychlý kontakt" ref={ref} inert>
       <Link
-        href={poptavkaUrl(tema.slug)}
+        href={selectedProduct ?? poptavkaUrl(tema.slug)}
         className="btn btn--solid mobile-cta__inquiry"
         data-contact-action="inquiry"
         data-contact-placement="floating_bar"
       >
-        <span>{tema.label}</span>
+        <span>{selectedProduct ? "Nacenit tento model" : tema.label}</span>
         <span className="mobile-cta__arrow" aria-hidden="true">↗</span>
       </Link>
       <a

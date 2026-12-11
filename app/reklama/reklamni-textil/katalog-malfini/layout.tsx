@@ -1,3 +1,5 @@
+import "./catalogue.css";
+
 /**
  * Katalog a nad ním slot pro otevřený produkt.
  *
@@ -14,9 +16,9 @@ export default function KatalogLayout({
   modal: React.ReactNode;
 }) {
   return (
-    <>
+    <div className="textile-catalog">
       {children}
       {modal}
-    </>
+    </div>
   );
 }

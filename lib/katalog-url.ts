@@ -1,13 +1,12 @@
 /**
  * Filtry katalogu v adrese.
  *
- * Smysl je jediný: poslat někomu rovnou „červená trička MALFINI do 300 Kč"
+ * Smysl je jediný: poslat někomu rovnou „červená trička MALFINI"
  * místo návodu, co si má naklikat. Adresa proto nese kódy tak, jak se čtou
  * — `?typ=tricka&barva=cervena` — a ne interní kódy dodavatele.
  *
  * Čte se i zapisuje na klientovi. Kdyby stránka sahala na `searchParams`
- * na serveru, přestala by se předgenerovat a index cen (přes tři tisíce
- * dotazů) by se počítal při každém načtení.
+ * na serveru, přestala by se předgenerovat.
  */
 
 import type { MalfiniCatalog } from "./malfini";

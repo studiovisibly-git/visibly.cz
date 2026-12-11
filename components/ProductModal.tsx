@@ -3,65 +3,53 @@
 import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { ProductView } from "./ProductView";
-import type { MalfiniColor, MalfiniDetail, MalfiniPrice, MalfiniProduct } from "@/lib/malfini";
+import type { MalfiniColor, MalfiniDetail, MalfiniProduct } from "@/lib/malfini";
 
-/**
- * Produkt otevřený nad mřížkou katalogu. Je to zachycená (intercepted) trasa,
- * takže adresa je pořád skutečná adresa produktu — jde zkopírovat, přeposlat
- * i načíst napřímo, jen tehdy se místo modálu otevře celá stránka.
- *
- * Zavření je proto krok zpátky v historii, ne přepnutí stavu: filtry i pozice
- * v mřížce pod modálem zůstávají, protože se katalog vůbec neodmontoval.
- */
-export function ProductModal({
-  product,
-  colors,
-  brand,
-  color,
-  detail,
-  prices,
-}: {
+/** Zachycená trasa zachová filtr a pozici katalogu; nativní dialog zajistí focus trap. */
+export function ProductModal({ product, colors, brand, color, detail }: {
   product: MalfiniProduct;
   colors: Record<string, MalfiniColor>;
   brand?: string;
   color: string;
   detail: MalfiniDetail | null;
-  prices: MalfiniPrice[] | null;
 }) {
   const router = useRouter();
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
-  const close = () => router.back();
+  const closing = useRef(false);
+  const close = () => {
+    if (closing.current) return;
+    closing.current = true;
+    router.back();
+  };
 
-  /* Zavření Escapem + zámek scrollu pod modálem. */
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && router.back();
-    document.addEventListener("keydown", onKey);
-    const prev = document.documentElement.style.overflow;
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.documentElement.style.overflow;
     document.documentElement.style.overflow = "hidden";
+    dialog.showModal();
     closeRef.current?.focus();
     return () => {
-      document.removeEventListener("keydown", onKey);
-      document.documentElement.style.overflow = prev;
+      dialog.close();
+      document.documentElement.style.overflow = previousOverflow;
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
     };
-  }, [router]);
+  }, []);
 
   return (
-    <div className="modal" role="dialog" aria-modal="true" aria-label={`${product.subName} ${product.name}`}>
-      <div className="modal__backdrop" onClick={close} />
-      <div className="modal__panel prod">
-        <button ref={closeRef} className="modal__close" onClick={close} aria-label="Zavřít">
-          ✕
-        </button>
-
-        <ProductView
-          product={product}
-          colors={colors}
-          brand={brand}
-          initialColor={color}
-          initialDetail={detail}
-          initialPrices={prices}
-        />
+    <dialog ref={dialogRef} className="catalog-dialog" aria-label={`${product.subName} ${product.name}`}
+      onCancel={(event) => { event.preventDefault(); close(); }}
+      onClick={(event) => {
+        if (event.target !== event.currentTarget) return;
+        const box = event.currentTarget.getBoundingClientRect();
+        if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) close();
+      }}>
+      <div className="catalog-dialog__top"><span>Vybraný model</span><button ref={closeRef} type="button" onClick={close} aria-label="Zavřít detail modelu">Zavřít <span aria-hidden="true">×</span></button></div>
+      <div className="catalog-dialog__body prod">
+        <ProductView key={product.code} product={product} colors={colors} brand={brand} initialColor={color} initialDetail={detail} />
       </div>
-    </div>
+    </dialog>
   );
 }

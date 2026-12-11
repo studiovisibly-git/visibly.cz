@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   CATALOG_PATH,
@@ -10,10 +10,8 @@ import {
   type MalfiniCatalog,
   type BrandIndex,
   type MalfiniProduct,
-  type PriceIndex,
 } from "@/lib/malfini";
 import {
-  PRICE_BANDS,
   catalogCodebooks,
   readFilters,
   replaceUrl,
@@ -23,12 +21,6 @@ import {
 
 /** Kolik produktů ukázat, než si uživatel řekne o víc. */
 const PAGE = 24;
-
-const czk = new Intl.NumberFormat("cs-CZ", {
-  style: "currency",
-  currency: "CZK",
-  maximumFractionDigits: 0,
-});
 
 /**
  * Barva, kterou karta ukazuje. Když je zvolený filtr barvy a produkt ji má,
@@ -58,25 +50,25 @@ function CardImage({ product, color }: { product: MalfiniProduct; color: string 
 
 export function CatalogBrowser({
   catalog: initial,
-  priceIndex = {},
   brandIndex = {},
 }: {
   catalog: MalfiniCatalog;
-  priceIndex?: PriceIndex;
   brandIndex?: BrandIndex;
 }) {
   const [catalog, setCatalog] = useState(initial);
   const [category, setCategory] = useState("");
   const [trademark, setTrademark] = useState("");
   const [color, setColor] = useState("");
-  const [band, setBand] = useState("");
   const [loading, setLoading] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   const defaultGroup = initial.groups[0]?.name ?? "";
   const [group, setGroup] = useState(defaultGroup);
   const [query, setQuery] = useState("");
   const [limit, setLimit] = useState(PAGE);
   const [copied, setCopied] = useState(false);
+  const currentFilters = useRef({ group, query, category, trademark, color });
+  currentFilters.current = { group, query, category, trademark, color };
 
   /* Slovníky pro adresu se staví z nefiltrovaného katalogu — po zafiltrování
      API vrací jen volby, které něčemu odpovídají. */
@@ -96,7 +88,6 @@ export function CatalogBrowser({
     setCategory(f.category);
     setTrademark(f.trademark);
     setColor(f.color);
-    setBand(f.band);
     setQuery(f.query);
     setGroup(f.group || defaultGroup);
     setLimit(PAGE);
@@ -104,7 +95,7 @@ export function CatalogBrowser({
 
   /**
    * Filtry se čtou z adresy až po připojení, ne na serveru: stránka se díky
-   * tomu dál předgeneruje a index cen se nepočítá při každém načtení.
+   * tomu dál předgeneruje a načítá rychle i při prvním příchodu.
    * Odkaz se tedy na okamžik ukáže s celým katalogem, než se filtr projeví.
    *
    * `popstate` je tu kvůli návratu z produktu — prohlížeč obnoví adresu
@@ -114,11 +105,16 @@ export function CatalogBrowser({
     const fromUrl = () => {
       if (window.location.pathname !== CATALOG_PATH) return;
       const f = readFilters(window.location.search, books);
-      applyFilters(f);
+      const current = currentFilters.current;
+      const same = f.query === current.query && f.category === current.category
+        && f.trademark === current.trademark && f.color === current.color
+        && (Boolean(f.query) || (f.group || defaultGroup) === current.group);
+      // Návrat ze stejného produktu nesmí zkrátit už rozbalený výpis.
+      if (!same) applyFilters(f);
       setUrlRead(true);
       /* Rovnou uklidíme, co v adrese nedávalo smysl — ať se dál posílá
          jen to, co se opravdu vyfiltrovalo. */
-      const qs = writeFilters(f, books, defaultGroup);
+      const qs = writeFilters({ ...f, band: "" }, books, defaultGroup);
       if (window.location.search !== qs) replaceUrl(`${CATALOG_PATH}${qs}`);
     };
     fromUrl();
@@ -136,27 +132,31 @@ export function CatalogBrowser({
   useEffect(() => {
     if (!urlRead) return;
     if (window.location.pathname !== CATALOG_PATH) return;
-    const qs = writeFilters({ group, query, category, trademark, color, band }, books, defaultGroup);
+    const qs = writeFilters({ group, query, category, trademark, color, band: "" }, books, defaultGroup);
     if (window.location.search !== qs) replaceUrl(`${CATALOG_PATH}${qs}`);
     setCopied(false);
-  }, [urlRead, group, query, category, trademark, color, band, books, defaultGroup]);
+  }, [urlRead, group, query, category, trademark, color, books, defaultGroup]);
 
   /* Kategorii, značku i barvu umí odfiltrovat jen API — seznam produktů tyhle
      údaje neobsahuje. Při změně proto natáhneme nová data. */
   useEffect(() => {
     if (!category && !trademark && !color) {
       setCatalog(initial);
+      setFailed(false);
+      setLoading(false);
       setGroup((g) => (initial.groups.some((x) => x.name === g) ? g : (initial.groups[0]?.name ?? "")));
       return;
     }
     let alive = true;
     setLoading(true);
+    setFailed(false);
     const qs = new URLSearchParams();
     if (category) qs.set("category", category);
     if (trademark) qs.set("trademark", trademark);
     if (color) qs.set("color", color);
 
-    fetch(`/api/katalog/produkty?${qs}`)
+    const controller = new AbortController();
+    fetch(`/api/katalog/produkty?${qs}`, { signal: controller.signal })
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then((c: MalfiniCatalog) => {
         if (!alive) return;
@@ -164,11 +164,14 @@ export function CatalogBrowser({
         setGroup((g) => (c.groups.some((x) => x.name === g) ? g : (c.groups[0]?.name ?? "")));
         setLimit(PAGE);
       })
-      .catch(() => alive && setCatalog({ ...initial, groups: [] }))
+      .catch(() => {
+        if (alive) { setFailed(true); setCatalog({ ...initial, groups: [] }); }
+      })
       .finally(() => alive && setLoading(false));
 
     return () => {
       alive = false;
+      controller.abort();
     };
   }, [category, trademark, color, initial]);
 
@@ -193,28 +196,17 @@ export function CatalogBrowser({
       );
     }
 
-    const b = PRICE_BANDS.find((x) => x.code === band);
-    if (b && band) {
-      base = base.filter((p) => {
-        const price = priceIndex[p.code];
-        if (price == null) return false;
-        if ("min" in b && b.min != null && price < b.min) return false;
-        if ("max" in b && b.max != null && price >= b.max) return false;
-        return true;
-      });
-    }
-
-    return base;
-  }, [catalog, group, query, band, priceIndex]);
+    // Některé modely patří do více skupin. Hledání je ukáže jen jednou.
+    return [...new Map(base.map((p) => [p.code, p])).values()];
+  }, [catalog, group, query]);
 
   const shown = products.slice(0, limit);
-  const active = Boolean(category || trademark || color || band || query);
+  const active = Boolean(category || trademark || color || query);
 
   const reset = () => {
     setCategory("");
     setTrademark("");
     setColor("");
-    setBand("");
     setQuery("");
     setLimit(PAGE);
   };
@@ -247,7 +239,7 @@ export function CatalogBrowser({
           {active && (
             <p className="cat__share">
               <button onClick={copyLink}>
-                {copied ? "Odkaz na výběr zkopírován" : "Zkopírovat odkaz na výběr"}
+                {copied ? "Odkaz na výpis zkopírován" : "Zkopírovat odkaz na tento výpis"}
               </button>
             </p>
           )}
@@ -255,12 +247,11 @@ export function CatalogBrowser({
           {catalog.groups.length > 1 && (
             <div className="cat__field cat__field--wide">
               <span>Komu</span>
-              <div className="cat__tabs" role="tablist" aria-label="Skupiny produktů">
+              <div className="cat__tabs" role="group" aria-label="Skupiny produktů">
                 {catalog.groups.map((g) => (
                   <button
                     key={g.name}
-                    role="tab"
-                    aria-selected={!query && g.name === group}
+                    aria-pressed={!query && g.name === group}
                     className={`cat__tab${!query && g.name === group ? " is-on" : ""}`}
                     onClick={() => {
                       setGroup(g.name);
@@ -345,27 +336,11 @@ export function CatalogBrowser({
             </select>
           </label>
 
-          <label className="cat__field">
-            <span>Cena za kus</span>
-            <select
-              value={band}
-              onChange={(e) => {
-                setBand(e.target.value);
-                setLimit(PAGE);
-              }}
-            >
-              {PRICE_BANDS.map((b) => (
-                <option key={b.code} value={b.code}>
-                  {b.label}
-                </option>
-              ))}
-            </select>
-            <small className="cat__hint">Bez DPH, samotný textil bez potisku.</small>
-          </label>
         </div>
       </aside>
 
       <div className="cat__main">
+        {failed && <p className="textile-catalog__filter-error" role="alert">Výběr se teď nepodařilo načíst. <button type="button" onClick={reset}>Zrušit filtry a zobrazit katalog</button> nebo <Link href="/kontakt?sluzba=reklamni-textil#poptavka">popsat textil v poptávce</Link>.</p>}
         <p className="cat__count" aria-live="polite">
           {loading
             ? "Načítám…"
@@ -380,7 +355,7 @@ export function CatalogBrowser({
                otevřít na nové kartě i poslat dál. Z mřížky se přesto otevře
                v modálu: tu adresu zachytává souběžná trasa vedle.
                Bez prefetch — na obrazovce jich je pořád 24 a každá by jinak
-               při načtení sáhla na ceník dodavatele. */
+               při načtení sáhla na detail dodavatele. */
             <Link
               className="cat-card"
               key={p.code}
@@ -404,9 +379,7 @@ export function CatalogBrowser({
                   kód {p.code} · {p.colors.length}&nbsp;
                   {p.colors.length === 1 ? "barva" : p.colors.length < 5 ? "barvy" : "barev"}
                 </span>
-                {priceIndex[p.code] != null && (
-                  <span className="cat-card__price">od {czk.format(priceIndex[p.code])} bez DPH</span>
-                )}
+                <span className="cat-card__choose">Vybrat barvu <span aria-hidden="true">↗</span></span>
               </span>
             </Link>
           ))}
