@@ -24,7 +24,7 @@ export function FinalCta({
 }) {
   return (
     <section className="final section--rule">
-      <div className="container container--wide">
+      <div className="container">
         {eyebrow && (
           <span className="eyebrow" data-reveal>
             {eyebrow}

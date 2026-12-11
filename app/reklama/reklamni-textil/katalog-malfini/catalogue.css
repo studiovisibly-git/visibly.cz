@@ -1,36 +1,33 @@
 /* Rodina textilních stránek: stejné osy a rytmus jako schválený pilot. */
 .textile-catalog {
-  --catalog-section-space: clamp(84px, 9.45vw, 136px);
-  --catalog-title-gap: clamp(34px, 4.55vw, 66px);
-  --catalog-gap: clamp(26px, 4vw, 60px);
-  padding-bottom: var(--catalog-section-space);
+  padding-bottom: var(--page-section-space);
 }
-.textile-catalog__frame { width: 90%; max-width: 1200px; margin-inline: auto; }
+.textile-catalog__frame { width: var(--content-width); margin-inline: auto; }
 .textile-catalog__opening { padding-top: 18px; }
 .textile-catalog__opening .breadcrumbs { padding: 0; margin: 0; }
 .textile-catalog__opening .breadcrumbs .container { width: 100%; max-width: none; padding: 0; }
-.textile-catalog__title { margin: clamp(24px, 3vw, 42px) 0; font-size: clamp(54px, 7.6vw, 104px); line-height: .96; letter-spacing: -.055em; font-weight: 500; }
+.textile-catalog__title { margin: clamp(24px, 3vw, 42px) 0; font-size: clamp(54px, 7.6vw, 104px); line-height: .96; letter-spacing: -.038em; font-weight: var(--weight-display); }
 .textile-catalog__title .tline { --amp: clamp(6px, 1.4vw, 20px); }
-.textile-catalog__opening-foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--catalog-gap); align-items: start; }
+.textile-catalog__opening-foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--page-grid-gap); align-items: start; }
 .textile-catalog__opening-foot > p { max-width: 31ch; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.24; letter-spacing: -.025em; }
 .textile-catalog__actions { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
-.textile-catalog__models { margin-top: var(--catalog-section-space); scroll-margin-top: 125px; }
-.textile-catalog__section-title { font-size: clamp(30px, 3.3vw, 46px); font-weight: 500; line-height: 1.03; letter-spacing: -.04em; }
-.textile-catalog__intro { margin: 20px 0 var(--catalog-title-gap); max-width: 52ch; }
+.textile-catalog__models { margin-top: var(--page-section-space); scroll-margin-top: 125px; }
+.textile-catalog__section-title { font-size: clamp(30px, 3.3vw, 46px); font-weight: var(--weight-heading); line-height: 1.03; letter-spacing: -.04em; }
+.textile-catalog__intro { margin: 20px 0 var(--page-title-gap); max-width: 52ch; }
 .textile-catalog .cat__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 26px; }
 .textile-catalog .cat-card { border: 0; overflow: visible; }
 .textile-catalog .cat-card:hover { transform: none; }
 .textile-catalog .cat-card__img { padding: 18px; aspect-ratio: 4 / 5; }
 .textile-catalog .cat-card__body { border: 0; padding: 18px 0 0; }
 .textile-catalog .cat-card__sub { text-transform: none; letter-spacing: 0; font-size: 15px; }
-.textile-catalog .cat-card__name { margin-top: 4px; font-size: 30px; line-height: 1.1; font-weight: 500; letter-spacing: -.03em; }
+.textile-catalog .cat-card__name { margin-top: 4px; font-size: 30px; line-height: 1.1; font-weight: var(--weight-heading); letter-spacing: -.03em; }
 .textile-catalog .cat-card__meta { margin-top: 7px; font-size: 13px; }
 .textile-catalog .cat-card__choose { display: flex; justify-content: space-between; gap: 16px; margin-top: 14px; font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: .22em; }
 .textile-catalog .cat__field select, .textile-catalog .cat__field input { border-radius: 0; min-height: 44px; }
 .textile-catalog .cat__field > span { text-transform: none; letter-spacing: 0; }
 .textile-catalog .cat__side-title { text-transform: none; letter-spacing: 0; font-size: 20px; }
 .textile-catalog .catalog__source { margin-top: 34px; font-size: 13px; }
-.textile-catalog__help { margin-top: var(--catalog-section-space); display: grid; grid-template-columns: 1fr 1fr; gap: var(--catalog-gap); align-items: start; }
+.textile-catalog__help { margin-top: var(--page-section-space); display: grid; grid-template-columns: 1fr 1fr; gap: var(--page-grid-gap); align-items: start; }
 .textile-catalog__help p { max-width: 34ch; font-size: 21px; line-height: 1.4; margin-bottom: 24px; }
 .textile-catalog__back { display: flex; width: fit-content; margin-top: 20px; }
 .textile-catalog__unavailable { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding-block: 28px; }

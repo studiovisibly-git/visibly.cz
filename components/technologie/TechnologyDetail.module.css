@@ -64,7 +64,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--tech-gap);
-  margin: var(--pilot-title-gap) 0 0;
+  margin: var(--page-title-gap) 0 0;
 }
 .features > div {
   padding-top: 18px;
@@ -88,10 +88,8 @@
   aspect-ratio: 1;
   object-fit: cover;
 }
-.faqAlone {
-  display: block;
-  max-width: 780px;
-}
+.faqAlone { display: block; }
+.faqAlone > section { max-width: 780px; }
 .faqAlone > a { margin-top: 24px; }
 
 @media (min-width: 701px) and (max-width: 900px) {

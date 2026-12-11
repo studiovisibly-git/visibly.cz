@@ -73,6 +73,8 @@
 
   /* Typografie — škála 1:1 podle Circle style-guidu */
   --font-sans: var(--font-satoshi), "Satoshi", -apple-system, "Helvetica Neue", sans-serif;
+  --weight-display: 500;
+  --weight-heading: 700;
   --fs-display-xl: clamp(3rem, 7.64vw, 6.875rem);   /* title-1: 110/99, Medium */
   --fs-display-l: clamp(2.5rem, 5.56vw, 5rem);      /* title-1._6: 80/1, Medium */
   --fs-h2: clamp(1.875rem, 3.34vw, 3rem);           /* title-2: 48/48, Bold */
@@ -84,10 +86,14 @@
   --fs-small: 0.9375rem;                            /* caption: 15/22, Bold */
   --fs-eyebrow: 0.75rem;
 
-  /* Layout — 1:1 živý visibly.cz: container 1440, wide 1560, padding 48 */
+  /* Společné osy hlavičky, patičky a širokých obsahových sekcí. */
   --container: 1440px;
   --gutter: clamp(1.25rem, 3.33vw, 3rem);
-  --section-y: clamp(5rem, 10vw, 7.5rem);
+  --content-width: calc(min(100%, var(--container)) - 2 * var(--gutter));
+  --section-y: clamp(5.5rem, 10vw, 8.25rem);
+  --page-section-space: clamp(88px, 10.4vw, 152px);
+  --page-title-gap: clamp(36px, 4.9vw, 74px);
+  --page-grid-gap: clamp(26px, 4.5vw, 72px);
   --grid-gap: clamp(1.5rem, 3vw, 3.125rem);
   --radius-btn: 5px;
 
@@ -226,27 +232,27 @@ button {
 
 .display-xl {
   font-size: var(--fs-display-xl);
-  font-weight: 500;
+  font-weight: var(--weight-display);
   line-height: 0.9;
 }
 
 /* H1 podstránek — sjednoceno s HP (Medium 500, ne Bold) */
 .display-l {
   font-size: clamp(2.5rem, 5.97vw, 5.375rem);
-  font-weight: 500;
+  font-weight: var(--weight-display);
   line-height: 0.9;
 }
 
 .h2 {
   font-size: var(--fs-h2);
-  font-weight: 700;
+  font-weight: var(--weight-heading);
   line-height: 1;
   text-wrap: balance;
 }
 
 .h3 {
   font-size: var(--fs-h3);
-  font-weight: 700;
+  font-weight: var(--weight-heading);
   line-height: 1.25;
 }
 
@@ -283,11 +289,6 @@ button {
   padding-inline: var(--gutter);
 }
 
-/* Hero a velké CTA — Circle nechává title-1 přetékat běžný kontejner */
-.container--wide {
-  max-width: 1560px;
-}
-
 .section {
   padding-block: var(--section-y);
 }
@@ -298,7 +299,7 @@ button {
 }
 
 .section--tight {
-  padding-block: clamp(3rem, 6vw, 5rem);
+  padding-block: clamp(3.25rem, 6vw, 5.5rem);
 }
 
 /* Rozhozené nadpisy — posuny, ne uniformní bloky */

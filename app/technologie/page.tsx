@@ -188,7 +188,7 @@ export default function TechnologiePage() {
           <figure className="overview-finish__sample" data-pilot-enter>
             <Image
               src="/images/realizace-ps-green-textil-tiskoviny-760.jpg"
-              width={760} height={760} sizes="(max-width: 700px) 90vw, (max-width: 991px) 45vw, 480px"
+              width={760} height={760} sizes="(max-width: 700px) 90vw, (max-width: 991px) 45vw, 540px"
               alt="Zelené a bílé tričko s logem vedle vizitek a firemních tiskovin ve stejných barvách."
             />
             <figcaption>Firemní textil a tiskoviny pro PS GREEN.</figcaption>

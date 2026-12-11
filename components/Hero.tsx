@@ -40,7 +40,7 @@ export function Hero({
   variant?: HeroVariant;
 }) {
   return (
-    <section className={`container container--wide hero hero--${variant}`}>
+    <section className={`container hero hero--${variant}`}>
       <div className="hero__copy">
         <span className="eyebrow">{eyebrow}</span>
         <ParallaxHeading text={title} lines={titleLines} className={displayClass} stagger fromTop />

@@ -613,7 +613,7 @@ main {
 .hero {
   position: relative;
   display: block;
-  padding-block: clamp(3rem, 7vw, 6rem) clamp(4rem, 9vw, 7rem);
+  padding-block: clamp(3.25rem, 7vw, 6.5rem) clamp(4.5rem, 9vw, 7.5rem);
 }
 
 .hero__copy .eyebrow {
@@ -692,7 +692,7 @@ main {
 .hero--home .hero__media,
 .hero--media .hero__media {
   position: absolute;
-  right: 0;
+  inset-inline-end: var(--gutter);
   width: clamp(15rem, 31vw, 28rem);
 }
 
@@ -1636,7 +1636,7 @@ main {
 
 /* Karty v rámečku podle originálu (.high-content): 2px rámeček bez zaoblení,
    číslo nahoře místo ikony, text dole. Rozměry 1:1 — karta 281×260,
-   mřížka max 1200px, mezera 25px. */
+   mřížka na osách hlavičky, mezera 25px. */
 .proof {
   /* Odstup od hero: kruhová fotka přesahuje pod patu hero a při scrollu roste. */
   padding-top: clamp(3.5rem, 8vw, 7rem);
@@ -1647,8 +1647,6 @@ main {
   flex-wrap: wrap;
   justify-content: center;
   gap: 25px;
-  /* Obsah 1200px jako originál (max-width je border-box, proto + gutter). */
-  max-width: calc(75rem + 2 * var(--gutter));
   padding-block: clamp(1rem, 2vw, 2rem);
 }
 
@@ -2943,7 +2941,7 @@ a.circle-chip:hover small {
 
 .final__title {
   font-size: var(--fs-display-xl);
-  font-weight: 500;
+  font-weight: var(--weight-display);
   line-height: 0.9;
   letter-spacing: -0.01em;
 }
