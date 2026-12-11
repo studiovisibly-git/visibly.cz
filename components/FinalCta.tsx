@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { LinkLabel } from "./LinkLabel";
 import { ParallaxHeading } from "./ParallaxHeading";
 import type { LinkItem } from "@/lib/types";
 
@@ -37,10 +38,7 @@ export function FinalCta({
           </Link>
           {secondary && (
             <Link href={secondary.href} className="arrow-link">
-              {secondary.label}{" "}
-              <span className="arr" aria-hidden="true">
-                ↗
-              </span>
+              <LinkLabel>{secondary.label}</LinkLabel>
             </Link>
           )}
         </div>

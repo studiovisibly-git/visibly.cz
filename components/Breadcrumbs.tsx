@@ -4,28 +4,27 @@ import { SITE_URL } from "@/lib/site";
 import type { LinkItem } from "@/lib/types";
 
 /** Viditelné drobečky + BreadcrumbList schema. Poslední položka je aktuální stránka. */
-export function Breadcrumbs({ items }: { items: LinkItem[] }) {
+export function Breadcrumbs({ items, variant }: { items: LinkItem[]; variant?: "technology" }) {
   const trail: LinkItem[] = [{ label: "Domů", href: "/" }, ...items];
+  const navigation = (
+    <nav className={variant === "technology" ? "tech-crumb" : undefined} aria-label="Drobečková navigace">
+      <ol>
+        {trail.map((item, i) =>
+          i === trail.length - 1 ? (
+            <li key={item.href} aria-current="page">{item.label}</li>
+          ) : (
+            <li key={item.href}><Link href={item.href}>{item.label}</Link></li>
+          ),
+        )}
+      </ol>
+    </nav>
+  );
 
   return (
-    <div className="breadcrumbs">
-      <div className="container">
-        <nav aria-label="Drobečková navigace">
-          <ol>
-            {trail.map((item, i) =>
-              i === trail.length - 1 ? (
-                <li key={item.href} aria-current="page">
-                  {item.label}
-                </li>
-              ) : (
-                <li key={item.href}>
-                  <Link href={item.href}>{item.label}</Link>
-                </li>
-              ),
-            )}
-          </ol>
-        </nav>
-      </div>
+    <>
+      {variant === "technology" ? navigation : (
+        <div className="breadcrumbs"><div className="container">{navigation}</div></div>
+      )}
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -38,6 +37,6 @@ export function Breadcrumbs({ items }: { items: LinkItem[] }) {
           })),
         }}
       />
-    </div>
+    </>
   );
 }

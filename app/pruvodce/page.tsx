@@ -1,3 +1,4 @@
+import { LinkLabel } from "@/components/LinkLabel";
 import Link from "next/link";
 import { Hero } from "@/components/Hero";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -71,7 +72,7 @@ export default function PruvodcePage() {
                     <h3>{guide.title}</h3>
                     <p>{guide.excerpt}</p>
                     <Link href={`/pruvodce/${guide.slug}`} className="edit-card__link edit-card--link">
-                      Číst průvodce <span className="arr" aria-hidden="true">↗</span>
+                      <LinkLabel>Číst průvodce</LinkLabel>
                     </Link>
                   </article>
                 ))}

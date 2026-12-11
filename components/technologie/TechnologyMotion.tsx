@@ -1,0 +1,160 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, type ReactNode } from "react";
+import { documentTop, LERP, onScrollFrame } from "@/lib/motion";
+
+function animateTechnologyPage(root: HTMLElement) {
+  const elements = Array.from(root.querySelectorAll<HTMLElement>("[data-pilot-enter]"));
+  const headings = Array.from(root.querySelectorAll<HTMLElement>("[data-pilot-drift]"), element => ({
+    element,
+    hero: element.dataset.pilotDrift === "hero",
+    top: 0,
+    height: 0,
+    position: NaN,
+  }));
+  const observers: IntersectionObserver[] = [];
+  const visible = new Set<HTMLElement>();
+  const nextStart = new WeakMap<Element, number>();
+  let frame = 0;
+  let observedHeight = 0;
+
+  function measure() {
+    for (const heading of headings) {
+      heading.top = documentTop(heading.element);
+      heading.height = heading.element.offsetHeight;
+    }
+  }
+
+  const stopScrolling = onScrollFrame((scrollY, viewport) => {
+    let moving = false;
+    for (const heading of headings) {
+      const progress = heading.hero ? Math.max(0, scrollY / viewport)
+        : (viewport + 2 * (scrollY - heading.top) - heading.height) / (viewport + heading.height);
+      const target = Math.max(-1, Math.min(1, progress));
+      const current = Number.isFinite(heading.position) ? heading.position : target;
+      const eased = current + (target - current) * LERP;
+      const next = Math.abs(target - eased) < .0004 ? target : eased;
+      if (heading.position !== next) heading.element.style.setProperty("--pilot-drift", next.toFixed(4));
+      heading.position = next;
+      if (next !== target) moving = true;
+    }
+    return moving;
+  });
+
+  function settle(element: HTMLElement) {
+    for (const observer of observers) observer.unobserve(element);
+    visible.delete(element);
+    element.classList.remove("pilot-entering");
+    element.classList.add("pilot-entered");
+  }
+
+  function interact(event: Event) {
+    if (!(event.target instanceof Element)) return;
+    const target = event.target.closest<HTMLElement>("[data-pilot-enter]");
+    if (target) settle(target);
+    const control = event.target.closest("a, button, summary");
+    if (control) {
+      const group = control.closest("[data-pilot-controls]") ?? control;
+      group.querySelectorAll<HTMLElement>("[data-pilot-enter]").forEach(settle);
+    }
+  }
+
+  function startEntries() {
+    frame = 0;
+    const now = performance.now();
+    // Oba prahy mohou být překročeny v témže snímku. Nástupy drží pořadí textu v DOM.
+    for (const element of elements) {
+      if (!visible.has(element)) continue;
+      for (const observer of observers) observer.unobserve(element);
+      const group = element.closest("[data-pilot-sequence]");
+      if (group) {
+        const circle = element.dataset.pilotEnter === "circle";
+        const delay = Math.min(circle ? 800 : 600, Math.max(0, (nextStart.get(group) ?? now) - now));
+        element.style.setProperty("--pilot-entry-delay", Math.round(delay) + "ms");
+        nextStart.set(group, now + delay + (circle ? 100 : 150));
+      }
+      element.classList.add("pilot-entered", "pilot-entering");
+    }
+    visible.clear();
+  }
+
+  function observe() {
+    if (window.innerHeight === observedHeight && observers.length) return;
+    observedHeight = window.innerHeight;
+    for (const observer of observers) observer.disconnect();
+    observers.length = 0;
+    for (const inset of [.15, .20]) {
+      observers.push(new IntersectionObserver(changes => {
+        for (const change of changes) {
+          const element = change.target as HTMLElement;
+          if (change.isIntersecting && !element.classList.contains("pilot-entered")) visible.add(element);
+          else visible.delete(element);
+        }
+        if (visible.size && !frame) frame = requestAnimationFrame(startEntries);
+      }, { rootMargin: `0px 0px -${Math.round(observedHeight * inset)}px 0px` }));
+    }
+    for (const element of elements) {
+      if (!element.classList.contains("pilot-entered")) observers[element.closest("summary") ? 1 : 0].observe(element);
+    }
+  }
+
+  function end(event: AnimationEvent) {
+    if (event.target instanceof HTMLElement && event.target.hasAttribute("data-pilot-enter") && event.animationName.startsWith("pilot-")) {
+      event.target.classList.remove("pilot-entering");
+    }
+  }
+
+  measure();
+  const resize = new ResizeObserver(measure);
+  resize.observe(root);
+  root.querySelectorAll("section, [data-pilot-drift]").forEach(node => resize.observe(node));
+  observe();
+  root.classList.add("pilot-motion-ready");
+  window.addEventListener("resize", observe);
+  root.addEventListener("toggle", measure, true);
+  root.addEventListener("animationend", end);
+  root.addEventListener("focusin", interact);
+  root.addEventListener("click", interact);
+  return () => {
+    stopScrolling();
+    resize.disconnect();
+    for (const observer of observers) observer.disconnect();
+    cancelAnimationFrame(frame);
+    root.classList.remove("pilot-motion-ready");
+    root.querySelectorAll(".pilot-entering").forEach(element => element.classList.remove("pilot-entering"));
+    for (const heading of headings) heading.element.style.removeProperty("--pilot-drift");
+    window.removeEventListener("resize", observe);
+    root.removeEventListener("toggle", measure, true);
+    root.removeEventListener("animationend", end);
+    root.removeEventListener("focusin", interact);
+    root.removeEventListener("click", interact);
+  };
+}
+
+export function TechnologyMotion({ children, className }: { children: ReactNode; className: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
+  useEffect(() => {
+    const root = ref.current;
+    if (!root || !("IntersectionObserver" in window) || !("ResizeObserver" in window)) return;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let stop: (() => void) | undefined;
+    const configure = (reduced: boolean) => {
+      stop?.();
+      stop = reduced ? undefined : animateTechnologyPage(root);
+    };
+    const change = (event: MediaQueryListEvent) => configure(event.matches);
+    configure(preference.matches);
+    preference.addEventListener("change", change);
+    return () => {
+      preference.removeEventListener("change", change);
+      stop?.();
+      root.querySelectorAll<HTMLElement>(".pilot-entered").forEach(element => {
+        element.classList.remove("pilot-entered");
+        element.style.removeProperty("--pilot-entry-delay");
+      });
+    };
+  }, [pathname]);
+  return <div ref={ref} className={className}>{children}</div>;
+}

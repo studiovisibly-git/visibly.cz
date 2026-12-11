@@ -1,3 +1,4 @@
+import { LinkLabel } from "@/components/LinkLabel";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -120,7 +121,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               <p>Od rady rovnou k výrobě:</p>
               <ul style={{ marginTop: "0.5rem" }}>
                 <li>
-                  <Link href={guide.service.href}>{guide.service.label} ↗</Link>
+                  <Link href={guide.service.href}><LinkLabel>{guide.service.label}</LinkLabel></Link>
                 </li>
               </ul>
             </div>
@@ -130,7 +131,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                 <ul>
                   {guide.related.map((r) => (
                     <li key={r.href}>
-                      <Link href={r.href}>{r.label} ↗</Link>
+                      <Link href={r.href}><LinkLabel>{r.label}</LinkLabel></Link>
                     </li>
                   ))}
                 </ul>

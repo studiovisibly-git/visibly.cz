@@ -1813,40 +1813,12 @@ main {
 }
 
 .dir-card .dir-card__link {
-  position: relative;
+  position: static;
   margin-top: 0.4rem;
   font-weight: 700;
   display: inline-flex;
   gap: 0.4em;
   align-self: flex-start;
-}
-
-/* Podtržení jako v menu; ::after je obsazený klikací vrstvou přes celou kartu. */
-.dir-card .dir-card__link::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -0.15em;
-  width: 100%;
-  height: 2px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  transition: transform var(--dur-fast) var(--ease-out);
-  pointer-events: none;
-}
-
-.dir-card:hover .dir-card__link::before,
-.dir-card__link:focus-visible::before {
-  transform: scaleX(1);
-}
-
-.dir-card .arr {
-  transition: translate 0.3s var(--ease-out);
-}
-
-.dir-card:hover .arr {
-  translate: 0.25em -0.25em;
 }
 
 .dir-card--link::after {
@@ -2266,7 +2238,7 @@ a.circle-chip:hover small {
 }
 
 .edit-card .edit-card__link {
-  position: relative;
+  position: static;
   margin-top: auto;
   padding-top: 0.7rem;
   font-weight: 700;
@@ -2275,33 +2247,6 @@ a.circle-chip:hover small {
   align-items: center;
   gap: 0.4em;
   align-self: flex-start;
-}
-
-.edit-card .edit-card__link::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -0.15em;
-  width: 100%;
-  height: 2px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  transition: transform var(--dur-fast) var(--ease-out);
-  pointer-events: none;
-}
-
-.edit-card:hover .edit-card__link::before,
-.edit-card__link:focus-visible::before {
-  transform: scaleX(1);
-}
-
-.edit-card:hover .arr {
-  translate: 0.25em -0.25em;
-}
-
-.edit-card .arr {
-  transition: translate 0.3s var(--ease-out);
 }
 
 .edit-card--link::after {
@@ -3136,28 +3081,10 @@ a.circle-chip:hover small {
   line-height: 1.25;
 }
 
-.footer ul a:not(.btn)::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -2px;
-  width: 100%;
-  height: 2px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  transition: transform var(--dur-fast) var(--ease-out);
-  pointer-events: none;
-}
-
-.footer ul a:not(.btn):hover::before,
-.footer ul a:not(.btn):focus-visible::before {
-  transform: scaleX(1);
-}
-
 /* Nabídka webdesignu — drobnost v patě, na místě, kde dřív stály povinné
    odkazy. Stejný jazyk jako ostatní odkazy: najíždějící podtržení. */
 .footer__pitch {
+  width: fit-content;
   position: relative;
   display: inline-flex;
   align-items: baseline;
@@ -3165,28 +3092,9 @@ a.circle-chip:hover small {
   color: var(--muted);
 }
 
-.footer__pitch::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -0.15em;
-  width: 100%;
-  height: 2px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  transition: transform var(--dur-fast) var(--ease-out);
-  pointer-events: none;
-}
-
 .footer__pitch:hover,
 .footer__pitch:focus-visible {
   color: var(--ink);
-}
-
-.footer__pitch:hover::before,
-.footer__pitch:focus-visible::before {
-  transform: scaleX(1);
 }
 
 .footer__legal {
@@ -3554,12 +3462,6 @@ body:has(.mobile-menu.is-open, [role="dialog"][aria-modal="true"], dialog[open],
   line-height: 1.15;
 }
 
-.contact-panel a:hover .val,
-.contact-panel a:focus-visible .val {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
 @media (max-width: 860px) {
   .lead-form {
     grid-template-columns: 1fr;
@@ -3695,25 +3597,6 @@ body:has(.mobile-menu.is-open, [role="dialog"][aria-modal="true"], dialog[open],
   position: relative;
   display: inline-block;
   font-weight: 700;
-}
-
-.aside-box a:not(.btn)::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -2px;
-  width: 100%;
-  height: 2px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  transition: transform var(--dur-fast) var(--ease-out);
-  pointer-events: none;
-}
-
-.aside-box a:not(.btn):hover::before,
-.aside-box a:not(.btn):focus-visible::before {
-  transform: scaleX(1);
 }
 
 .aside-box p {
@@ -4235,19 +4118,6 @@ body:has(.mobile-menu.is-open, [role="dialog"][aria-modal="true"], dialog[open],
 }
 
 /* Podtržení a šipka reagují na najetí kamkoli po pásu, ne jen na odkaz. */
-.cat-strip:hover .cat-strip__cta::before,
-.cat-strip:focus-visible .cat-strip__cta::before {
-  transform: scaleX(1);
-}
-
-.cat-strip:hover .cat-strip__cta .arr {
-  translate: 0.15em -0.15em;
-}
-
-.cat-strip__cta .arr {
-  transition: translate var(--dur-fast) var(--ease-out);
-}
-
 .cat-strip__items {
   display: flex;
   justify-content: flex-end;
@@ -4344,19 +4214,6 @@ body:has(.mobile-menu.is-open, [role="dialog"][aria-modal="true"], dialog[open],
 
 .tech-strip__cta {
   margin-top: 1.4rem;
-}
-
-.tech-strip:hover .tech-strip__cta::before,
-.tech-strip:focus-visible .tech-strip__cta::before {
-  transform: scaleX(1);
-}
-
-.tech-strip__cta .arr {
-  transition: translate var(--dur-fast) var(--ease-out);
-}
-
-.tech-strip:hover .tech-strip__cta .arr {
-  translate: 0.15em -0.15em;
 }
 
 .tech-strip__items {

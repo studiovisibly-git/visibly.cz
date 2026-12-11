@@ -99,7 +99,7 @@ export function slugZCesty(pathname: string): string | undefined {
  * Čte to sticky CTA i hlavička, tedy klientský kód. Proto tabulka a ne
  * odvození z dat služeb — ta by si do bundlu přitáhla obsah všech stránek.
  */
-type Stranka = { prefix: string; label: string; bezPredvyplneni?: true };
+type Stranka = { prefix: string; label: string; slug?: string; bezPredvyplneni?: true };
 
 const STRANKY: Stranka[] = [
   // Tisk — 4. pád, ať věta v tlačítku sedí.
@@ -142,8 +142,12 @@ const STRANKY: Stranka[] = [
   { prefix: "/navrh-loga-a-vizualni-identity", label: "Poptat logo" },
   { prefix: "/webdesign", label: "Poptat web" },
   { prefix: "/pro-agentury", label: "Poptat partnerský tisk" },
-  // Tyhle tři téma mají, ale ne oblast: technika není služba, realizace ani
-  // kraj taky ne. Tlačítko textem sedí, formulář ať zůstane prázdný.
+  // Detail předává konkrétní službu stejně jako tlačítko přímo u stroje.
+  { prefix: "/technologie/solventni-tisk", label: "Poptat tisk z role", slug: "tisk" },
+  { prefix: "/technologie/uv-tisk-na-desky", label: "Poptat tisk na desku", slug: "tisk" },
+  { prefix: "/technologie/rolovy-uv-tisk", label: "Poptat velkoformát", slug: "velkoformatovy-tisk" },
+  { prefix: "/technologie/uv-tisk-na-predmety", label: "Poptat potisk předmětu", slug: "reklamni-predmety" },
+  { prefix: "/technologie/rezaci-ploter", label: "Poptat řezanou grafiku", slug: "rezana-grafika" },
   { prefix: "/technologie", label: "Probrat výrobu", bezPredvyplneni: true },
   { prefix: "/moravskoslezsky-kraj", label: "Poslat poptávku", bezPredvyplneni: true },
   { prefix: "/realizace", label: "Poptat podobnou zakázku", bezPredvyplneni: true },
@@ -157,6 +161,12 @@ export function tematStranky(pathname: string): { label: string; slug?: string }
   if (!hit) return { label: "Poptat výrobu" };
   return {
     label: hit.label,
-    slug: hit.bezPredvyplneni ? undefined : slugZCesty(hit.prefix),
+    slug: hit.bezPredvyplneni ? undefined : (hit.slug ?? slugZCesty(hit.prefix)),
   };
+}
+
+/** Stejné zadání ve stránce stroje, hlavičce i plovoucí poptávce. */
+export function poptavkaTechnologie(slug: string) {
+  const tema = tematStranky(`/technologie/${slug}`);
+  return { label: tema.label, href: poptavkaUrl(tema.slug) };
 }

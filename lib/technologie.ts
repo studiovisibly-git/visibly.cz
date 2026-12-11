@@ -413,8 +413,8 @@ export const technologie: Technologie[] = [
               "CMYK + světlá azurová + světlá purpurová + bílá (dvě hlavy — bílá pod barvou i nad ní)",
           },
           { label: "Rozlišení", value: "až 1 440 dpi" },
-          { label: "Tiskové hlavy", value: "4 × Konica Minolta KM1024i, 1 024 trysek" },
-          { label: "Velikost kapky", value: "12 pl" },
+          { label: "Tiskové hlavy", value: "6 barevných a 2 bílé hlavy Konica Minolta KM1024i" },
+          { label: "Velikost kapky", value: "12 pl barevná, 30 pl bílá" },
           { label: "Vytvrzení", value: "UV lampy, vytvrzení v okamžiku dopadu inkoustu" },
         ],
       },
@@ -431,13 +431,13 @@ export const technologie: Technologie[] = [
       {
         title: "Výkon",
         radky: [
-          { label: "Standardní režim", value: "≈ 25 m²/h" },
-          { label: "Režim vysokého rozlišení", value: "≈ 15 m²/h" },
+          { label: "Standardní režim", value: "27 m²/h" },
+          { label: "Režim vysokého rozlišení", value: "15 m²/h" },
         ],
       },
     ],
     parametryZdroj:
-      "Údaje podle technického listu Agfa pro Anapurna M2050i. Rychlosti jsou výrobní hodnoty pro danou kvalitu, ne katalogové maximum.",
+      "Údaje podle technického listu Agfa pro Anapurna M2050i. Rychlosti uvádí výrobce pro uvedené režimy.",
     priprava: {
       title: "Od dat po hotovou desku.",
       steps: [
@@ -575,11 +575,11 @@ export const technologie: Technologie[] = [
       },
       {
         slug: "uv-tisk-na-desky",
-        kdyz: "Když má výsledek být pevná cedule nebo panel, ne plachta v rámu.",
+        kdyz: "Pro pevnou ceduli nebo výstavní panel.",
       },
       {
         slug: "rezaci-ploter",
-        kdyz: "Když má tisk končit tvarem — na plachtě to nedává smysl, na samolepce ano.",
+        kdyz: "Pro samolepky vyříznuté podle tvaru motivu.",
       },
     ],
     parametry: [
@@ -589,7 +589,7 @@ export const technologie: Technologie[] = [
           { label: "Technologie", value: "Rolový UV LED inkoustový tisk" },
           {
             label: "Barevnost",
-            value: "6 barev — CMYK + světlá azurová + světlá purpurová (varianta CMYK + bílá)",
+            value: "CMYK, světlá azurová a světlá purpurová. Verze stroje „+ white“ používá CMYK a bílou.",
           },
           { label: "Tiskové hlavy", value: "6 × Konica Minolta KM1024i, 1 024 trysek" },
           { label: "Velikost kapky", value: "12 pl" },
@@ -602,9 +602,9 @@ export const technologie: Technologie[] = [
         radky: [
           { label: "Šířka materiálu", value: "610–3 200 mm" },
           { label: "Tisková šířka", value: "až 3 200 mm" },
-          { label: "Dvě role zároveň", value: "2 × 1 524 mm" },
+          { label: "Dvě role zároveň", value: "2 × 1 524 mm s dvourolovou sadou" },
           { label: "Minimální tloušťka", value: "0,2 mm" },
-          { label: "Hmotnost role", value: "až 100 kg (volitelně 150 kg)" },
+          { label: "Hmotnost role včetně hřídele", value: "100 kg ve standardní konfiguraci" },
         ],
       },
       {
@@ -773,13 +773,13 @@ export const technologie: Technologie[] = [
         title: "Tisk",
         radky: [
           { label: "Technologie", value: "UV LED inkoustový tisk přímo na předmět" },
-          { label: "Barevnost", value: "6 barev — CMYK + krycí bílá + lak" },
+          { label: "Barevnost", value: "CMYK, krycí bílá a čirý lak" },
           {
             label: "Inkousty",
-            value: "Mutoh UV LED — UH21 (tvrdý) a US11 (flexibilní), volíme podle předmětu",
+            value: "UV LED, tuhá nebo pružná inkoustová řada podle konfigurace",
           },
           { label: "Tisková hlava", value: "Piezoelektrická, on-demand, s proměnnou velikostí kapky" },
-          { label: "Rozlišení", value: "720 / 1 080 / 1 440 dpi" },
+          { label: "Velikost kapky", value: "3,7–25,8 pl" },
           {
             label: "Vytvrzení",
             value: "UV LED lampa s lokálním stmíváním — lesk, polomat i mat v jednom průjezdu",
@@ -792,10 +792,9 @@ export const technologie: Technologie[] = [
           { label: "Tisková plocha", value: "483 × 329 mm (A3+)" },
           {
             label: "Maximální výška předmětu",
-            value: "70 mm na standardním i vakuovém stole, 150 mm bez stolu",
+            value: "70 mm na standardním stole, až 150 mm bez stolu",
           },
-          { label: "Maximální hmotnost", value: "5 kg" },
-          { label: "Vakuový stůl", value: "Ano, sání v pěti stupních" },
+          { label: "Maximální hmotnost", value: "5 kg na standardním stole, 8 kg bez stolu, 4 kg na volitelném vakuovém stole" },
           {
             label: "Materiály",
             value: "Sklo, dřevo, kov, plast, kůže, keramika, kámen, kompozit, papír",
@@ -812,7 +811,7 @@ export const technologie: Technologie[] = [
       },
     ],
     parametryZdroj:
-      "Údaje podle listu parametrů Mutoh pro XpertJet 461UF. Rozlišení a maximální hmotnost předmětu jsou z podkladů dodavatele.",
+      "Údaje podle listu parametrů Mutoh pro XpertJet 461UF. Výška a hmotnost předmětu závisejí na použitém stole.",
     priprava: {
       title: "Od předmětu po hotový potisk.",
       steps: [
@@ -967,7 +966,7 @@ export const technologie: Technologie[] = [
       },
       {
         slug: "uv-tisk-na-desky",
-        kdyz: "Když má být výsledek pevná deska, ne fólie nalepená na cizí povrch.",
+        kdyz: "Pro přímý potisk pevné cedule nebo panelu.",
       },
       {
         slug: "rolovy-uv-tisk",
@@ -980,7 +979,7 @@ export const technologie: Technologie[] = [
         radky: [
           { label: "Maximální řezná plocha", value: "1 627 × 50 000 mm" },
           { label: "Šířka materiálu", value: "50–1 782 mm" },
-          { label: "Tloušťka materiálu", value: "do 0,8 mm" },
+          { label: "Tloušťka včetně podkladového papíru", value: "do 0,8 mm" },
           { label: "Přítlak nože", value: "5–600 gf" },
           { label: "Rychlost řezu", value: "30–1 530 mm/s" },
         ],
@@ -990,7 +989,7 @@ export const technologie: Technologie[] = [
         radky: [
           { label: "Mechanické rozlišení", value: "0,006 mm/krok" },
           { label: "Programové rozlišení", value: "0,025 mm/krok" },
-          { label: "Přesnost dráhy", value: "±0,1 % dráhy, nejhůř 0,254 mm" },
+          { label: "Tolerance dráhy", value: "±0,1 % dráhy nebo ±0,254 mm podle toho, která tolerance je větší" },
           { label: "Obrysový řez", value: "Optický snímač značek Roland AAS II" },
         ],
       },

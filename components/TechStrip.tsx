@@ -74,11 +74,15 @@ export type TechItem = {
  * Používá to karta na rozcestníku i hlavička detailu technologie, ať se
  * chybějící logo řeší na jednom místě a ne třikrát.
  */
-export function ZnackaVyrobce({ brand }: { brand: keyof typeof VYROBCI }) {
+export function ZnackaVyrobce({ brand, className, decorative = false }: {
+  brand: keyof typeof VYROBCI;
+  className?: string;
+  decorative?: boolean;
+}) {
   const vyrobce: Vyrobce = VYROBCI[brand];
-  if (!vyrobce.logo) return <span className="znacka-text">{vyrobce.name}</span>;
+  if (!vyrobce.logo) return <span className={className ?? "znacka-text"} aria-hidden={decorative || undefined}>{vyrobce.name}</span>;
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={vyrobce.logo} alt={vyrobce.name} loading="lazy" />;
+  return <img className={className} src={vyrobce.logo} alt={decorative ? "" : vyrobce.name} loading="lazy" />;
 }
 
 /** Logo výrobce, nebo jeho název, dokud logo nemáme. */

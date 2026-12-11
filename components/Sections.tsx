@@ -1,3 +1,4 @@
+import { LinkLabel } from "@/components/LinkLabel";
 import Link from "next/link";
 import { Media } from "./Media";
 import { ParallaxHeading } from "./ParallaxHeading";
@@ -68,10 +69,7 @@ export function Directory({ items, cols = 2 }: { items: DirItem[]; cols?: 2 | 3 
           <h3>{item.title}</h3>
           {item.text && <p>{item.text}</p>}
           <Link href={item.href} className="dir-card__link dir-card--link">
-            {item.cta}{" "}
-            <span className="arr" aria-hidden="true">
-              ↗
-            </span>
+            <LinkLabel>{item.cta}</LinkLabel>
           </Link>
         </article>
       ))}
@@ -286,10 +284,7 @@ export function EditorialList({
           <h3>{item.title}</h3>
           {item.text && <p>{item.text}</p>}
           <Link href={item.href} className="edit-card__link edit-card--link">
-            {item.cta ?? "Číst průvodce"}{" "}
-            <span className="arr" aria-hidden="true">
-              ↗
-            </span>
+            <LinkLabel>{item.cta ?? "Číst průvodce"}</LinkLabel>
           </Link>
         </article>
       ))}
@@ -339,10 +334,7 @@ export function ServiceShowcase({
               {item.category}
             </span>
             <h3 className="showcase__title">
-              {item.title}
-              <span className="arr" aria-hidden="true">
-                ↗
-              </span>
+              <LinkLabel>{item.title}</LinkLabel>
             </h3>
             <p className="showcase__text">{item.text}</p>
           </div>
@@ -413,7 +405,7 @@ export function WorkStrip({
             <Media media={item.media} parallax={false} />
             <div className="work-strip__caption">
               <span className="eyebrow">{item.eyebrow}</span>
-              <strong>{item.title}</strong>
+              <strong><span className="link-label">{item.title}</span></strong>
             </div>
           </Link>
         ))}
@@ -442,7 +434,7 @@ export function WorkCard({
       <Media media={media} />
       <div className="work-card__meta">
         <span className="eyebrow">{eyebrow}</span>
-        <h3>{title}</h3>
+        <h3><span className="link-label">{title}</span></h3>
         {text && <p>{text}</p>}
       </div>
     </Link>

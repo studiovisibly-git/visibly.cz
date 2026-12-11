@@ -104,7 +104,7 @@ export function CookieBar() {
             />
             <span>
               <strong>Mapa a vložený obsah</strong>
-              <small>Mapa v kontaktech. Bez svolení ji vůbec nenačteme.</small>
+              <small>Mapa v kontaktech a videa výrobců na stránkách technologií.</small>
             </span>
           </label>
         </div>

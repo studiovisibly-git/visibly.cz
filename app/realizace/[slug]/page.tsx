@@ -1,3 +1,4 @@
+import { LinkLabel } from "@/components/LinkLabel";
 import Link from "next/link";
 import { Hero } from "@/components/Hero";
 import { notFound } from "next/navigation";
@@ -74,7 +75,7 @@ export default async function WorkDetailPage({ params }: { params: Promise<{ slu
               <strong>Web klienta</strong>
               <span>
                 <a href={work.clientUrl} target="_blank" rel="noopener">
-                  {new URL(work.clientUrl).hostname.replace(/^www\./, "")} ↗
+                  <LinkLabel>{new URL(work.clientUrl).hostname.replace(/^www\./, "")}</LinkLabel>
                 </a>
               </span>
             </p>
@@ -139,7 +140,7 @@ export default async function WorkDetailPage({ params }: { params: Promise<{ slu
             <article className="edit-card" key={s.slug} data-reveal>
               <h3>{s.label}</h3>
               <Link href={s.href} className="edit-card__link edit-card--link">
-                Projít službu <span className="arr" aria-hidden="true">↗</span>
+                <LinkLabel>Projít službu</LinkLabel>
               </Link>
             </article>
           ))}

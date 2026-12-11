@@ -5,7 +5,7 @@
 export function ScrollCta({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <a href={href} className="scroll-cta">
-      <span>{children}</span>
+      <span className="link-label">{children}</span>
       <svg
         className="scroll-cta__icon"
         viewBox="0 0 24 24"

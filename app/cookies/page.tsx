@@ -1,3 +1,4 @@
+import { LinkLabel } from "@/components/LinkLabel";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CookieSettingsButton } from "@/components/CookieSettingsLink";
 import { ParallaxHeading } from "@/components/ParallaxHeading";
@@ -98,16 +99,17 @@ export default function CookiesPage() {
           <p>
             Data zpracovává Google Ireland Limited. Jak s nimi nakládá, popisuje ve svých{" "}
             <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">
-              zásadách ochrany soukromí ↗
+              <LinkLabel>zásadách ochrany soukromí</LinkLabel>
             </a>
             .
           </p>
 
-          <h2>Mapa v kontaktech — jen se souhlasem</h2>
+          <h2>Mapa a videa výrobců</h2>
           <p>
-            Na stránce Kontakt je vložená mapa Google. Je to okno do cizí služby: jakmile se načte,
-            Google se dozví vaši IP adresu a může si uložit vlastní cookies. Proto ji bez svolení
-            nenačítáme vůbec — místo ní uvidíte tlačítko a rozhodnete se sami.
+            V kontaktech si můžete otevřít mapu Google. Na stránkách technologií si můžete pustit
+            video výrobce z YouTube. Při načtení takové služby získá poskytovatel vaši IP adresu
+            a může uložit vlastní cookies. Mapu a externí přehrávač načteme až s vaším svolením.
+            Vlastní záběry tisku z dílny Visibly přehráváme přímo z našeho webu.
           </p>
 
           <h2>Kdo za tím stojí</h2>

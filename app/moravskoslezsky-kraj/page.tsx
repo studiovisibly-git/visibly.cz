@@ -1,3 +1,4 @@
+import { LinkLabel } from "@/components/LinkLabel";
 import Link from "next/link";
 import { Hero } from "@/components/Hero";
 import { Accordion } from "@/components/Accordion";
@@ -89,10 +90,7 @@ export default function MoravskoslezskyKrajPage() {
               <p>{r.text}</p>
               {r.title === "Ostravsko" && (
                 <Link href="/tiskarna-ostrava" className="dir-card__link dir-card--link">
-                  Tiskárna pro Ostravu{" "}
-                  <span className="arr" aria-hidden="true">
-                    ↗
-                  </span>
+                  <LinkLabel>Tiskárna pro Ostravu</LinkLabel>
                 </Link>
               )}
             </article>

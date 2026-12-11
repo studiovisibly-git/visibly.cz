@@ -1,3 +1,4 @@
+import { LinkLabel } from "@/components/LinkLabel";
 import Link from "next/link";
 import { Hero } from "@/components/Hero";
 import { Accordion } from "@/components/Accordion";
@@ -76,7 +77,7 @@ export default function ProAgenturyPage() {
             <h3>Velkoformátový tisk</h3>
             <p>Bannery, fólie, samolepky, plakáty, backlit. Solventní tisk na Epson SureColor.</p>
             <Link href="/tisk/velkoformatovy-tisk" className="dir-card__link dir-card--link">
-              Specifikace tisku <span className="arr" aria-hidden="true">↗</span>
+              <LinkLabel>Specifikace tisku</LinkLabel>
             </Link>
           </article>
           <article className="dir-card" data-reveal>
@@ -84,7 +85,7 @@ export default function ProAgenturyPage() {
             <h3>Řezaná grafika a polepy</h3>
             <p>Ploter Roland, laminace, aplikační fólie. Včetně aplikace u klienta.</p>
             <Link href="/polepy/rezana-grafika" className="dir-card__link dir-card--link">
-              Specifikace řezu <span className="arr" aria-hidden="true">↗</span>
+              <LinkLabel>Specifikace řezu</LinkLabel>
             </Link>
           </article>
           <article className="dir-card" data-reveal>
@@ -92,7 +93,7 @@ export default function ProAgenturyPage() {
             <h3>Tiskoviny a POS</h3>
             <p>Vizitky, letáky, brožury, stojky a kompletace kampaní po pobočkách.</p>
             <Link href="/tisk/tiskoviny" className="dir-card__link dir-card--link">
-              Projít tiskoviny <span className="arr" aria-hidden="true">↗</span>
+              <LinkLabel>Projít tiskoviny</LinkLabel>
             </Link>
           </article>
           <article className="dir-card" data-reveal>
@@ -100,7 +101,7 @@ export default function ProAgenturyPage() {
             <h3>Textil termolisem</h3>
             <p>Malé série bez minimálních nákladů — vzorky před výrobou samozřejmost.</p>
             <Link href="/reklama/reklamni-textil" className="dir-card__link dir-card--link">
-              Projít textil <span className="arr" aria-hidden="true">↗</span>
+              <LinkLabel>Projít textil</LinkLabel>
             </Link>
           </article>
         </div>

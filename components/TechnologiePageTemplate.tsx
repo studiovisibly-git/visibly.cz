@@ -1,319 +1,129 @@
 import Link from "next/link";
-import { Accordion } from "./Accordion";
-import { Breadcrumbs } from "./Breadcrumbs";
-import { JsonLd } from "./JsonLd";
-import { Media } from "./Media";
-import { Hero } from "./Hero";
-import { Directory, FinalCta, Process, SectionHead, Split } from "./Sections";
-import { ZnackaVyrobce } from "./TechStrip";
-import { SITE_URL } from "@/lib/site";
-import { poptavkaUrl } from "@/lib/poptavka";
+import { JsonLd } from "@/components/JsonLd";
+import { VYROBCI } from "@/components/TechStrip";
+import { TechnologyMotion } from "@/components/technologie/TechnologyMotion";
+import { TechnologyBreadcrumbs, TechnologyClose, TechnologyCta, TechnologyFaq, TechnologyLink, TechnologyLogo } from "@/components/technologie/TechnologyElements";
+import { ArtworkPreparation, DetailHighlights, MaterialChoices, ReferenceWork, SpecificationSheet } from "@/components/technologie/TechnologyDetailSections";
+import { SolventInks } from "@/components/technologie/SolventInks";
+import { ManufacturerFilm } from "@/components/technologie/ManufacturerFilm";
 import { serviceSchema } from "@/lib/schema";
-import { getTechnologie, sluzbyTechnologie, type Technologie } from "@/lib/technologie";
-import { realizaceProTechnologii } from "@/lib/works";
+import { SITE_URL } from "@/lib/site";
+import { solventDetail } from "@/lib/solvent-detail";
+import { getTechnologie, type Technologie } from "@/lib/technologie";
+import { technologyDetails, type TechnologyDetailContent } from "@/lib/technology-detail";
+import styles from "@/components/technologie/TechnologyDetail.module.css";
 
-/**
- * Detail jedné technologie.
- *
- * Stránka obsluhuje tři různé návštěvníky naráz a v tomhle pořadí:
- *
- *  1. zákazníka z vyhledávání („UV tisk Opava") — ten chce vědět, jestli
- *     mu tady vyrobíme jeho věc, proto scroll CTA v heru míří rovnou na
- *     rozcestník produktů a ne na parametry,
- *  2. grafika a agenturu — ti chtějí čísla, ale až potvrzení, že jsou na
- *     správném stroji; tabulka proto stojí až za rozcestníkem,
- *  3. člověka, který si vybírá mezi technologiemi — pro něj je tu blok
- *     „kdy zvolit jinou", který ho radši pošle jinam, než aby ho nechal
- *     poptat něco, co se na tomhle stroji dělat nemá.
- */
-export function TechnologiePageTemplate({ tech }: { tech: Technologie }) {
-  const path = `/technologie/${tech.slug}`;
-  /* Technika není služba, formulář tedy nepředvyplňujeme — stejně jako
-     na rozcestníku /technologie (viz OSTATNI_STRANKY v lib/poptavka.ts). */
-  const poptat = poptavkaUrl();
-  const works = realizaceProTechnologii(sluzbyTechnologie(tech));
-
+function MachineOpening({ tech, detail }: { tech: Technologie; detail: TechnologyDetailContent }) {
+  const { hero, heading } = detail;
+  const brandName = tech.brand ? VYROBCI[tech.brand].name : "";
+  const model = brandName && tech.name.startsWith(brandName + " ") ? tech.name.slice(brandName.length + 1) : tech.name;
   return (
-    <>
-      <Breadcrumbs
-        items={[
-          { label: "Technologie", href: "/technologie" },
-          { label: tech.navLabel, href: path },
-        ]}
-      />
-
-      <Hero
-        variant="media"
-        eyebrow={tech.eyebrow}
-        title={tech.h1}
-        sub={tech.intro}
-        note={`Stroj: ${tech.name}. Stačí popsat, co má vzniknout — technologii vybereme my.`}
-        primary={{ label: "Probrat výrobu", href: poptat }}
-        scroll={{ label: "Co na tom vyrobíme", href: "#vyrobime" }}
-        media={tech.heroMedia}
-      />
-
-      {/* Čtyři čísla, kvůli kterým sem lidé chodí. Nad ohybem, velkým řezem —
-          kdo přišel ověřit šířku role, nemusí kvůli tomu číst celou stránku. */}
-      <section className="section--tight container" aria-label="Klíčové parametry">
-        <dl className="tech-klic" data-reveal>
-          {tech.klic.map((udaj) => (
-            /* Popisek v HTML napřed, hodnota za ním — jinak by seznam nebyl
-               platný a čtečka by četla „1 626 mm" bez toho, čeho se týká.
-               Opačné pořadí na obrazovce dělá CSS. */
-            <div className="tech-klic__item" key={udaj.label}>
-              <dt className="tech-klic__label">{udaj.label}</dt>
-              <dd className="tech-klic__val">
-                {udaj.value}
-                {udaj.unit && <span className="tech-klic__unit">{udaj.unit}</span>}
-              </dd>
-            </div>
-          ))}
-        </dl>
-        {tech.brand && (
-          <p className="tech-klic__stroj">
-            <span className="tech-klic__logo">
-              <ZnackaVyrobce brand={tech.brand} />
-            </span>
-            {tech.name} · vlastní výroba v Opavě
-          </p>
-        )}
-      </section>
-
-      <section className="section container">
-        <Split
-          media={tech.split.media}
-          title={tech.split.title}
-          text={tech.split.text}
-          cta={{ label: "Probrat výrobu", href: poptat }}
-        />
-      </section>
-
-      {/* Přednosti: tvrzení vlevo, důkaz vpravo. Vlasovka mezi řádky místo
-          karet — na stránce o technice má výčet číst jako list parametrů,
-          ne jako mřížka reklamních dlaždic. */}
-      <section className="section section--rule container">
-        <SectionHead
-          eyebrow="Přednosti"
-          title="V čem je tahle technologie jiná."
-          indent={1}
-        />
-        <div className="tech-vyhody">
-          {tech.prednosti.map((p, i) => (
-            <article className="tech-vyhoda" key={p.title} data-reveal>
-              <div>
-                <span className="tech-vyhoda__num" aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3>{p.title}</h3>
-              </div>
-              <p>{p.text}</p>
-            </article>
-          ))}
+    <section className="tech-frame solvent-opening" data-pilot-sequence="" aria-labelledby="solvent-title">
+      <TechnologyBreadcrumbs current={tech.navLabel} slug={tech.slug} />
+      <div className="solvent-opening__spread">
+        <div className="solvent-opening__copy">
+          <h1 id="solvent-title" data-pilot-drift="hero" data-pilot-inline="">
+            <span data-pilot-line="">{heading[0]}</span><br /> <span data-pilot-line="">{heading[1]}</span>
+          </h1>
+          <p data-pilot-enter="">{detail.intro}</p>
+          <div className="solvent-actions">
+            <TechnologyCta href={detail.cta.href}>{detail.cta.label}</TechnologyCta>
+            <TechnologyLink href="#materialy" arrow="↓">Vybrat materiál</TechnologyLink>
+          </div>
         </div>
-      </section>
+        <figure className="solvent-film">
+          <figcaption className="solvent-machine" data-pilot-enter="">
+            {tech.brand && <TechnologyLogo brand={tech.brand} />}
+            <span><strong>{model}</strong><small>{detail.machineCaption}</small></span>
+          </figcaption>
+          {hero.video ? (
+            <video width={960} height={540} controls playsInline preload="metadata" poster={hero.src} aria-label={hero.alt}>
+              <source src={hero.video} type="video/webm" />
+              {tech.slug === "solventni-tisk" && <source src="/video/epson-tisk-mini.mp4" type="video/mp4" />}
+              <a href={hero.video}>Zhlédnout záběr z výroby</a>
+            </video>
+          ) : hero.demo ? (
+            <ManufacturerFilm key={hero.demo.youtubeId} photo={hero} demo={hero.demo} />
+          ) : (
+            <img className={styles.heroPhoto} width={960} height={540} src={hero.src} alt={hero.alt} fetchPriority="high" />
+          )}
+          {(hero.caption || hero.demo) && <div className={styles.photoCaption}>
+            {hero.caption && <span>{hero.caption}</span>}
+            {hero.demo && <TechnologyLink href={hero.demo.href}>{hero.demo.label}</TechnologyLink>}
+          </div>}
+        </figure>
+      </div>
+      <nav className="solvent-index" aria-label="Na této stránce">
+        {detail.highlight
+          ? <TechnologyLink href="#moznosti" arrow="↓">Možnosti stroje</TechnologyLink>
+          : <TechnologyLink href="#barvy" arrow="↓">Barvy</TechnologyLink>}
+        <TechnologyLink href="#materialy" arrow="↓">Materiály a využití</TechnologyLink>
+        <TechnologyLink href="#parametry" arrow="↓">Technický list</TechnologyLink>
+        <TechnologyLink href="#priprava" arrow="↓">Příprava dat</TechnologyLink>
+      </nav>
+    </section>
+  );
+}
 
-      <section className="section--tight container">
-        <SectionHead
-          eyebrow="Materiály"
-          title={tech.materialyTitle}
-        />
-        <ul className="stitky tech-materialy">
-          {tech.materialy.map((m) => (
-            <li className="stitek" key={m}>
-              {m}
-            </li>
+const solventAlternatives = [
+  { lead: "Na Dibond, sklo nebo plexi použijeme", label: "UV tisk na desky", slug: "uv-tisk-na-desky" },
+  { lead: "Pro plachtu z role široké až 3,2 m zvolíme", label: "rolový UV tisk", slug: "rolovy-uv-tisk" },
+  { lead: "Písmena z fólie nebo obrys samolepky vyřeže", label: "řezací ploter", slug: "rezaci-ploter" },
+];
+
+function detailQuestions(tech: Technologie, detail: TechnologyDetailContent) {
+  const alternatives = tech.slug === "solventni-tisk" ? solventAlternatives : tech.jinak.flatMap(choice => {
+    const target = getTechnologie(choice.slug);
+    return target ? [{ lead: choice.kdyz, label: target.navLabel, slug: target.slug }] : [];
+  });
+  const questions = detail.faq.map(({ q, a, link }) => ({
+    q, a: link ? `${a} ${link.label}.` : a,
+    content: link ? <>{a} <Link href={link.href}>{link.label}</Link>.</> : undefined,
+  }));
+  return [...questions, {
+    q: "Kdy zvolit jinou technologii?",
+    a: alternatives.map(choice => `${choice.lead} ${choice.label}.`).join(" "),
+    content: (
+      <>
+        <ul className="solvent-alt-list">
+          {alternatives.map(choice => (
+            <li key={choice.slug}>{choice.lead} <Link href={`/technologie/${choice.slug}`}>{choice.label}</Link>.</li>
           ))}
         </ul>
-        <p className="tech-materialy__note">
-          Nenašli jste svůj materiál? Napište, na co potřebujete tisknout — buď to zvládneme,
-          nebo řekneme rovnou, že ne.
-        </p>
-      </section>
+        <TechnologyLink href="/technologie">Všechny technologie</TechnologyLink>
+      </>
+    ),
+  }];
+}
 
-      {/* Rozcestník produktů — kvůli tomuhle většina lidí přišla. Odkazy jen
-          na stránky, které existují; zbytek je jedna věta pod nimi, ne
-          falešné odkazy do poptávky. */}
-      <section className="section section--rule container" id="vyrobime">
-        <SectionHead
-          eyebrow="Rozcestník"
-          title="Co na ní vyrobíme."
-          text="Jedna technologie, tři typy zakázek. Vyberte, co je nejblíž tomu vašemu."
-          indent={1}
-        />
-        <div className="tech-produkty">
-          {tech.produkty.map((skupina) => (
-            <div className="tech-produkty__skupina" key={skupina.title} data-reveal>
-              <h3>{skupina.title}</h3>
-              <p>{skupina.text}</p>
-              <ul>
-                {skupina.items.map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href}>
-                      {item.label}
-                      <span className="arr" aria-hidden="true">
-                        ↗
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-        <p className="tech-produkty__dal" data-reveal>
-          {tech.produktyDal}{" "}
-          <Link href={poptat} className="arrow-link">
-            Popsat vlastní zadání{" "}
-            <span className="arr" aria-hidden="true">
-              ↗
-            </span>
-          </Link>
-        </p>
-      </section>
-
-      {works.length > 0 && (
-        <section className="section section--rule container">
-          <SectionHead eyebrow="Realizace" title="Vyrobeno na tomhle stroji." indent={0} />
-          <div className="stagger-gallery">
-            {works.map((work) => (
-              <Link
-                href={`/realizace/${work.slug}`}
-                className="work-card"
-                key={work.slug}
-                data-reveal
-              >
-                <Media media={work.hero} />
-                <div className="work-card__meta">
-                  <span className="eyebrow">
-                    {work.client} · {work.location}
-                  </span>
-                  <h3>{work.title}</h3>
-                  <p>{work.summary}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
-          <p style={{ marginTop: "2rem" }}>
-            <Link href="/realizace" className="arrow-link">
-              Další realizace{" "}
-              <span className="arr" aria-hidden="true">
-                ↗
-              </span>
-            </Link>
-          </p>
+export function TechnologiePageTemplate({ tech }: { tech: Technologie }) {
+  const detail = tech.slug === "solventni-tisk" ? solventDetail : technologyDetails[tech.slug];
+  const questions = detailQuestions(tech, detail);
+  return (
+    <TechnologyMotion className="tech-pilot tech-solvent">
+      <MachineOpening tech={tech} detail={detail} />
+      {detail.highlight ? <DetailHighlights highlight={detail.highlight} /> : <SolventInks />}
+      <MaterialChoices detail={detail} />
+      <SpecificationSheet detail={detail} name={tech.name} />
+      <ArtworkPreparation preparation={detail.preparation} />
+      <div className={`tech-section tech-frame solvent-lower ${detail.reference ? "" : styles.faqAlone}`}>
+        <section className="tech-faq solvent-faq" id="otazky" data-pilot-sequence="" aria-labelledby="faq-title">
+          <h2 id="faq-title" data-pilot-enter="heading">Před poptávkou.</h2>
+          <TechnologyFaq items={questions} name="technologie-otazka" />
         </section>
-      )}
-
-      <section className="section section--rule container">
-        <SectionHead title={tech.priprava.title} indent={1} />
-        <Process steps={tech.priprava.steps} />
-      </section>
-
-      {/* Tabulka až tady: kdo si vybírá dodavatele, čte přednosti a produkty;
-          čísla chce až ten, kdo je připravený zadávat. */}
-      <section className="section section--rule container">
-        <SectionHead
-          eyebrow="Technické parametry"
-          title={tech.name}
-          text="Údaje z listu výrobce. Co si neověříme, sem nedáváme."
-        />
-        <div className="parametry">
-          {tech.parametry.map((blok) => (
-            <section className="parametry__blok" key={blok.title} data-reveal>
-              <h3 className="eyebrow">{blok.title}</h3>
-              <dl>
-                {blok.radky.map((radek) => (
-                  <div className="parametry__radek" key={radek.label}>
-                    <dt>{radek.label}</dt>
-                    <dd>{radek.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-          ))}
-        </div>
-        <p className="parametry__zdroj">{tech.parametryZdroj}</p>
-      </section>
-
-      {/* Poctivé odbočky. Kdo tu hledá něco, co tenhle stroj neumí, odejde
-          na správnou stránku — ne do poptávky, kterou pak musíme rozmluvit. */}
-      <section className="section section--rule container">
-        <SectionHead
-          eyebrow="Jiná technologie"
-          title="Kdy vám tenhle stroj nepomůže."
-          text="Nemáme jednu odpověď na všechno. Někdy je správná odpověď o dvě dveře vedle."
-          indent={1}
-        />
-        <Directory
-          cols={3}
-          items={tech.jinak.flatMap((j) => {
-            const cil = getTechnologie(j.slug);
-            if (!cil) return [];
-            return [
-              {
-                title: cil.navLabel,
-                text: j.kdyz,
-                href: `/technologie/${cil.slug}`,
-                cta: `Projít ${cil.nazevVeVete}`,
-              },
-            ];
-          })}
-        />
-      </section>
-
-      <section className="section section--rule container">
-        <div className="article-layout">
-          <div>
-            <SectionHead eyebrow="Časté dotazy" title={`Než pošlete zadání na ${tech.nazevVeVete}`} />
-            <Accordion items={tech.faq} />
-          </div>
-          <aside className="article-aside">
-            <div className="aside-box">
-              <h3>Celý strojový park</h3>
-              <p>Tisk, řez, laminace i dokončení — co všechno držíme u sebe v Opavě.</p>
-              <Link href="/technologie" className="btn btn--sm">
-                Projít technologie
-              </Link>
-            </div>
-            <div className="aside-box">
-              <h3>Nevíte, co si vybrat?</h3>
-              <p>
-                Popište, co má vzniknout a kde to bude fungovat. Technologii, materiál i postup
-                navrhneme my.
-              </p>
-              <Link href={poptat} className="btn btn--sm">
-                Probrat zadání
-              </Link>
-            </div>
-          </aside>
-        </div>
-      </section>
-
-      <FinalCta
-        title={tech.finalTitle}
-        cta={{ label: "Probrat výrobu", href: poptat }}
-        secondary={{ label: "Prohlédnout realizace", href: "/realizace" }}
-      />
-
-      <JsonLd
-        data={serviceSchema({
-          name: `${tech.navLabel} — ${tech.name}`,
-          description: tech.metaDescription,
-          url: `${SITE_URL}${path}`,
-        })}
-      />
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: tech.faq.map((f) => ({
-            "@type": "Question",
-            name: f.q,
-            acceptedAnswer: { "@type": "Answer", text: f.a },
-          })),
-        }}
-      />
-    </>
+        {detail.reference
+          ? <ReferenceWork work={detail.reference} />
+          : <TechnologyLink href="/realizace">Prohlédnout realizace</TechnologyLink>}
+      </div>
+      <TechnologyClose firstLine={detail.close.title[0]} secondLine={detail.close.title[1]}
+        text={detail.close.text} href={detail.cta.href} label={detail.cta.label} />
+      <JsonLd data={serviceSchema({
+        name: `${tech.navLabel} — ${tech.name}`, description: tech.metaDescription, url: `${SITE_URL}/technologie/${tech.slug}`,
+      })} />
+      <JsonLd data={{
+        "@context": "https://schema.org", "@type": "FAQPage",
+        mainEntity: questions.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+      }} />
+    </TechnologyMotion>
   );
 }

@@ -1,3 +1,4 @@
+import { LinkLabel } from "@/components/LinkLabel";
 import { Suspense } from "react";
 import { Accordion } from "@/components/Accordion";
 import { Hero } from "@/components/Hero";
@@ -102,15 +103,15 @@ export default function KontaktPage() {
             <span className="eyebrow">Raději rovnou?</span>
             <a href={PHONE_HREF}>
               <strong>Zavolat</strong>
-              <span className="val">{PHONE_DISPLAY}</span>
+              <span className="val"><span className="link-label">{PHONE_DISPLAY}</span></span>
             </a>
             <a href={EMAIL_HREF}>
               <strong>Napsat e-mail</strong>
-              <span className="val">{EMAIL}</span>
+              <span className="val"><span className="link-label">{EMAIL}</span></span>
             </a>
             <a href={MAPS_URL} target="_blank" rel="noopener" data-contact-action="maps">
               <strong>Navštívit studio</strong>
-              <span className="val">{ADDRESS_FULL} ↗</span>
+              <span className="val"><LinkLabel>{ADDRESS_FULL}</LinkLabel></span>
             </a>
           </aside>
 

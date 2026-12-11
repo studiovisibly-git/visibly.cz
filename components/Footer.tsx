@@ -1,3 +1,4 @@
+import { LinkLabel } from "@/components/LinkLabel";
 import Link from "next/link";
 import {
   ADDRESS_FULL,
@@ -84,7 +85,7 @@ export function Footer() {
               </li>
               <li>
                 <a href={MAPS_URL} target="_blank" rel="noopener">
-                  {ADDRESS_FULL} ↗
+                  <LinkLabel>{ADDRESS_FULL}</LinkLabel>
                 </a>
               </li>
             </ul>
@@ -94,15 +95,12 @@ export function Footer() {
         <div className="footer__legal">
           <span>
             © {new Date().getFullYear()} {COMPANY_LEGAL} ·{" "}
-            <Link href="/cookies">Cookies</Link> ·{" "}
-            <Link href="/mapa-webu">Mapa webu</Link>
+            <Link href="/cookies" className="underline-slide">Cookies</Link> ·{" "}
+            <Link href="/mapa-webu" className="underline-slide">Mapa webu</Link>
           </span>
           {/* Web je sám ukázka práce — drobná nabídka v patě, ne velký blok. */}
           <Link href="/webdesign" className="footer__pitch">
-            Líbí se vám web? Taky ho umíme vyrobit.{" "}
-            <span className="arr" aria-hidden="true">
-              ↗
-            </span>
+            <LinkLabel>Líbí se vám web? Taky ho umíme vyrobit.</LinkLabel>
           </Link>
         </div>
       </div>

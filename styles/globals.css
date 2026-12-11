@@ -388,13 +388,15 @@ button {
   }
 }
 
-/* ---------- Tlačítka — 1:1 živý visibly.cz (.button-circle) ----------
-   Outline přes inset shadow (žádný border), radius 5px, 15px Bold.
-   Hover: černý kruh se rozlije zespodu a text zbělá (.62s). */
-
+/* Kruh z tlačítek Circle přijede od spodní hrany při najetí i při ovládání klávesnicí. */
 .btn {
+  --btn-surface: transparent;
+  --btn-text: var(--ink);
+  --btn-fill: var(--ink);
+  --btn-active-text: var(--paper);
+  --btn-border: var(--ink);
   position: relative;
-  z-index: 1;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -403,24 +405,22 @@ button {
   padding: 0 20px;
   border: 0;
   border-radius: var(--radius-btn);
-  background: transparent;
-  color: var(--ink);
+  background: var(--btn-surface);
+  color: var(--btn-text);
   font-size: 0.9375rem;
   font-weight: 700;
   line-height: 1;
   white-space: nowrap;
   overflow: hidden;
-  transition: color 0.35s var(--ease-out);
+  transition: color .4s cubic-bezier(.55,.055,.675,.19);
 }
 
-/* Rámeček jako ::after nad výplní. Inset box-shadow nešel použít —
-   rozlévající se ::before (z-index -1) se kreslí až nad ním a přebarvil by ho. */
 .btn::after {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 2;
-  border: 2px solid var(--ink);
+  z-index: 1;
+  border: 2px solid var(--btn-border);
   border-radius: inherit;
   pointer-events: none;
 }
@@ -428,63 +428,42 @@ button {
 .btn::before {
   content: "";
   position: absolute;
-  inset: -130%;
+  left: 50%;
+  top: 0;
   z-index: -1;
-  background: var(--ink);
+  /* Původní kruh má 250 px. Delší CTA potřebuje pokrýt i oba vzdálené rohy. */
+  width: max(250px, 135%);
+  aspect-ratio: 1;
   border-radius: 50%;
-  transform: translate3d(-60%, 60%, 0) scale3d(0.1, 0.1, 1);
-  transition: transform 0.62s var(--ease-out);
+  background: var(--btn-fill);
+  transform: translate(-50%, 100%);
+  transition: transform .6s cubic-bezier(.895,.03,.685,.22);
   pointer-events: none;
 }
 
-.btn:hover,
-.btn:focus-visible {
-  color: var(--paper);
+.btn:is(:hover, :focus-visible) {
+  color: var(--btn-active-text);
+  transition-duration: .3s;
 }
 
-.btn:hover::before,
-.btn:focus-visible::before {
-  transform: translate3d(0, 0, 0) scale3d(1.15, 1.15, 1);
+.btn:is(:hover, :focus-visible)::before {
+  transform: translate(-50%, -28%);
+  transition: transform .8s cubic-bezier(.165,.84,.44,1);
 }
 
-/* Plná černá varianta (finální CTA na živém webu) */
 .btn--solid {
-  background: var(--ink);
-  color: var(--paper);
+  --btn-surface: var(--ink);
+  --btn-text: var(--paper);
+  --btn-fill: var(--paper);
+  --btn-active-text: var(--ink);
 }
 
-.btn--solid::before {
-  background: var(--paper);
-}
-
-.btn--solid:hover,
-.btn--solid:focus-visible {
-  color: var(--ink);
-}
-
-/* Varianta pro invertovaný panel — vychází z jeho dvojice, ne ze stránky.
-   Ve světlém režimu je panel černý a tlačítko bílé; v tmavém je panel
-   tmavá plocha a tlačítko světlé. Obojím směrem tedy vystoupí. */
 .btn--invert {
-  background: var(--panel-ink);
-  color: var(--panel);
-}
-
-.btn--invert::after {
-  border-color: var(--panel-ink);
-}
-
-.btn--invert::before {
-  background: var(--panel);
-}
-
-.btn--invert:hover,
-.btn--invert:focus-visible {
-  color: var(--panel-ink);
-}
-
-.btn--ghost {
-  /* stejný jazyk jako základ — alias kvůli markupu */
+  --btn-surface: var(--panel-ink);
+  --btn-text: var(--panel);
+  --btn-fill: var(--panel);
+  --btn-active-text: var(--panel-ink);
+  --btn-border: var(--panel-ink);
 }
 
 .btn--sm {
@@ -500,47 +479,78 @@ button {
 
 .arrow-link {
   position: relative;
-  display: inline-flex;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-template-columns: minmax(0, max-content) auto;
   align-items: baseline;
   gap: 0.4em;
+  width: fit-content;
+  max-width: 100%;
   font-weight: 700;
   font-size: var(--fs-body);
 }
 
-/* Najíždějící podtržení — stejné jako .nav__link v menu: 2px, scaleX zleva. */
-.underline-slide {
-  position: relative;
-}
-
-.arrow-link::before,
-.underline-slide::before {
+/* Starší odkazy mají text přímo v prvním sloupci a šipku ve druhém. */
+.arrow-link:not(:has(> .link-label))::before,
+.underline-slide::before,
+.footer ul a:not(.btn, :has(.link-label))::before,
+.breadcrumbs a::before, .tech-crumb a::before,
+a:has(> span[aria-hidden="true"]) h3::after,
+:where(a, button, .arrow-link) .link-label::after {
   content: "";
   position: absolute;
-  left: 0;
-  bottom: -0.15em;
-  width: 100%;
+  inset-inline: 0;
+  bottom: -2px;
   height: 2px;
   background: currentColor;
-  transform: scaleX(0);
-  transform-origin: 0 50%;
+  transform-origin: left center;
+  transform: scaleX(var(--link-line, 0));
   transition: transform var(--dur-fast) var(--ease-out);
   pointer-events: none;
 }
+.arrow-link::before { grid-column: 1 / 2; }
+.underline-slide, .link-label, .breadcrumbs a, .tech-crumb a { position: relative; }
+.btn .link-label::after { content: none; }
 
-.arrow-link:hover::before,
-.arrow-link:focus-visible::before,
-.underline-slide:hover::before,
-.underline-slide:focus-visible::before {
-  transform: scaleX(1);
+/* Na produktové kartě patří linka k názvu, i když je klikací celá plocha. */
+a[href]:has(> span[aria-hidden="true"]) h3 {
+  position: relative;
+  width: fit-content;
+}
+a[href]:has(> span[aria-hidden="true"]):is(:hover, :focus-visible) h3 { text-decoration: none; }
+
+:where(a, button, .arrow-link, .underline-slide):is(:hover, :focus-visible),
+:where(.dir-card, .edit-card):is(:hover, :focus-within) {
+  --link-line: 1;
+  --link-arrow-x: .2em;
+  --link-arrow-y: -.2em;
 }
 
-.arrow-link .arr {
-  transition: translate 0.3s var(--ease-out);
+:where(.arrow-link, a, button) :where(.arr, .link-arrow),
+a:where(:has(h3)) > :where(span[aria-hidden="true"]),
+.arrow-link > :where(span[aria-hidden="true"]) {
+  display: inline-block;
+  translate: var(--link-arrow-x, 0) var(--link-arrow-y, 0);
+  transition: translate var(--dur-fast) var(--ease-out);
 }
 
-.arrow-link:hover .arr {
-  translate: 0.25em -0.25em;
+.arr[data-direction="↓"] { translate: 0 var(--link-arrow-x, 0); }
+.arr[data-direction="→"] { translate: var(--link-arrow-x, 0) 0; }
+
+/* V souvislém textu se linka klonuje pod každý skutečně zalomený řádek. */
+p a:where(:not(.btn, .arrow-link, .scroll-cta, :has(img, svg, .link-label, .arr))),
+a[href^="mailto:"]:where(:not(.btn, .arrow-link, .footer a, :has(span, strong))) {
+  padding-bottom: 2px;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: var(--inline-line, 0%) 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-size var(--dur-fast) var(--ease-out);
 }
+a:is(:hover, :focus-visible) { --inline-line: 100%; }
+
 
 /* Nekonečné smyčky (marquee pásy, rotující badge) stojí, dokud nejsou vidět.
    Jinak by kompozitor pořád překresloval pásy široké přes 4000 px — i mimo
@@ -593,9 +603,19 @@ button {
     animation: none;
   }
 
-  .btn,
-  .arrow-link .arr {
-    transition: none;
+  .btn, .btn:is(:hover, :focus-visible),
+  .btn::before, .btn:is(:hover, :focus-visible)::before,
+  .arrow-link::before, .underline-slide::before, .link-label::after,
+  .footer ul a::before, .breadcrumbs a::before, .tech-crumb a::before,
+  p a, a[href^="mailto:"], .arr, .link-arrow {
+    transition-duration: 0s !important;
+  }
+  .arr, .scroll-cta__icon, .arrow-link > span[aria-hidden="true"], a:has(h3) > span[aria-hidden="true"] {
+    translate: none !important;
+  }
+  :where(a, button, .arrow-link, .dir-card, .edit-card):is(:hover, :focus-visible, :focus-within) {
+    --link-arrow-x: 0;
+    --link-arrow-y: 0;
   }
 }
 
