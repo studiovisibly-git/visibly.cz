@@ -93,7 +93,7 @@ export const solventDetail: TechnologyDetailContent = {
     },
   ],
   preparation: {
-    title: ["Než se rozjede role.", ""],
+    title: "Než se rozjede role.",
     steps: [
       { title: "Rozměr a motiv", text: "Pošlete šířku a výšku. Pro banner viděný z pěti metrů obvykle stačí 70–100 ppi v konečné velikosti, pro pohled zblízka kolem 150 ppi." },
       { title: "Odstín značky", text: "Pošlete kód Pantone nebo hodnoty CMYK. Přesný odstín si ověříte na nátisku na vybraném materiálu." },
@@ -118,5 +118,5 @@ export const solventDetail: TechnologyDetailContent = {
     { q: "Vejde se motiv na roli bez spoje?", a: "Pošlete oba rozměry. Prověříme tiskové okraje, otočení motivu a délku návinu. Širší plachtu můžeme vyrobit", link: { label: "rolovým UV tiskem do 3,2 m", href: "/technologie/rolovy-uv-tisk" } },
     { q: "Hodí se tisk do interiéru?", a: "Tisk před instalací necháváme vyzrát a odvětrat. Pro ordinaci nebo školku s vámi posoudíme materiál i možnost UV LED tisku." },
   ],
-  close: { title: ["Co chcete", "vytisknout?"], text: "Pro cenu stačí rozměry, počet kusů a místo použití. Motiv můžete přiložit." },
+  close: { title: ["Co chcete", "vytisknout?"], text: "Pro cenu stačí rozměry, počet kusů a místo použití. Odkaz na motiv můžete poslat i později." },
 };

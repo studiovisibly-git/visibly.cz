@@ -75,7 +75,7 @@ export type Technologie = TechKarta & {
   produkty: ProduktSkupina[];
   /** Produkty bez vlastní stránky — jedna věta, ne falešné odkazy. */
   produktyDal: string;
-  /** Kam jít, když tahle technologie není správná odpověď. */
+  /** Tvar věty v FAQ je „{kdyz} {nazevVeVete cílové technologie}.“ */
   jinak: { slug: string; kdyz: string }[];
   parametry: ParametrBlok[];
   /** Odkud čísla jsou. Patří pod tabulku, ne do hlavy čtenáře. */
@@ -197,15 +197,15 @@ export const technologie: Technologie[] = [
     jinak: [
       {
         slug: "uv-tisk-na-desky",
-        kdyz: "Když má grafika ležet přímo na desce — Dibond, plexi, sklo — a ne na fólii, která se po letech odchlípne.",
+        kdyz: "Na Dibond, sklo nebo plexi použijeme",
       },
       {
         slug: "rolovy-uv-tisk",
-        kdyz: "Když je plocha širší než 1 626 mm nebo jde o velkou sérii plachet a billboardů.",
+        kdyz: "Pro plachtu z role široké až 3,2 m zvolíme",
       },
       {
         slug: "rezaci-ploter",
-        kdyz: "Když má samolepka nebo nápis končit tvarem loga místo obdélníkem.",
+        kdyz: "Písmena z fólie nebo obrys samolepky vyřeže",
       },
     ],
     parametry: [
@@ -391,15 +391,15 @@ export const technologie: Technologie[] = [
     jinak: [
       {
         slug: "solventni-tisk",
-        kdyz: "Když má grafika lepit na zakřivený povrch, auto nebo výlohu — tam patří fólie, ne deska.",
+        kdyz: "Na polep auta nebo výlohy se hodí",
       },
       {
         slug: "rolovy-uv-tisk",
-        kdyz: "Když je zakázka plachta nebo banner v desítkách metrů čtverečních.",
+        kdyz: "Pro velkou plachtu na lešení zvolíme",
       },
       {
         slug: "rezaci-ploter",
-        kdyz: "Když jde o řezanou fólii na hotovou desku nebo o samolepku vyříznutou do tvaru.",
+        kdyz: "Nápis z fólie na hotovou desku vyřeže",
       },
     ],
     parametry: [
@@ -571,15 +571,15 @@ export const technologie: Technologie[] = [
     jinak: [
       {
         slug: "solventni-tisk",
-        kdyz: "Když je zakázka užší než 1,6 m a rozhoduje fotografická kvalita nebo přesná firemní barva.",
+        kdyz: "U fotografií do šířky 1,6 m vystihne jemné přechody",
       },
       {
         slug: "uv-tisk-na-desky",
-        kdyz: "Pro pevnou ceduli nebo výstavní panel.",
+        kdyz: "Na pevnou ceduli nebo výstavní panel použijeme",
       },
       {
         slug: "rezaci-ploter",
-        kdyz: "Pro samolepky vyříznuté podle tvaru motivu.",
+        kdyz: "Samolepky podle obrysu motivu vyřízne",
       },
     ],
     parametry: [
@@ -757,15 +757,15 @@ export const technologie: Technologie[] = [
     jinak: [
       {
         slug: "uv-tisk-na-desky",
-        kdyz: "Když je deska větší než A3+ nebo jich je celá série — velký formát je práce pro Anapurnu.",
+        kdyz: "Pro cedule větší než A3+ zvolíme",
       },
       {
         slug: "rezaci-ploter",
-        kdyz: "Když má na hotový předmět jít jednobarevná řezaná fólie místo tisku.",
+        kdyz: "Jednobarevné logo z fólie vyřízne",
       },
       {
         slug: "solventni-tisk",
-        kdyz: "Když jde o fólii z role, samolepku nebo polep — tam patří Epson.",
+        kdyz: "Na samolepky a polepy z role se hodí",
       },
     ],
     parametry: [
@@ -865,11 +865,11 @@ export const technologie: Technologie[] = [
     num: "05 · Přesný řez",
     name: "Roland CAMM-1 GR2-640",
     brand: "roland",
-    navLabel: "Řezací ploter",
-    nazevVeVete: "řezací ploter",
-    metaTitle: "Řezací ploter Opava — řezaná grafika a obrysový řez | Visibly",
+    navLabel: "Řezací plotr",
+    nazevVeVete: "řezací plotr",
+    metaTitle: "Řezací plotr Opava — řezaná grafika a obrysový řez | Visibly",
     metaDescription:
-      "Řezací ploter Roland CAMM-1 GR2-640 v Opavě. Řezná šířka 1 627 mm, přítlak do 600 gf, obrysový řez tištěné grafiky podle značek. Řezaná grafika, samolepky do tvaru i polepy.",
+      "Řezací plotr Roland CAMM-1 GR2-640 v Opavě. Řezná šířka 1 627 mm, přítlak do 600 gf, obrysový řez tištěné grafiky podle značek. Řezaná grafika, samolepky do tvaru i polepy.",
     eyebrow: "Technologie · Řezací ploter",
     h1: "Řez podle dat, ne podle nálady nože.",
     intro:
@@ -962,15 +962,15 @@ export const technologie: Technologie[] = [
     jinak: [
       {
         slug: "solventni-tisk",
-        kdyz: "Když má grafika obsahovat fotku nebo přechod — ploter řeže jednobarevnou fólii.",
+        kdyz: "U samolepek s fotografií předchází řezu",
       },
       {
         slug: "uv-tisk-na-desky",
-        kdyz: "Pro přímý potisk pevné cedule nebo panelu.",
+        kdyz: "Pro přímý potisk cedule se hodí",
       },
       {
         slug: "rolovy-uv-tisk",
-        kdyz: "Když je plocha širší než 1,6 metru nebo jde o plachtu.",
+        kdyz: "Na plachtu širší než 1,6 m doporučujeme",
       },
     ],
     parametry: [

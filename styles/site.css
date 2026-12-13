@@ -562,6 +562,8 @@ main {
   object-fit: cover;
 }
 
+.media__video[controls] + [data-video-toggle] { display: none; }
+
 /* Placeholder „připravujeme" — jemný, ne jako chybějící obrázek */
 .media--soon {
   background:

@@ -34,6 +34,14 @@ export function TechnologyLink({ href, children, arrow = "↗" }: TechnologyLink
   );
 }
 
+export function TechnologyIndex({ items }: { items: { href: `#${string}`; label: string }[] }) {
+  return (
+    <nav className="tech-index" aria-label="Na této stránce">
+      {items.map(({ href, label }) => <TechnologyLink key={href} href={href} arrow="↓">{label}</TechnologyLink>)}
+    </nav>
+  );
+}
+
 type TechnologyCloseProps = {
   firstLine: string;
   secondLine: string;

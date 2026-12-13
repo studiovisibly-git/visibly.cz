@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
 import type { Faq } from "@/lib/types";
 
-export function CircleFaq({ items, name }: { items: readonly (Faq & { content?: ReactNode })[]; name: string }) {
+export type CircleFaqItems = readonly (Faq & { content?: ReactNode })[];
+
+export function CircleFaq({ items, name }: { items: CircleFaqItems; name: string }) {
   return (
     <div className="faq">
       {items.map(({ q, a, content }) => (

@@ -28,15 +28,15 @@ export function SolventInks() {
   useEffect(() => { select("zaklad"); }, []);
 
   return (
-    <section className="tech-section tech-frame solvent-inks" data-pilot-sequence="" id="barvy" aria-labelledby="ink-title">
-      <div className="solvent-ink-intro">
-        <h2 id="ink-title" data-pilot-enter="heading">Co umí devět<br /> inkoustů?</h2>
-        <p data-pilot-enter="">Pro hladké přechody v pleti a syté odstíny v logu doplňujeme čtyři základní barvy dalšími pěti inkousty.</p>
-      </div>
-      <div className="solvent-ink-desk" data-pilot-controls="" data-selected={selected ?? undefined}>
-        <ol className="solvent-ink-strip" data-pilot-sequence="" aria-label="Devět inkoustů Epson UltraChrome GS3">
+    <section className="tech-section tech-frame solvent-inks" id="barvy" data-pilot-sequence aria-labelledby="ink-title">
+      <header className="tech-heading">
+        <h2 id="ink-title">Co umí devět inkoustů?</h2>
+        <p data-pilot-enter>Světlé inkousty zjemní přechody na fotografii. Oranžová a červená pomohou trefit odstín loga.</p>
+      </header>
+      <div className="solvent-ink-desk" data-pilot-controls data-selected={selected ?? undefined}>
+        <ol className="solvent-ink-strip" data-pilot-sequence aria-label="Devět inkoustů Epson UltraChrome GS3">
           {groups.flatMap(group => group.inks.map(([abbr, full]) => (
-            <li key={abbr} data-pilot-enter="circle" data-ink={group.key}
+            <li key={abbr} data-ink={group.key} data-pilot-enter="circle"
               className={`solvent-chip s-${group.key === "syte" ? abbr[0].toLowerCase() : abbr.toLowerCase()}${selected === group.key ? " is-current" : ""}`}>
               <abbr title={full}>{abbr}</abbr>
             </li>
@@ -56,7 +56,7 @@ export function SolventInks() {
             </div>
           ))}
         </div>
-        <p className="solvent-ink-caption" data-pilot-enter="">Barvy na obrazovce jsou orientační. Nátisk připravíme na zvoleném materiálu.</p>
+        <p className="solvent-ink-caption" data-pilot-enter>Barvy na obrazovce jsou orientační. Nátisk připravíme na zvoleném materiálu.</p>
       </div>
     </section>
   );

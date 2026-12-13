@@ -2,9 +2,8 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { VYROBCI } from "@/components/TechStrip";
 import { CircleMotion } from "@/components/CircleMotion";
-import { CircleFaq } from "@/components/CircleFaq";
-import { TechnologyBreadcrumbs, TechnologyClose, TechnologyCta, TechnologyLink, TechnologyLogo } from "@/components/technologie/TechnologyElements";
-import { ArtworkPreparation, DetailHighlights, MaterialChoices, ReferenceWork, SpecificationSheet } from "@/components/technologie/TechnologyDetailSections";
+import { TechnologyBreadcrumbs, TechnologyClose, TechnologyCta, TechnologyIndex, TechnologyLink, TechnologyLogo } from "@/components/technologie/TechnologyElements";
+import { ArtworkPreparation, DetailHighlights, MaterialChoices, SpecificationSheet, TechnologyQuestions } from "@/components/technologie/TechnologyDetailSections";
 import { SolventInks } from "@/components/technologie/SolventInks";
 import { ManufacturerFilm } from "@/components/technologie/ManufacturerFilm";
 import { serviceSchema } from "@/lib/schema";
@@ -19,21 +18,21 @@ function MachineOpening({ tech, detail }: { tech: Technologie; detail: Technolog
   const brandName = tech.brand ? VYROBCI[tech.brand].name : "";
   const model = brandName && tech.name.startsWith(brandName + " ") ? tech.name.slice(brandName.length + 1) : tech.name;
   return (
-    <section className="tech-frame solvent-opening" data-pilot-sequence="" aria-labelledby="solvent-title">
+    <section className="tech-frame solvent-opening" data-pilot-sequence aria-labelledby="solvent-title">
       <TechnologyBreadcrumbs current={tech.navLabel} slug={tech.slug} />
       <div className="solvent-opening__spread">
         <div className="solvent-opening__copy">
           <h1 id="solvent-title" data-pilot-drift="hero" data-pilot-inline="">
             <span data-pilot-line="">{heading[0]}</span><br /> <span data-pilot-line="">{heading[1]}</span>
           </h1>
-          <p data-pilot-enter="">{detail.intro}</p>
+          <p data-pilot-enter>{detail.intro}</p>
           <div className="solvent-actions">
             <TechnologyCta href={detail.cta.href}>{detail.cta.label}</TechnologyCta>
             <TechnologyLink href="#materialy" arrow="↓">Vybrat materiál</TechnologyLink>
           </div>
         </div>
         <figure className="solvent-film">
-          <figcaption className="solvent-machine" data-pilot-enter="">
+          <figcaption className="solvent-machine" data-pilot-enter>
             {tech.brand && <TechnologyLogo brand={tech.brand} />}
             <span><strong>{model}</strong><small>{detail.machineCaption}</small></span>
           </figcaption>
@@ -54,28 +53,21 @@ function MachineOpening({ tech, detail }: { tech: Technologie; detail: Technolog
           </div>}
         </figure>
       </div>
-      <nav className="solvent-index" aria-label="Na této stránce">
-        {detail.highlight
-          ? <TechnologyLink href="#moznosti" arrow="↓">Možnosti stroje</TechnologyLink>
-          : <TechnologyLink href="#barvy" arrow="↓">Barvy</TechnologyLink>}
-        <TechnologyLink href="#materialy" arrow="↓">Materiály a využití</TechnologyLink>
-        <TechnologyLink href="#parametry" arrow="↓">Technický list</TechnologyLink>
-        <TechnologyLink href="#priprava" arrow="↓">Příprava dat</TechnologyLink>
-      </nav>
+      <TechnologyIndex items={[
+        detail.highlight ? { href: "#moznosti", label: "Možnosti stroje" } : { href: "#barvy", label: "Barvy" },
+        { href: "#parametry", label: "Technický list" },
+        { href: "#priprava", label: "Příprava dat" },
+        { href: "#otazky", label: "Časté dotazy" },
+      ]} />
     </section>
   );
 }
 
-const solventAlternatives = [
-  { lead: "Na Dibond, sklo nebo plexi použijeme", label: "UV tisk na desky", slug: "uv-tisk-na-desky" },
-  { lead: "Pro plachtu z role široké až 3,2 m zvolíme", label: "rolový UV tisk", slug: "rolovy-uv-tisk" },
-  { lead: "Písmena z fólie nebo obrys samolepky vyřeže", label: "řezací ploter", slug: "rezaci-ploter" },
-];
-
 function detailQuestions(tech: Technologie, detail: TechnologyDetailContent) {
-  const alternatives = tech.slug === "solventni-tisk" ? solventAlternatives : tech.jinak.flatMap(choice => {
-    const target = getTechnologie(choice.slug);
-    return target ? [{ lead: choice.kdyz, label: target.navLabel, slug: target.slug }] : [];
+  const alternatives = tech.jinak.map(({ slug, kdyz }) => {
+    const target = getTechnologie(slug);
+    if (!target) throw new Error(`Pro technologii ${tech.slug} chybí alternativa ${slug}.`);
+    return { lead: kdyz, label: target.nazevVeVete, slug };
   });
   const questions = detail.faq.map(({ q, a, link }) => ({
     q, a: link ? `${a} ${link.label}.` : a,
@@ -107,15 +99,7 @@ export function TechnologiePageTemplate({ tech }: { tech: Technologie }) {
       <MaterialChoices detail={detail} />
       <SpecificationSheet detail={detail} name={tech.name} />
       <ArtworkPreparation preparation={detail.preparation} />
-      <div className={`tech-section tech-frame solvent-lower ${detail.reference ? "" : styles.faqAlone}`}>
-        <section className="tech-faq solvent-faq" id="otazky" data-pilot-sequence="" aria-labelledby="faq-title">
-          <h2 id="faq-title" data-pilot-enter="heading">Před poptávkou.</h2>
-          <CircleFaq items={questions} name="technologie-otazka" />
-        </section>
-        {detail.reference
-          ? <ReferenceWork work={detail.reference} />
-          : <TechnologyLink href="/realizace">Prohlédnout realizace</TechnologyLink>}
-      </div>
+      <TechnologyQuestions title="Před poptávkou." items={questions} work={detail.reference} />
       <TechnologyClose firstLine={detail.close.title[0]} secondLine={detail.close.title[1]}
         text={detail.close.text} href={detail.cta.href} label={detail.cta.label} />
       <JsonLd data={serviceSchema({

@@ -41,7 +41,7 @@ export const VYROBCI = {
     name: "Agfa",
     logo: "/logos/vyrobci/agfa.svg",
     width: "66%",
-    deviza: { title: "UV tisk přímo na materiál", note: "Deska i role do 3,2 m" },
+    deviza: { title: "UV tisk přímo na materiál", note: "Role do 3,2 m · desky do 2,05 m" },
   },
   roland: {
     name: "Roland",

@@ -20,7 +20,7 @@ export function MobileCta() {
 
     // PS Green MobileInquiryBar.astro (b6c2a04), adapted to Visibly's anchors.
     const content = document.getElementById("obsah");
-    const intro = content?.querySelector(".hero__actions");
+    const intro = content?.querySelector(".hero__actions, .overview-opening .overview-actions, .solvent-opening .solvent-actions");
     const closing = content?.querySelector(".final__actions") ?? document.querySelector("footer");
     let frame = 0;
 

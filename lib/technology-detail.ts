@@ -22,7 +22,7 @@ export type TechnologyDetailContent = {
   };
   capacity: { value: string; unit: string; label: string; note: string; image: TechnologyPhoto };
   specs: SpecGroup[];
-  preparation: { title: Heading; steps: Copy[]; image: TechnologyPhoto };
+  preparation: { title: string; steps: Copy[]; image: TechnologyPhoto };
   reference?: { title: string; text: string; href: string; image: TechnologyPhoto };
   faq: (Faq & { link?: LinkItem })[];
   close: { title: Heading; text: string };
@@ -58,7 +58,7 @@ const objectSample: TechnologyPhoto = {
 export const technologyDetails: Record<string, TechnologyDetailContent> = {
   "uv-tisk-na-desky": {
     heading: ["UV tisk", "na desky."],
-    intro: "Číslo pokoje na kovu, logo na plexiskle, cedule na fasádě. Barvu tiskneme přímo na desku a hned ji vytvrdíme UV světlem.",
+    intro: "Čísla pokojů, směrovky i velké cedule tiskneme přímo na desky silné až 45 mm. Na čirém plexiskle můžeme část motivu nechat průhlednou.",
     cta: poptavkaTechnologie("uv-tisk-na-desky"),
     machineCaption: "Přímý tisk na desky a role",
     hero: { ...compositeSample, demo: { label: "Video výrobce · Agfa M2050i", href: "https://www.youtube.com/watch?v=cIPUovcBuUg", youtubeId: "cIPUovcBuUg" } },
@@ -87,7 +87,7 @@ export const technologyDetails: Record<string, TechnologyDetailContent> = {
     },
     specs: specs("uv-tisk-na-desky", { Tisk: "Inkousty, hlavy a vytvrzení", Materiál: "Šířka, tloušťka a hmotnost", Výkon: "Rychlost podle kvality" }, { label: "Technický list Agfa M2050i (PDF)", href: "https://www.sseworldwide.co.uk/wp-content/uploads/2017/02/Anapurna-M2050i.pdf#page=4" }),
     preparation: {
-      title: ["Co připravit", "pro výrobu?"],
+      title: "Co připravit pro výrobu?",
       steps: [
         { title: "Rozměry a počet kusů", text: "U série přiložte seznam názvů nebo čísel. Jedním souborem pak projdeme všechny varianty." },
         { title: "Grafika a bílá", text: "Pošlete PDF v měřítku a vyznačte průhledná místa. U plexiskla upřesněte stranu pohledu." },
@@ -109,12 +109,12 @@ export const technologyDetails: Record<string, TechnologyDetailContent> = {
   },
   "rolovy-uv-tisk": {
     heading: ["Rolový", "UV tisk."],
-    intro: "Plachtu na lešení, banner mezi sloupy i grafiku do světelného rámu tiskneme z role široké až 3,2 metru. Rozvržení přizpůsobíme tomu, kde bude viset.",
+    intro: "Z role široké až 3,2 metru tiskneme plachty na lešení, bannery mezi sloupy i grafiku do světelných rámů.",
     cta: poptavkaTechnologie("rolovy-uv-tisk"),
     machineCaption: "Širokoformátový UV LED tisk z role",
     hero: { src: "/images/technologie/vzorky-povrch.webp", alt: "Blízký pohled na plnou potištěnou bannerovinu vedle síťoviny mesh", caption: "Plná plachta a síťovina · AI ilustrace", demo: { label: "Video výrobce · Agfa RTR3200i LED", href: "https://www.youtube.com/watch?v=j05jp5WJSw4", youtubeId: "j05jp5WJSw4" } },
     highlight: {
-      title: "Jak bude plocha vypadat na místě?",
+      title: "Plná plachta, síťovina nebo prosvětlení?",
       intro: "Na plotě rozhoduje vítr, v nasvíceném rámu průchod světla. Stejná grafika proto může potřebovat jiný materiál.",
       items: [
         { title: "Plná plocha", text: "Hustý povrch banneroviny nese souvislou barvu, velké logo i ostré písmo." },
@@ -123,7 +123,7 @@ export const technologyDetails: Record<string, TechnologyDetailContent> = {
       ],
     },
     uses: {
-      title: ["Kde bude", "velký formát?"],
+      title: ["Kde bude", "grafika viset?"],
       intro: "Z fotografie místa vyčteme měřítko, způsob uchycení i směr, odkud lidé přicházejí.",
       items: [
         { title: "Na plot nebo mezi sloupy", text: "Plnou plachtu zakončíme zesíleným lemem s oky nebo tunelem pro tyč. Typ a rozteč uchycení určíme podle místa.", detail: { label: "Materiál", value: "Plná bannerovina, neprůsvitný blockout" }, links: [{ label: "Bannery a plachty", href: "/tisk/bannery-a-plachty" }] },
@@ -138,7 +138,7 @@ export const technologyDetails: Record<string, TechnologyDetailContent> = {
     },
     specs: specs("rolovy-uv-tisk", { Tisk: "UV LED, kapka a čitelnost", Materiál: "Šířka a hmotnost role", "Rychlost tisku": "Režimy pro blízký pohled i velkou plochu" }, { label: "Technický list Agfa RTR3200i LED (PDF)", href: "https://www.agfa.com/printing/wp-content/uploads/sites/19/2019/09/anapurna-rtr3200i-led-brochure-en-web.pdf#page=8" }),
     preparation: {
-      title: ["Jak zadat", "velkou plochu?"],
+      title: "Jak zadat velkou plochu?",
       steps: [
         { title: "Viditelný rozměr", text: "Změřte rám nebo plochu mezi úchyty. Připojte fotku a uveďte, odkud se bude grafika číst." },
         { title: "Lemy a spoje", text: "V náhledu vyznačíme švy a oka. Text, obličej ani logo tak neskončí přes spoj nebo pod lemem." },
@@ -160,7 +160,7 @@ export const technologyDetails: Record<string, TechnologyDetailContent> = {
   },
   "uv-tisk-na-predmety": {
     heading: ["UV potisk", "předmětů."],
-    intro: "Jméno na krabičce, bílé logo na tmavém štítku nebo lesklý detail na matném povrchu. Motiv tiskneme přímo na předmět, klidně od jednoho kusu.",
+    intro: "Jméno na krabičce, bílé logo na tmavém štítku nebo lesklý detail na matném povrchu. Tiskneme už od jednoho kusu.",
     cta: poptavkaTechnologie("uv-tisk-na-predmety"),
     machineCaption: "Stolní UV LED tisk na předměty",
     hero: { ...printSample, demo: { label: "Video výrobce · řada Mutoh 461UF a 661UF", href: "https://www.youtube.com/watch?v=C3lpHFg3PnU", youtubeId: "C3lpHFg3PnU" } },
@@ -189,7 +189,7 @@ export const technologyDetails: Record<string, TechnologyDetailContent> = {
     },
     specs: specs("uv-tisk-na-predmety", { Tisk: "Barva, krycí bílá a lak", Předmět: "Plocha, výška a hmotnost", Provoz: "Zpracování tiskových dat" }, { label: "Technický list Mutoh XpertJet 461UF (PDF)", href: "https://mutoh.eu/en/attachment/product/aad3059d-fc05-4180-abc9-592ad6781124" }),
     preparation: {
-      title: ["Jak připravit", "první kus?"],
+      title: "Jak připravit první kus?",
       steps: [
         { title: "Fotografie a rozměry", text: "Vyfoťte předmět shora i z boku. Označte místo pro tisk a změřte nejvyšší bod i celkovou šířku." },
         { title: "Motiv a efekty", text: "Pošlete logo v křivkách. V náhledu vyznačte, kde má zůstat povrch přiznaný a kde chcete bílou nebo lak." },
@@ -207,13 +207,13 @@ export const technologyDetails: Record<string, TechnologyDetailContent> = {
   },
   "rezaci-ploter": {
     heading: ["Řezací", "plotr."],
-    intro: "Písmena na skle, bílé logo na tmavé dodávce i tištěná samolepka přesně do tvaru. Nůž sleduje křivku z vašich dat.",
+    intro: "Z fólie vyřežeme otevírací dobu na sklo i logo na dodávku. Tištěné samolepky ořízneme přesně po obrysu.",
     cta: poptavkaTechnologie("rezaci-ploter"),
     machineCaption: "Řez barevné fólie a kontur tisku",
     hero: { src: "/images/realizace-andante-dvere-optimized.jpg", alt: "Hotelové logo vyřezané z fólie s pískovaným efektem na prosklených dveřích", caption: "Pískovaná řezaná fólie na skle · Hotel Andante", demo: { label: "Video výrobce · řada Roland GR2", href: "https://www.youtube.com/watch?v=orS4pyHk9ZQ", youtubeId: "orS4pyHk9ZQ" } },
     highlight: {
-      title: "Jaký tvar má zůstat?",
-      intro: "U nápisu zůstávají na podkladu jen písmena. U fotografie nebo barevné etikety nejdřív vytiskneme motiv a potom obřízneme jeho obvod.",
+      title: "Co všechno plotr vyřízne?",
+      intro: "Jednobarevná písmena vyřízneme přímo z fólie. U barevné etikety nejdřív vytiskneme motiv a pak ho ořízneme.",
       items: [
         { title: "Nápis z barevné fólie", text: "Barvu už má samotný materiál. Po odstranění přebytků přeneseme všechna písmena najednou v přesných rozestupech." },
         { title: "Řez kolem tisku", text: "Optický snímač přečte registrační značky na archu. Podle nich nůž najde obrys vytištěné samolepky." },
@@ -237,7 +237,7 @@ export const technologyDetails: Record<string, TechnologyDetailContent> = {
     },
     specs: specs("rezaci-ploter", { Řez: "Řezná plocha, přítlak a rychlost", Přesnost: "Mechanický krok a optické značky", Připojení: "Rozhraní pro přenos dat" }, { label: "Technické parametry Roland DG (PDF)", href: "https://downloadcenter.rolanddg.com/contents/manuals/GR2-640_INS-TW_EN.pdf#page=38" }),
     preparation: {
-      title: ["Od křivky", "k nalepení."],
+      title: "Od křivky k nalepení.",
       steps: [
         { title: "Pošlete vektor", text: "Ideální je PDF, SVG, AI nebo EPS. Písmo převeďte na křivky, u tištěného motivu přidejte samostatnou uzavřenou konturu." },
         { title: "Určete velikost", text: "Připište výsledný rozměr, počet kusů a povrch pro nalepení. Drží-li se tenké části jen slabě, doladíme je před výrobou." },
@@ -255,6 +255,6 @@ export const technologyDetails: Record<string, TechnologyDetailContent> = {
       { q: "Budu muset lepit každé písmeno zvlášť?", a: "Nápis dostanete na přenosové fólii. Písmena při nalepení drží vůči sobě stejnou polohu jako v návrhu." },
       { q: "Dají se samolepky dodat po arších?", a: "Ano. Při řezu samolepicí vrstvy zůstane nosný papír vcelku. Stačí domluvit počet motivů, velikost archu a způsob rozdávání." },
     ],
-    close: { title: ["Jaký tvar", "vyřízneme?"], text: "Přiložte logo, rozměr, počet kusů a fotku podkladu. Navrhneme fólii i způsob aplikace." },
+    close: { title: ["Jaký tvar", "vyřízneme?"], text: "Napište rozměr, počet kusů a povrch pro nalepení. Máte logo? Přidejte odkaz." },
   },
 };

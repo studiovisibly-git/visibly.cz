@@ -1,14 +1,16 @@
 import Image from "next/image";
 import { JsonLd } from "@/components/JsonLd";
+import { LazyVideo } from "@/components/LazyVideo";
 import {
   TechnologyBreadcrumbs,
   TechnologyClose,
   TechnologyCta,
+  TechnologyIndex,
   TechnologyLink,
   TechnologyLogo,
 } from "@/components/technologie/TechnologyElements";
 import { CircleMotion } from "@/components/CircleMotion";
-import { CircleFaq } from "@/components/CircleFaq";
+import { TechnologyQuestions } from "@/components/technologie/TechnologyDetailSections";
 import { buildMetadata } from "@/lib/seo";
 import { INQUIRY_URL, SITE_URL } from "@/lib/site";
 import { getTechnologie } from "@/lib/technologie";
@@ -36,19 +38,19 @@ const choices: MachineChoice[] = [
   {
     slug: "solventni-tisk", anchor: "samolepky", product: "Samolepky a plakáty",
     method: "Solventní tisk", value: "9", parameter: "barev inkoustu",
-    description: "Světlé inkousty vyhladí přechody, oranžová a červená rozšíří škálu odstínů. Fólie na výlohu, plakátový papír i prosvětlená grafika se tisknou z role do 1 626 mm.",
+    description: "Na samolepicí fólii i plakátový papír tiskneme z role široké až 1 626 mm. Světlé inkousty zjemní přechody na fotografii.",
     link: "Detail solventního tisku",
   },
   {
     slug: "uv-tisk-na-desky", anchor: "desky", product: "Cedule a desky",
     method: "Hybridní UV tisk", value: "45", unit: "mm", parameter: "největší tloušťka desky",
-    description: "Tiskne přímo na Dibond, hliník, sklo, keramiku i fólii v roli. Krycí bílá vytvoří podklad na průhledném materiálu pro výlohy, interiérové i venkovní cedule.",
+    description: "Tiskneme přímo na Dibond, hliník, sklo i keramiku. Na čiré desce dáme pod logo bílou, aby barvy vynikly a okolí zůstalo průhledné.",
     link: "Detail UV tisku na desky",
   },
   {
     slug: "rolovy-uv-tisk", anchor: "velke-plachty", product: "Široké bannery",
-    method: "Rolový UV tisk", value: "3,2", unit: "m", parameter: "šířka tisku bez spoje",
-    description: "Plachta na lešení nebo billboard vznikne v jednom kuse. U sérií můžeme tisknout na dvě role najednou. UV LED vytvrdí tisk i na materiálech citlivých na teplo.",
+    method: "Rolový UV tisk", value: "3,2", unit: "m", parameter: "maximální šířka tisku",
+    description: "Do šířky role počítáme i lemy a tunely. U větší plachty předem zakreslíme spoje, aby nevedly přes obličej nebo logo.",
     link: "Detail rolového UV tisku",
   },
   {
@@ -59,7 +61,7 @@ const choices: MachineChoice[] = [
   },
   {
     slug: "rezaci-ploter", anchor: "rez", product: "Nápisy do tvaru",
-    method: "Řezací ploter", value: "1 627", unit: "mm", parameter: "největší šířka řezu",
+    method: "Řezací plotr", value: "1 627", unit: "mm", parameter: "největší šířka řezu",
     description: "Logo, písmena i tištěné samolepky vyřízneme přesně po obrysu. U nápisů přenese aplikační fólie jednotlivé části na místo se správnými rozestupy.",
     link: "Detail řezacího plotru",
   },
@@ -92,8 +94,8 @@ const faq = [
     a: "Především tam, kde se grafika myje, odírá nebo je dlouhodobě venku. Typickým příkladem jsou polepy nebo často používané tiskoviny.",
   },
   {
-    q: "Zajistíte i aplikaci a montáž?",
-    a: "Ano. Polepy aplikujeme, cedule montujeme a vícedílné zakázky zkompletujeme. Do poptávky přidejte místo instalace.",
+    q: "Kam přijedete s montáží?",
+    a: "Z Opavy jezdíme montovat cedule a lepit výlohy po celém Moravskoslezském kraji, od Krnova po Třinec. Do poptávky napište obec. Termín a dopravu potvrdíme v nabídce.",
   },
   {
     q: "Můžu se ozvat už před návrhem?",
@@ -106,7 +108,7 @@ function MachineRow({ choice, initial }: { choice: MachineChoice; initial: boole
   if (!machine) throw new Error(`Pro výrobek „${choice.product}“ chybí technologie ${choice.slug}.`);
 
   return (
-    <details name="vyrobek" id={choice.anchor} open={initial}>
+    <details name="vyrobek" id={choice.anchor} open={initial} data-pilot-controls>
       <summary>
         <span className="machine-maker">
           {machine.brand && <TechnologyLogo brand={machine.brand} decorative />}
@@ -117,13 +119,15 @@ function MachineRow({ choice, initial }: { choice: MachineChoice; initial: boole
         </span>
         <span className="machine-toggle" aria-hidden="true" />
       </summary>
-      <div className="machine-sheet">
-        <p className="machine-figure">
-          <span>{choice.value}{choice.unit && <> <small>{choice.unit}</small></>}</span> {choice.parameter}
-        </p>
-        <div className="machine-facts">
-          <p>{choice.description}</p>
-          <TechnologyLink href={`/technologie/${choice.slug}`}>{choice.link}</TechnologyLink>
+      <div className="machine-panel">
+        <div className="machine-sheet" data-pilot-enter={initial || undefined}>
+          <p className="machine-figure">
+            <span>{choice.value}{choice.unit && <> <small>{choice.unit}</small></>}</span> {choice.parameter}
+          </p>
+          <div className="machine-facts">
+            <p>{choice.description}</p>
+            <TechnologyLink href={`/technologie/${choice.slug}`}>{choice.link}</TechnologyLink>
+          </div>
         </div>
       </div>
     </details>
@@ -133,41 +137,40 @@ function MachineRow({ choice, initial }: { choice: MachineChoice; initial: boole
 export default function TechnologiePage() {
   return (
     <CircleMotion className="tech-pilot tech-overview">
-      <section className="tech-frame overview-opening" data-pilot-sequence aria-labelledby="vyroba-title">
+      <section className="tech-frame overview-opening" aria-labelledby="vyroba-title">
         <TechnologyBreadcrumbs />
-        <h1 id="vyroba-title" data-pilot-drift="hero">
-          <span data-pilot-line>Čtyři tiskárny.</span>{" "}<span data-pilot-line>Jeden plotr.</span>
-        </h1>
         <div className="overview-opening__spread">
+          <h1 id="vyroba-title" data-pilot-drift="hero">
+            <span data-pilot-line>Čtyři tiskárny.</span>{" "}<span data-pilot-line>Jeden plotr.</span>
+          </h1>
           <div className="overview-opening__copy">
-            <p data-pilot-enter>V Opavě tiskneme na role, desky i předměty. Nápisy a samolepky řežeme po obrysu.</p>
+            <p data-pilot-enter>V Opavě tiskneme na fólie, papír, desky i předměty. Nápisy a samolepky řežeme po obrysu.</p>
             <div className="overview-actions">
               <TechnologyCta href={INQUIRY_URL}>Probrat výrobu</TechnologyCta>
-              <TechnologyLink href="#stroje" arrow="↓">Vybrat stroj</TechnologyLink>
             </div>
           </div>
-          <figure className="overview-film">
-            <video
-              width={1152} height={504} controls playsInline preload="metadata"
-              poster="/images/technologie/prehled-stroj.webp"
-              aria-label="Průjezd tiskové hlavy Epson nad barevným motivem"
-            >
-              <source src="/video/technologie/prehled-stroj.webm" type="video/webm" />
-              <source src="/video/epson-tisk-mini.mp4" type="video/mp4" />
-              <a href="/video/epson-tisk-mini.mp4">Zhlédnout video z tisku</a>
-            </video>
-            <figcaption data-pilot-enter>
-              <TechnologyLogo brand="epson" />
-              <span>SureColor SC-S80610 <span className="overview-film__caption-detail">· detail hlavy při tisku</span></span>
-            </figcaption>
-          </figure>
         </div>
+        <div className="overview-film">
+          <LazyVideo
+            src="/video/epson-tisk-mini.mp4"
+            webm="/video/technologie/prehled-stroj.webm"
+            poster="/images/technologie/prehled-stroj.webp"
+            label="Průjezd tiskové hlavy Epson SureColor SC-S80610 nad barevným motivem"
+            toggle
+          />
+        </div>
+        <TechnologyIndex items={[
+          { href: "#stroje", label: "Vybrat výrobek" },
+          { href: "#dokonceni", label: "Dokončení tisku" },
+          { href: "#kontrola", label: "Průběh výroby" },
+          { href: "#otazky", label: "Časté dotazy" },
+        ]} />
       </section>
 
       <section className="tech-frame tech-section overview-selector" id="stroje" aria-labelledby="stroje-title">
-        <header className="overview-selector__head" data-pilot-sequence>
-          <h2 id="stroje-title" data-pilot-enter="heading">Co má <br />vzniknout?</h2>
-          <p data-pilot-enter>Vyberte výrobek. Uvidíte vhodný postup, možnosti stroje i materiály.</p>
+        <header className="overview-selector__head">
+          <h2 id="stroje-title">Co má <br />vzniknout?</h2>
+          <p data-pilot-enter>Vyberte výrobek a podívejte se, jaký materiál a rozměr stroj zvládne.</p>
         </header>
         <div className="overview-selector__body">
           <div className="machine-list" data-pilot-sequence>
@@ -182,42 +185,43 @@ export default function TechnologiePage() {
         </div>
       </section>
 
-      <section className="tech-frame tech-section overview-finish" id="dokonceni" data-pilot-sequence aria-labelledby="dokonceni-title">
-        <h2 id="dokonceni-title" data-pilot-drift data-pilot-enter="heading"><span data-pilot-line>Co přijde po tisku?</span></h2>
-        <div className="overview-finish__spread">
+      <section className="tech-frame tech-section overview-finish" id="dokonceni" aria-labelledby="dokonceni-title">
+        <h2 id="dokonceni-title">Co přijde po tisku?</h2>
+        <div className="overview-finish__spread" data-pilot-sequence>
           <figure className="overview-finish__sample" data-pilot-enter>
             <Image
               src="/images/realizace-ps-green-textil-tiskoviny-760.jpg"
               width={760} height={760} sizes="(max-width: 700px) 90vw, (max-width: 991px) 45vw, 540px"
               alt="Zelené a bílé tričko s logem vedle vizitek a firemních tiskovin ve stejných barvách."
             />
-            <figcaption>Firemní textil a tiskoviny pro PS GREEN.</figcaption>
+            <figcaption><TechnologyLink href="/realizace/ps-green">Textil a tiskoviny pro PS GREEN v Opavě</TechnologyLink></figcaption>
           </figure>
           <dl className="overview-finishes">
-            {finishes.map(({ title, text }) => <div data-pilot-enter key={title}><dt>{title}</dt><dd>{text}</dd></div>)}
+            {finishes.map(({ title, text }) => <div key={title} data-pilot-enter><dt>{title}</dt><dd>{text}</dd></div>)}
           </dl>
         </div>
       </section>
 
-      <section className="tech-frame tech-section overview-process" id="kontrola" data-pilot-sequence aria-labelledby="kontrola-title">
-        <h2 id="kontrola-title" data-pilot-drift data-pilot-enter="heading"><span data-pilot-line>Od podkladů k předání.</span></h2>
-        <ol>
-          {steps.map(({ title, text }) => <li data-pilot-enter key={title}><h3>{title}</h3><p>{text}</p></li>)}
+      <section className="tech-frame tech-section overview-process" id="kontrola" aria-labelledby="kontrola-title">
+        <header className="tech-heading">
+          <h2 id="kontrola-title">Od podkladů k předání.</h2>
+          <TechnologyLink href="/moravskoslezsky-kraj#regiony">Doprava a montáž v kraji</TechnologyLink>
+        </header>
+        <ol data-pilot-sequence>
+          {steps.map(({ title, text }) => <li key={title} data-pilot-enter><h3>{title}</h3><p>{text}</p></li>)}
         </ol>
       </section>
 
-      <section className="tech-frame tech-section tech-faq" id="otazky" data-pilot-sequence aria-labelledby="otazky-title">
-        <h2 id="otazky-title" data-pilot-enter="heading">Než zadáte výrobu.</h2>
-        <CircleFaq name="prehled-otazka" items={faq} />
-      </section>
-
-      <section className="tech-frame tech-section tech-ref" id="realizace" aria-labelledby="prehled-reference-title">
-        <h2 id="prehled-reference-title" data-pilot-enter="heading">Z dílny do praxe.</h2>
-        <div className="tech-ref__links">
-          <TechnologyLink href="/realizace/ribenhouse">Značení domu RIBEN HOUSE</TechnologyLink>
-          <TechnologyLink href="/realizace">Všechny realizace</TechnologyLink>
-        </div>
-      </section>
+      <TechnologyQuestions title="Než zadáte výrobu." items={faq} work={{
+        title: "Od nápisu u vchodu po čísla bytů.",
+        text: "RIBEN HOUSE · Praha",
+        href: "/realizace/ribenhouse",
+        image: {
+          src: "/images/realizace-ribenhouse-montaz-optimized.jpg",
+          alt: "Montáž prostorových písmen RIBEN HOUSE podle vodováhy.",
+          caption: "",
+        },
+      }} />
 
       <TechnologyClose firstLine="Co spolu" secondLine="vyrobíme?" label="Probrat výrobu" href={INQUIRY_URL}
         text="Pošlete fotku místa nebo náčrt a přibližný rozměr. Navrhneme materiál i postup." />

@@ -46,7 +46,7 @@ export const technologieLinks: LinkItem[] = [
   { label: "UV tisk na desky", href: "/technologie/uv-tisk-na-desky" },
   { label: "Rolový UV tisk", href: "/technologie/rolovy-uv-tisk" },
   { label: "UV tisk na předměty", href: "/technologie/uv-tisk-na-predmety" },
-  { label: "Řezací ploter", href: "/technologie/rezaci-ploter" },
+  { label: "Řezací plotr", href: "/technologie/rezaci-ploter" },
 ];
 
 export const studioLinks: LinkItem[] = [

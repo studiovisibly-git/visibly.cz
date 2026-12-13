@@ -63,21 +63,22 @@
 .features {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--tech-gap);
-  margin: var(--page-title-gap) 0 0;
+  gap: 50px;
+  margin: 0;
 }
 .features > div {
   padding-top: 18px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--ink);
 }
 .features dt {
-  font-size: clamp(24px, 2.4vw, 35px);
+  font-size: clamp(22px, 2vw, 28px);
   line-height: 1.09;
   letter-spacing: -.035em;
 }
 .features dd {
   max-width: 39ch;
   margin: 12px 0 0;
+  font-weight: 500;
   line-height: 1.5;
 }
 .stockImage {
@@ -88,13 +89,15 @@
   aspect-ratio: 1;
   object-fit: cover;
 }
-.faqAlone { display: block; }
-.faqAlone > section { max-width: 780px; }
-.faqAlone > a { margin-top: 24px; }
-
+@media (max-width: 991px) {
+  .features { gap: 30px; }
+}
 @media (min-width: 701px) and (max-width: 900px) {
   .heroPhoto, .frame { aspect-ratio: 1.22; }
 }
-@media (max-width: 700px) {
+@media (max-width: 767px) {
+  .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 479px) {
   .features { grid-template-columns: 1fr; gap: 24px; }
 }
