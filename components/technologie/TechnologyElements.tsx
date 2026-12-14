@@ -26,9 +26,9 @@ export function TechnologyCta({ href, children }: TechnologyLinkProps) {
   );
 }
 
-export function TechnologyLink({ href, children, arrow = "↗" }: TechnologyLinkProps & { arrow?: "↗" | "↓" | "→" }) {
+export function TechnologyLink({ href, children, arrow = "↗", enter }: TechnologyLinkProps & { arrow?: "↗" | "↓" | "→"; enter?: boolean }) {
   return (
-    <Link className="arrow-link tech-link" href={href}>
+    <Link className="arrow-link tech-link" href={href} data-pilot-enter={enter}>
       <LinkLabel arrow={arrow}>{children}</LinkLabel>
     </Link>
   );
@@ -36,8 +36,8 @@ export function TechnologyLink({ href, children, arrow = "↗" }: TechnologyLink
 
 export function TechnologyIndex({ items }: { items: { href: `#${string}`; label: string }[] }) {
   return (
-    <nav className="tech-index" aria-label="Na této stránce">
-      {items.map(({ href, label }) => <TechnologyLink key={href} href={href} arrow="↓">{label}</TechnologyLink>)}
+    <nav className="tech-index" data-pilot-sequence aria-label="Na této stránce">
+      {items.map(({ href, label }) => <TechnologyLink key={href} href={href} arrow="↓" enter>{label}</TechnologyLink>)}
     </nav>
   );
 }

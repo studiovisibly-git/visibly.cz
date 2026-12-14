@@ -168,26 +168,26 @@ export default function TechnologiePage() {
       </section>
 
       <section className="tech-frame tech-section overview-selector" id="stroje" aria-labelledby="stroje-title">
-        <header className="overview-selector__head">
-          <h2 id="stroje-title">Co má <br />vzniknout?</h2>
+        <header className="overview-selector__head" data-pilot-sequence>
+          <h2 id="stroje-title" data-pilot-enter="heading">Co má <br />vzniknout?</h2>
           <p data-pilot-enter>Vyberte výrobek a podívejte se, jaký materiál a rozměr stroj zvládne.</p>
         </header>
         <div className="overview-selector__body">
           <div className="machine-list" data-pilot-sequence>
             {choices.map((choice, index) => <MachineRow key={choice.slug} choice={choice} initial={index === 0} />)}
           </div>
-          <nav className="overview-services" aria-label="Přehled služeb">
-            <span>Přehled služeb</span>
-            <TechnologyLink href="/tisk">Tisk</TechnologyLink>
-            <TechnologyLink href="/polepy">Polepy</TechnologyLink>
-            <TechnologyLink href="/reklama">Reklama</TechnologyLink>
+          <nav className="overview-services" data-pilot-sequence aria-label="Přehled služeb">
+            <span data-pilot-enter>Přehled služeb</span>
+            <TechnologyLink href="/tisk" enter>Tisk</TechnologyLink>
+            <TechnologyLink href="/polepy" enter>Polepy</TechnologyLink>
+            <TechnologyLink href="/reklama" enter>Reklama</TechnologyLink>
           </nav>
         </div>
       </section>
 
-      <section className="tech-frame tech-section overview-finish" id="dokonceni" aria-labelledby="dokonceni-title">
-        <h2 id="dokonceni-title">Co přijde po tisku?</h2>
-        <div className="overview-finish__spread" data-pilot-sequence>
+      <section className="tech-frame tech-section tech-pair overview-finish" id="dokonceni" data-pilot-sequence aria-labelledby="dokonceni-title">
+        <h2 id="dokonceni-title" data-pilot-enter="heading">Co přijde po tisku?</h2>
+        <div className="overview-finish__spread">
           <figure className="overview-finish__sample" data-pilot-enter>
             <Image
               src="/images/realizace-ps-green-textil-tiskoviny-760.jpg"
@@ -202,12 +202,12 @@ export default function TechnologiePage() {
         </div>
       </section>
 
-      <section className="tech-frame tech-section overview-process" id="kontrola" aria-labelledby="kontrola-title">
+      <section className="tech-frame tech-section overview-process" id="kontrola" data-pilot-sequence aria-labelledby="kontrola-title">
         <header className="tech-heading">
-          <h2 id="kontrola-title">Od podkladů k předání.</h2>
-          <TechnologyLink href="/moravskoslezsky-kraj#regiony">Doprava a montáž v kraji</TechnologyLink>
+          <h2 id="kontrola-title" data-pilot-enter="heading">Od podkladů k předání.</h2>
+          <TechnologyLink href="/moravskoslezsky-kraj#regiony" enter>Doprava a montáž v kraji</TechnologyLink>
         </header>
-        <ol data-pilot-sequence>
+        <ol>
           {steps.map(({ title, text }) => <li key={title} data-pilot-enter><h3>{title}</h3><p>{text}</p></li>)}
         </ol>
       </section>

@@ -30,7 +30,7 @@ export function SolventInks() {
   return (
     <section className="tech-section tech-frame solvent-inks" id="barvy" data-pilot-sequence aria-labelledby="ink-title">
       <header className="tech-heading">
-        <h2 id="ink-title">Co umí devět inkoustů?</h2>
+        <h2 id="ink-title" data-pilot-enter="heading">Co umí devět inkoustů?</h2>
         <p data-pilot-enter>Světlé inkousty zjemní přechody na fotografii. Oranžová a červená pomohou trefit odstín loga.</p>
       </header>
       <div className="solvent-ink-desk" data-pilot-controls data-selected={selected ?? undefined}>
@@ -42,14 +42,14 @@ export function SolventInks() {
             </li>
           )))}
         </ol>
-        <div className="solvent-ink-controls" aria-label="Zvýraznění skupiny inkoustů" role="group" hidden={selected === null}>
+        <div className="solvent-ink-controls" data-pilot-enter aria-label="Zvýraznění skupiny inkoustů" role="group" hidden={selected === null}>
           {groups.map(group => (
             <button key={group.key} type="button" aria-controls="ink-notes" aria-pressed={group.key === selected} onClick={() => select(group.key)}>
               {group.label}
             </button>
           ))}
         </div>
-        <div className="solvent-ink-notes" id="ink-notes" aria-live="polite">
+        <div className="solvent-ink-notes" id="ink-notes" data-pilot-enter aria-live="polite">
           {groups.map(group => (
             <div key={group.key} data-note={group.key} hidden={selected !== null && group.key !== selected}>
               <h3>{group.label}</h3><p>{group.text}</p>

@@ -6,12 +6,12 @@ import styles from "./TechnologyDetail.module.css";
 
 export function DetailHighlights({ highlight }: { highlight: NonNullable<TechnologyDetailContent["highlight"]> }) {
   return (
-    <section className="tech-section tech-frame" id="moznosti" aria-labelledby="features-title">
+    <section className="tech-section tech-frame" id="moznosti" data-pilot-sequence aria-labelledby="features-title">
       <header className="tech-heading">
-        <h2 id="features-title">{highlight.title}</h2>
+        <h2 id="features-title" data-pilot-enter="heading">{highlight.title}</h2>
         <p data-pilot-enter>{highlight.intro}</p>
       </header>
-      <dl className={styles.features} data-pilot-sequence>
+      <dl className={styles.features}>
         {highlight.items.map(item => (
           <div key={item.title} data-pilot-enter><dt>{item.title}</dt><dd>{item.text}</dd></div>
         ))}
@@ -24,8 +24,8 @@ export function MaterialChoices({ detail }: { detail: TechnologyDetailContent })
   const { uses } = detail;
   return (
     <section className="tech-section tech-frame solvent-uses" id="materialy" aria-labelledby="material-title">
-      <div className="solvent-uses__lead" id="vyrobime">
-        <h2 id="material-title">{uses.title[0]}<br /> {uses.title[1]}</h2>
+      <div className="solvent-uses__lead" id="vyrobime" data-pilot-sequence>
+        <h2 id="material-title" data-pilot-enter="heading">{uses.title[0]}<br /> {uses.title[1]}</h2>
         <p data-pilot-enter>{uses.intro}</p>
       </div>
       <div className="solvent-use-list" data-pilot-sequence>
@@ -41,7 +41,7 @@ export function MaterialChoices({ detail }: { detail: TechnologyDetailContent })
             </div>
           </details>
         ))}
-        <p className="solvent-custom">
+        <p className="solvent-custom" data-pilot-enter>
           {uses.note && <>{uses.note} </>}<TechnologyLink href={detail.cta.href}>{detail.cta.label}</TechnologyLink>
         </p>
       </div>
@@ -52,9 +52,9 @@ export function MaterialChoices({ detail }: { detail: TechnologyDetailContent })
 export function SpecificationSheet({ detail, name }: { detail: TechnologyDetailContent; name: string }) {
   const { capacity } = detail;
   return (
-    <section className="tech-section tech-frame solvent-data" id="parametry" aria-labelledby="spec-title">
+    <section className="tech-section tech-frame solvent-data" id="parametry" data-pilot-sequence aria-labelledby="spec-title">
       <header className="tech-heading">
-        <h2 id="spec-title">Technický list.</h2>
+        <h2 id="spec-title" data-pilot-enter="heading">Technický list.</h2>
         <p data-pilot-enter>{name}</p>
       </header>
       <div className="solvent-data__spread">
@@ -62,7 +62,7 @@ export function SpecificationSheet({ detail, name }: { detail: TechnologyDetailC
           <img className={styles.stockImage} src={capacity.image.src} alt={capacity.image.alt} width={1200} height={800} loading="lazy" decoding="async" />
           <figcaption>{capacity.image.caption}</figcaption>
         </figure>
-        <div className="solvent-specs" data-pilot-sequence>
+        <div className="solvent-specs">
           <div className="solvent-capacity" data-pilot-enter>
             <h3>{capacity.label}</h3>
             <p className="solvent-capacity__value">{capacity.value} <small>{capacity.unit}</small></p>
@@ -86,16 +86,16 @@ export function SpecificationSheet({ detail, name }: { detail: TechnologyDetailC
 
 export function ArtworkPreparation({ preparation }: { preparation: TechnologyDetailContent["preparation"] }) {
   return (
-    <section className="tech-section tech-frame solvent-process" id="priprava" aria-labelledby="process-title">
-      <h2 id="process-title">{preparation.title}</h2>
+    <section className="tech-section tech-frame tech-pair solvent-process" id="priprava" data-pilot-sequence aria-labelledby="process-title">
+      <h2 id="process-title" data-pilot-enter="heading">{preparation.title}</h2>
       <div className="solvent-process__spread">
-        <dl className="solvent-process__steps" data-pilot-sequence>
-          {preparation.steps.map(step => <div key={step.title} data-pilot-enter><dt>{step.title}</dt><dd>{step.text}</dd></div>)}
-        </dl>
         <figure className="solvent-process__sample" data-pilot-enter>
           <img className={styles.circleImage} src={preparation.image.src} alt={preparation.image.alt} width={720} height={720} loading="lazy" decoding="async" />
           <figcaption>{preparation.image.caption}</figcaption>
         </figure>
+        <dl className="solvent-process__steps">
+          {preparation.steps.map(step => <div key={step.title} data-pilot-enter><dt>{step.title}</dt><dd>{step.text}</dd></div>)}
+        </dl>
       </div>
     </section>
   );
@@ -109,29 +109,29 @@ export function TechnologyQuestions({ title, items, work }: {
   return (
     <div className={`tech-section tech-frame tech-lower${work ? "" : " tech-lower--single"}`}>
       <section className="tech-faq" id="otazky" data-pilot-sequence aria-labelledby="faq-title">
-        <h2 id="faq-title">{title}</h2>
+        <h2 id="faq-title" data-pilot-enter="heading">{title}</h2>
         <CircleFaq items={items} name="technologie-otazka" />
       </section>
       {work
         ? <ReferenceWork work={work} />
-        : <TechnologyLink href="/realizace">Prohlédnout realizace</TechnologyLink>}
+        : <TechnologyLink href="/realizace" enter>Prohlédnout realizace</TechnologyLink>}
     </div>
   );
 }
 
 function ReferenceWork({ work }: { work: NonNullable<TechnologyDetailContent["reference"]> }) {
   return (
-    <section className="tech-work" id="realizace" aria-label="Ukázka realizace">
+    <section className="tech-work" id="realizace" data-pilot-sequence aria-label="Ukázka realizace">
       <Link className="work-card" href={work.href}>
         <span className="media media--square" data-pilot-enter data-pilot-mask>
           <img src={work.image.src} width={960} height={960} loading="lazy" decoding="async" alt={work.image.alt} />
         </span>
-        <div className="work-card__meta">
+        <div className="work-card__meta" data-pilot-enter>
           <span className="eyebrow">{work.text}</span>
           <h2><span className="link-label">{work.title}</span> <span className="arr" aria-hidden="true">↗</span></h2>
         </div>
       </Link>
-      <TechnologyLink href="/realizace">Další realizace</TechnologyLink>
+      <TechnologyLink href="/realizace" enter>Další realizace</TechnologyLink>
     </section>
   );
 }

@@ -28,7 +28,7 @@ function MachineOpening({ tech, detail }: { tech: Technologie; detail: Technolog
           <p data-pilot-enter>{detail.intro}</p>
           <div className="solvent-actions">
             <TechnologyCta href={detail.cta.href}>{detail.cta.label}</TechnologyCta>
-            <TechnologyLink href="#materialy" arrow="↓">Vybrat materiál</TechnologyLink>
+            <TechnologyLink href="#materialy" arrow="↓" enter>Vybrat materiál</TechnologyLink>
           </div>
         </div>
         <figure className="solvent-film">
@@ -47,7 +47,7 @@ function MachineOpening({ tech, detail }: { tech: Technologie; detail: Technolog
           ) : (
             <img className={styles.heroPhoto} width={960} height={540} src={hero.src} alt={hero.alt} fetchPriority="high" />
           )}
-          {(hero.caption || hero.demo) && <div className={styles.photoCaption}>
+          {(hero.caption || hero.demo) && <div className={styles.photoCaption} data-pilot-enter>
             {hero.caption && <span>{hero.caption}</span>}
             {hero.demo && <TechnologyLink href={hero.demo.href}>{hero.demo.label}</TechnologyLink>}
           </div>}
