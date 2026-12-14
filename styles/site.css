@@ -2893,31 +2893,6 @@ a.circle-chip:hover small {
   font-weight: 700;
 }
 
-.faq__icon {
-  flex: 0 0 auto;
-  width: 2.1rem;
-  height: 2.1rem;
-  border-radius: 50%;
-  border: 1px solid var(--ink);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.05rem;
-  transition: transform 0.4s var(--ease-out), background 0.25s ease, color 0.25s ease;
-}
-
-.faq__item[data-open="true"] .faq__icon {
-  transform: rotate(45deg);
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.faq__a {
-  overflow: hidden;
-  max-height: 0;
-  transition: max-height 0.5s var(--ease-out);
-}
-
 .faq__a-inner {
   padding: 0 0.25rem 1.6rem;
   max-width: 46em;
