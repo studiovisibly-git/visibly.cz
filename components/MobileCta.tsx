@@ -22,6 +22,7 @@ export function MobileCta() {
     const content = document.getElementById("obsah");
     const intro = content?.querySelector(".hero__actions, .overview-opening .overview-actions, .solvent-opening .solvent-actions");
     const closing = content?.querySelector(".final__actions") ?? document.querySelector("footer");
+    const offers = Array.from(content?.querySelectorAll("[data-inline-inquiry]") ?? []);
     let frame = 0;
 
     function update() {
@@ -33,7 +34,12 @@ export function MobileCta() {
       const passedIntro = window.scrollY > Math.min(height * 0.28, 180) + revealGap &&
         (!intro || intro.getBoundingClientRect().bottom <= -revealGap);
       const atClosing = closing && closing.getBoundingClientRect().top <= offerEdge;
-      const hidden = !passedIntro || Boolean(atClosing);
+      // Pokud je stejná výzva přímo v obsahu, necháme jí prostor.
+      const inlineVisible = offers.some(offer => {
+        const { top, bottom } = offer.getBoundingClientRect();
+        return top <= height + revealGap && bottom > 80 - revealGap;
+      });
+      const hidden = !passedIntro || Boolean(atClosing) || inlineVisible;
       if (hidden !== bar.inert) bar.inert = hidden;
     }
 

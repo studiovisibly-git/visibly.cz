@@ -1,145 +1,220 @@
-import { HubPageTemplate, type HubPage } from "@/components/HubPageTemplate";
-import { TechStrip, VYROBCI } from "@/components/TechStrip";
+import Link from "next/link";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { CircleFaq } from "@/components/CircleFaq";
+import { JsonLd } from "@/components/JsonLd";
+import { LinkLabel } from "@/components/LinkLabel";
+import { Media } from "@/components/Media";
+import { ParallaxHeading } from "@/components/ParallaxHeading";
+import { ScrollCta } from "@/components/ScrollCta";
+import { FinalCta, SectionHead, WorkCard } from "@/components/Sections";
+import { poptavkaUrl } from "@/lib/poptavka";
+import { serviceSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
+import { ADDRESS_FULL, MAPS_URL, SITE_URL } from "@/lib/site";
+import { SurfaceGuide } from "./SurfaceGuide";
+import { VehicleViews } from "./VehicleViews";
+import styles from "./polepy.module.css";
 
-const metaDescription =
-  "Polepy v Opavě: auta, dodávky, výlohy i interiéry. Návrh, výroba a čistá aplikace sladěné s konkrétní plochou a provozem. Vlastní tisk a ploter.";
+const path = "/polepy";
+const title = "Polepy aut, výloh a interiérů.";
+const description =
+  "Auta a dodávky polepíme v Opavě. Na výlohy a interiéry přijedeme i do Ostravy. Podle fotky navrhneme rozsah polepu a spočítáme cenu.";
+const pickup = "/images/realizace-ps-green-polep-optimized.jpg";
+const inquiry = { label: "Poptat polep podle fotografie", href: poptavkaUrl("polepy") };
 
 export const metadata = buildMetadata({
-  title: "Polepy Opava — auta, výlohy, interiéry | Visibly",
-  description: metaDescription,
-  path: "/polepy",
+  title: "Polepy aut, dodávek a výloh v Opavě | Visibly",
+  description,
+  path,
+  image: pickup,
 });
 
-const hub: HubPage = {
-  path: "/polepy",
-  label: "Polepy",
-  metaDescription,
-  eyebrow: "Služba · Polepy",
-  h1: "Polepy pro auta, výlohy a interiéry.",
-  intro: "Návrh, výroba a aplikace sladěné s konkrétní plochou a provozem.",
-  heroCta: "Poptat polep",
-  heroMedia: {
-    label: "Polep auta",
-    variant: "circle",
-    src: "/images/visibly-service-polepy-optimized.jpg",
-    alt: "Polepená firemní dodávka Smart Phoenix před provozovnou",
+const questions = [
+  {
+    q: "Co ovlivňuje cenu polepu výlohy?",
+    a: "Rozhodují rozměry a počet skel, typ fólie a přístup k výloze. U fotografie přes několik tabulí počítáme i s časem na přesné navázání motivu přes rámy.",
   },
-  split: {
-    title: "Polep musí sedět značce, ploše i provozu.",
-    text: "Proto řešíme návrh, materiál a čistou aplikaci společně.",
-    media: { label: "Detail · aplikace fólie", variant: "circle" },
+  {
+    q: "Musím mít hotovou grafiku?",
+    a: "Stačí logo a text, který má být na polepu. Návrh zasadíme do fotky vašeho auta nebo výlohy. Před výrobou si tak můžete zkontrolovat třeba to, jestli do telefonního čísla nezasahuje klika.",
   },
-  proof: [
-    { title: "Návrh pro konkrétní plochu", text: "Grafika vzniká na fotce vašeho auta či skla." },
-    { title: "Příprava podle provozu", text: "Fólie a laminace podle skutečné zátěže." },
-    { title: "Aplikace s čistým detailem", text: "Bez bublin, s hranami, které drží." },
-  ],
-  directoryTitle: "Jakou plochu řešíte?",
-  directory: [
-    {
-      title: "Osobní auto",
-      text: "Od loga na dveřích po celopolep.",
-      href: "/polepy/polepy-aut",
-      cta: "Projít polepy aut",
-    },
-    {
-      title: "Dodávka nebo firemní vůz",
-      text: "Velké plochy a flotily v jednotném stylu.",
-      href: "/polepy/polepy-dodavek",
-      cta: "Projít polepy dodávek",
-    },
-    {
-      title: "Výloha nebo sklo",
-      text: "Řezaná grafika, tisk i mléčné fólie.",
-      href: "/polepy/polepy-vyloh",
-      cta: "Projít polepy výloh",
-    },
-    {
-      title: "Interiér",
-      text: "Stěny, skla a značení prostor.",
-      href: "/polepy/interierove-polepy",
-      cta: "Projít interiérové polepy",
-    },
-  ],
-  band: {
-    title: "Pošlete fotografii plochy.",
-    text: "Doporučíme vhodný rozsah a provedení — nezávazně a obvykle do druhého dne.",
-    cta: "Probrat polep",
-    href: "/kontakt#poptavka",
+  {
+    q: "Co když už je na ploše starý polep?",
+    a: "Vyfoťte celou plochu a zblízka okraj staré fólie. Posoudíme, co bude potřeba před lepením odstranit a jak to ovlivní cenu a termín.",
   },
-  worksTitle: "Jak polep navazujeme na značku.",
-  works: ["ps-green", "reformlab"],
-  materialsTitle: "Fólie podle plochy. Ne podle zkratky.",
-  materials: [
-    { title: "Řezaná fólie", text: "Čistá loga a nápisy bez pozadí." },
-    { title: "Tištěná fólie", text: "Fotky, přechody a plnobarevná grafika." },
-    { title: "Transparentní, plná nebo matná", text: "Podle světla a účelu plochy." },
-    { title: "Laminace a dokončení", text: "Ochrana pro roky provozu." },
-  ],
-  materialsBand: {
-    title: "Nevíte, jaká fólie je ta pravá?",
-    text: "Stačí fotka plochy — typ fólie je naše starost.",
-    cta: "Poslat fotku plochy",
-    href: "/kontakt#poptavka",
+  {
+    q: "Kdy má smysl laminace?",
+    a: "Na autě nebo na často mytých dveřích chrání průhledná vrstva potištěnou fólii před oděrem. U krátkodobé akce ve výloze ji často můžete vynechat.",
   },
-  processTitle: "Od fotografie plochy po čistou aplikaci.",
-  process: [
-    { title: "Zadání a zaměření", text: "Fotka plochy a co má polep sdělit." },
-    { title: "Návrh řešení", text: "Grafika, materiál a rozsah." },
-    { title: "Grafika a výroba", text: "Tisk, laminace a řez u nás." },
-    { title: "Aplikace a předání", text: "Na místě nebo v naší dílně." },
-  ],
-  faqTitle: "Co je dobré vědět před polepem",
-  faq: [
-    {
-      q: "Potřebuji vlastní návrh?",
-      a: "Ne — stačí logo a představa, co má polep říct. Grafiku navrhneme na fotku vaší plochy, takže výsledek vidíte předem.",
-    },
-    {
-      q: "Co ovlivňuje cenu polepu auta?",
-      a: "Rozsah, typ fólie, členitost karoserie a příprava vozu. Podrobně jsme to rozepsali v průvodci — orientačně od 3 tisíc za logo s kontaktem.",
-    },
-    {
-      q: "Řezaná nebo tištěná fólie?",
-      a: "Řezaná pro čistá loga a nápisy, tištěná pro fotky a barevné přechody. Nejčastěji kombinujeme obojí — rozhodneme za vás podle grafiky.",
-    },
-    {
-      q: "Jak dlouho trvá aplikace?",
-      a: "Menší polepy hodiny, částečný polep auta den, celopolep či výloha 1–3 dny. Termín řekneme předem a držíme ho.",
-    },
-    {
-      q: "Jak dlouho polep vydrží?",
-      a: "Kvalitní fólie s laminací 5–8 let. Životnost nejvíc ovlivňuje péče — praktická pravidla předáváme s hotovou zakázkou.",
-    },
-  ],
-  guidesTitle: "Připravte plochu i zadání.",
-  guides: [
-    { label: "Jak připravit auto před polepem", href: "/pruvodce/jak-pripravit-auto-pred-polepem" },
-    { label: "Co dát na výlohu provozovny", href: "/pruvodce/co-dat-na-vylohu-provozovny" },
-  ],
-  finalTitle: "Chcete polep, který bude vidět?",
-  finalCta: "Poptat polep",
-};
+  {
+    q: "Mám fotky jen v telefonu. Jak je pošlu?",
+    a: "Do formuláře napište, co chcete polepit. Fotky pak přiložte k odpovědi na potvrzovací e-mail. Pokud už máte snímky v úložišti, můžete do poptávky rovnou vložit odkaz.",
+  },
+];
+
+function Opening() {
+  return (
+    <section className={`container hero ${styles.opening}`}>
+      <div>
+        <ParallaxHeading
+          text={title}
+          lines={["Polepy aut, ", "výloh ", "a interiérů."]}
+          className="display-xl"
+          fromTop
+          stagger
+        />
+        <p className={`hero__sub ${styles.lead}`}>
+          Auta a dodávky polepíme v naší dílně v Opavě.
+          Do provozoven jezdíme po celém Moravskoslezském kraji.
+        </p>
+        <div className="hero__actions">
+          <Link className="btn btn--solid btn--lg" href={inquiry.href}>{inquiry.label}</Link>
+          <ScrollCta href="#rozcestnik">Vybrat polep</ScrollCta>
+        </div>
+        <p className={styles.hint}>Vložte odkaz na fotky nebo je pošlete e-mailem.</p>
+      </div>
+      <Link className={styles.example} href="/realizace/ps-green">
+        <div className={styles.sticker}>
+          <Media
+            media={{
+              label: "PS GREEN",
+              variant: "circle",
+              src: pickup,
+              alt: "Bílý pick-up s logem na dveřích a motivem lesa přes bok vozu",
+            }}
+            sizes="(max-width: 720px) 84vw, (max-width: 1440px) 42vw, 600px"
+            priority
+          />
+        </div>
+        <span className={`arrow-link ${styles.caption}`}><LinkLabel>PS GREEN · Opava</LinkLabel></span>
+      </Link>
+    </section>
+  );
+}
+
+function VehicleComparison() {
+  return (
+    <section className={styles.cars} id="auta" aria-labelledby="rozsah">
+      <div className={`container ${styles.carGrid}`}>
+        <h2 className="h2" id="rozsah">Na jak dlouho budete bez auta?</h2>
+        <VehicleViews />
+
+        <div className={styles.extent}>
+          <dl>
+            <div>
+              <dt>Logo a kontakt</dt>
+              <dd>Několik hodin</dd>
+              <dd>Logo a telefon vyřežeme z fólie a nalepíme na dveře nebo záď. Mezi písmeny zůstane vidět lak.</dd>
+            </div>
+            <div>
+              <dt>Částečný polep</dt>
+              <dd>Obvykle 1 den</dd>
+              <dd>U PS GREEN jsme protáhli motiv lesa od předních dveří až k zadnímu kolu. Zbytek vozu zůstal bílý.</dd>
+            </div>
+            <div>
+              <dt>Celopolep</dt>
+              <dd>1–3 dny</dd>
+              <dd>U WIT WIT jsme zakryli původní modrou i na prazích a sloupcích. Na celopolep dodávky si vyhraďte 2–3 dny.</dd>
+            </div>
+          </dl>
+          <p>Pro odhad času a ceny pošlete model vozu a fotky obou boků a zádi.</p>
+          <div className={styles.actions} data-inline-inquiry="">
+            <Link className="btn btn--solid" href={inquiry.href}>{inquiry.label}</Link>
+            <Link className="arrow-link" href="/pruvodce/kolik-stoji-polep-auta"><LinkLabel>Orientační ceny polepů aut</LinkLabel></Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ShopWindows() {
+  return (
+    <section className={`container ${styles.glass}`}>
+      <SectionHead title="Kolik má být přes sklo vidět?" indent={1} />
+      <div className="stagger-gallery">
+        <WorkCard
+          href="/realizace/ribenhouse"
+          eyebrow="Riben House · Praha"
+          title="Řezaný nápis bez pozadí"
+          text="Na sklo nad vchodem jsme nalepili jen název domu a logo. Kolem písmen zůstal volný průhled do haly."
+          media={{
+            label: "Vstup do Riben House",
+            variant: "square",
+            src: "/images/realizace-ribenhouse-vstup-optimized.jpg",
+            alt: "Světlá písmena na průhledném skle nad vstupem do apartmánového domu",
+          }}
+        />
+        <WorkCard
+          href="/realizace/reformlab"
+          eyebrow="ReformLab · Brno"
+          title="Tištěná grafika přes celou výlohu"
+          text="Fotografie na fólii zakrývá pohled do studia. Lidé v pasáži přitom hned vidí, co se uvnitř cvičí a kudy se jde ke vchodu."
+          media={{
+            label: "Výloha ReformLab",
+            variant: "square",
+            src: "/images/realizace-reformlab-polep-optimized.jpg",
+            alt: "Tmavá výloha studia ReformLab s fotografií cvičící ženy a šipkou ke vstupu",
+          }}
+        />
+      </div>
+      <div className={styles.privacy}>
+        <p>Chcete soukromí i denní světlo? Mléčná fólie rozostří pohled dovnitř. Často stačí pruh ve výšce očí.</p>
+        <div className={styles.actions}>
+          <Link className="btn btn--solid" href={poptavkaUrl("polepy-vyloh")}>Poptat polep výlohy</Link>
+          <Link className="arrow-link" href="/polepy/polepy-vyloh"><LinkLabel>Možnosti polepu výlohy</LinkLabel></Link>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export default function PolepyPage() {
   return (
-    <HubPageTemplate
-      hub={hub}
-      afterDirectory={
-        <TechStrip
-          eyebrow="Vlastní výroba"
-          title="Tiskneme i řežeme u sebe."
-          text="Fólii vytiskneme, vyřežeme do tvaru a zalaminujeme. Nic z toho neputuje k někomu dál."
-          items={[
-            { ...VYROBCI.epson, what: "Tisk fólií a polepů" },
-            { ...VYROBCI.roland, what: "Řez do tvaru" },
-            { ...VYROBCI.agfa, what: "Velké plochy bez spojů" },
-          ]}
-          href="/technologie"
-          cta="Projít technologie"
-        />
-      }
-    />
+    <div className={styles.page}>
+      <Breadcrumbs items={[{ label: "Polepy", href: path }]} />
+      <Opening />
+      <SurfaceGuide inquiry={inquiry} />
+      <VehicleComparison />
+      <ShopWindows />
+
+      <section className={`container ${styles.handover}`}>
+        <SectionHead title="Kde se potkáme?" />
+        <div className={styles.places}>
+          <div>
+            <h3>Vůz přivezete do Opavy</h3>
+            <p>Po schválení návrhu domluvíme čas přistavení i vyzvednutí. Auto přivezte čisté a bez vosku. Firemní vozy polepíme postupně, aby mohly dál jezdit.</p>
+            <a className="arrow-link" href={MAPS_URL} target="_blank" rel="noopener"><LinkLabel>{ADDRESS_FULL}</LinkLabel></a>
+            <Link className="arrow-link" href="/pruvodce/jak-pripravit-auto-pred-polepem"><LinkLabel>Jak připravit auto před polepem</LinkLabel></Link>
+          </div>
+          <div>
+            <h3>Do provozovny přijedeme</h3>
+            <p>Výlohu nebo stěnu u vás zaměříme. Fólii připravíme v Opavě a vrátíme se ji nalepit. Montáž můžeme naplánovat i před otevřením nebo po zavírací době.</p>
+            <Link className="arrow-link" href="/polepy-ostrava"><LinkLabel>Jak probíhá montáž v Ostravě</LinkLabel></Link>
+            <Link className="arrow-link" href="/pruvodce/co-dat-na-vylohu-provozovny"><LinkLabel>Co dát na výlohu provozovny</LinkLabel></Link>
+          </div>
+        </div>
+      </section>
+
+      <section className={`container ${styles.questions}`}>
+        <SectionHead title="Než nám napíšete" />
+        <CircleFaq name="polepy-otazky" items={questions} />
+      </section>
+
+      <FinalCta
+        title="Kolik bude stát váš polep?"
+        text="K fotkám auta z boku a zezadu připište model. U výlohy stačí snímek z ulice, město a přibližné rozměry skla. Přidejte i termín, pokud už ho znáte."
+        cta={inquiry}
+      />
+
+      <JsonLd data={serviceSchema({ name: title, description, url: `${SITE_URL}${path}` })} />
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: questions.map(({ q, a }) => ({
+          "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a },
+        })),
+      }} />
+    </div>
   );
 }

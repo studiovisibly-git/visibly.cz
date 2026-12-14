@@ -1,0 +1,138 @@
+/* Circle Home 2, Latest News. Střed patří textu, po straně je místo na jeden kruh. */
+.list {
+  --diameter: clamp(11.25rem, 24vw, 20rem);
+  --space-around: clamp(2.5rem, 4vw, 3.75rem);
+  isolation: isolate;
+  text-align: center;
+}
+
+.service {
+  position: relative;
+  transition: color .36s ease;
+}
+
+.copy {
+  width: min(45%, 28rem);
+  margin-inline: auto;
+  padding-block: var(--space-around);
+  scroll-margin-block: 8rem;
+}
+
+.copy h3 {
+  font-size: clamp(1.6875rem, calc(var(--fs-h2) * .8), 2.3125rem);
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.1;
+}
+
+.copy h3 a { font-size: inherit; gap: .24em; }
+.copy h3 :global(.arr) { font-size: .54em; align-self: start; margin-top: .18em; }
+.copy p {
+  margin: .85rem auto 1.3rem;
+  font-weight: 500;
+  line-height: 1.42;
+  max-width: 25em;
+  text-wrap: balance;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: .3rem 1.25rem;
+}
+
+.links a { min-height: 2.75rem; align-items: center; font-size: var(--fs-small); }
+.list[data-ready] .service:not([data-current]) { color: var(--muted); }
+.list[data-ready] .service:not([data-current]) .links :global(.btn) {
+  --btn-border: var(--muted);
+  --btn-text: var(--muted);
+}
+
+.preview {
+  position: absolute;
+  width: min(var(--diameter), 13rem);
+  right: 1%;
+  top: 50%;
+  translate: 0 -50%;
+  pointer-events: none;
+}
+
+.preview img { transform: var(--crop, none); }
+.list[data-ready] .preview {
+  width: var(--diameter);
+  opacity: 0;
+  visibility: hidden;
+  scale: .86;
+  transition: opacity .23s ease, scale .4s var(--ease-out), visibility 0s .4s;
+}
+
+.list[data-ready] [data-current] .preview {
+  visibility: visible;
+  opacity: 1;
+  scale: 1;
+  transition: opacity .44s ease, scale .66s var(--ease-out);
+}
+
+@media (min-width: 721px) {
+  .list[data-ready] .preview :global(.media) {
+    transform: translate(var(--drift-x, 0), var(--drift-y, 0));
+    transition: transform .6s var(--ease-out);
+  }
+  .list[data-ready] .service:nth-child(even) .preview { left: 1%; right: auto; }
+}
+
+/* Bez skriptu zůstane snímek u každého názvu. Při posouvání se v horním
+   řádku mřížky prolínají stejné snímky v pořadí příslušných služeb. */
+@media (max-width: 720px) {
+  .list {
+    --diameter: min(56vw, 26svh, 14rem);
+    --top: 6.25rem;
+    --space-around: clamp(2.375rem, 5svh, 2.875rem);
+  }
+  .copy { width: min(100%, 26rem); }
+  .service:first-child .copy { padding-top: 1.85rem; }
+  .copy p { margin-block: .75rem 1.1rem; font-size: 1rem; }
+  .preview { position: static; translate: none; width: var(--diameter); margin-inline: auto; }
+  .service + .service { margin-top: 1.5rem; }
+  .links { flex-direction: column; }
+  .list[data-ready] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--diameter);
+  }
+  .list[data-ready] .service { display: contents; }
+  .list[data-ready]::before,
+  .list[data-ready] .preview {
+    position: sticky;
+    inset: var(--top) auto auto;
+    grid-area: 1 / 1;
+    align-self: start;
+    z-index: 2;
+    margin-bottom: var(--last-height);
+  }
+  .list[data-ready]::before {
+    content: "";
+    z-index: 1;
+    height: calc(var(--diameter) + 3rem);
+    background: linear-gradient(var(--paper) calc(100% - 1.25rem), transparent);
+    margin-top: -2rem;
+    top: calc(var(--top) - 2rem);
+    margin-bottom: calc(var(--last-height) - 1rem);
+  }
+  .list[data-ready] .copy a {
+    scroll-margin-top: calc(var(--top) + var(--diameter) + 1.75rem);
+    scroll-margin-bottom: 6rem;
+  }
+}
+
+@media (max-width: 720px) and (max-height: 640px) {
+  .list { --diameter: 22svh; --space-around: 2.125rem; }
+  .service:first-child .copy { padding-top: 1.35rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .list[data-ready] .preview, .list[data-ready] .preview :global(.media), .service { transition: none; }
+  .list[data-ready] .preview :global(.media) { transform: none; }
+}
