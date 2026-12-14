@@ -27,7 +27,7 @@ function animateCircle(root: HTMLElement) {
     }
   }
 
-  const stopScrolling = onScrollFrame((scrollY, viewport) => {
+  const stopScrolling = headings.length ? onScrollFrame((scrollY, viewport) => {
     let moving = false;
     for (const heading of headings) {
       const progress = heading.hero ? Math.max(0, scrollY / viewport)
@@ -41,7 +41,7 @@ function animateCircle(root: HTMLElement) {
       if (next !== target) moving = true;
     }
     return moving;
-  });
+  }) : undefined;
 
   function settle(element: HTMLElement) {
     for (const observer of observers) observer.unobserve(element);
@@ -127,7 +127,7 @@ function animateCircle(root: HTMLElement) {
   root.addEventListener("focusin", interact);
   root.addEventListener("click", interact);
   return () => {
-    stopScrolling();
+    stopScrolling?.();
     resize.disconnect();
     for (const observer of observers) observer.disconnect();
     cancelAnimationFrame(frame);
@@ -142,7 +142,11 @@ function animateCircle(root: HTMLElement) {
   };
 }
 
-export function CircleMotion({ children, className }: { children: ReactNode; className: string }) {
+export function CircleMotion({ children, className, sequence }: {
+  children: ReactNode;
+  className: string;
+  sequence?: "reading";
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   useEffect(() => {
@@ -166,5 +170,5 @@ export function CircleMotion({ children, className }: { children: ReactNode; cla
       });
     };
   }, [pathname]);
-  return <div ref={ref} className={className}>{children}</div>;
+  return <div ref={ref} className={className} data-pilot-sequence={sequence}>{children}</div>;
 }

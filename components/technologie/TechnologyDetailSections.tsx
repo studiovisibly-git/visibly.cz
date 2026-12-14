@@ -111,7 +111,7 @@ export function TechnologyQuestions({ title, items, work }: {
     <div className={`tech-section tech-frame tech-lower${work ? "" : " tech-lower--single"}`}>
       <section className="tech-faq" id="otazky" data-pilot-sequence="reading" aria-labelledby="faq-title">
         <h2 id="faq-title" data-pilot-enter="heading">{title}</h2>
-        <CircleFaq items={items} name="technologie-otazka" />
+        <CircleFaq inSequence items={items} name="technologie-otazka" />
       </section>
       {work
         ? <ReferenceWork work={work} />

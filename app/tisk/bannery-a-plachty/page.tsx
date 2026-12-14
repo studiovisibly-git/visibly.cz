@@ -111,9 +111,9 @@ export default function BannerPage() {
         </Link>
       </section>
 
-      <section className="product-faq content-frame product-section" id="otazky" aria-labelledby="otazky-title" data-pilot-sequence>
+      <section className="product-faq content-frame product-section" id="otazky" aria-labelledby="otazky-title" data-pilot-sequence="reading">
         <h2 id="otazky-title" data-pilot-enter="heading">Před tiskem</h2>
-        <CircleFaq name="banner-faq" items={faq.map(({ q, a, guide }) => ({
+        <CircleFaq inSequence name="banner-faq" items={faq.map(({ q, a, guide }) => ({
           q, a, content: guide && <p>{a}{" "}<Link className="arrow-link" href={guide.href}><LinkLabel>{guide.label}</LinkLabel></Link></p>,
         }))} />
       </section>
