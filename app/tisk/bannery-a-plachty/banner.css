@@ -72,9 +72,6 @@
 .banner-page .case-card .work-card__meta p { max-width: 35ch; }
 .banner-page .case-card .text-action { margin-top: 18px; font-size: .94rem; }
 .banner-page .product-faq { display: grid; grid-template-columns: minmax(220px,.7fr) minmax(0,1.3fr); gap: var(--frame-gap); }
-.banner-page .product-faq summary { cursor: pointer; list-style: none; }
-.banner-page .product-faq summary::-webkit-details-marker { display: none; }
-.banner-page .product-faq details[open] .faq__icon { transform: rotate(45deg); background: var(--ink); color: var(--paper); }
 .banner-page .quote-close { margin-top: var(--page-section-space); border-top: 1px solid var(--line); }
 .banner-page .quote-close .final__actions { align-items: center; }
 @media (max-width: 991px) {

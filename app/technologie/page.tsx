@@ -9,6 +9,7 @@ import {
   TechnologyLink,
   TechnologyLogo,
 } from "@/components/technologie/TechnologyElements";
+import { CircleDisclosure } from "@/components/CircleDisclosure";
 import { CircleMotion } from "@/components/CircleMotion";
 import { TechnologyQuestions } from "@/components/technologie/TechnologyDetailSections";
 import { buildMetadata } from "@/lib/seo";
@@ -108,36 +109,34 @@ function MachineRow({ choice, initial }: { choice: MachineChoice; initial: boole
   if (!machine) throw new Error(`Pro výrobek „${choice.product}“ chybí technologie ${choice.slug}.`);
 
   return (
-    <details name="vyrobek" id={choice.anchor} open={initial} data-pilot-controls>
-      <summary>
+    <CircleDisclosure name="vyrobek" id={choice.anchor} initial={initial} label={
+      <>
         <span className="machine-maker">
           {machine.brand && <TechnologyLogo brand={machine.brand} decorative />}
         </span>
-        <span className="machine-label" data-pilot-enter>
+        <span className="machine-label">
           <span className="machine-name">{choice.product}</span>
           <span className="machine-method">{choice.method} · {machine.name}</span>
         </span>
-        <span className="machine-toggle" aria-hidden="true" />
-      </summary>
-      <div className="machine-panel">
-        <div className="machine-sheet" data-pilot-enter={initial || undefined}>
-          <p className="machine-figure">
-            <span>{choice.value}{choice.unit && <> <small>{choice.unit}</small></>}</span> {choice.parameter}
-          </p>
-          <div className="machine-facts">
-            <p>{choice.description}</p>
-            <TechnologyLink href={`/technologie/${choice.slug}`}>{choice.link}</TechnologyLink>
-          </div>
+      </>
+    }>
+      <div className="machine-sheet" data-pilot-enter={initial || undefined}>
+        <p className="machine-figure">
+          <span>{choice.value}{choice.unit && <> <small>{choice.unit}</small></>}</span> {choice.parameter}
+        </p>
+        <div className="machine-facts">
+          <p>{choice.description}</p>
+          <TechnologyLink href={`/technologie/${choice.slug}`}>{choice.link}</TechnologyLink>
         </div>
       </div>
-    </details>
+    </CircleDisclosure>
   );
 }
 
 export default function TechnologiePage() {
   return (
     <CircleMotion className="tech-pilot tech-overview">
-      <section className="tech-frame overview-opening" aria-labelledby="vyroba-title">
+      <section className="tech-frame overview-opening" data-pilot-sequence="reading" aria-labelledby="vyroba-title">
         <TechnologyBreadcrumbs />
         <div className="overview-opening__spread">
           <h1 id="vyroba-title" data-pilot-drift="hero">
@@ -145,12 +144,12 @@ export default function TechnologiePage() {
           </h1>
           <div className="overview-opening__copy">
             <p data-pilot-enter>V Opavě tiskneme na fólie, papír, desky i předměty. Nápisy a samolepky řežeme po obrysu.</p>
-            <div className="overview-actions">
+            <div className="overview-actions" data-pilot-enter>
               <TechnologyCta href={INQUIRY_URL}>Probrat výrobu</TechnologyCta>
             </div>
           </div>
         </div>
-        <div className="overview-film">
+        <div className="overview-film" data-pilot-enter>
           <LazyVideo
             src="/video/epson-tisk-mini.mp4"
             webm="/video/technologie/prehled-stroj.webm"

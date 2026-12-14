@@ -1,0 +1,70 @@
+[data-circle-disclosure] > summary {
+  list-style: none;
+  cursor: pointer;
+}
+[data-circle-disclosure] > summary::-webkit-details-marker { display: none; }
+.circle-summary {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: inherit;
+}
+.circle-toggle {
+  position: relative;
+  flex: none;
+  justify-self: end;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+}
+[data-circle-disclosure] > summary:focus-visible { outline: none; }
+[data-circle-disclosure] > summary:focus-visible .circle-toggle {
+  outline: 2px solid currentColor;
+  outline-offset: -5px;
+}
+.circle-toggle::before, .circle-toggle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 1px;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+}
+.circle-toggle::after { width: 1px; height: 10px; }
+[data-circle-disclosure][open] .circle-toggle,
+[data-circle-disclosure] > summary:is(:hover, :focus-visible) .circle-toggle {
+  background: var(--ink);
+  color: var(--paper);
+}
+[data-circle-disclosure][open] .circle-toggle::before,
+[data-circle-disclosure][open] .circle-toggle::after { transform: translate(-50%, -50%) rotate(45deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .circle-toggle { transition: background-color .22s ease, color .22s ease; }
+  /* Pružné doznění z Circle Pricing patří jen plusu. Výška má v obou směrech shodný průběh. */
+  .circle-toggle::before, .circle-toggle::after {
+    transition: transform .4s cubic-bezier(.333333, 1.567193, .666667, 1);
+  }
+  [data-circle-disclosure]::details-content {
+    --fold: .42s cubic-bezier(.36, .04, .32, 1);
+    display: grid;
+    grid-template-rows: 0fr;
+    overflow: clip;
+    opacity: 0;
+    scale: .96;
+    transform-origin: top center;
+    transition: grid-template-rows var(--fold), scale var(--fold), opacity var(--fold),
+      content-visibility .42s allow-discrete;
+  }
+  [data-circle-disclosure][open]::details-content {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    scale: 1;
+  }
+  /* I panel s vnitřním odsazením se musí zavřít až na nulu. */
+  .circle-panel { min-height: 0; min-width: 0; }
+}

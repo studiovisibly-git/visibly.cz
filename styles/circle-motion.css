@@ -16,8 +16,8 @@
   }
   .pilot-motion-ready [data-pilot-drift="hero"] > [data-pilot-line] ~ [data-pilot-line] { animation-delay: .16s; }
   .pilot-motion-ready [data-pilot-enter]:not(.pilot-entered) { opacity: 0; }
-  :is(.overview-opening, .solvent-opening, .product-opening) { --pilot-opening-delay: .2s; }
-  :is(.overview-opening__copy, .solvent-opening__copy) { --pilot-opening-delay: .32s; }
+  .product-opening { --pilot-opening-delay: .2s; }
+  :is(.overview-opening, .solvent-opening) { --pilot-opening-delay: .32s; }
   .pilot-entering {
     --pilot-in-x: 0px;
     --pilot-in-y: 50px;
@@ -37,7 +37,7 @@
   .pilot-entering[data-pilot-mask] > img { animation: pilot-photo var(--pilot-time) var(--pilot-easing) var(--pilot-delay) backwards; }
   @media (max-width: 700px) {
     [data-pilot-inline] > [data-pilot-line] { --pilot-direction: -1; }
-    :is(.overview-opening__copy, .solvent-opening__copy) { --pilot-opening-delay: .42s; }
+    :is(.overview-opening, .solvent-opening) { --pilot-opening-delay: .42s; }
   }
 }
 

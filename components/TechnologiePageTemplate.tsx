@@ -26,18 +26,18 @@ function MachineOpening({ tech, detail }: { tech: Technologie; detail: Technolog
             <span data-pilot-line="">{heading[0]}</span><br /> <span data-pilot-line="">{heading[1]}</span>
           </h1>
           <p data-pilot-enter>{detail.intro}</p>
-          <div className="solvent-actions">
+          <div className="solvent-actions" data-pilot-enter>
             <TechnologyCta href={detail.cta.href}>{detail.cta.label}</TechnologyCta>
-            <TechnologyLink href="#materialy" arrow="↓" enter>Vybrat materiál</TechnologyLink>
+            <TechnologyLink href="#materialy" arrow="↓">Vybrat materiál</TechnologyLink>
           </div>
         </div>
         <figure className="solvent-film">
-          <figcaption className="solvent-machine" data-pilot-enter>
-            {tech.brand && <TechnologyLogo brand={tech.brand} />}
-            <span><strong>{model}</strong><small>{detail.machineCaption}</small></span>
+          <figcaption className="solvent-machine">
+            {tech.brand && <span data-pilot-enter><TechnologyLogo brand={tech.brand} /></span>}
+            <span data-pilot-enter><strong>{model}</strong><small>{detail.machineCaption}</small></span>
           </figcaption>
           {hero.video ? (
-            <video width={960} height={540} controls playsInline preload="metadata" poster={hero.src} aria-label={hero.alt}>
+            <video data-pilot-enter width={960} height={540} controls playsInline preload="metadata" poster={hero.src} aria-label={hero.alt}>
               <source src={hero.video} type="video/webm" />
               {tech.slug === "solventni-tisk" && <source src="/video/epson-tisk-mini.mp4" type="video/mp4" />}
               <a href={hero.video}>Zhlédnout záběr z výroby</a>
@@ -45,7 +45,7 @@ function MachineOpening({ tech, detail }: { tech: Technologie; detail: Technolog
           ) : hero.demo ? (
             <ManufacturerFilm key={hero.demo.youtubeId} photo={hero} demo={hero.demo} />
           ) : (
-            <img className={styles.heroPhoto} width={960} height={540} src={hero.src} alt={hero.alt} fetchPriority="high" />
+            <img data-pilot-enter className={styles.heroPhoto} width={960} height={540} src={hero.src} alt={hero.alt} fetchPriority="high" />
           )}
           {(hero.caption || hero.demo) && <div className={styles.photoCaption} data-pilot-enter>
             {hero.caption && <span>{hero.caption}</span>}

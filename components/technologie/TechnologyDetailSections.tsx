@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CircleDisclosure } from "@/components/CircleDisclosure";
 import { CircleFaq, type CircleFaqItems } from "@/components/CircleFaq";
 import type { TechnologyDetailContent } from "@/lib/technology-detail";
 import { TechnologyLink } from "./TechnologyElements";
@@ -30,8 +31,8 @@ export function MaterialChoices({ detail }: { detail: TechnologyDetailContent })
       </div>
       <div className="solvent-use-list">
         {uses.items.map((use, index) => (
-          <details className="solvent-use" name="pouziti" open={index === 0} key={use.title} data-pilot-controls>
-            <summary><span data-pilot-enter>{use.title}</span><span className="solvent-mark" aria-hidden="true" /></summary>
+          <CircleDisclosure className="solvent-use" name="pouziti" initial={index === 0} key={use.title}
+            label={<span>{use.title}</span>}>
             <div className="solvent-use__body" data-pilot-enter={index === 0 || undefined}>
               <p>{use.text}</p>
               {use.detail && <dl><dt>{use.detail.label}</dt><dd>{use.detail.value}</dd></dl>}
@@ -39,7 +40,7 @@ export function MaterialChoices({ detail }: { detail: TechnologyDetailContent })
                 {use.links.map(link => <TechnologyLink key={link.href} href={link.href}>{link.label}</TechnologyLink>)}
               </div>
             </div>
-          </details>
+          </CircleDisclosure>
         ))}
         <p className="solvent-custom" data-pilot-enter>
           {uses.note && <>{uses.note} </>}<TechnologyLink href={detail.cta.href}>{detail.cta.label}</TechnologyLink>
@@ -69,14 +70,14 @@ export function SpecificationSheet({ detail, name }: { detail: TechnologyDetailC
             <p>{capacity.note}</p>
           </div>
           {detail.specs.map(spec => (
-            <details className="solvent-spec" name="parametr" key={spec.title}>
-              <summary><span data-pilot-enter>{spec.title}<small>{spec.subtitle}</small></span><span className="solvent-mark" aria-hidden="true" /></summary>
+            <CircleDisclosure className="solvent-spec" name="parametr" key={spec.title}
+              label={<span>{spec.title}<small>{spec.subtitle}</small></span>}>
               <div className="solvent-spec__body">
                 <dl>{spec.rows.map(row => <div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd></div>)}</dl>
                 {spec.note && <p>{spec.note}</p>}
                 {spec.source && <TechnologyLink href={spec.source.href}>{spec.source.label}</TechnologyLink>}
               </div>
-            </details>
+            </CircleDisclosure>
           ))}
         </div>
       </div>

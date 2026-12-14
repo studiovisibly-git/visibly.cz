@@ -41,7 +41,7 @@ export function ManufacturerFilm({ photo, demo }: { photo: Hero; demo: NonNullab
   }
 
   return (
-    <div className={styles.player}>
+    <div className={styles.player} data-pilot-enter>
       {permitted && playing ? (
         <iframe ref={frame} className={styles.frame} title={demo.label}
           src={`https://www.youtube-nocookie.com/embed/${demo.youtubeId}?autoplay=1&rel=0`}
