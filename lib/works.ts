@@ -3,6 +3,7 @@ import type { Work } from "./types";
 export const works: Work[] = [
   {
     slug: "bbq-art",
+    previewTitle: "Logo na stříbrné fólii pro zrcadlový food truck",
     client: "BBQ ART BISTRO",
     location: "Opava",
     rok: "2023–26",
@@ -102,6 +103,7 @@ export const works: Work[] = [
   },
   {
     slug: "hotel-andante",
+    previewTitle: "Banner vysoký 11 m a držák na míru",
     client: "HOTEL ANDANTE",
     location: "Praha",
     rok: "2024",
@@ -213,6 +215,7 @@ export const works: Work[] = [
   },
   {
     slug: "ribenhouse",
+    previewTitle: "Výložní banner a 3D logo v hale",
     client: "RIBEN HOUSE",
     location: "Praha",
     rok: "2023",
@@ -284,6 +287,7 @@ export const works: Work[] = [
   },
   {
     slug: "witwit",
+    previewTitle: "Celopolep dodávky a bílé logo na skle",
     client: "WIT WIT",
     location: "Praha",
     rok: "2025–26",
@@ -352,6 +356,7 @@ export const works: Work[] = [
   },
   {
     slug: "ps-green",
+    previewTitle: "Polep auta a potisk triček i mikin pro tým",
     client: "PS GREEN",
     location: "Opava",
     rok: "2025–26",
@@ -384,6 +389,7 @@ export const works: Work[] = [
   },
   {
     slug: "reformlab",
+    previewTitle: "Řezaná grafika na výloze a dveřích studia",
     client: "REFORMLAB",
     location: "Brno",
     rok: "2025",
@@ -416,6 +422,7 @@ export const works: Work[] = [
   },
   {
     slug: "linealux",
+    previewTitle: "Návrh loga a značení showroomu",
     client: "LINEALUX",
     location: "Brno",
     rok: "2025–26",
@@ -448,6 +455,7 @@ export const works: Work[] = [
   },
   {
     slug: "rezani-betonu",
+    previewTitle: "Označení provozovny a banner u silnice",
     client: "ŘEZÁNÍ BETONU",
     location: "Opava",
     rok: "2025",

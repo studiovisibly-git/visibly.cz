@@ -1,3 +1,4 @@
+import { CircleMotion } from "@/components/CircleMotion";
 import { LinkLabel } from "@/components/LinkLabel";
 import Link from "next/link";
 import {
@@ -32,18 +33,18 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="container">
-        <div className="footer__grid">
-          <div className="footer__brand">
+        <CircleMotion className="footer__grid">
+          <div className="footer__brand" data-pilot-enter="footer">
             <Link href="/" className="footer-logo" aria-label="Visibly — úvodní stránka">
               <img src="/visibly-logo.svg" alt="Visibly" width={64} height={64} />
             </Link>
             <p>
-              Reklama &amp; tisk se sídlem v srdci Slezska. Tisk, polepy a reklamní výroba pro firmy —
-              vlastní výroba v Opavě, dodáváme po celém Moravskoslezském kraji i ČR.
+              Jsme tiskárna a reklamní studio z Opavy. Na montáže jezdíme po Moravskoslezském kraji,
+              tiskoviny posíláme do celého Česka.
             </p>
           </div>
 
-          <nav aria-label="Mapa webu">
+          <nav data-pilot-enter="footer" aria-label="Mapa webu">
             <h3>Sitemap</h3>
             <ul>
               <li>
@@ -63,7 +64,7 @@ export function Footer() {
             </ul>
           </nav>
 
-          <nav aria-label="Působnost">
+          <nav data-pilot-enter="footer" aria-label="Působnost">
             <h3>Působnost</h3>
             <ul>
               {pusobnostLinks.map((l) => (
@@ -74,7 +75,7 @@ export function Footer() {
             </ul>
           </nav>
 
-          <div className="footer__contact">
+          <div className="footer__contact" data-pilot-enter="footer">
             <h3>Kontakt</h3>
             <ul>
               <li>
@@ -90,7 +91,7 @@ export function Footer() {
               </li>
             </ul>
           </div>
-        </div>
+        </CircleMotion>
 
         <div className="footer__legal">
           <span>
@@ -100,7 +101,7 @@ export function Footer() {
           </span>
           {/* Web je sám ukázka práce — drobná nabídka v patě, ne velký blok. */}
           <Link href="/webdesign" className="footer__pitch">
-            <LinkLabel>Líbí se vám web? Taky ho umíme vyrobit.</LinkLabel>
+            <LinkLabel>Líbí se vám náš web? Navrhneme i ten váš.</LinkLabel>
           </Link>
         </div>
       </div>

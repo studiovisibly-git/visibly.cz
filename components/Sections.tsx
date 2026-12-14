@@ -319,26 +319,35 @@ export function LogoStrip({ logos }: { logos: { name: string; src: string }[] })
 export function ServiceShowcase({
   items,
 }: {
-  items: { category: string; title: string; text: string; href: string; media: MediaSpec }[];
+  items: readonly {
+    title: string;
+    text: string;
+    href: string;
+    media: MediaSpec;
+    shortcuts: readonly LinkItem[];
+  }[];
 }) {
   return (
     <div className="showcase">
       {items.map((item) => (
-        <Link href={item.href} className="showcase__item" key={item.href} data-reveal>
-          <div className="showcase__media">
-            <Media media={item.media} />
-          </div>
-          <div className="showcase__meta">
-            <span className="category">
-              <span className="dot" aria-hidden="true" />
-              {item.category}
-            </span>
-            <h3 className="showcase__title">
+        <article className="showcase__item" key={item.href} data-pilot-sequence="reading">
+          <Link className="showcase__hub" href={item.href} aria-label={item.title}>
+            <div className="showcase__media" data-pilot-enter>
+              <Media media={item.media} sizes="(max-width: 720px) 92vw, (max-width: 1360px) 42vw, 544px" />
+            </div>
+            <h3 className="showcase__title" data-pilot-enter="heading">
               <LinkLabel>{item.title}</LinkLabel>
             </h3>
-            <p className="showcase__text">{item.text}</p>
+          </Link>
+          <p className="showcase__text" data-pilot-enter>{item.text}</p>
+          <div className="showcase__links" data-pilot-enter>
+            {item.shortcuts.map(({ href, label }) => (
+              <Link key={href} href={href} className="arrow-link showcase__shortcut">
+                <LinkLabel>{label}</LinkLabel>
+              </Link>
+            ))}
           </div>
-        </Link>
+        </article>
       ))}
     </div>
   );
@@ -348,20 +357,23 @@ export function ServiceShowcase({
 
 export function CircleRow({
   items,
+  circleMotion = false,
 }: {
   items: { title: string; note?: string; href?: string }[];
+  circleMotion?: boolean;
 }) {
+  const enter = circleMotion ? "circle" : undefined;
   return (
-    <div className="circle-row" data-reveal>
+    <div className="circle-row" data-reveal={circleMotion ? undefined : true} data-pilot-sequence={circleMotion || undefined}>
       {items.map((item) =>
         item.href ? (
-          <Link href={item.href} className="circle-chip" key={item.title}>
-            {item.title}
+          <Link href={item.href} className="circle-chip" key={item.title} data-pilot-enter={enter}>
+            {circleMotion ? <span>{item.title}</span> : item.title}
             {item.note && <small>{item.note}</small>}
           </Link>
         ) : (
-          <div className="circle-chip" key={item.title}>
-            {item.title}
+          <div className="circle-chip" key={item.title} data-pilot-enter={enter}>
+            {circleMotion ? <span>{item.title}</span> : item.title}
             {item.note && <small>{item.note}</small>}
           </div>
         ),
@@ -370,49 +382,27 @@ export function CircleRow({
   );
 }
 
-/* ---------- Obří marquee titulek ---------- */
+/* ---------- Pohyblivý pás přínosů · Circle International Awards ---------- */
 
 export function GiantMarquee({ items }: { items: string[] }) {
-  const row = [...items, ...items];
   return (
-    <div className="marquee-xl" aria-hidden="true">
+    <div className="marquee-xl" role="group" aria-label="Co pro vás zajistíme">
+      <input id="stop-benefits" type="checkbox" className="sr-only" aria-label="Pozastavit pás výhod" />
+      <label htmlFor="stop-benefits" aria-hidden="true" />
       <div className="marquee-xl__track" data-loop>
-        {row.map((item, i) => (
-          <span className="marquee-xl__item" key={`${item}-${i}`}>
-            {item}
-            <span className="sep">—</span>
-          </span>
+        {[false, true].map((copy) => (
+          <ul key={String(copy)} aria-hidden={copy}>
+            {items.map((item) => (
+              <li className="marquee-xl__item" key={item}>{item}</li>
+            ))}
+          </ul>
         ))}
       </div>
     </div>
   );
 }
 
-/* ---------- Full-bleed horizontální pás prací ---------- */
-
-export function WorkStrip({
-  items,
-}: {
-  items: { href: string; media: MediaSpec; eyebrow: string; title: string }[];
-}) {
-  return (
-    <div className="work-strip-wrap" data-reveal>
-      <div className="work-strip">
-        {items.map((item) => (
-          <Link href={item.href} className="work-strip__item" key={item.href}>
-            {/* Pás jede vodorovně a fotky v něm stojí těsně vedle sebe —
-                zvětšování při scrollu by z toho udělalo neklidnou stěnu. */}
-            <Media media={item.media} parallax={false} />
-            <div className="work-strip__caption">
-              <span className="eyebrow">{item.eyebrow}</span>
-              <strong><span className="link-label">{item.title}</span></strong>
-            </div>
-          </Link>
-        ))}
-      </div>
-    </div>
-  );
-}
+export { WorkStrip } from "./WorkStrip";
 
 /* ---------- Karta realizace ---------- */
 

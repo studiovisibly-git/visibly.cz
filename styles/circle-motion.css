@@ -33,6 +33,15 @@
   .pilot-entering[data-pilot-enter="heading"] { --pilot-in-x: -100px; --pilot-in-y: 0px; }
   .pilot-motion-ready summary:has([data-pilot-enter]) { overflow: clip; }
   summary .pilot-entering { --pilot-in-y: 100px; }
+  /* Home 1 · slideInBottom. Značka uvede tři sloupce odkazů. */
+  .pilot-entering[data-pilot-enter="footer"] {
+    --pilot-in-y: 100px;
+    --pilot-time: 1s;
+    --pilot-easing: cubic-bezier(.165,.84,.44,1);
+  }
+  .footer__grid > :nth-child(2) { --pilot-entry-delay: 100ms; }
+  .footer__grid > :nth-child(3) { --pilot-entry-delay: 200ms; }
+  .footer__grid > :nth-child(4) { --pilot-entry-delay: 300ms; }
   .pilot-entering[data-pilot-enter="circle"] { animation-name: pilot-circle-in; }
   .pilot-entering[data-pilot-mask] > img { animation: pilot-photo var(--pilot-time) var(--pilot-easing) var(--pilot-delay) backwards; }
   @media (max-width: 700px) {
@@ -50,7 +59,7 @@
   to { opacity: 1; transform: translate(0, 0); }
 }
 @keyframes pilot-circle-in {
-  from { opacity: 0; scale: .75; }
+  from { opacity: 0; scale: .75; translate: 0 var(--pilot-circle-rise, 0px); }
   to { opacity: 1; scale: 1; }
 }
 @keyframes pilot-photo {

@@ -15,24 +15,27 @@ export function FinalCta({
   text,
   cta,
   secondary,
+  circleMotion = false,
 }: {
   eyebrow?: string;
   title: string;
   text?: string;
   cta: LinkItem;
   secondary?: LinkItem;
+  circleMotion?: boolean;
 }) {
+  const enter = circleMotion ? { "data-pilot-enter": true } : { "data-reveal": true };
   return (
-    <section className="final section--rule">
+    <section className="final section--rule" data-pilot-sequence={circleMotion ? "reading" : undefined}>
       <div className="container">
         {eyebrow && (
-          <span className="eyebrow" data-reveal>
+          <span className="eyebrow" {...enter}>
             {eyebrow}
           </span>
         )}
-        <ParallaxHeading as="h2" text={title} className="final__title" />
-        {text && <p data-reveal>{text}</p>}
-        <div className="final__actions" data-reveal>
+        <ParallaxHeading as="h2" text={title} className="final__title" revealLines={circleMotion} />
+        {text && <p {...enter}>{text}</p>}
+        <div className="final__actions" {...enter}>
           <Link href={cta.href} className="btn btn--solid btn--lg">
             {cta.label}
           </Link>

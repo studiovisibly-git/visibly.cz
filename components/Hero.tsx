@@ -29,7 +29,7 @@ export function Hero({
   title: string;
   titleLines?: string[];
   displayClass?: "display-xl" | "display-l";
-  sub: string;
+  sub: React.ReactNode;
   note?: string;
   primary: LinkItem;
   /** Scroll CTA se zalomenou šipkou dolů. */

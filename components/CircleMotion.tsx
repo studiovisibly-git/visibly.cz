@@ -3,9 +3,11 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, type ReactNode } from "react";
 import { documentTop, LERP, onScrollFrame } from "@/lib/motion";
+import { mountCircleRow } from "./circleRowMotion";
 import "@/styles/circle-motion.css";
 
 function animateCircle(root: HTMLElement, fullViewport: boolean) {
+  const stopRows = Array.from(root.querySelectorAll<HTMLElement>(".circle-row[data-pilot-sequence]"), mountCircleRow);
   const elements = Array.from(root.querySelectorAll<HTMLElement>("[data-pilot-enter]"));
   const headings = Array.from(root.querySelectorAll<HTMLElement>("[data-pilot-drift]"), element => ({
     element,
@@ -94,7 +96,8 @@ function animateCircle(root: HTMLElement, fullViewport: boolean) {
     observedHeight = window.innerHeight;
     for (const observer of observers) observer.disconnect();
     observers.length = 0;
-    for (const inset of [.15, .20]) {
+    const footer = root.classList.contains("footer__grid");
+    for (const inset of footer ? [.10] : [.15, .20]) {
       observers.push(new IntersectionObserver(changes => {
         for (const change of changes) {
           const element = change.target as HTMLElement;
@@ -127,6 +130,7 @@ function animateCircle(root: HTMLElement, fullViewport: boolean) {
   root.addEventListener("focusin", interact);
   root.addEventListener("click", interact);
   return () => {
+    for (const stopRow of stopRows) stopRow();
     stopScrolling?.();
     resize.disconnect();
     for (const observer of observers) observer.disconnect();

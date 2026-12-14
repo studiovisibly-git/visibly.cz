@@ -50,6 +50,7 @@ export function ParallaxHeading({
   className = "",
   stagger = false,
   fromTop = false,
+  revealLines = false,
 }: {
   as?: "h1" | "h2";
   text: string;
@@ -65,6 +66,7 @@ export function ParallaxHeading({
    * daný svojí svislou pozicí (a nezarovnaly by se s eyebrow).
    */
   fromTop?: boolean;
+  revealLines?: boolean;
 }) {
   const ref = useRef<HTMLHeadingElement>(null);
   const lines = linesProp ?? splitLines(text);
@@ -144,7 +146,7 @@ export function ParallaxHeading({
           key={line + i}
           style={{ "--f": lineFactor(i) } as React.CSSProperties}
         >
-          {line}
+          {revealLines ? <span data-pilot-enter>{line}</span> : line}
         </span>
       ))}
     </Tag>

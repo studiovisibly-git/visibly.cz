@@ -85,6 +85,8 @@ export type Technologie = TechKarta & {
   finalTitle: string;
 };
 
+export const mutohPrintWidthMm = 483;
+
 export const technologie: Technologie[] = [
   /* ---------------------------------------------------------------- 01 */
   {
@@ -687,7 +689,7 @@ export const technologie: Technologie[] = [
     ],
     materialyTitle: "Na co na něm tiskneme.",
     klic: [
-      { value: "A3+", label: "Tisková plocha 483 × 329 mm" },
+      { value: "A3+", label: `Tisková plocha ${mutohPrintWidthMm} × 329 mm` },
       { value: "150", unit: "mm", label: "Maximální výška předmětu" },
       { value: "6", unit: "barev", label: "CMYK, krycí bílá a lak" },
       { value: "1", unit: "kus", label: "Nejmenší možná série" },
@@ -789,7 +791,7 @@ export const technologie: Technologie[] = [
       {
         title: "Předmět",
         radky: [
-          { label: "Tisková plocha", value: "483 × 329 mm (A3+)" },
+          { label: "Tisková plocha", value: `${mutohPrintWidthMm} × 329 mm (A3+)` },
           {
             label: "Maximální výška předmětu",
             value: "70 mm na standardním stole, až 150 mm bez stolu",

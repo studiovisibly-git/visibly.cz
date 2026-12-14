@@ -1,0 +1,429 @@
+.homeBody { --home-inset: 150px; }
+/* Text stoupá po skupinách v rytmu pilotu technologií. Vodorovný
+   posun řádků a pohyb obrysů kruhů zůstávají na samostatné vrstvě. */
+.homeBody :global(.final__title .tline) { animation: none; }
+.homeBody :global(.final__title .tline) > span { display: block; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .homeBody { --pilot-circle-rise: 36px; }
+  .homeBody :global(.pilot-entering[data-pilot-enter="heading"]) {
+    --pilot-in-x: 0px;
+    --pilot-in-y: clamp(40px, 5vw, 72px);
+  }
+  .homeBody :global(.final__title .pilot-entering),
+  .why h2 :global(.pilot-entering) {
+    --pilot-time: 1s;
+    --pilot-in-y: .75em;
+    --pilot-easing: cubic-bezier(.165,.84,.44,1);
+  }
+}
+.homeBody section[id] { scroll-margin-block-start: 8rem; }
+.homeBody h2 { text-wrap: balance; }
+.block { margin-top: var(--page-section-space); }
+.clients { margin-top: var(--page-title-gap); }
+.services { padding-top: var(--page-section-space); }
+.services :global(.showcase__text) {
+  font-size: var(--fs-lead);
+  font-weight: var(--weight-heading);
+  line-height: 1.25;
+  max-width: 36ch;
+}
+.advice p { font-weight: 500; line-height: 1.45; }
+
+/* Home 1 · nadpis je o 150 px uvnitř rámu, obsah začíná vlevo. */
+.homeBody :is(.services, .studio, .formats, .workshop) {
+  max-width: calc(1200px + 2 * var(--gutter));
+}
+:is(.services, .studio, .formats) > h2 {
+  margin: 0 0 60px var(--home-inset);
+}
+.studio :global(.circle-row) {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  justify-items: center;
+  gap: 0;
+}
+.studio a:global(.circle-chip) {
+  width: min(270px, 90%);
+  position: relative;
+  border: none;
+  color: var(--ink);
+  background: none;
+  font-size: 1.25rem;
+  line-height: 1;
+  text-wrap: balance;
+}
+.studio :global(.circle-chip)::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  border: 1px solid #81818b4d;
+  border-radius: 50%;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) and (min-width: 992px) {
+  .studio :global(.circle-chip)::before {
+    translate: var(--circle-x, 0px) var(--circle-y, 0px);
+    transition: transform .3s ease, translate .25s ease-out;
+  }
+  .studio :global(.circle-chip) > span {
+    translate: var(--circle-text-x, 0px) var(--circle-text-y, 0px);
+    transition: translate .25s ease-out;
+  }
+  .studio :global(.circle-chip):is(:hover, :focus-visible)::before { transform: scale(1.3); }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 1.75rem;
+  margin-top: 1.75rem;
+}
+
+/* Home 1 · Testimonials. Posun -1…1 odpovídá průjezdu přes okno. */
+.workshop {
+  display: grid;
+  grid-template-columns: minmax(0, .6fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 50px;
+  margin-top: clamp(100px, 14vw, 200px);
+}
+.film { width: min(100%, 400px); }
+.disc {
+  position: relative;
+  aspect-ratio: 1;
+  transform: scale(calc(1.1 + .1 * var(--pilot-drift, 0)));
+}
+.disc video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.disc button {
+  position: absolute;
+  bottom: 4%;
+  right: 7%;
+  width: clamp(2.875rem, 15%, 3.75rem);
+  aspect-ratio: 1;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform var(--dur-medium) var(--ease-out);
+}
+
+.disc button:is(:hover, :focus-visible) { transform: scale(1.09); }
+.disc svg { fill: currentColor; width: 36%; }
+.disc button[data-playing] path:first-child,
+.disc button:not([data-playing]) path:last-child { display: none; }
+
+.why h2 {
+  font-size: min(3.9vw, 47px);
+  font-weight: var(--weight-heading);
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+.why h2 span { display: block; width: fit-content; }
+.why h2 span:nth-child(odd) { margin-left: auto; }
+.why h2 span:nth-child(even) { translate: calc(7.5% * (1 + var(--pilot-drift, 0))) 0; }
+.why h2 span:nth-child(3) { translate: calc(-7.5% * (1 + var(--pilot-drift, 0))) 0; }
+.why .actions { justify-content: flex-end; margin-top: 30px; }
+
+/* Vzorník formátů. Číslice opakují fotografii z hero. Délka kóty
+   odpovídá poměru k nejširšímu výstupu, samotné číslo zůstává čitelné. */
+.formats {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  column-gap: var(--page-grid-gap);
+  align-items: start;
+}
+
+.formats > h2 { grid-column: 1 / -1; }
+.surfaces {
+  grid-area: 2 / 2;
+  display: flex;
+  flex-wrap: wrap;
+  min-inline-size: 0;
+  gap: 0 clamp(.875rem, 1.75vw, 1.625rem);
+  border: 0;
+  padding: 0;
+  margin: 0 0 1.15rem;
+}
+
+.surfaces label {
+  cursor: pointer;
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+  font-size: clamp(1rem, 1.65vw, 1.375rem);
+  color: var(--muted);
+}
+
+.surfaces span::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 1px;
+  height: 2px;
+  background: currentColor;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform var(--dur-medium) var(--ease-out);
+}
+.surfaces :checked + span, .surfaces label:hover { color: var(--ink); }
+.surfaces :checked + span::after, .surfaces label:hover span::after { transform: scaleX(1); }
+.surfaces :focus-visible + span { outline: 2px solid currentColor; outline-offset: 6px; }
+
+/* Texty se překrývají ve stejné buňce. I nejdelší výsledek má
+   rezervované místo, aby se přepínače a loga při volbě nehýbaly. */
+.digits, .parameter, .advice { display: grid; grid-template-columns: minmax(0, 1fr); }
+.formats [data-surface] { grid-area: 1 / 1; visibility: hidden; opacity: 0; }
+.formats:has([value="rolovy-uv-tisk"]:checked) { --length: var(--width-rolovy-uv-tisk); --rows: 1fr 0fr 0fr 0fr 0fr; }
+.formats:has([value="uv-tisk-na-desky"]:checked) { --length: var(--width-uv-tisk-na-desky); --rows: 0fr 1fr 0fr 0fr 0fr; }
+.formats:has([value="solventni-tisk"]:checked) { --length: var(--width-solventni-tisk); --rows: 0fr 0fr 1fr 0fr 0fr; }
+.formats:has([value="rezaci-ploter"]:checked) { --length: var(--width-rezaci-ploter); --rows: 0fr 0fr 0fr 1fr 0fr; }
+.formats:has([value="uv-tisk-na-predmety"]:checked) { --length: var(--width-uv-tisk-na-predmety); --rows: 0fr 0fr 0fr 0fr 1fr; }
+
+.formats:has([value="rolovy-uv-tisk"]:checked) [data-surface="rolovy-uv-tisk"],
+.formats:has([value="uv-tisk-na-desky"]:checked) [data-surface="uv-tisk-na-desky"],
+.formats:has([value="solventni-tisk"]:checked) [data-surface="solventni-tisk"],
+.formats:has([value="rezaci-ploter"]:checked) [data-surface="rezaci-ploter"],
+.formats:has([value="uv-tisk-na-predmety"]:checked) [data-surface="uv-tisk-na-predmety"] {
+  visibility: visible;
+  opacity: 1;
+}
+
+.advice { grid-area: 3 / 2; }
+.advice p { max-width: 42ch; text-wrap: pretty; }
+.advice .actions { margin-top: 1rem; gap: .75rem 1.5rem; }
+.formatsBtn { grid-area: 5 / 2; margin-top: clamp(1.75rem, 3vw, 3rem); }
+
+.measure {
+  grid-area: 2 / 1 / 6;
+  align-self: center;
+  text-align: center;
+  container-type: inline-size;
+}
+
+/* Aktivní řádek má celou výšku. Při změně se o ni čísla dělí,
+   takže se ani při změně směru nemohou překrýt. */
+.digits {
+  grid-template-rows: var(--rows);
+  font-size: 33cqw;
+  height: 1.15em;
+}
+.slot {
+  min-height: 0;
+  overflow: clip;
+  align-content: unsafe center;
+  clip-path: inset(.06em 0);
+}
+.number {
+  display: block;
+  letter-spacing: -.045em;
+  font-weight: var(--weight-heading);
+  line-height: 1.15;
+  white-space: nowrap;
+  padding-right: .04em;
+}
+
+.number small { font-size: .56em; letter-spacing: -.025em; }
+
+@supports (background-clip: text) {
+  .number {
+    background: var(--ink) url(/images/visibly-home-hero-colors.jpg) center / cover;
+    background-clip: text;
+    color: transparent;
+  }
+}
+@media (forced-colors: active) {
+  .number { color: CanvasText; background: none; }
+}
+
+.scale {
+  margin-block: .75rem 1rem;
+  background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px 3.125%) center / 100% 50% no-repeat;
+  border-right: 1px solid var(--line);
+}
+
+.scale span {
+  display: block;
+  height: clamp(1rem, 1.8vw, 2rem);
+  border-inline: 1.5px solid currentColor;
+  background: linear-gradient(currentColor 0 0) center / 100% 1.5px no-repeat;
+  width: var(--length, 100%);
+}
+
+.parameter { font-size: var(--fs-small); text-wrap: balance; }
+@container (max-width: 24rem) {
+  .parameter { min-height: 2lh; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Mění se pouze konec stálé kóty. Nová volba přebírá
+     právě vykreslenou délku i při změně směru uprostřed pohybu. */
+  .formats { --travel: .65s cubic-bezier(.22,.7,.27,1); }
+  .scale span { transition: width var(--travel); }
+
+  .digits { transition: grid-template-rows var(--travel); }
+  .measure:global(.pilot-entered) .digits { animation: ink .9s var(--ease-out) both; }
+  @supports (animation-timeline: view()) and (background-clip: text) {
+    .number {
+      background-size: 135% auto;
+      animation: roll linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+@keyframes ink {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes roll {
+  from { background-position: 0% 40%; }
+  to { background-position: 100% 60%; }
+}
+
+/* Vedle měřítka je řada výrobních postupů. Barevný obrys ukazuje,
+   který stroj patří k právě měřenému materiálu. */
+.equipment {
+  grid-area: 4 / 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(100%, 31rem);
+  gap: clamp(.65rem, 1.9vw, 2.25rem);
+  margin-top: clamp(1.75rem, 2.8vw, 2.75rem);
+  scroll-margin-block-start: 27rem;
+}
+
+.brand {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: start;
+  gap: .85rem;
+  color: var(--ink);
+  text-align: center;
+}
+.discLogo {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.discLogo::before, .discLogo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.discLogo::before { border: 1px solid color-mix(in srgb, currentColor 32%, transparent); }
+.discLogo::after {
+  opacity: var(--active-ring, 0);
+  background: url(/images/visibly-home-hero-colors.jpg) center / cover;
+  mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  transform: scale(var(--active-ring, .85));
+}
+.discLogo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: grayscale(1) var(--logo-filter);
+}
+.processLabel {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .18em;
+  font-size: clamp(.75rem, 1.5vw, .9375rem);
+}
+
+.formats:has([value="uv-tisk-na-desky"]:checked) [data-process="rolovy-uv-tisk"],
+.formats:not(:has([value="uv-tisk-na-desky"]:checked)) [data-process="uv-tisk-na-desky"] { display: none; }
+
+.formats:has([value="solventni-tisk"]:checked) [data-brand="epson"],
+.formats:has([value="rezaci-ploter"]:checked) [data-brand="roland"],
+.formats:has([value="uv-tisk-na-predmety"]:checked) [data-brand="mutoh"],
+.formats:has(:is([value="rolovy-uv-tisk"], [value="uv-tisk-na-desky"]):checked) [data-brand="agfa"] {
+  --active-ring: 1;
+}
+.brand:is(:hover, :focus-visible) .discLogo::before { border-color: currentColor; }
+@media (prefers-reduced-motion: no-preference) {
+  .discLogo::before, .discLogo::after {
+    transition: transform .55s var(--ease-out), opacity .4s ease;
+  }
+  .brand:is(:hover, :focus-visible) .discLogo::before,
+  .brand:is(:hover, :focus-visible) .discLogo::after { transform: scale(1.13); }
+}
+@media (max-width: 345px) {
+  .processLabel :global(.arr) { display: none; }
+}
+
+/* Nadpis na vnitřní ose Home 1. Otázky pokračují v pravé polovině
+   o jeden řádek níž, odpovědi končí ještě před kruhem s plusem. */
+.questions {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: var(--page-grid-gap);
+}
+.questions > :first-child { margin-left: min(32%, 150px); }
+.questions h2 { max-width: 10ch; }
+.questions > :last-child { margin: 2.25rem min(15%, 120px) 0 0; }
+.questions :global(.faq) { gap: 0; }
+.questions details { border-top: 1px solid var(--line); }
+.questions details:last-child { border-bottom: 1px solid var(--line); }
+.questions summary { cursor: pointer; list-style: none; padding-inline: 0; }
+.questions summary::-webkit-details-marker { display: none; }
+.questions details:is([open], :hover, :focus-within) :global(.faq__icon) { color: var(--paper); background: var(--ink); }
+.questions details[open] :global(.faq__icon) { transform: rotate(45deg); }
+.questions :global(.faq__a-inner) { max-width: min(52ch, 92%); padding-inline: 0; font-weight: 500; text-wrap: pretty; }
+.more { margin-top: 2rem; }
+
+@media (max-width: 1080px) {
+  .services { padding-top: 0; }
+}
+@media (max-width: 991px) {
+  .homeBody { --home-inset: 0px; }
+  .questions { display: block; max-width: 42rem; }
+  .questions > :first-child { margin-left: 0; }
+  .questions > :last-child { margin: var(--page-title-gap) 0 0; }
+  .questions h2 { max-width: none; }
+  .workshop { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .film { justify-self: center; }
+  .why { width: min(100%, 720px); justify-self: center; }
+  .why h2 { font-size: 47px; }
+  .studio :global(.circle-row) { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 50px; }
+  .formats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.5rem; }
+}
+@media (max-width: 767px) {
+  .formats { grid-template-columns: minmax(0, 1fr); }
+  .homeBody section[id] { scroll-margin-block-start: 6rem; }
+  .workshop { margin-top: 100px; }
+  .film { width: min(100%, 350px); }
+  .why h2 { font-size: min(7.65vw, 40px); }
+  .surfaces { grid-area: 2 / 1; gap: 0 clamp(.65rem, 2.8vw, 1.25rem); }
+  .measure { grid-area: 3 / 1; width: min(100%, 31rem); justify-self: center; }
+  .equipment { grid-area: 4 / 1; justify-self: center; margin-top: 1.75rem; width: min(100%, 28rem); gap: clamp(.6rem, 3vw, 1rem); }
+  .brand { gap: .6rem; }
+  .processLabel { font-size: clamp(.75rem, 3.4vw, .9375rem); gap: .18em; }
+  .advice { grid-area: 5 / 1; margin-top: 2rem; }
+  .formatsBtn { grid-area: 6 / 1; margin-top: 1.5rem; }
+  .scale { margin-block: .5rem .875rem; }
+  .studio :global(.circle-row) { row-gap: 30px; }
+  .studio a:global(.circle-chip) { width: min(100%, 230px); }
+  .actions { margin-top: 1.5rem; gap: 1rem 1.25rem; }
+}
+@media (max-width: 479px) {
+  .studio :global(.circle-row) { grid-template-columns: minmax(0, 1fr); }
+  .film { width: min(250px, 82vw); }
+  .why h2 { font-size: 22px; }
+  .surfaces { justify-content: space-between; gap: 0 .45rem; }
+  .surfaces label { font-size: clamp(.875rem, 4vw, 1rem); }
+}

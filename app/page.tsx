@@ -1,67 +1,269 @@
 import Link from "next/link";
-import { Accordion } from "@/components/Accordion";
-import { JsonLd } from "@/components/JsonLd";
-import { CatalogStrip } from "@/components/CatalogStrip";
+import { CircleFaq } from "@/components/CircleFaq";
+import { CircleMotion } from "@/components/CircleMotion";
 import { Hero } from "@/components/Hero";
-import { Media } from "@/components/Media";
+import { JsonLd } from "@/components/JsonLd";
+import { LinkLabel } from "@/components/LinkLabel";
+import { LazyVideo } from "@/components/LazyVideo";
+import { VYROBCI, ZnackaVyrobce } from "@/components/TechStrip";
+import { poptavkaUrl } from "@/lib/poptavka";
+import { getTechnologie, mutohPrintWidthMm } from "@/lib/technologie";
 import {
   CircleRow,
-  EditorialList,
   FinalCta,
-  GiantMarquee,
   LogoStrip,
-  Process,
-  ProofStrip,
-  SectionHead,
   ServiceShowcase,
-  Split,
+  GiantMarquee,
   WorkStrip,
 } from "@/components/Sections";
 import { clientLogos } from "@/lib/clients";
 import { works } from "@/lib/works";
 import { buildMetadata } from "@/lib/seo";
 import { BUSINESS_ID, localBusinessSchema } from "@/lib/schema";
-import { INQUIRY_URL, SITE_URL } from "@/lib/site";
+import { INQUIRY_URL, PHONE_DISPLAY, PHONE_HREF, SITE_URL } from "@/lib/site";
+import styles from "./home-offer.module.css";
 
 export const metadata = buildMetadata({
-  title: "Visibly — tiskárna a reklamní studio Opava | Tisk, polepy, reklama",
+  title: "Tisk, polepy a reklamní textil | Visibly – tiskárna Opava",
   description:
-    "Tiskneme a vyrábíme reklamu, která je vidět. Tisk, polepy a reklamní výroba pro firmy — vlastní výroba v Opavě, dodáváme po celém MS kraji i ČR.",
+    "Velkoformátový tisk, tiskoviny, polepy aut a výloh i potisk textilu. Reklamní předměty potiskneme už od jednoho kusu. Tiskoviny posíláme po celém Česku.",
   path: "/",
 });
 
+const services = [
+  {
+    title: "Tisk",
+    href: "/tisk",
+    media: {
+      variant: "square",
+      src: "/images/realizace-bbqart-samolepky-optimized.jpg",
+      label: "Arch kulatých samolepek s logem BBQ ART ve dvou barvách",
+    },
+    text: "Letáky do ruky, samolepky na obaly i plachty na plot.",
+    shortcuts: [
+      { label: "Velkoformátový tisk", href: "/tisk/velkoformatovy-tisk" },
+      { label: "Tiskoviny", href: "/tisk/tiskoviny" },
+      { label: "Samolepky", href: "/tisk/samolepky-a-folie" },
+    ],
+  },
+  {
+    title: "Polepy",
+    href: "/polepy",
+    media: {
+      variant: "square",
+      src: "/images/visibly-service-polepy-optimized.jpg",
+      label: "Polepená dodávka Smart Phoenix před výlohou showroomu",
+    },
+    text: "Návrh polepu uvidíte přímo na fotce svého auta nebo výlohy.",
+    shortcuts: [
+      { label: "Auta", href: "/polepy/polepy-aut" },
+      { label: "Dodávky", href: "/polepy/polepy-dodavek" },
+      { label: "Výlohy", href: "/polepy/polepy-vyloh" },
+    ],
+  },
+  {
+    title: "Reklama",
+    href: "/reklama",
+    media: {
+      variant: "square",
+      src: "/images/visibly-service-reklama-optimized.jpg",
+      label: "Prostorové logo a orientační cedule v hotelové recepci",
+    },
+    text: "Světelné logo nad vchodem, směrovky až k recepci.",
+    shortcuts: [
+      { label: "Reklamní předměty", href: "/reklama/reklamni-predmety" },
+      { label: "Cedule", href: "/reklama/reklamni-cedule" },
+      { label: "Světelná reklama", href: "/reklama/svetelna-reklama" },
+      { label: "3D loga", href: "/reklama/3d-loga" },
+    ],
+  },
+  {
+    title: "Reklamní textil",
+    href: "/reklama/reklamni-textil",
+    media: {
+      variant: "square",
+      src: "/images/visibly-service-textil-optimized.jpg",
+      label: "Detail potisku firemních triček a mikiny z dílny Visibly",
+    },
+    text: "Vaše logo na tričkách pro obsluhu i na bundách do terénu.",
+    shortcuts: [
+      { label: "Katalog MALFINI", href: "/reklama/reklamni-textil/katalog-malfini" },
+      { label: "Nacenit textil s potiskem", href: poptavkaUrl("reklamni-textil") },
+    ],
+  },
+] as const;
+
+const selectedWorks = works.map((work) => ({
+  href: `/realizace/${work.slug}`,
+  media: work.hero,
+  eyebrow: `${work.client} · ${work.location}`,
+  title: work.previewTitle || work.deliverables[0] || work.title,
+}));
+
+const surfaces = [
+  {
+    label: "Plachta", process: "Plachty", slug: "rolovy-uv-tisk",
+    detail: "Do šířky plachty počítáme i lemy a tunely. U větších formátů vedeme spoje mimo logo a obličeje.",
+    product: { label: "Bannery a plachty", href: "/tisk/bannery-a-plachty" },
+  },
+  {
+    label: "Deska", process: "Desky", slug: "uv-tisk-na-desky",
+    detail: "Tiskneme přímo na desky silné až 45 mm. Na čirém plexiskle zvýrazníme barvy bílým podtiskem.",
+    product: { label: "Reklamní cedule", href: "/reklama/reklamni-cedule" },
+  },
+  {
+    label: "Fólie", process: "Fólie", slug: "solventni-tisk",
+    detail: "Část role zaberou tiskové okraje. Na návrhu výlohy vám ukážeme, kde na sebe pásy fólie navážou.",
+    product: { label: "Samolepky a fólie", href: "/tisk/samolepky-a-folie" },
+  },
+  {
+    label: "Výřez", process: "Řezání", slug: "rezaci-ploter",
+    detail: "Z barevné fólie vyřízneme jednotlivá písmena. Na skle zůstane jen váš nápis bez průhledného pozadí.",
+    product: { label: "Řezaná grafika", href: "/polepy/rezana-grafika" },
+  },
+  {
+    label: "Předmět", process: "Předměty", slug: "uv-tisk-na-predmety",
+    detail: "Na sklo, dřevo i kov tiskneme už od jednoho kusu. Bez stolu se do stroje vejdou předměty vysoké až 150 mm.",
+    product: { label: "Reklamní předměty", href: "/reklama/reklamni-predmety" },
+  },
+].map(surface => {
+  const machine = getTechnologie(surface.slug)!;
+  // U Mutohu je hlavní údaj A3+. Porovnáváme šířku, nikoli výšku předmětu.
+  const dimension = surface.slug === "uv-tisk-na-predmety"
+    ? { value: String(mutohPrintWidthMm), label: "Šířka tiskové plochy", unit: "mm" }
+    : machine.klic[0];
+  const mm = Number(dimension.value.replace(/\s/g, "").replace(",", ".")) * (dimension.unit === "m" ? 1000 : 1);
+  const width = mm < 1000 ? mm : (mm / 1000).toLocaleString("cs-CZ");
+  return { ...surface, machine, mm, width, unit: mm < 1000 ? "mm" : "m", parameter: dimension.label };
+});
+const widest = Math.max(...surfaces.map(surface => surface.mm));
+
+function WorkshopLinks() {
+  return (
+    <nav id="technologie" className={styles.equipment} aria-label="Technologie v dílně" data-pilot-sequence>
+      {surfaces.map(({ slug, process, machine }) => {
+        const brand = machine.brand!;
+        return (
+          <Link
+            key={slug}
+            className={styles.brand}
+            href={`/technologie/${slug}`}
+            data-process={slug}
+            data-brand={brand}
+            data-pilot-enter="circle"
+            aria-label={`${process} · ${machine.navLabel} · ${machine.name}`}
+          >
+            <span className={styles.discLogo}>
+              <span style={{ width: VYROBCI[brand].width }}><ZnackaVyrobce brand={brand} /></span>
+            </span>
+            <span className={styles.processLabel}><LinkLabel>{process}</LinkLabel></span>
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
+
+// Jediná stupnice zůstává na místě i při rychlé změně materiálu.
+// Poměry v CSS pocházejí ze stejných parametrů jako čísla nad měřítkem.
+const scaleLengths = Object.fromEntries(
+  surfaces.map(({ slug, mm }) => [`--width-${slug}`, `${mm / widest * 100}%`]),
+);
+
+function PrintWidths() {
+  return (
+    <section
+      className={`container ${styles.block} ${styles.formats}`}
+      aria-labelledby="format-title"
+      id="velkoformat"
+      data-pilot-sequence
+      style={scaleLengths}
+    >
+      <h2 className="h2" id="format-title" data-pilot-enter="heading">Jak velký formát zvládneme?</h2>
+      <fieldset className={styles.surfaces} data-pilot-enter>
+        <legend className="sr-only">Porovnat šířky tisku a řezu</legend>
+        {surfaces.map(({ label, slug }, i) => (
+          <label key={slug}>
+            <input className="sr-only" type="radio" name="povrch" value={slug} defaultChecked={i === 0} aria-controls={`rozmer ukazka-${slug}`} />
+            <span>{label}</span>
+          </label>
+        ))}
+      </fieldset>
+      <div className={styles.measure} id="rozmer" aria-live="polite" aria-atomic="true" data-pilot-enter>
+        <div className={styles.digits} aria-hidden="true">
+          {surfaces.map(({ slug, width, unit }) => (
+            <span className={styles.slot} key={slug}>
+              <span className={styles.number}>{width}<small> {unit}</small></span>
+            </span>
+          ))}
+        </div>
+        <div className={styles.scale} aria-hidden="true">
+          <span data-width-scale="" />
+        </div>
+        <div className={styles.parameter}>
+          {surfaces.map(({ slug, parameter, machine, width, unit }) => (
+            <span key={slug} data-surface={slug}>
+              {parameter}<span className="sr-only"> {width} {unit}</span> · {machine.name}
+            </span>
+          ))}
+        </div>
+      </div>
+      <div className={styles.advice} data-pilot-enter>
+        {surfaces.map(({ slug, detail, product }) => (
+          <div key={slug} id={`ukazka-${slug}`} data-surface={slug}>
+            <p>{detail}</p>
+            <div className={styles.actions}>
+              <Link className="arrow-link" href={product.href}><LinkLabel>{product.label}</LinkLabel></Link>
+            </div>
+          </div>
+        ))}
+      </div>
+      <WorkshopLinks />
+      <div className={`${styles.actions} ${styles.formatsBtn}`} data-pilot-enter>
+        <Link href="/tisk/velkoformatovy-tisk" className="btn">Velkoformátový tisk</Link>
+        <Link href="/technologie" className="arrow-link"><LinkLabel>Naše technologie</LinkLabel></Link>
+      </div>
+    </section>
+  );
+}
+
 const homeFaq = [
   {
-    q: "Musím vědět přesný materiál?",
-    a: "Nemusíte — to je naše práce. Popište, kde má výsledek fungovat a jak dlouho vydržet, a materiál doporučíme my. Vybírat z dvaceti druhů fólií po vás nikdy chtít nebudeme.",
+    q: "Co potřebujete k nacenění?",
+    a: "Uveďte rozměry, počet kusů a termín. Pokud chcete i montáž, pomůže nám adresa a fotka místa.",
   },
   {
-    q: "Co když nemám hotová tisková data?",
-    a: "Stačí logo, fotka nebo popis. Grafiku připravíme přímo pro výrobu — a data vám předáme, takže je příště použijete kdekoli.",
+    q: "Nemám grafiku. Pomůžete mi?",
+    a: "Ano. Pošlete logo, fotku nebo náčrt a napište, kam reklama přijde. Připravíme grafiku a pošleme vám náhled ke schválení.",
   },
   {
-    q: "Děláte i aplikaci nebo montáž?",
-    a: "Ano. Polepy aplikujeme v naší dílně nebo u vás, cedule a reklamu montujeme včetně kotvení. Zakázku předáváme hotovou, ne v krabici s návodem.",
+    q: "Jak velký polep se hodí na auto?",
+    a: "Na logo a telefon na dveřích stačí nápis vyřezaný z fólie. Pro větší motiv přes bok auta navrhneme částečný polep. Pošlete nám fotku vozu z boku a zezadu.",
   },
   {
-    q: "Řešíte zakázky i mimo Opavu?",
-    a: "Vyrábíme v Opavě a montujeme po celém Moravskoslezském kraji. Tisk a výrobu posíláme po celé republice — vzdálenost řešíme my, ne vy.",
+    q: "Musím mít vybraný konkrétní textil?",
+    a: "Stačí počet kusů, představa o barvě a umístění loga. Když nám řeknete, kdo bude oblečení nosit a jak často se bude prát, doporučíme materiál i potisk.",
+  },
+  {
+    q: "Kam doručujete a kde montujete?",
+    a: "Tiskoviny posíláme po celém Česku. Výlohy polepujeme a cedule montujeme po celém Moravskoslezském kraji, dál po domluvě. Auta polepujeme v kryté dílně v Opavě.",
   },
 ];
 
 export default function HomePage() {
   return (
     <>
-      {/* Hero */}
       <Hero
         variant="home"
         displayClass="display-xl"
-        eyebrow="Tiskárna a reklamní studio · Opava"
-        title="Tiskneme a vyrábíme reklamu, která je vidět. V Opavě i dál."
-        titleLines={["Tiskneme a vyrábíme", "reklamu, která je vidět.", "V Opavě i dál."]}
-        sub="Tisk, polepy a reklamní výroba pro firmy. Od návrhu po hotový výsledek."
+        eyebrow="Tiskárna a reklamní studio · Opava"
+        title="Tiskneme a vyrábíme reklamu, která je vidět v Opavě i dál."
+        titleLines={["Tiskneme ", "a vyrábíme reklamu, ", "která je vidět ", "v Opavě i dál."]}
+        sub={<>
+          <Link href="/tisk/velkoformatovy-tisk">Velkoformátový tisk</Link>, <Link href="/tisk/tiskoviny">tiskoviny</Link> a <Link href="/polepy">polepy</Link>. Potiskneme <Link href="/reklama/reklamni-textil">textil</Link> pro celý tým i <Link href="/reklama/reklamni-predmety">reklamní předměty</Link> od jednoho kusu.
+        </>}
         primary={{ label: "Poptat výrobu", href: INQUIRY_URL }}
-        scroll={{ label: "Co potřebujete dostat do světa?", href: "#rozcestnik" }}
+        scroll={{ label: "Naše služby", href: "#rozcestnik" }}
         media={{
           label: "Barevné tiskové materiály",
           variant: "circle",
@@ -70,202 +272,80 @@ export default function HomePage() {
         }}
       />
 
-      {/* Proof */}
-      <ProofStrip
-        equalHeight
-        items={[
-          { title: "Tiskárna a výrobní studio v Opavě" },
-          { title: "Klíčové výrobní kroky držíme u sebe" },
-          { title: "Tisk. Polepy. Reklamní výroba." },
-          { title: "Podle zakázky i aplikace a montáž" },
-        ]}
-      />
+      <CircleMotion className={styles.homeBody}>
+        <section id="rozcestnik" aria-labelledby="sluzby-title" className={`container ${styles.services}`}>
+          <h2 className="h2" id="sluzby-title" data-pilot-enter="heading">Od vizitky po fasádu</h2>
+          <ServiceShowcase items={services} />
+        </section>
 
-      {/* Rozcestník služeb — vlajková showcase sekce (vzor work-2) */}
-      <section className="section container" id="rozcestnik">
-        <SectionHead
-          eyebrow="Rozcestník"
-          title="Co potřebujete dostat do světa?"
-          text="Volba podle výsledku, ne podle technologie."
-          indent={1}
-        />
-        <ServiceShowcase
-          items={[
-            {
-              category: "01 — Potřebuji něco vytisknout",
-              title: "Tisk",
-              text: "Bannery, fólie, plakáty nebo tiskoviny.",
-              href: "/tisk",
-              media: {
-                label: "Tiskoviny z výroby Visibly",
-                variant: "wide",
-                src: "/images/visibly-service-tisk-optimized.jpg",
-                alt: "Velkoformátová tiskárna Epson SureColor při tisku v dílně Visibly",
-              },
-            },
-            {
-              category: "02 — Chci polepit plochu",
-              title: "Polepy",
-              text: "Auto, výlohu, sklo, stěnu nebo interiér.",
-              href: "/polepy",
-              media: {
-                label: "Polep firemního vozu",
-                variant: "wide",
-                src: "/images/visibly-service-polepy-optimized.jpg",
-                alt: "Polepená firemní dodávka Smart Phoenix před provozovnou",
-              },
-            },
-            {
-              category: "03 — Potřebuji označit firmu",
-              title: "Reklama",
-              text: "Cedule, světelná reklama, 3D logo nebo orientace.",
-              href: "/reklama",
-              media: {
-                label: "Označení provozovny",
-                variant: "wide",
-                src: "/images/visibly-service-reklama-optimized.jpg",
-                alt: "Prostorové logo hotelu Andante a cedule nájemců v recepci",
-              },
-            },
-          ]}
-        />
-        <div className="showcase-outro" data-reveal>
-          <p>Nevíte, co přesně potřebujete? Stačí fotografie nebo krátký popis.</p>
-          <Link href={INQUIRY_URL} className="btn">
-            Popsat zadání
-          </Link>
+        <div className={styles.block} data-pilot-enter>
+          <GiantMarquee items={[
+            "Celá flotila v jednom stylu",
+            "Oblékneme tým od dílny po recepci",
+            "Tiskoviny zabalíme podle poboček",
+            "Na každý dárek jiné jméno",
+            "Plachty do šířky 3,2 m bez spoje",
+          ]} />
         </div>
-      </section>
 
-      {/* Textil — jediná služba, kterou si návštěvník prohlédne hned sám.
-          Stojí hned za rozcestníkem, protože právě tam si vybírá směr. */}
-      <section className="section--tight container">
-        <CatalogStrip />
-      </section>
+        <section className={`container ${styles.workshop}`} aria-labelledby="proc-visibly" data-pilot-drift="quote">
+          <div className={styles.film} data-pilot-enter="circle">
+            <div className={styles.disc}>
+              <LazyVideo
+                label="Velkoformátový tisk v dílně Visibly na stroji Epson SureColor"
+                src="/video/epson-tisk-mini.mp4"
+                webm="/video/technologie/prehled-stroj.webm"
+                poster="/images/technologie/prehled-stroj.webp"
+                toggle
+              />
+            </div>
+          </div>
+          <div className={styles.why} data-pilot-sequence="reading">
+            <h2 id="proc-visibly">
+              <span data-pilot-enter>Zákazník vás má poznat </span>
+              <span data-pilot-enter>na dodávce přes ulici </span>
+              <span data-pilot-enter>stejně snadno jako </span>
+              <span data-pilot-enter>na vizitce v ruce.</span>
+            </h2>
+            <div className={styles.actions} data-pilot-enter>
+              <Link className="btn" href={INQUIRY_URL}>Poptat výrobu</Link>
+              <Link className="arrow-link" href="/o-nas"><LinkLabel>Poznat studio</LinkLabel></Link>
+            </div>
+          </div>
+        </section>
 
-      {/* Vybrané realizace — full-bleed pás */}
-      <section className="section">
-        <div className="container">
-          <SectionHead eyebrow="Realizace" title="Vyrobeno u nás. Vidět všude." indent={0} />
-        </div>
-        <WorkStrip
-          items={works.map((work) => ({
-            href: `/realizace/${work.slug}`,
-            media: work.hero,
-            eyebrow: work.client,
-            title: work.summary,
-          }))}
+        <WorkStrip items={selectedWorks} />
+        <div className={styles.clients} data-pilot-enter><LogoStrip logos={clientLogos} /></div>
+
+        <PrintWidths />
+
+        <section className={`container ${styles.block} ${styles.studio}`}>
+          <h2 className="h2" data-pilot-enter="heading">Další služby studia</h2>
+          <CircleRow circleMotion items={[
+            { title: "Logo a vizuální identita", href: "/navrh-loga-a-vizualni-identity" },
+            { title: "Webdesign", href: "/webdesign" },
+            { title: "Tisk fotoobrazů", href: "/tisk-fotoobrazu" },
+            { title: "Tisk pro agentury", href: "/pro-agentury" },
+          ]} />
+        </section>
+
+        <section id="otazky" className={`container ${styles.block} ${styles.questions}`} aria-labelledby="faq-title">
+          <h2 className="h2" id="faq-title" data-pilot-enter="heading">Než se ozvete</h2>
+          <div data-pilot-sequence="reading">
+            <CircleFaq inSequence name="homepage" items={homeFaq} />
+            <Link data-pilot-enter className={`arrow-link ${styles.more}`} href="/pruvodce"><LinkLabel>Průvodce tiskem a reklamou</LinkLabel></Link>
+          </div>
+        </section>
+        <FinalCta
+          circleMotion
+          title="Kolik to bude stát?"
+          text="Napište nám, co potřebujete a na kdy. Připravíme vám nabídku."
+          cta={{ label: "Poptat výrobu", href: INQUIRY_URL }}
+          secondary={{ label: `Zavolat ${PHONE_DISPLAY}`, href: PHONE_HREF }}
         />
-        <div className="container" style={{ marginTop: "2.5rem" }}>
-          <Link href="/realizace" className="arrow-link">
-            Všechny realizace <span className="arr" aria-hidden="true">↗</span>
-          </Link>
-        </div>
-      </section>
+      </CircleMotion>
 
-      {/* Proč Visibly */}
-      <section className="section container">
-        <Split
-          media={{
-            label: "Video z výroby",
-            variant: "circle",
-            src: "/video/epson-tisk-mini.mp4",
-            alt: "Velkoformátový tisk na Epson SureColor",
-          }}
-          eyebrow="Proč Visibly"
-          title="Jsme tiskárna a studio reklamní výroby."
-          text="Klíčové výrobní kroky držíme u sebe. Díky tomu na sebe navazuje grafika, tisk, dokončení i montáž."
-          cta={{ label: "Naše výroba", href: "/technologie" }}
-          badge={{ label: "Naše výroba · podívejte se · ", href: "/technologie" }}
-        />
-      </section>
-
-      {/* Klienti */}
-      <section className="section--tight">
-        <div className="container">
-          <SectionHead title="Lokální firmy i větší značky." indent={2} />
-        </div>
-        <LogoStrip logos={clientLogos} />
-      </section>
-
-      {/* Proces */}
-      <section className="section container">
-        <SectionHead eyebrow="Proces · 01–04" title="Od nápadu po hotovou reklamu." indent={1} />
-        <Process
-          steps={[
-            { title: "Zadání", text: "Řeknete nám, co potřebujete. Klidně jen fotku místa, auto nebo rozměr." },
-            { title: "Návrh", text: "Doporučíme řešení a připravíme grafiku pro výrobu." },
-            { title: "Tisk a výroba", text: "Vytiskneme, vyřežeme, zalaminujeme nebo vyrobíme." },
-            { title: "Předání / instalace", text: "Dodáme, nalepíme nebo namontujeme." },
-          ]}
-        />
-      </section>
-
-      {/* Studio služby — kruhové chipy */}
-      <section className="section container">
-        <SectionHead
-          eyebrow="Studio"
-          title="Značka, web a obrazy pod jednou střechou."
-          indent={1}
-        />
-        <CircleRow
-          items={[
-            { title: "Logo a vizuální identita", note: "Studio", href: "/navrh-loga-a-vizualni-identity" },
-            { title: "Webdesign", note: "Studio", href: "/webdesign" },
-            { title: "Tisk fotoobrazů", note: "Studio", href: "/tisk-fotoobrazu" },
-            { title: "Partnerský tisk", note: "B2B", href: "/pro-agentury" },
-          ]}
-        />
-      </section>
-
-      {/* Průvodce */}
-      <section className="section section--rule container">
-        <SectionHead title="Dobré zadání šetří čas i slepé uličky." indent={0} />
-        <EditorialList
-          items={[
-            {
-              eyebrow: "Tisk",
-              title: "Jak připravit data pro tisk",
-              href: "/pruvodce/jak-pripravit-data-pro-tisk",
-            },
-            {
-              eyebrow: "Polepy",
-              title: "Co ovlivňuje cenu polepu auta",
-              href: "/pruvodce/kolik-stoji-polep-auta",
-            },
-            {
-              eyebrow: "Reklama",
-              title: "Jak označit provozovnu",
-              href: "/pruvodce/jak-oznacit-provozovnu",
-            },
-          ]}
-        />
-        <p style={{ marginTop: "2.5rem" }}>
-          <Link href="/pruvodce" className="btn btn--ghost">
-            Otevřít celý průvodce
-          </Link>
-        </p>
-      </section>
-
-      {/* FAQ */}
-      <section className="section section--rule container">
-        <SectionHead title="Než pošlete první zprávu." indent={1} />
-        <Accordion items={homeFaq} />
-      </section>
-
-      {/* Obří marquee */}
-      <GiantMarquee items={["Tisk", "Polepy", "Reklama", "Výroba v Opavě"]} />
-
-      {/* Final CTA */}
-      <FinalCta
-        eyebrow="Pojďme na to"
-        title="Řešíte tisk, polep nebo označení firmy?"
-        text="Ozvěte se. Navrhneme nejlepší cestu od nápadu po hotový výsledek."
-        cta={{ label: "Poptat výrobu", href: INQUIRY_URL }}
-        secondary={{ label: "Zavolat 603 750 631", href: "tel:+420603750631" }}
-      />
-
-      {/* Business + WebSite schema (pokrytí celého MS kraje včetně Ostravy) */}
+      {/* Business + WebSite */}
       <JsonLd data={localBusinessSchema} />
       <JsonLd
         data={{

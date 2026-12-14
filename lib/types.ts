@@ -110,6 +110,8 @@ export type Guide = {
 export type Work = {
   slug: string;
   client: string;
+  /** Krátký popisek hlavní fotky, jinak se použije první výrobek. */
+  previewTitle?: string;
   /** Město, kde zakázka vznikla. Do drobného popisku i do structured dat. */
   location: string;
   /** Rok realizace — jeden („2023"), nebo rozsah přes zimu („2025–26"). */

@@ -302,7 +302,6 @@ main {
 .theme-toggle svg {
   width: 18px;
   height: 18px;
-  display: block;
 }
 
 .theme-toggle__label {
@@ -637,6 +636,48 @@ main {
   max-width: 26em;
 }
 
+/* Čtyři řádky původní věty. Nižší displeje nechávají místo na akci. */
+@media (min-width: 1081px) {
+  .hero--home .display-xl { font-size: min(var(--fs-display-xl), clamp(4.5rem, 15svh - 1.8rem, 11.6svh)); }
+}
+.hero--home .hero__foot { animation: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero--home .eyebrow,
+  .hero--home .tline,
+  .hero--home .hero__sub,
+  .hero--home .hero__actions,
+  .hero--home .hero__media {
+    animation: rise 1s cubic-bezier(.165,.84,.44,1) backwards;
+  }
+  .hero--home .tline:nth-child(1) { animation-delay: .08s; }
+  .hero--home .tline:nth-child(2) { animation-delay: .20s; }
+  .hero--home .tline:nth-child(3) { animation-delay: .32s; }
+  .hero--home .tline:nth-child(4) { animation-delay: .44s; }
+  .hero--home .hero__media { animation-delay: .28s; }
+  .hero--home .hero__sub { animation-delay: .52s; }
+  .hero--home .hero__actions { animation-delay: .64s; }
+  .hero--home .hero__foot:focus-within > * { animation: none; }
+}
+
+.hero--home .hero__sub { text-wrap: balance; }
+
+.hero--home .hero__sub a {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 32%, transparent);
+}
+
+.hero--home .hero__sub a:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
+
+@media (max-width: 380px) {
+  /* Závěr „v Opavě i dál.“ drží pohromadě i při bočním pohybu. */
+  .hero--home .display-xl { font-size: min(3rem, 12.85vw); }
+  .hero--home .tline { --amp: 5vw; }
+}
+
 /* CTA tlačítko a scroll šipka na jedné úrovni, těsně pod doplňkovým textem */
 .hero__actions {
   display: flex;
@@ -714,7 +755,7 @@ main {
 }
 
 /* Desktop: spodní blok ukotvený u paty hero (originál: bottom 58px) */
-@media (min-width: 1080px) {
+@media (min-width: 1081px) {
   /* Originál drží hero přes celý viewport — díky tomu kruh sedí až v dolní
      půlce, nadpis zůstává nahoře a doplňkový blok padá dolů. HP i podstránky
      stejně; liší se jen velikost H1 (display-xl vs display-l). */
@@ -744,7 +785,6 @@ main {
     margin-top: calc(-1 * var(--drobecky-h));
   }
 
-  .hero--home .hero__foot,
   .hero--media .hero__foot {
     position: absolute;
     left: var(--gutter);
@@ -754,10 +794,22 @@ main {
     z-index: 3;
   }
 
-  /* HP už nemá poznámku pod tlačítky. Blok je ukotvený zdola, takže by se
-     o její výšku propadl — dorovnáme, ať zůstane ve stejné výšce jako dřív. */
+  /* Úvod drží tlačítka u paty okna i při delší větě nebo větším písmu.
+     Na nízkém monitoru uvolní místo nejprve vnější okraje. */
+  .hero--home {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: clamp(2.5rem, 45svh - 19rem, 6.5rem) clamp(2rem, 35svh - 13rem, 6rem);
+  }
+  .hero--home .hero__copy {
+    display: flex;
+    flex-direction: column;
+  }
   .hero--home .hero__foot {
-    bottom: calc(58px + 2.325rem);
+    margin-top: auto;
+    padding-top: 2rem;
+    max-width: 42rem;
+    z-index: 3;
   }
 }
 
@@ -2255,63 +2307,6 @@ a.circle-chip:hover small {
   inset: 0;
 }
 
-/* ---------- Full-bleed horizontální pás prací (šablona: Recent Work) ---------- */
-
-.work-strip-wrap {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-}
-
-.work-strip {
-  display: flex;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scrollbar-width: none;
-}
-
-@media (max-width: 1080px), (hover: none) and (pointer: coarse) {
-  .work-strip {
-    overscroll-behavior-x: contain;
-  }
-}
-
-.work-strip::-webkit-scrollbar {
-  display: none;
-}
-
-/* 30vw je míra z původní šablony: přes okno jsou vidět 3,3 fotky. Nehádat od
-   oka — čtvrtá fotka v pásu se má zprava nakousnout, ne skoro vejít. */
-.work-strip__item {
-  flex: 0 0 auto;
-  width: clamp(18rem, 30vw, 36rem);
-  scroll-snap-align: start;
-}
-
-/* Čtverec, ne 4:3 — pás pak drží pohromadě jako plocha, ne jako řada
-   širokých okének. */
-.work-strip__item .media {
-  aspect-ratio: 1;
-  border-radius: 0;
-  transition: opacity 0.3s ease;
-}
-
-.work-strip__item:hover .media {
-  opacity: 0.92;
-}
-
-.work-strip__caption {
-  padding: 0.9rem var(--gutter) 0 1.25rem;
-  font-size: var(--fs-small);
-}
-
-.work-strip__caption .eyebrow {
-  margin-bottom: 0.2rem;
-}
-
-.work-strip__caption strong {
-  font-weight: 700;
-}
-
 /* ---------- Staggered gallery (realizace 2 sloupce) ---------- */
 
 .stagger-gallery {
@@ -2407,15 +2402,8 @@ a.circle-chip:hover small {
   width: auto;
   height: auto;
   object-fit: contain;
-  /* jednotný tón — loga v černé, mírně ztlumená, na hover plná.
-     V tmavém režimu se překlopí, jinak by zmizela do pozadí. */
-  filter: grayscale(1) var(--logo-filter);
-  opacity: 0.55;
-  transition: opacity var(--dur-fast) var(--ease-out);
-}
-
-.logo-strip:hover .logo-strip__item img {
-  opacity: 0.7;
+  /* Zachovej bílé detaily ve značkách i při převrácení tmavého motivu. */
+  filter: grayscale(1) contrast(2) var(--logo-filter);
 }
 
 @keyframes marquee {
@@ -2424,39 +2412,81 @@ a.circle-chip:hover small {
   }
 }
 
-/* ---------- Obří marquee titulek (šablona: International Awards) ---------- */
-
+/* Circle · International Awards. Registrační značky střídají barvy CMYK. */
 .marquee-xl {
+  position: relative;
   overflow: hidden;
-  padding-block: clamp(1rem, 3vw, 2.5rem);
+  padding-block: 1rem;
 }
-
 .marquee-xl__track {
   display: flex;
-  gap: 0;
   width: max-content;
-  animation: marquee 44s linear infinite;
+  animation: marquee 55s linear infinite;
 }
-
+.marquee-xl__track ul { display: flex; list-style: none; padding: 0; }
 .marquee-xl__item {
-  font-size: clamp(3rem, 8vw, 6.5rem);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  font-size: clamp(2.125rem, 5.2vw, 5rem);
+  font-weight: var(--weight-display);
+  letter-spacing: -.035em;
+  line-height: 1.15;
   white-space: nowrap;
 }
-
-.marquee-xl__item .sep {
-  display: inline-block;
-  margin-inline: 0.45em;
-  color: var(--muted);
+.marquee-xl__item::after {
+  content: "";
+  margin-inline: .55em;
+  width: .72em;
+  aspect-ratio: 1;
+  background: #00add5;
+  border-radius: 50%;
 }
-
+.marquee-xl__item:nth-child(4n+2)::after { background: #ea387d; }
+.marquee-xl__item:nth-child(4n+3)::after { background: #ffd632; }
+.marquee-xl__item:nth-child(4n+4)::after { background: var(--ink); }
+.marquee-xl:has(input:checked) .marquee-xl__track { animation-play-state: paused; }
+.marquee-xl label {
+  background: var(--paper);
+  color: var(--ink);
+  height: 100%;
+  width: clamp(4.5rem, 8vw, 8rem);
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+  box-shadow: -1rem 0 1rem var(--paper);
+}
+.marquee-xl label::before {
+  content: "";
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  width: clamp(2.75rem, 4vw, 3.75rem);
+  aspect-ratio: 1;
+  background: linear-gradient(currentColor 0 0) 43% 50% / 3px 29% no-repeat,
+              linear-gradient(currentColor 0 0) 57% 50% / 3px 29% no-repeat;
+  transition: transform var(--dur-medium) var(--ease-out);
+}
+.marquee-xl label:hover::before { transform: scale(1.08); }
+.marquee-xl input:focus-visible + label::before { outline: 2px solid currentColor; outline-offset: 3px; }
+.marquee-xl input:checked + label::before { background: none; }
+.marquee-xl input:checked + label::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 52%;
+  transform: translate(-50%, -50%);
+  border-block: 7px solid transparent;
+  border-left: 11px solid;
+}
 @media (prefers-reduced-motion: reduce) {
-  .logo-strip__track,
-  .marquee-xl__track {
-    animation: none;
-  }
+  .logo-strip__track, .marquee-xl__track { animation: none; }
+  .marquee-xl__track { width: auto; }
+  .marquee-xl__track ul { width: var(--content-width); margin: auto; flex-wrap: wrap; gap: .65rem 1.65rem; }
+  .marquee-xl__item { font-size: var(--fs-lead); font-weight: 700; }
+  .marquee-xl__item::after { order: -1; margin-inline: 0 .45em; }
+  .marquee-xl__track [aria-hidden=true], .marquee-xl input, .marquee-xl label { display: none; }
 }
 
 /* ---------- Tech list ---------- */
@@ -3101,6 +3131,13 @@ a.circle-chip:hover small {
 
 /* ---------- Plovoucí kontaktní lišta ---------- */
 
+@media (min-width: 961px) {
+  /* Na homepage zůstává během čtení dostupné tlačítko v hlavičce. */
+  body:has(.hero--home) .mobile-cta {
+    display: none;
+  }
+}
+
 .mobile-cta {
   display: flex;
   align-items: stretch;
@@ -3605,134 +3642,54 @@ body:has(.mobile-menu.is-open, [role="dialog"][aria-modal="true"], dialog[open],
   }
 }
 
-/* ============================================================
-   SHOWCASE ROZCESTNÍK — vlajková sekce služeb
-   Vzor: Circle work-2 (.project-margin) — bloky 30vw+, střídavě
-   vlevo/vpravo, vertikální překryvy −150px, obří titulky služeb.
-   ============================================================ */
-
+/* Circle Work 2 · pravý sloupec je o třetinu fotografie níž.
+   Odsazení prvního páru vyhradí místo i pro druhý pár. */
 .showcase {
-  display: flex;
-  flex-direction: column;
-}
-
-.showcase__item {
-  position: relative;
-  display: block;
-  width: min(100%, 34rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, min(42%, 34rem)));
+  justify-content: space-between;
+  align-items: start;
+  row-gap: clamp(5rem, 8.5vw, 8rem);
+  --step: clamp(7rem, 15vw, 14rem);
+  padding-bottom: var(--step);
 }
 
 .showcase__item:nth-child(even) {
-  margin-left: auto;
+  position: relative;
+  top: var(--step);
 }
 
-.showcase__item + .showcase__item {
-  margin-top: clamp(-9.375rem, -10vw, -2rem); /* Circle: -150px překryv */
-}
-
-.showcase__item:nth-child(1) {
-  z-index: 1;
-}
-
-.showcase__item:nth-child(2) {
-  z-index: 2;
-}
-
-.showcase__item:nth-child(3) {
-  z-index: 3;
-}
-
-.showcase__media {
-  overflow: hidden;
-}
+.showcase__hub { display: block; }
+.showcase__media { overflow: hidden; }
 
 .showcase__media .media {
-  aspect-ratio: 4 / 3;
-  border-radius: 0;
-  transition: transform 0.7s var(--ease-out);
+  transition: transform var(--dur-slow) var(--ease-out);
 }
 
-.showcase__item:hover .showcase__media .media {
-  transform: scale(1.04);
-}
-
-.showcase__meta {
-  padding-top: 1.1rem;
-  background: var(--paper);
-}
-
-.showcase__meta .category {
-  display: flex;
-  align-items: center;
-  gap: 0.6em;
-  font-size: var(--fs-body); /* Circle .category-flex: 17/700 */
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.showcase__meta .category .dot {
-  width: 0.55em;
-  height: 0.55em;
-  border-radius: 50%;
-  background: var(--ink);
-  flex: 0 0 auto;
-}
+.showcase__hub:is(:hover, :focus-visible) .media { transform: scale(1.04); }
 
 .showcase__title {
-  margin-top: 0.5rem;
-  font-size: clamp(3rem, 5.56vw, 5rem); /* title-1._6: 80px, Medium */
-  font-weight: 500;
-  line-height: 1;
+  margin-top: 1.125rem;
+  font-size: min(5.15vw, 4.375rem);
+  font-weight: var(--weight-display);
+  letter-spacing: -.035em;
+  line-height: 1.04;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 1rem;
+  gap: .4rem;
 }
-
-.showcase__title .arr {
-  font-size: 0.55em;
-  transition: translate 0.3s var(--ease-out);
+.showcase__title .arr { font-size: .55em; }
+.showcase__text { margin-top: .875rem; max-width: 27em; text-wrap: pretty; }
+.showcase__links { margin-top: .5rem; display: flex; flex-wrap: wrap; column-gap: clamp(1rem, 1.6vw, 1.5rem); }
+.showcase__shortcut { min-height: 42px; font-size: var(--fs-small); }
+.showcase__shortcut .link-label::after { transform: scaleX(1); height: 1px; }
+@media (max-width: 960px) {
+  .showcase { grid-template-columns: repeat(2, minmax(0, 46%)); }
 }
-
-.showcase__item:hover .showcase__title .arr {
-  translate: 0.3em -0.3em;
-}
-
-.showcase__text {
-  margin-top: 0.6rem;
-  font-weight: 700;
-  color: var(--ink);
-  max-width: 26em;
-}
-
-/* „Nevím, potřebuji poradit" — dovětek pod showcasem */
-.showcase-outro {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1.5rem 3rem;
-  margin-top: clamp(3rem, 7vw, 5.5rem);
-}
-
-.showcase-outro p {
-  font-size: var(--fs-project);
-  font-weight: 700;
-  line-height: 1.2;
-  color: var(--ink);
-  max-width: 22em;
-}
-
-@media (max-width: 1080px) {
-  .showcase__item,
-  .showcase__item:nth-child(even) {
-    width: min(100%, 34rem);
-    margin-left: 0;
-  }
-
-  .showcase__item + .showcase__item {
-    margin-top: clamp(2.5rem, 8vw, 4rem);
-  }
+@media (max-width: 720px) {
+  .showcase { grid-template-columns: 1fr; row-gap: clamp(3.75rem, 12vw, 5rem); --step: 0px; }
+  .showcase__title { margin-top: 1rem; font-size: clamp(2.25rem, 11vw, 4rem); }
 }
 
 /* ---------- Kaskádový nástup mřížek při scrollu ---------- */
