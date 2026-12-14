@@ -1,3 +1,4 @@
+import type { ClientLogo } from "@/lib/clients";
 import { LinkLabel } from "@/components/LinkLabel";
 import Link from "next/link";
 import { Media } from "./Media";
@@ -80,19 +81,21 @@ export function Directory({ items, cols = 2 }: { items: DirItem[]; cols?: 2 | 3 
 /* ---------- Rotující kruhový badge (vzor: Circle „PLAY") ---------- */
 
 /** Popisek se sází po obvodu kružnice — nad ~32 znaků se konec ořízne. */
-export function SpinBadge({ label, href }: { label: string; href: string }) {
+export function SpinBadge({ label, href, action }: { label: string; href: string; action?: string }) {
   const id = `spin-${label.replace(/\W/g, "").slice(0, 14)}`;
   return (
-    <Link href={href} className="spin-badge" aria-label={label} data-loop>
+    <Link href={href} className="spin-badge" aria-label={action ? `${label} ${action}` : label} data-loop={!action || undefined}>
       <svg viewBox="0 0 100 100" aria-hidden="true">
         <defs>
           {/* Kružnice r=40 se středem 50,50. Záměrně bez relativního „m" —
               doplňovač nezlomitelných mezer bere „50 m" jako číslo s jednotkou
               a nezlomitelná mezera rozbije parsování cesty (text pak zmizí). */}
           <path id={id} d="M 10,50 a 40,40 0 1,1 80,0 a 40,40 0 1,1 -80,0" fill="none" />
+          {action && <path id={`${id}-action`} d="M 2,50 a 48,48 0 0,0 96,0" fill="none" />}
         </defs>
         <text>
-          <textPath href={`#${id}`}>{label}</textPath>
+          <textPath href={`#${id}`} startOffset={action ? "25%" : undefined} textAnchor={action ? "middle" : undefined}>{label}</textPath>
+          {action && <textPath href={`#${id}-action`} startOffset="50%" textAnchor="middle">{action}</textPath>}
         </text>
       </svg>
       <span className="spin-badge__arrow" aria-hidden="true">
@@ -296,20 +299,22 @@ export function EditorialList({
 
 export { FinalCta } from "./FinalCta";
 
-/* ---------- Logo strip — reálná SVG loga klientů, plynulý marquee ---------- */
+/* ---------- Circle Home 1 a 3 · loga klientů ---------- */
 
-export function LogoStrip({ logos }: { logos: { name: string; src: string }[] }) {
-  const doubled = [...logos, ...logos];
+export function LogoStrip({ logos, inquiryHref }: { logos: readonly ClientLogo[]; inquiryHref?: string }) {
   return (
-    <div className="logo-strip" aria-label="Klienti">
-      <div className="logo-strip__track" data-loop>
-        {doubled.map((logo, i) => (
-          <span className="logo-strip__item" key={`${logo.name}-${i}`} aria-hidden={i >= logos.length}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={logo.src} alt={i < logos.length ? logo.name : ""} loading="lazy" />
-          </span>
-        ))}
-      </div>
+    <div className="logo-strip">
+      {logos.map(({ name, src, width, shift }) => (
+        <div className="logo-strip__item" key={src} data-pilot-enter>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={src} alt={name} loading="lazy" style={{ width: `${width}%`, translate: shift }} />
+        </div>
+      ))}
+      {inquiryHref && (
+        <div className="logo-strip__action" data-pilot-enter>
+          <SpinBadge href={inquiryHref} label="Vaše značka?" action="Poptat tisk" />
+        </div>
+      )}
     </div>
   );
 }

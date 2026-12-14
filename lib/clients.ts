@@ -1,20 +1,30 @@
-/** Loga klientů pro marquee — stejná sada jako na ostrém visibly.cz. */
-export const clientLogos: { name: string; src: string }[] = [
-  { name: "Andante", src: "/logos/andante.svg" },
-  { name: "BBQ", src: "/logos/bbq.svg" },
-  { name: "Broker Consulting", src: "/logos/broker-consulting.svg" },
-  { name: "Canis", src: "/logos/canis.svg" },
-  { name: "Hansen", src: "/logos/hansen.svg" },
-  { name: "Iberia", src: "/logos/iberia.svg" },
-  { name: "Jirdos", src: "/logos/jirdos.svg" },
-  { name: "KHT", src: "/logos/kht.svg" },
-  { name: "Krikloun", src: "/logos/krikloun.svg" },
-  { name: "Medica", src: "/logos/medica.svg" },
-  { name: "Nord Invest", src: "/logos/nord-invest.svg" },
-  { name: "Pavlík", src: "/logos/pavlik.svg" },
-  { name: "PS GREEN", src: "/logos/ps-green.svg" },
-  { name: "Rage Fitness", src: "/logos/rage-fitness-logo.svg" },
-  { name: "Rodina", src: "/logos/rodina.svg" },
-  { name: "Smart", src: "/logos/smart.svg" },
-  { name: "Teichmann", src: "/logos/teichmann.svg" },
+export type ClientLogo = {
+  name: string;
+  src: string;
+  /** Šířka celého SVG v procentech buňky, včetně prázdných okrajů v kresbě. */
+  width: number;
+  /** Optická korekce středu v procentech vlastní šířky a výšky SVG. */
+  shift?: string;
+};
+
+export const clientLogos: ClientLogo[] = [
+  { name: "Hotel Andante", src: "/logos/andante.svg", width: 66 },
+  { name: "Canis", src: "/logos/canis.svg", width: 69 },
+  { name: "Broker Consulting", src: "/logos/broker-consulting.svg", width: 73, shift: "3% 3%" },
+  { name: "BBQ Art Bistro", src: "/logos/bbq.svg", width: 34, shift: "2% 4%" },
+  { name: "Hansen Reinders", src: "/logos/hansen.svg", width: 63 },
+  { name: "PS Green", src: "/logos/ps-green.svg", width: 64 },
+
+  { name: "Nord Invest Company", src: "/logos/nord-invest.svg", width: 77 },
+  { name: "KHT", src: "/logos/kht.svg", width: 49, shift: "3% 0" },
+  { name: "Iberia Hotel & Restaurant", src: "/logos/iberia.svg", width: 70, shift: "0 -4%" },
+  { name: "Jirdos", src: "/logos/jirdos.svg", width: 72, shift: "3% 0" },
+  { name: "Křikloun", src: "/logos/krikloun.svg", width: 47 },
+  { name: "Teichmann Real Estate", src: "/logos/teichmann.svg", width: 90, shift: "0 4%" },
+
+  { name: "Medica Iberia", src: "/logos/medica.svg", width: 45 },
+  { name: "Rage Fitness", src: "/logos/rage-fitness-logo.svg", width: 67 },
+  { name: "Pavlík", src: "/logos/pavlik.svg", width: 42, shift: "0 -4%" },
+  { name: "Smart Phoenix", src: "/logos/smart.svg", width: 66 },
+  { name: "Rodina v pohybu", src: "/logos/rodina.svg", width: 54 },
 ];

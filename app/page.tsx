@@ -315,7 +315,10 @@ export default function HomePage() {
         </section>
 
         <WorkStrip items={selectedWorks} />
-        <div className={styles.clients} data-pilot-enter><LogoStrip logos={clientLogos} /></div>
+        <section id="klienti" className={`container ${styles.block} ${styles.clients}`} aria-labelledby="klienti-title">
+          <h2 className="h2" id="klienti-title" data-pilot-enter="heading">Jejich značky. Náš tisk.</h2>
+          <LogoStrip logos={clientLogos} inquiryHref={INQUIRY_URL} />
+        </section>
 
         <PrintWidths />
 

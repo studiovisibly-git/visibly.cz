@@ -19,7 +19,6 @@
 .homeBody section[id] { scroll-margin-block-start: 8rem; }
 .homeBody h2 { text-wrap: balance; }
 .block { margin-top: var(--page-section-space); }
-.clients { margin-top: var(--page-title-gap); }
 .services { padding-top: var(--page-section-space); }
 .services :global(.showcase__text) {
   font-size: var(--fs-lead);
@@ -30,10 +29,10 @@
 .advice p { font-weight: 500; line-height: 1.45; }
 
 /* Home 1 · nadpis je o 150 px uvnitř rámu, obsah začíná vlevo. */
-.homeBody :is(.services, .studio, .formats, .workshop) {
+.homeBody :is(.services, .studio, .formats, .workshop, .clients) {
   max-width: calc(1200px + 2 * var(--gutter));
 }
-:is(.services, .studio, .formats) > h2 {
+:is(.services, .studio, .formats, .clients) > h2 {
   margin: 0 0 60px var(--home-inset);
 }
 .studio :global(.circle-row) {
@@ -403,6 +402,7 @@
   .formats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.5rem; }
 }
 @media (max-width: 767px) {
+  .clients > h2 { margin-bottom: var(--page-title-gap); }
   .formats { grid-template-columns: minmax(0, 1fr); }
   .homeBody section[id] { scroll-margin-block-start: 6rem; }
   .workshop { margin-top: 100px; }

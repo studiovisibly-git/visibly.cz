@@ -2371,39 +2371,58 @@ a.circle-chip:hover small {
   }
 }
 
-/* ---------- Malý pás klientů ---------- */
+/* ---------- Loga klientů · Circle Home 1 a 3 ---------- */
 
 .logo-strip {
-  overflow: hidden;
-  padding-block: 1rem;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
 }
-
-.logo-strip__track {
-  display: flex;
-  align-items: center;
-  gap: clamp(2rem, 4vw, 3.5rem);
-  width: max-content;
-  animation: marquee 60s linear infinite;
+.logo-strip__item, .logo-strip__action {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.5;
 }
-
-/* Každé logo v boxu stejné velikosti → opticky stejná plocha bez ohledu na tvar */
 .logo-strip__item {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  width: clamp(7rem, 11vw, 9.5rem);
-  height: clamp(2.6rem, 3.4vw, 3rem);
+  /* Uvnitř některých SVG je přes 80 % prázdné výšky. */
+  position: relative;
+  overflow: clip;
+}
+.logo-strip__item img {
+  position: absolute;
+  height: auto;
+  max-height: none;
+  filter: grayscale(1) contrast(2) var(--logo-filter);
 }
 
-.logo-strip__item img {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  /* Zachovej bílé detaily ve značkách i při převrácení tmavého motivu. */
-  filter: grayscale(1) contrast(2) var(--logo-filter);
+.logo-strip .spin-badge {
+  position: relative;
+  inset: auto;
+  width: 54%;
+  min-width: 4.5rem;
+  transition: none;
+}
+.logo-strip .spin-badge svg { animation: none; }
+.logo-strip .spin-badge svg text { font-size: 13px; letter-spacing: 1.15px; }
+.logo-strip .spin-badge:hover { transform: none; }
+.logo-strip .spin-badge__arrow { font-size: clamp(1.6rem, 2.75vw, 2.5rem); line-height: 1; }
+
+@media (max-width: 767px) {
+  .logo-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .logo-strip__item, .logo-strip__action { aspect-ratio: 1.34; }
+  .logo-strip .spin-badge { width: 60%; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Při prvním průchodu připlouvají loga po sloupcích. */
+  .logo-strip > :nth-child(3n + 2) { --pilot-opening-delay: .08s; }
+  .logo-strip > :nth-child(3n) { --pilot-opening-delay: .16s; }
+  @media (min-width: 768px) {
+    .logo-strip > :nth-child(6n + 4) { --pilot-opening-delay: .24s; }
+    .logo-strip > :nth-child(6n + 5) { --pilot-opening-delay: .32s; }
+    .logo-strip > :nth-child(6n) { --pilot-opening-delay: .4s; }
+  }
+  .logo-strip .spin-badge svg { transition: rotate .6s var(--ease-out); }
+  .logo-strip .spin-badge:is(:hover, :focus-visible) svg { rotate: -12deg; }
 }
 
 @keyframes marquee {
@@ -2481,7 +2500,7 @@ a.circle-chip:hover small {
   border-left: 11px solid;
 }
 @media (prefers-reduced-motion: reduce) {
-  .logo-strip__track, .marquee-xl__track { animation: none; }
+  .marquee-xl__track { animation: none; }
   .marquee-xl__track { width: auto; }
   .marquee-xl__track ul { width: var(--content-width); margin: auto; flex-wrap: wrap; gap: .65rem 1.65rem; }
   .marquee-xl__item { font-size: var(--fs-lead); font-weight: 700; }
