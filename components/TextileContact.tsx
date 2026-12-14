@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { CircleMotion } from "./CircleMotion";
 import { LeadForm } from "./LeadForm";
-import { ParallaxHeading } from "./ParallaxHeading";
 import { EMAIL, EMAIL_HREF, PHONE_DISPLAY, PHONE_HREF } from "@/lib/site";
 import type { PoptavkaSluzba } from "@/lib/poptavka";
 import styles from "./TextileContact.module.css";
@@ -15,30 +15,36 @@ export function TextileContact({ product, sluzby }: {
 }) {
   return (
     <div className={styles.page}>
-      <section className={styles.opening} aria-label="Poptávka textilu s potiskem">
-        <nav className={styles.crumb} aria-label="Drobečková navigace"><ol>
-          <li><Link href="/reklama/reklamni-textil">Potisk textilu</Link></li>
-          <li aria-current="page">Poptávka</li>
-        </ol></nav>
-        <ParallaxHeading text="Textil s vaším logem." lines={["Textil s vaším", "logem."]} className={styles.heading} fromTop />
-        <p className={styles.intro}>Napište, co už víte. Stačí druh oblečení, počet kusů a místo pro potisk.</p>
-      </section>
+      <CircleMotion className="contact-opening" sequence="reading" fullViewport>
+        <section aria-label="Poptávka textilu s potiskem">
+          <nav className={styles.crumb} aria-label="Drobečková navigace"><ol>
+            <li><Link href="/reklama/reklamni-textil">Potisk textilu</Link></li>
+            <li aria-current="page">Poptávka</li>
+          </ol></nav>
+          <h1 className={styles.heading} data-pilot-drift="hero" data-pilot-inline="">
+            <span data-pilot-line>Textil s vaším</span>{" "}<span data-pilot-line>logem.</span>
+          </h1>
+          <p data-pilot-enter className={`hero__sub ${styles.intro}`}>Napište, co už víte. Stačí druh oblečení, počet kusů a místo pro potisk.</p>
+        </section>
+      </CircleMotion>
 
-      <section id="poptavka" className={styles.layout} aria-label="Zadání textilní poptávky">
-        <aside className={styles.context}>
-          <p className="eyebrow">Reklamní textil</p>
-          <h2>{product ? "Váš výběr z katalogu" : "Model vybereme spolu."}</h2>
-          <p className={product ? styles.product : undefined}>
-            {product || "Popište, kdo bude oblečení nosit a při jaké práci. Pomůžeme doplnit výběr oděvu i provedení potisku."}
-          </p>
-          <Link className="arrow-link" href={CATALOG}>
-            {product ? "Zpět do katalogu" : "Prohlédnout katalog"} <span aria-hidden="true">↗</span>
-          </Link>
-          <div className={styles.direct}>
-            <p>Raději přímo?</p>
-            <a href={PHONE_HREF} data-contact-placement="contact_panel">{PHONE_DISPLAY}</a>
-            <a href={EMAIL_HREF} data-contact-placement="contact_panel">{EMAIL}</a>
-          </div>
+      <section id="poptavka" tabIndex={-1} className={styles.layout} aria-label="Zadání textilní poptávky">
+        <aside>
+          <CircleMotion className={styles.context} sequence="reading">
+            <p data-pilot-enter className="eyebrow">Reklamní textil</p>
+            <h2 data-pilot-enter="heading" className="h2">{product ? "Váš výběr z katalogu" : "Model vybereme spolu."}</h2>
+            <p data-pilot-enter className={product ? styles.product : undefined}>
+              {product || "Popište, kdo bude oblečení nosit a při jaké práci. Pomůžeme doplnit výběr oděvu i provedení potisku."}
+            </p>
+            <Link data-pilot-enter className="arrow-link" href={CATALOG}>
+              {product ? "Zpět do katalogu" : "Prohlédnout katalog"} <span aria-hidden="true">↗</span>
+            </Link>
+            <div className={styles.direct} data-pilot-enter>
+              <p>Raději přímo?</p>
+              <a href={PHONE_HREF} data-contact-placement="contact_panel">{PHONE_DISPLAY}</a>
+              <a href={EMAIL_HREF} data-contact-placement="contact_panel">{EMAIL}</a>
+            </div>
+          </CircleMotion>
         </aside>
         <div>
           {process.env.NEXT_PUBLIC_VISIBLY_PREVIEW === "1" && (

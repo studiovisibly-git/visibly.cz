@@ -3,13 +3,23 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { trackAcceptedLead, trackLeadStep } from "@/lib/contact-analytics";
-import { EMAIL_HREF } from "@/lib/site";
+import { EMAIL, EMAIL_HREF } from "@/lib/site";
 import {
   OBLASTI, POPTAVKA_FIELD_LIMITS as LIMITS, TEXTILE_FIELD_LIMITS,
   TEXTILE_DESCRIPTION_LIMIT, normalizeTextileProduct, textileInquiryDescription,
   type PoptavkaSluzba,
 } from "@/lib/poptavka";
+import { CircleMotion } from "./CircleMotion";
 import styles from "./LeadForm.module.css";
+
+const guidance: Record<string, { label: string; hint: string }> = {
+  [OBLASTI.tisk]: { label: "Tisk", hint: "Co tiskneme a kam tisk přijde? Pokud víte rozměr, počet kusů a termín, doplňte je níže." },
+  [OBLASTI.polep]: { label: "Polep", hint: "U auta napište značku a model, u výlohy počet a velikost skel. Pomůže i odkaz na fotku celé plochy." },
+  [OBLASTI.reklama]: { label: "Reklama", hint: "U cedule nebo loga popište místo montáže, povrch a zda potřebujete zaměření." },
+  [OBLASTI.textil]: { label: "Reklamní textil", hint: "Napište druh oblečení, počty kusů podle velikostí a kam chcete umístit logo." },
+  [OBLASTI.studio]: { label: "Logo, identita nebo web", hint: "Popište, co děláte, koho chcete oslovit a kde budete nový návrh používat." },
+  [OBLASTI.poradit]: { label: "Potřebuji poradit", hint: "Stačí popsat situaci. Třeba otevíráte kavárnu a chcete, aby lidé z ulice našli vchod." },
+};
 
 const EMPTY_FIELDS = {
   rozmer: "",
@@ -94,9 +104,17 @@ export function LeadForm({ sluzby = {}, textile = false }: {
   const attempt = useRef<Attempt | null>(null);
   const started = useRef(false);
   const firstStepCompleted = useRef(false);
+  const Heading = textile ? "h3" : "h2";
   const heading = useRef<HTMLHeadingElement>(null);
   const errorSummary = useRef<HTMLParagraphElement>(null);
   const focusHeading = useRef(false);
+
+  useEffect(() => {
+    // Při příchodu ze služby zachováme polohu kotvy i výběr z katalogu nad poli.
+    if (location.hash === "#poptavka" && document.activeElement === document.body) {
+      heading.current?.focus({ preventScroll: true });
+    }
+  }, []);
 
   useEffect(() => {
     if (focusHeading.current) {
@@ -156,7 +174,7 @@ export function LeadForm({ sluzby = {}, textile = false }: {
   const popis = popisRucne ?? predvyplneno.popis;
   const isTextile = textile || oblast === OBLASTI.textil;
   const description = isTextile ? textileInquiryDescription({ produkt, umisteni, velikosti, popis }) : popis.trim();
-  const formClass = `form-card${isTextile ? ` ${styles.textile}` : ""}`;
+  const formClass = `form-card ${styles.card}`;
 
   const zdroj = predvyplneno.zdroj;
 
@@ -311,10 +329,10 @@ export function LeadForm({ sluzby = {}, textile = false }: {
     return (
       <section className={`${formClass} form-receipt`} aria-labelledby="poptavka-nadpis">
         <p className="form-step-note">Poptávka přijata</p>
-        <h3 id="poptavka-nadpis" ref={heading} tabIndex={-1}>Děkujeme za poptávku.</h3>
+        <Heading className={textile ? undefined : "h2"} id="poptavka-nadpis" ref={heading} tabIndex={-1}>Děkujeme za poptávku.</Heading>
         <p>{process.env.NEXT_PUBLIC_VISIBLY_PREVIEW === "1"
           ? "Testovací poptávka je uložená v oddělené databázi."
-          : "Potvrzení vám pošleme e-mailem a ozveme se k zadání."}</p>
+          : "Číslo poptávky vám pošleme i e-mailem. V odpovědi můžete přiložit fotky nebo grafiku. Zadání projdeme a ozveme se vám s návrhem dalšího postupu."}</p>
         <p className="form-reference">Číslo poptávky <strong>{receipt}</strong></p>
         {isTextile && <dl className={styles.summary}>
           <dt>Přijaté zadání</dt><dd>{description}</dd>
@@ -358,36 +376,40 @@ export function LeadForm({ sluzby = {}, textile = false }: {
           <input id="poptavka-website" type="text" name="website" tabIndex={-1} autoComplete="off" />
         </div>
         {step === 1 ? (
-          <>
-            <p className="form-step-note">Krok 1 ze 2 · Zakázka a podklady</p>
-            <h3 id="poptavka-nadpis" ref={heading} tabIndex={-1}>{isTextile ? "Co potřebujete potisknout?" : "Nezávazná poptávka"}</h3>
+          <CircleMotion key={step} className={styles.step} sequence="reading">
+            <p data-pilot-enter className="form-step-note">Krok 1 ze 2 · Zakázka a podklady</p>
+            <Heading data-pilot-enter="heading" className={textile ? undefined : "h2"} id="poptavka-nadpis" ref={heading} tabIndex={-1}>{isTextile ? "Co potřebujete potisknout?" : "Nezávazná poptávka"}</Heading>
 
-            {textile ? <p className={styles.area}>Oblast poptávky <strong>Reklamní textil</strong></p> : <label className="field">
-              <span>Co řešíte? *</span>
-              <select
-                name="oblast"
-                required
-                value={oblast}
-                onChange={(e) => setOblastRucne(e.target.value)}
-                {...fieldError("oblast")}
-              >
-                <option value="">Vyberte oblast…</option>
-                {Object.values(OBLASTI).map((value) => <option key={value}>{value}</option>)}
-              </select>
-            </label>}
+            <div data-pilot-enter>
+              {textile ? <p className={styles.area}>Oblast poptávky <strong>Reklamní textil</strong></p> : <label className="field">
+                <span>Co řešíte? *</span>
+                <select
+                  name="oblast"
+                  required
+                  value={oblast}
+                  onChange={(e) => setOblastRucne(e.target.value)}
+                  {...fieldError("oblast")}
+                >
+                  <option value="">Vyberte oblast…</option>
+                  {Object.values(OBLASTI).map((value) => <option key={value} value={value}>{guidance[value].label}</option>)}
+                </select>
+              </label>}
 
-            {/* Tiché předvyplnění mate — člověk musí vidět, že za něj někdo
-                rozhodl, a že to smí přepsat. */}
-            {zdroj && !textile && (
-              <p className="form-prefill">
-                Předvyplněno podle vašeho výběru: <strong>{zdroj}</strong>. Oblast můžete změnit výše.
-              </p>
-            )}
+              {zdroj && !textile && oblast === predvyplneno.oblast && (
+                <p className="form-prefill">
+                  Výběr ze stránky „<strong>{zdroj}</strong>“. Oblast můžete změnit.
+                </p>
+              )}
+            </div>
 
-            <label className="field">
+            <label data-pilot-enter className="field">
               <span>
-                {isTextile ? "Jaké oblečení a potisk potřebujete? *" : <>Napište, co už víte * <small>— klidně jen pár vět</small></>}
+                {isTextile ? "Jaké oblečení a potisk potřebujete? *" : "Co potřebujete vyrobit? *"}
               </span>
+              <small className={styles.hint} aria-live="polite">
+                {produkt ? "Popište motiv a kam ho na vybraný oděv umístíme." :
+                  guidance[oblast]?.hint ?? "Napište, k čemu bude výrobek sloužit. Materiál i provedení vám doporučíme."}
+              </small>
               <textarea
                 name="popis"
                 required
@@ -395,41 +417,37 @@ export function LeadForm({ sluzby = {}, textile = false }: {
                 value={popis}
                 onChange={(e) => setPopisRucne(e.target.value)}
                 {...fieldError("popis")}
-                placeholder={isTextile ? produkt
-                  ? "Popište logo nebo motiv a k čemu bude vybraný textil sloužit."
-                  : "Např. 12 černých triček pro obsluhu, logo na levé hrudi. S výběrem modelu potřebuji poradit."
-                  : "Např.: Potřebuji polepit dodávku, logo mám v PDF. Auto je bílý Transporter."}
               />
             </label>
 
             <div className="form-grid-2">
-              {isTextile && <label className="field">
+              {isTextile && <label data-pilot-enter={textile || undefined} className="field">
                 <span>Umístění potisku</span>
                 <input name="umisteni" maxLength={TEXTILE_FIELD_LIMITS.umisteni} value={umisteni} onChange={(e) => setUmisteni(e.currentTarget.value)} placeholder="Např. levá hruď a záda" />
               </label>}
-              <label className="field">
+              <label data-pilot-enter className="field">
                 <span>
                   {isTextile ? <>Velikost potisku <small>— pokud ji znáte</small></> : <>Rozměr <small>— stačí orientačně</small></>}
                 </span>
                 <input {...inputProps("rozmer")} placeholder={isTextile ? "Např. logo na hrudi 8 cm" : "např. 3 × 1 m"} />
               </label>
-              <label className="field">
+              <label data-pilot-enter className="field">
                 <span>
                   {isTextile ? "Počet kusů" : <>Počet <small>— kusy, plocha, rozsah</small></>}
                 </span>
                 <input {...inputProps("pocet")} placeholder={isTextile ? "Např. 12 ks" : "např. 2 ks"} />
               </label>
-              {isTextile && <label className="field">
+              {isTextile && <label data-pilot-enter={textile || undefined} className="field">
                 <span>Velikosti a počty</span>
                 <input name="velikosti" maxLength={TEXTILE_FIELD_LIMITS.velikosti} value={velikosti} onChange={(e) => setVelikosti(e.currentTarget.value)} placeholder="S 2×, M 4×, L 4×, XL 2×" />
               </label>}
-              <label className="field">
+              <label data-pilot-enter className="field">
                 <span>
                   Termín <small>— kdy výsledek potřebujete</small>
                 </span>
                 <input {...inputProps("termin")} placeholder="např. do konce měsíce" />
               </label>
-              <label className="field">
+              <label data-pilot-enter className="field">
                 <span>
                   {isTextile ? "Odkaz na logo" : "Odkaz na data"} <small>— volitelné</small>
                 </span>
@@ -437,42 +455,45 @@ export function LeadForm({ sluzby = {}, textile = false }: {
               </label>
             </div>
 
-            <div className="form-actions">
-              <button type="submit" className={`btn${isTextile ? " btn--solid" : ""}`}>
+            <p data-pilot-enter className={styles.files}>
+              Vložte odkaz na fotky nebo grafiku. Přílohy můžete poslat na{" "}
+              <a href={EMAIL_HREF}>{EMAIL}</a>.
+            </p>
+            <div data-pilot-enter className="form-actions">
+              <button type="submit" className="btn btn--solid">
                 Pokračovat ke kontaktu
-                {isTextile && <span aria-hidden="true">↗</span>}
+                <span aria-hidden="true">↗</span>
               </button>
-              <span className="hero__note">Fotky a podklady můžete doplnit odpovědí na potvrzovací e-mail.</span>
             </div>
-          </>
+          </CircleMotion>
         ) : (
-          <>
-            <p className="form-step-note">Krok 2 ze 2 · Kontakt</p>
-            <h3 id="poptavka-nadpis" ref={heading} tabIndex={-1}>Kam se vám máme ozvat?</h3>
+          <CircleMotion key={step} className={styles.step} sequence="reading">
+            <p data-pilot-enter className="form-step-note">Krok 2 ze 2 · Kontakt</p>
+            <Heading data-pilot-enter="heading" className={textile ? undefined : "h2"} id="poptavka-nadpis" ref={heading} tabIndex={-1}>Kam se vám máme ozvat?</Heading>
 
             <div className="form-grid-2">
-              <label className="field">
+              <label data-pilot-enter className="field">
                 <span>Jméno *</span>
                 <input {...inputProps("jmeno")} required autoComplete="name" />
               </label>
-              <label className="field">
+              <label data-pilot-enter className="field">
                 <span>Firma</span>
                 <input {...inputProps("firma")} autoComplete="organization" />
               </label>
-              <label className="field">
+              <label data-pilot-enter className="field">
                 <span>E-mail *</span>
                 <input {...inputProps("email")} required type="email" autoComplete="email" />
               </label>
-              <label className="field">
+              <label data-pilot-enter className="field">
                 <span>Telefon</span>
                 <input {...inputProps("telefon")} type="tel" autoComplete="tel" />
               </label>
             </div>
 
-            <div className="form-actions">
-              <button type="submit" className={`btn${isTextile ? " btn--solid" : ""}`}>
+            <div data-pilot-enter className="form-actions">
+              <button type="submit" className="btn btn--solid">
                 {sending ? "Odesíláme…" : "Odeslat nezávaznou poptávku"}
-                {isTextile && <span aria-hidden="true">↗</span>}
+                <span aria-hidden="true">↗</span>
               </button>
               <button
                 type="button"
@@ -486,8 +507,8 @@ export function LeadForm({ sluzby = {}, textile = false }: {
                 ← Zpět k zadání
               </button>
             </div>
-            <p className="hero__note form-privacy-note">Údaje použijeme k vyřízení poptávky.</p>
-          </>
+            <p data-pilot-enter className="hero__note form-privacy-note">Údaje použijeme k vyřízení poptávky.</p>
+          </CircleMotion>
         )}
       </fieldset>
     </form>

@@ -1,0 +1,19 @@
+/* Načasování úvodu a drobečků odpovídá přehledu i detailu Technologie. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .contact-opening { --pilot-opening-delay: .32s; }
+  .contact-opening.pilot-motion-ready nav {
+    --pilot-in-x: 0px;
+    --pilot-in-y: 16px;
+    animation: pilot-copy-in .7s cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+  @media (max-width: 700px) {
+    .contact-opening { --pilot-opening-delay: .42s; }
+  }
+
+  /* Po změně oblasti a odeslání vznikají nové prvky mimo úvodní sekvenci polí. */
+  #poptavka :is(.form-grid-2 > .field:not([data-pilot-enter]), .form-reference, .form-receipt dl) {
+    --pilot-in-x: 0px;
+    --pilot-in-y: 22px;
+    animation: pilot-copy-in .65s cubic-bezier(.22,1,.36,1) backwards;
+  }
+}

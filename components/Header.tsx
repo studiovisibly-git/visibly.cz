@@ -46,7 +46,9 @@ export function Header() {
   const pathname = usePathname();
   /* I tlačítko v hlavičce nese, na které stránce se kliklo. */
   const productInquiry = useProductInquiry();
-  const poptat = pathname.startsWith("/reklama/reklamni-textil/katalog-malfini") && productInquiry
+  // Lokální kotva zachová výběr služby i barvu modelu v adrese Kontaktu.
+  const poptat = pathname === "/kontakt" ? "#poptavka"
+    : pathname.startsWith("/reklama/reklamni-textil/katalog-malfini") && productInquiry
     ? productInquiry : poptavkaUrl(tematStranky(pathname).slug);
   const headerRef = useRef<HTMLElement>(null);
 
@@ -165,7 +167,7 @@ export function Header() {
         <nav aria-label="Mobilní navigace">
           {mainNav.map((item) => (
             <div key={item.href}>
-              <Link href={item.href} className="mobile-menu__link">
+              <Link href={item.href} className="mobile-menu__link" onClick={() => setOpen(false)}>
                 {item.label}
               </Link>
               {item.children && (
@@ -191,7 +193,7 @@ export function Header() {
         </nav>
 
         <div className="mobile-menu__cta">
-          <Link href={poptat} className="btn">
+          <Link href={poptat} className="btn" onClick={() => setOpen(false)}>
             Poptat výrobu
           </Link>
           <p className="hero__note" style={{ marginTop: "1rem" }}>

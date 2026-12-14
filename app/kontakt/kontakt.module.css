@@ -1,0 +1,137 @@
+.page {
+  width: var(--content-width);
+  margin-inline: auto;
+}
+.page:not(.opening) {
+  padding-bottom: var(--page-section-space);
+}
+
+.page section[id] { scroll-margin-top: 8rem; }
+.page address { font-style: normal; }
+
+.opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  column-gap: var(--grid-gap);
+  align-content: center;
+  padding-block: clamp(2rem, 3.5vw, 3.5rem) clamp(4rem, 8vw, 8rem);
+}
+.opening h1 { align-self: end; letter-spacing: -.04em; }
+.direct, .start { grid-column: 1; }
+.direct {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: center;
+  gap: .28em;
+  font-size: var(--fs-h2);
+  letter-spacing: -.035em;
+  line-height: 1.08;
+  margin-block: clamp(2rem, 3.6vw, 3.5rem);
+}
+.direct a:not(:global(.arrow-link)) {
+  text-decoration: underline;
+  text-decoration-thickness: .055em;
+  text-underline-offset: .1em;
+  transition: text-underline-offset var(--dur-fast) var(--ease-out);
+}
+.direct a:is(:hover, :focus-visible) { text-underline-offset: .17em; }
+.direct :global(.arrow-link) {
+  letter-spacing: normal;
+  font-size: var(--fs-lead);
+  margin-top: .65em;
+  line-height: 1.3;
+}
+.start p { max-width: 22em; }
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem clamp(1.25rem, 2vw, 2rem);
+  align-items: center;
+  margin-top: 1.75rem;
+}
+.actions a { min-height: 44px; align-items: center; }
+
+/* Vzorník z homepage má v odkazu na studio tvar mapové značky. */
+.pin {
+  grid-area: 1 / 2 / 4;
+  transform-origin: center bottom;
+  place-self: center;
+  width: min(80%, 48svh, 480px);
+  aspect-ratio: 1 / 1.21;
+}
+.marker {
+  aspect-ratio: 1;
+  background: var(--surface);
+  border-radius: 50% 50% 1.5% 50%;
+  rotate: 45deg;
+  overflow: hidden;
+  position: relative;
+}
+.marker :global(.media) { border-radius: 0; }
+.marker::after {
+  content: "";
+  position: absolute;
+  inset: 30%;
+  border-radius: 50%;
+  background: var(--paper);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .marker { transition: translate var(--dur-medium) var(--ease-out); }
+  .pin:is(:hover, :focus-visible) .marker { translate: 0 .7rem; }
+}
+
+.inquiry, .studio {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, .85fr);
+  gap: var(--page-grid-gap);
+  align-items: start;
+}
+.inquiry:focus { outline: none; }
+.next { padding-top: clamp(1.5rem, 3.5vw, 3rem); }
+.next p, .studio p { max-width: 29em; line-height: 1.5; text-wrap: pretty; }
+.next > p { margin-block: 1.5rem; }
+.studio, .billing { margin-top: var(--page-section-space); }
+.studio { align-items: center; grid-template-columns: 1fr 1fr; }
+.studio address, .studio p { margin-top: 1.6rem; }
+.studio p:last-child { color: var(--muted); font-size: var(--fs-small); }
+.map { width: min(100%, 30rem); justify-self: center; }
+.billing { border-top: 1px solid var(--line); padding-top: var(--page-title-gap); }
+.billing dd { user-select: all; }
+
+@media (max-width: 991px) {
+  .inquiry { grid-template-columns: 1fr; gap: 4rem; }
+  .next { padding: 0; }
+  .next > p { max-width: 38em; }
+  .pin { width: min(90%, 48svh); }
+}
+@media (max-width: 700px) {
+  .opening { grid-template-columns: 1fr auto; column-gap: .5rem; padding-top: 1.4rem; align-items: center; }
+  .opening h1 { align-self: center; font-size: clamp(3rem, 14vw, 5rem); }
+  .pin { grid-area: 1 / 2; width: clamp(54px, 17vw, 90px); margin-right: .4rem; }
+  .direct, .start { grid-column: 1 / -1; }
+  .direct { gap: 0; margin-block: 1.25rem 1.65rem; }
+  .direct a { display: flex; align-items: center; min-height: 44px; }
+  .direct :global(.arrow-link) { margin-top: .4em; font-size: 1.05rem; }
+  .actions { margin-top: 1.35rem; }
+  .actions :global(.btn--lg) { padding-inline: 1.1rem; height: 48px; }
+  .studio { grid-template-columns: 1fr; }
+  .map { width: min(100%, 22rem); }
+  .billing :global(.fakturace) { grid-template-columns: 1fr 1fr; }
+  .billing :global(.fakturace) > :is(:nth-child(-n+2), :last-child) { grid-column: 1/-1; }
+}
+
+@media (min-width: 701px) and (max-height: 825px) {
+  .opening { padding-top: 1.5rem; }
+  .direct { margin-block: 1.75rem; }
+  .opening h1 { font-size: min(var(--fs-display-xl), 12svh); }
+}
+@media (max-width: 700px) and (max-height: 740px) {
+  .opening { padding-top: .75rem; }
+  .direct { margin-block: .6rem 1rem; }
+  .actions { margin-top: 1rem; }
+}
+@media (max-width: 700px) and (max-height: 610px) {
+  .start { display: flex; flex-direction: column-reverse; gap: 1.25rem; }
+  .start .actions { margin-top: 0; }
+}

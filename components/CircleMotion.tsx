@@ -5,7 +5,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { documentTop, LERP, onScrollFrame } from "@/lib/motion";
 import "@/styles/circle-motion.css";
 
-function animateCircle(root: HTMLElement) {
+function animateCircle(root: HTMLElement, fullViewport: boolean) {
   const elements = Array.from(root.querySelectorAll<HTMLElement>("[data-pilot-enter]"));
   const headings = Array.from(root.querySelectorAll<HTMLElement>("[data-pilot-drift]"), element => ({
     element,
@@ -102,7 +102,7 @@ function animateCircle(root: HTMLElement) {
           else visible.delete(element);
         }
         if (visible.size && !frame) frame = requestAnimationFrame(startEntries);
-      }, { rootMargin: `0px 0px -${Math.round(observedHeight * inset)}px 0px` }));
+      }, { rootMargin: `0px 0px -${Math.round(observedHeight * (fullViewport ? 0 : inset))}px 0px` }));
     }
     for (const element of elements) {
       if (!element.classList.contains("pilot-entered")) observers[element.closest("summary") ? 1 : 0].observe(element);
@@ -142,10 +142,12 @@ function animateCircle(root: HTMLElement) {
   };
 }
 
-export function CircleMotion({ children, className, sequence }: {
+export function CircleMotion({ children, className, sequence, fullViewport = false }: {
   children: ReactNode;
   className: string;
   sequence?: "reading";
+  /** V úvodu zobrazit i akce těsně nad spodním okrajem obrazovky. */
+  fullViewport?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
@@ -156,7 +158,7 @@ export function CircleMotion({ children, className, sequence }: {
     let stop: (() => void) | undefined;
     const configure = (reduced: boolean) => {
       stop?.();
-      stop = reduced ? undefined : animateCircle(root);
+      stop = reduced ? undefined : animateCircle(root, fullViewport);
     };
     const change = (event: MediaQueryListEvent) => configure(event.matches);
     configure(preference.matches);
@@ -169,6 +171,6 @@ export function CircleMotion({ children, className, sequence }: {
         element.style.removeProperty("--pilot-entry-delay");
       });
     };
-  }, [pathname]);
+  }, [pathname, fullViewport]);
   return <div ref={ref} className={className} data-pilot-sequence={sequence}>{children}</div>;
 }
