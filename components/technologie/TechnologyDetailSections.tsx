@@ -6,7 +6,7 @@ import styles from "./TechnologyDetail.module.css";
 
 export function DetailHighlights({ highlight }: { highlight: NonNullable<TechnologyDetailContent["highlight"]> }) {
   return (
-    <section className="tech-section tech-frame" id="moznosti" data-pilot-sequence aria-labelledby="features-title">
+    <section className="tech-section tech-frame" id="moznosti" data-pilot-sequence="reading" aria-labelledby="features-title">
       <header className="tech-heading">
         <h2 id="features-title" data-pilot-enter="heading">{highlight.title}</h2>
         <p data-pilot-enter>{highlight.intro}</p>
@@ -23,12 +23,12 @@ export function DetailHighlights({ highlight }: { highlight: NonNullable<Technol
 export function MaterialChoices({ detail }: { detail: TechnologyDetailContent }) {
   const { uses } = detail;
   return (
-    <section className="tech-section tech-frame solvent-uses" id="materialy" aria-labelledby="material-title">
-      <div className="solvent-uses__lead" id="vyrobime" data-pilot-sequence>
+    <section className="tech-section tech-frame solvent-uses" id="materialy" data-pilot-sequence="reading" aria-labelledby="material-title">
+      <div className="solvent-uses__lead" id="vyrobime">
         <h2 id="material-title" data-pilot-enter="heading">{uses.title[0]}<br /> {uses.title[1]}</h2>
         <p data-pilot-enter>{uses.intro}</p>
       </div>
-      <div className="solvent-use-list" data-pilot-sequence>
+      <div className="solvent-use-list">
         {uses.items.map((use, index) => (
           <details className="solvent-use" name="pouziti" open={index === 0} key={use.title} data-pilot-controls>
             <summary><span data-pilot-enter>{use.title}</span><span className="solvent-mark" aria-hidden="true" /></summary>
@@ -52,7 +52,7 @@ export function MaterialChoices({ detail }: { detail: TechnologyDetailContent })
 export function SpecificationSheet({ detail, name }: { detail: TechnologyDetailContent; name: string }) {
   const { capacity } = detail;
   return (
-    <section className="tech-section tech-frame solvent-data" id="parametry" data-pilot-sequence aria-labelledby="spec-title">
+    <section className="tech-section tech-frame solvent-data" id="parametry" data-pilot-sequence="reading" aria-labelledby="spec-title">
       <header className="tech-heading">
         <h2 id="spec-title" data-pilot-enter="heading">Technický list.</h2>
         <p data-pilot-enter>{name}</p>
@@ -86,7 +86,7 @@ export function SpecificationSheet({ detail, name }: { detail: TechnologyDetailC
 
 export function ArtworkPreparation({ preparation }: { preparation: TechnologyDetailContent["preparation"] }) {
   return (
-    <section className="tech-section tech-frame tech-pair solvent-process" id="priprava" data-pilot-sequence aria-labelledby="process-title">
+    <section className="tech-section tech-frame tech-pair solvent-process" id="priprava" data-pilot-sequence="reading" aria-labelledby="process-title">
       <h2 id="process-title" data-pilot-enter="heading">{preparation.title}</h2>
       <div className="solvent-process__spread">
         <figure className="solvent-process__sample" data-pilot-enter>
@@ -108,7 +108,7 @@ export function TechnologyQuestions({ title, items, work }: {
 }) {
   return (
     <div className={`tech-section tech-frame tech-lower${work ? "" : " tech-lower--single"}`}>
-      <section className="tech-faq" id="otazky" data-pilot-sequence aria-labelledby="faq-title">
+      <section className="tech-faq" id="otazky" data-pilot-sequence="reading" aria-labelledby="faq-title">
         <h2 id="faq-title" data-pilot-enter="heading">{title}</h2>
         <CircleFaq items={items} name="technologie-otazka" />
       </section>
@@ -121,7 +121,7 @@ export function TechnologyQuestions({ title, items, work }: {
 
 function ReferenceWork({ work }: { work: NonNullable<TechnologyDetailContent["reference"]> }) {
   return (
-    <section className="tech-work" id="realizace" data-pilot-sequence aria-label="Ukázka realizace">
+    <section className="tech-work" id="realizace" data-pilot-sequence="reading" aria-label="Ukázka realizace">
       <Link className="work-card" href={work.href}>
         <span className="media media--square" data-pilot-enter data-pilot-mask>
           <img src={work.image.src} width={960} height={960} loading="lazy" decoding="async" alt={work.image.alt} />

@@ -18,7 +18,7 @@ function MachineOpening({ tech, detail }: { tech: Technologie; detail: Technolog
   const brandName = tech.brand ? VYROBCI[tech.brand].name : "";
   const model = brandName && tech.name.startsWith(brandName + " ") ? tech.name.slice(brandName.length + 1) : tech.name;
   return (
-    <section className="tech-frame solvent-opening" data-pilot-sequence aria-labelledby="solvent-title">
+    <section className="tech-frame solvent-opening" data-pilot-sequence="reading" aria-labelledby="solvent-title">
       <TechnologyBreadcrumbs current={tech.navLabel} slug={tech.slug} />
       <div className="solvent-opening__spread">
         <div className="solvent-opening__copy">

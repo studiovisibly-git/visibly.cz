@@ -64,16 +64,25 @@ function animateCircle(root: HTMLElement) {
   function startEntries() {
     frame = 0;
     const now = performance.now();
+    const mobile = window.innerWidth <= 700;
+    const headingGap = mobile ? 300 : 200;
+    const copyGap = mobile ? 190 : 150;
     // Oba prahy mohou být překročeny v témže snímku. Nástupy drží pořadí textu v DOM.
     for (const element of elements) {
       if (!visible.has(element)) continue;
       for (const observer of observers) observer.unobserve(element);
-      const group = element.closest("[data-pilot-sequence]");
+      const group = element.closest<HTMLElement>("[data-pilot-sequence]");
       if (group) {
         const circle = element.dataset.pilotEnter === "circle";
-        const delay = Math.min(circle ? 800 : 600, Math.max(0, (nextStart.get(group) ?? now) - now));
+        const reading = group.dataset.pilotSequence === "reading";
+        const remaining = Math.max(0, (nextStart.get(group) ?? now) - now);
+        // V běžných skupinách zachovej dosavadní strop. V posloupnosti textu z něj nevytvářej společný nástup.
+        const delay = reading ? remaining : Math.min(circle ? 800 : 600, remaining);
+        const heading = element.dataset.pilotEnter === "heading";
+        let gap = circle ? 100 : 150;
+        if (reading && !circle) gap = heading ? headingGap : copyGap;
         element.style.setProperty("--pilot-entry-delay", Math.round(delay) + "ms");
-        nextStart.set(group, now + delay + (circle ? 100 : 150));
+        nextStart.set(group, now + delay + gap);
       }
       element.classList.add("pilot-entered", "pilot-entering");
     }

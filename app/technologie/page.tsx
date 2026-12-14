@@ -167,16 +167,16 @@ export default function TechnologiePage() {
         ]} />
       </section>
 
-      <section className="tech-frame tech-section overview-selector" id="stroje" aria-labelledby="stroje-title">
-        <header className="overview-selector__head" data-pilot-sequence>
+      <section className="tech-frame tech-section overview-selector" id="stroje" data-pilot-sequence="reading" aria-labelledby="stroje-title">
+        <header className="overview-selector__head">
           <h2 id="stroje-title" data-pilot-enter="heading">Co má <br />vzniknout?</h2>
           <p data-pilot-enter>Vyberte výrobek a podívejte se, jaký materiál a rozměr stroj zvládne.</p>
         </header>
         <div className="overview-selector__body">
-          <div className="machine-list" data-pilot-sequence>
+          <div className="machine-list">
             {choices.map((choice, index) => <MachineRow key={choice.slug} choice={choice} initial={index === 0} />)}
           </div>
-          <nav className="overview-services" data-pilot-sequence aria-label="Přehled služeb">
+          <nav className="overview-services" data-pilot-sequence="reading" aria-label="Přehled služeb">
             <span data-pilot-enter>Přehled služeb</span>
             <TechnologyLink href="/tisk" enter>Tisk</TechnologyLink>
             <TechnologyLink href="/polepy" enter>Polepy</TechnologyLink>
@@ -185,7 +185,7 @@ export default function TechnologiePage() {
         </div>
       </section>
 
-      <section className="tech-frame tech-section tech-pair overview-finish" id="dokonceni" data-pilot-sequence aria-labelledby="dokonceni-title">
+      <section className="tech-frame tech-section tech-pair overview-finish" id="dokonceni" data-pilot-sequence="reading" aria-labelledby="dokonceni-title">
         <h2 id="dokonceni-title" data-pilot-enter="heading">Co přijde po tisku?</h2>
         <div className="overview-finish__spread">
           <figure className="overview-finish__sample" data-pilot-enter>
@@ -202,7 +202,7 @@ export default function TechnologiePage() {
         </div>
       </section>
 
-      <section className="tech-frame tech-section overview-process" id="kontrola" data-pilot-sequence aria-labelledby="kontrola-title">
+      <section className="tech-frame tech-section overview-process" id="kontrola" data-pilot-sequence="reading" aria-labelledby="kontrola-title">
         <header className="tech-heading">
           <h2 id="kontrola-title" data-pilot-enter="heading">Od podkladů k předání.</h2>
           <TechnologyLink href="/moravskoslezsky-kraj#regiony" enter>Doprava a montáž v kraji</TechnologyLink>

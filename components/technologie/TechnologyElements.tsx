@@ -36,7 +36,7 @@ export function TechnologyLink({ href, children, arrow = "↗", enter }: Technol
 
 export function TechnologyIndex({ items }: { items: { href: `#${string}`; label: string }[] }) {
   return (
-    <nav className="tech-index" data-pilot-sequence aria-label="Na této stránce">
+    <nav className="tech-index" data-pilot-sequence="reading" aria-label="Na této stránce">
       {items.map(({ href, label }) => <TechnologyLink key={href} href={href} arrow="↓" enter>{label}</TechnologyLink>)}
     </nav>
   );
@@ -53,7 +53,7 @@ type TechnologyCloseProps = {
 
 export function TechnologyClose({ firstLine, secondLine, text, href, label, id = "poptavka" }: TechnologyCloseProps) {
   return (
-    <section className="tech-close" data-pilot-sequence id={id} aria-labelledby={`${id}-title`}>
+    <section className="tech-close" data-pilot-sequence="reading" id={id} aria-labelledby={`${id}-title`}>
       <div className="tech-frame">
         <h2 id={`${id}-title`} data-pilot-drift data-pilot-enter="heading">
           <span data-pilot-line>{firstLine}</span><br />{" "}<span data-pilot-line>{secondLine}</span>
