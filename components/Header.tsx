@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ThemeToggle } from "./ThemeToggle";
+import { ScrollCta } from "./ScrollCta";
 import { LERP, onScrollFrame } from "@/lib/motion";
 import { mainNav, studioLinks } from "@/lib/nav";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/site";
@@ -43,6 +44,7 @@ function DotsIcon() {
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [showMore, setShowMore] = useState(false);
   const pathname = usePathname();
   /* I tlačítko v hlavičce nese, na které stránce se kliklo. */
   const productInquiry = useProductInquiry();
@@ -52,16 +54,60 @@ export function Header() {
     ? productInquiry : poptavkaUrl(tematStranky(pathname).slug);
   const headerRef = useRef<HTMLElement>(null);
 
+  const menuRef = useRef<HTMLDialogElement>(null);
+
   useEffect(() => {
-    setOpen(false);
+    const menu = menuRef.current;
+    if (!open || !menu) return;
+
+    // Po prvním posunu už nápovědu nevracíme ani při otočení telefonu.
+    const observer = new ResizeObserver(() => {
+      setShowMore(menu.scrollHeight > menu.clientHeight);
+    });
+    observer.observe(menu);
+    const stop = () => {
+      observer.disconnect();
+      menu.removeEventListener("scroll", dismiss);
+    };
+    const dismiss = () => {
+      // Reset scrollTop při opětovném otevření také vyvolá scroll.
+      if (menu.scrollTop <= 0) return;
+      stop();
+      setShowMore(false);
+    };
+    menu.addEventListener("scroll", dismiss);
+    return stop;
+  }, [open]);
+
+  function scrollToMore(event: React.MouseEvent<HTMLButtonElement>) {
+    const menu = menuRef.current;
+    if (!menu) return;
+
+    // Navážeme prvním řádkem, který už zasahuje do přechodu.
+    const edge = event.currentTarget.getBoundingClientRect().top - 16;
+    const links = menu.querySelectorAll<HTMLAnchorElement>("nav a, .mobile-menu__cta a");
+    const next = Array.from(links).find((link) => link.getBoundingClientRect().bottom > edge);
+    if (!next) return;
+
+    next.focus({ preventScroll: true });
+    next.scrollIntoView({
+      block: "start",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
+  }
+
+  useEffect(() => {
+    menuRef.current?.close();
   }, [pathname]);
 
   useEffect(() => {
-    document.documentElement.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.documentElement.style.overflow = "";
+    const mobile = window.matchMedia("(max-width: 960px)");
+    const closeOnDesktop = () => {
+      if (!mobile.matches) menuRef.current?.close();
     };
-  }, [open]);
+    mobile.addEventListener("change", closeOnDesktop);
+    return () => mobile.removeEventListener("change", closeOnDesktop);
+  }, []);
 
   /* Scroll-linked progress: tagline fade + logo shrink (jako --visibly-logo-text-progress na živém webu).
      Běží na sdíleném tickeru. Progress se hýbe jen prvních 90 px scrollu, pak
@@ -145,7 +191,13 @@ export function Header() {
             className="nav-toggle"
             aria-expanded={open}
             aria-controls="mobile-menu"
-            onClick={() => setOpen(true)}
+            onClick={() => {
+              const menu = menuRef.current;
+              if (!menu) return;
+              menu.showModal();
+              menu.scrollTop = 0;
+              setOpen(true);
+            }}
           >
             <DotsIcon />
             Menu
@@ -153,27 +205,53 @@ export function Header() {
         </div>
       </header>
 
-      <div className={`mobile-menu${open ? " is-open" : ""}`} id="mobile-menu" aria-hidden={!open}>
+      <dialog
+        ref={menuRef}
+        className="mobile-menu"
+        id="mobile-menu"
+        aria-label="Menu"
+        onClose={() => {
+          setOpen(false);
+          setShowMore(false);
+        }}
+        onClick={(event) => {
+          if (event.target instanceof Element && event.target.closest("a")) {
+            event.currentTarget.close();
+          }
+        }}
+      >
         <div className="mobile-menu__top">
           <Logo compact />
           <div className="mobile-menu__tools">
             <ThemeToggle className="theme-toggle--wide" />
-            <button className="nav-toggle" onClick={() => setOpen(false)}>
+            <button autoFocus className="nav-toggle" onClick={() => menuRef.current?.close()}>
               Zavřít
             </button>
           </div>
         </div>
 
+        <div className="mobile-menu__more" inert={!showMore}>
+          <ScrollCta onClick={scrollToMore}>Další položky</ScrollCta>
+        </div>
+
         <nav aria-label="Mobilní navigace">
           {mainNav.map((item) => (
-            <div key={item.href}>
-              <Link href={item.href} className="mobile-menu__link" onClick={() => setOpen(false)}>
+            <div className="mobile-menu__group" key={item.href}>
+              <Link
+                href={item.href}
+                className="mobile-menu__link"
+                aria-current={pathname === item.href ? "page" : undefined}
+              >
                 {item.label}
               </Link>
               {item.children && (
                 <div className="mobile-menu__sub">
                   {item.children.map((child) => (
-                    <Link href={child.href} key={child.href}>
+                    <Link
+                      href={child.href}
+                      key={child.href}
+                      aria-current={pathname === child.href ? "page" : undefined}
+                    >
                       {child.label}
                     </Link>
                   ))}
@@ -181,26 +259,26 @@ export function Header() {
               )}
             </div>
           ))}
-          <div className="mobile-menu__sub" style={{ paddingTop: "1rem" }}>
+          <div className="mobile-menu__sub mobile-menu__extra">
             {studioLinks.map((link) => (
-              <Link href={link.href} key={link.href}>
+              <Link href={link.href} key={link.href} aria-current={pathname === link.href ? "page" : undefined}>
                 {link.label}
               </Link>
             ))}
-            <Link href="/pruvodce">Průvodce</Link>
-            <Link href="/pro-agentury">Pro agentury</Link>
+            <Link href="/pruvodce" aria-current={pathname === "/pruvodce" ? "page" : undefined}>Průvodce</Link>
+            <Link href="/pro-agentury" aria-current={pathname === "/pro-agentury" ? "page" : undefined}>Pro agentury</Link>
           </div>
         </nav>
 
         <div className="mobile-menu__cta">
-          <Link href={poptat} className="btn" onClick={() => setOpen(false)}>
+          <Link href={poptat} className="btn">
             Poptat výrobu
           </Link>
           <p className="hero__note" style={{ marginTop: "1rem" }}>
             Nebo rovnou zavolejte: <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>
           </p>
         </div>
-      </div>
+      </dialog>
     </>
   );
 }
