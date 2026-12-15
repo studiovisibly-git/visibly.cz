@@ -69,7 +69,7 @@ export function MobileCta() {
   return (
     <nav className="mobile-cta" aria-label="Rychlý kontakt" ref={ref} inert>
       <Link
-        href={selectedProduct ?? poptavkaUrl(tema.slug)}
+        href={(pathname === "/realizace" ? productInquiry : selectedProduct) ?? poptavkaUrl(tema.slug)}
         className="btn btn--solid mobile-cta__inquiry"
         data-contact-action="inquiry"
         data-contact-placement="floating_bar"

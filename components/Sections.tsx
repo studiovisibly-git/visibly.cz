@@ -421,6 +421,7 @@ export function WorkCard({
   title,
   text,
   circleMotion = false,
+  portfolio,
 }: {
   href: string;
   media: MediaSpec;
@@ -428,7 +429,30 @@ export function WorkCard({
   title: string;
   text?: string;
   circleMotion?: boolean;
+  portfolio?: {
+    location: string;
+    tags: string[];
+    shots: ReturnType<typeof import("@/lib/portfolio").portfolioShots>;
+    priority: boolean;
+  };
 }) {
+  if (portfolio) {
+    return (
+      <Link href={href} prefetch={false} className="work-card" data-pilot-sequence=""
+        data-work={portfolio.tags.join(" ")} data-shots={JSON.stringify(portfolio.shots)}>
+        <div data-photo="" data-pilot-enter>
+          <Media media={media} priority={portfolio.priority} parallax={false} sizes="(max-width: 767px) 90vw, (max-width: 1280px) 42vw, 520px" />
+          <span data-detail="" aria-hidden="true" />
+        </div>
+        <div className="work-card__meta">
+          <div className="eyebrow" data-pilot-enter>
+            <span>{eyebrow}</span> <span data-city="">{portfolio.location}</span>
+          </div>
+          <h2 data-pilot-enter><LinkLabel>{title}</LinkLabel></h2>
+        </div>
+      </Link>
+    );
+  }
   return (
     <Link href={href} className="work-card"
       data-reveal={circleMotion ? undefined : true} data-pilot-enter={circleMotion || undefined}>

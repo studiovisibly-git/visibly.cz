@@ -50,7 +50,7 @@ export function Header() {
   const productInquiry = useProductInquiry();
   // Lokální kotva zachová výběr služby i barvu modelu v adrese Kontaktu.
   const poptat = pathname === "/kontakt" ? "#poptavka"
-    : pathname.startsWith("/reklama/reklamni-textil/katalog-malfini") && productInquiry
+    : (pathname === "/realizace" || pathname.startsWith("/reklama/reklamni-textil/katalog-malfini")) && productInquiry
     ? productInquiry : poptavkaUrl(tematStranky(pathname).slug);
   const headerRef = useRef<HTMLElement>(null);
 

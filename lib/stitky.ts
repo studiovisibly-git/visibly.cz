@@ -7,9 +7,7 @@ import { allServices } from "./services";
  * ukazuje na existující podstránku, název se bere z ní a nemůže se rozejít.
  * Realizace může mít jeden štítek i pět — a nemusí mít žádný.
  *
- * Filtrování na přehledu zatím nestavíme, na čtyři realizace by bylo
- * k ničemu. Data ale sedí tak, aby stačilo přidat UI: `stitky` jsou pole
- * a `vsechnyStitky()` vrátí, co je skutečně použité.
+ * Filtr přehledu používá jen služby, které mají publikovanou ukázku.
  */
 export type Stitek = { slug: string; label: string; href: string };
 
@@ -38,7 +36,7 @@ export function stitky(slugy: string[]): Stitek[] {
   return slugy.map(stitek);
 }
 
-/** Štítky, které se na realizacích opravdu používají — pro budoucí filtr. */
+/** Štítky, které se na realizacích opravdu používají — pro filtr portfolia. */
 export function vsechnyStitky(realizace: { stitky: string[] }[]): Stitek[] {
   const pouzite = new Set(realizace.flatMap((r) => r.stitky));
   return [...pouzite].map(stitek).sort((a, b) => a.label.localeCompare(b.label, "cs"));
