@@ -107,10 +107,6 @@
   .tech-crumb ol { padding-top: 2.75rem; }
   .tech-close h2 { font-size: clamp(39px, 12.5vw, 56px); }
 }
-@media (min-width: 961px) {
-  /* Na desktopu zůstává stejná akce v připnuté hlavičce. */
-  body:has(.tech-pilot) .mobile-cta { display: none; }
-}
 @media (prefers-reduced-motion: reduce) {
   .tech-pilot *, .tech-pilot *::after, .tech-pilot *::before { animation-duration: 0s !important; transition-duration: 0s !important; }
 }

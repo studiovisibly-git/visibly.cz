@@ -308,7 +308,7 @@ export default function HomePage() {
               <span data-pilot-enter>na vizitce v ruce.</span>
             </h2>
             <div className={styles.actions} data-pilot-enter>
-              <Link className="btn" href={INQUIRY_URL}>Poptat výrobu</Link>
+              <Link className="btn" href={INQUIRY_URL} data-inline-inquiry="">Poptat výrobu</Link>
               <Link className="arrow-link" href="/o-nas"><LinkLabel>Poznat studio</LinkLabel></Link>
             </div>
           </div>

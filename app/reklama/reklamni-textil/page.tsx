@@ -81,7 +81,7 @@ export default async function TextileServicePage() {
             <ParallaxHeading text="Potisk textilu v Opavě." lines={["Potisk textilu", "v Opavě."]} className={styles.title} fromTop />
             <p className={styles.intro}>Trička pro obsluhu, mikiny pro tým nebo pracovní oblečení s vaším logem.</p>
             <p className={styles.help}>Pomůžeme vybrat oděv i potisk. Pro první nabídku stačí počet kusů a představa, co budete nosit.</p>
-            <div className={styles.actions}>
+            <div className={styles.actions} data-inquiry-intro="">
               <QuoteLink />
               <a className={styles.link} href="#katalog">Prohlédnout nabídku MALFINI <span aria-hidden="true">↓</span></a>
             </div>
@@ -122,7 +122,7 @@ export default async function TextileServicePage() {
             <li>{brandCount > 0 ? <><strong>{brandCount} značek</strong> · filtr podle typu a barvy</> : "Filtry podle typu, značky a barvy"}</li>
             <li>Fotky, barevné varianty a složení materiálu</li>
           </ul>
-          <div className={styles.actions}>
+          <div className={styles.actions} data-inline-inquiry="">
             <Link className="btn btn--invert" href={catalogPath} prefetch={false}>Otevřít katalog MALFINI <span aria-hidden="true">↗</span></Link>
             <Link className="arrow-link" href={quote.href}><LinkLabel>Pomoci s výběrem textilu</LinkLabel></Link>
           </div>

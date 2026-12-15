@@ -8,7 +8,9 @@ import { Footer } from "@/components/Footer";
 import { MobileCta } from "@/components/MobileCta";
 import { RevealInit } from "@/components/RevealInit";
 import { CursorDot } from "@/components/CursorDot";
+import { allGuides } from "@/lib/guides";
 import { SITE_URL } from "@/lib/site";
+import { works } from "@/lib/works";
 import "@/styles/globals.css";
 import "@/styles/site.css";
 
@@ -99,6 +101,10 @@ const GA_ID = process.env.NEXT_PUBLIC_VISIBLY_PREVIEW === "1"
   ? ""
   : (process.env.NEXT_PUBLIC_GA_ID ?? "G-CC6REV52KJ");
 
+// Do klientské lišty patří jen odkaz na službu a výřez zakázky, ne celé články.
+const guideServices = Object.fromEntries(allGuides.map(g => [`/pruvodce/${g.slug}`, g.service.href]));
+const workPhotos = Object.fromEntries(works.map(w => [`/realizace/${w.slug}`, w.hero.src]));
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     /* data-theme dopisuje skript níž ještě před vykreslením — React o tom
@@ -120,7 +126,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="obsah">{children}</main>
         <Footer />
-        <MobileCta />
+        <MobileCta guideServices={guideServices} workPhotos={workPhotos} />
         <RevealInit />
         <CursorDot />
         <CookieBar />

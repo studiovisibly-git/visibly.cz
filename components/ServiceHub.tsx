@@ -46,7 +46,7 @@ type GuideProps = ComponentProps<typeof ServicePreviewList> & {
 
 export function ServiceGuide({ title, items, detailLabel, advice, inquiry, secondary, shortcuts }: GuideProps) {
   return (
-    <section className={`container ${styles.guide}`} id="rozcestnik" aria-labelledby="vyber" data-inline-inquiry="">
+    <section className={`container ${styles.guide}`} id="rozcestnik" aria-labelledby="vyber">
       <h2 className="h2" id="vyber" data-pilot-enter="heading">{title}</h2>
       <ServicePreviewList items={items} detailLabel={detailLabel} />
       {shortcuts && (
@@ -58,7 +58,7 @@ export function ServiceGuide({ title, items, detailLabel, advice, inquiry, secon
       )}
       <div className={styles.advice} data-pilot-sequence="reading">
         <p data-pilot-enter>{advice}</p>
-        <div className={styles.actions} data-pilot-enter>
+        <div className={styles.actions} data-pilot-enter data-inline-inquiry="">
           <Link className="btn btn--solid" href={inquiry.href}>{inquiry.label}</Link>
           {secondary && <Link className="arrow-link" href={secondary.href}><LinkLabel>{secondary.label}</LinkLabel></Link>}
         </div>

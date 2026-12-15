@@ -118,80 +118,242 @@ export function slugZCesty(pathname: string): string | undefined {
   return pathname.split("/").filter(Boolean).pop();
 }
 
-/**
- * Stránky s vlastním tématem: text tlačítka a slug pro předvyplnění.
- *
- * Pořadí rozhoduje — delší cesty musí být před kratšími (/tisk/… před /tisk).
- * Slug se bere z posledního segmentu cesty; `bezPredvyplneni` je pro stránky,
- * které téma mají, ale do žádné oblasti formuláře nepatří.
- *
- * Čte to sticky CTA i hlavička, tedy klientský kód. Proto tabulka a ne
- * odvození z dat služeb — ta by si do bundlu přitáhla obsah všech stránek.
- */
-type Stranka = { prefix: string; label: string; slug?: string; bezPredvyplneni?: true };
+/** Sdílený obsah poptávky. U strojů odkazuje slug na odpovídající službu,
+ * null nechává výběr otevřený. Jinak platí poslední segment cesty. */
+type Stranka = {
+  label: string;
+  hint: string;
+  photo: string;
+  slug?: string | null;
+};
 
-const STRANKY: Stranka[] = [
-  // Tisk — 4. pád, ať věta v tlačítku sedí.
-  { prefix: "/tisk/velkoformatovy-tisk", label: "Poptat velkoformát" },
-  { prefix: "/tisk/bannery-a-plachty", label: "Poptat banner" },
-  { prefix: "/tisk/samolepky-a-folie", label: "Poptat samolepky" },
-  { prefix: "/tisk/tapety", label: "Poptat tapetu" },
-  { prefix: "/tisk/roll-upy", label: "Poptat roll-up" },
-  { prefix: "/tisk/billboardy-a-citylighty", label: "Poptat billboard" },
-  { prefix: "/tisk/plakaty", label: "Poptat plakáty" },
-  { prefix: "/tisk/tiskoviny", label: "Poptat tiskoviny" },
-  { prefix: "/tisk/pos-materialy", label: "Poptat POS materiály" },
-  { prefix: "/tisk-fotoobrazu", label: "Poptat fotoobraz" },
-  { prefix: "/tiskarna-ostrava", label: "Poptat tisk" },
-  { prefix: "/tisk", label: "Poptat tisk" },
+const STRANKY: Record<string, Stranka> = {
+  "/tisk/velkoformatovy-tisk": {
+    label: "Nacenit velkoformátový tisk", hint: "Jak velký bude tisk?",
+    photo: "/images/technologie/solvent-pohled-ze-stroje.webp",
+  },
+  "/tisk/bannery-a-plachty": {
+    label: "Poptat banner", hint: "Kam ho zavěsíte?",
+    photo: "/images/realizace-andante-hero-optimized.jpg",
+  },
+  "/tisk/samolepky-a-folie": {
+    label: "Poptat samolepky", hint: "Na jaký povrch je nalepíte?",
+    photo: "/images/realizace-bbqart-samolepky-optimized.jpg",
+  },
+  "/tisk/tapety": {
+    label: "Poptat tapetu", hint: "Jak široká a vysoká je stěna?",
+    photo: "/images/technologie/solvent-pohled-ze-stroje.webp",
+  },
+  "/tisk/roll-upy": {
+    label: "Poptat roll-up", hint: "Kdy začíná vaše akce?",
+    photo: "/images/visibly-service-tisk-optimized.jpg",
+  },
+  "/tisk/billboardy-a-citylighty": {
+    label: "Poptat tisk plochy", hint: "Jaký formát má vaše plocha?",
+    photo: "/images/technologie/solvent-pohled-ze-stroje.webp",
+  },
+  "/tisk/plakaty": {
+    label: "Poptat plakáty", hint: "Jaký formát a kolik kusů?",
+    photo: "/images/visibly-service-fotoobrazy-optimized.jpg",
+  },
+  "/tisk/tiskoviny": {
+    label: "Poptat tiskoviny", hint: "Jaký náklad plánujete?",
+    photo: "/images/realizace-witwit-letaky-optimized.jpg",
+  },
+  "/tisk/pos-materialy": {
+    label: "Poptat POS materiály", hint: "Co v prodejně zvýrazníme?",
+    photo: "/images/visibly-service-tisk-optimized.jpg",
+  },
+  "/tisk-fotoobrazu": {
+    label: "Poptat fotoobraz", hint: "Jak velký má být obraz?",
+    photo: "/images/visibly-service-fotoobrazy-optimized.jpg",
+  },
+  "/tiskarna-ostrava": {
+    label: "Poptat tisk", hint: "Kam v Ostravě tisk doručíme?",
+    photo: "/images/technologie/solvent-pohled-ze-stroje.webp",
+  },
+  "/tisk": {
+    label: "Nacenit tisk", hint: "Jaký formát a kolik kusů?",
+    photo: "/images/technologie/solvent-pohled-ze-stroje.webp",
+  },
 
-  // Polepy
-  { prefix: "/polepy/polepy-aut", label: "Poptat polep auta" },
-  { prefix: "/polepy/polepy-dodavek", label: "Poptat polep dodávky" },
-  { prefix: "/polepy/polepy-vyloh", label: "Poptat polep výlohy" },
-  { prefix: "/polepy/interierove-polepy", label: "Poptat interiérový polep" },
-  { prefix: "/polepy/rezana-grafika", label: "Poptat řezanou grafiku" },
-  { prefix: "/polepy-ostrava", label: "Poptat polep" },
-  { prefix: "/polepy", label: "Poptat polep" },
+  "/polepy/polepy-aut": {
+    label: "Poptat polep auta", hint: "Jakou značku a model máte?",
+    photo: "/images/realizace-ps-green-polep-optimized.jpg",
+  },
+  "/polepy/polepy-dodavek": {
+    label: "Poptat polep dodávky", hint: "Jen boky, nebo i zadní dveře?",
+    photo: "/images/realizace-rezani-betonu-dodavka-optimized.jpg",
+  },
+  "/polepy/polepy-vyloh": {
+    label: "Poptat polep výlohy", hint: "Kolik skel má výloha?",
+    photo: "/images/realizace-reformlab-polep-optimized.jpg",
+  },
+  "/polepy/interierove-polepy": {
+    label: "Poptat interiérový polep", hint: "Na sklo, stěnu, nebo nábytek?",
+    photo: "/images/realizace-andante-recepce-optimized.jpg",
+  },
+  "/polepy/rezana-grafika": {
+    label: "Poptat řezanou grafiku", hint: "Kam přijde nápis nebo logo?",
+    photo: "/images/technologie/polep-na-stribrne-folii.webp",
+  },
+  "/polepy-ostrava": {
+    label: "Poptat polep", hint: "Co v Ostravě polepíme?",
+    photo: "/images/visibly-service-polepy-optimized.jpg",
+  },
+  "/polepy": {
+    label: "Poptat polep", hint: "Pomůže nám fotka plochy.",
+    photo: "/images/visibly-service-polepy-optimized.jpg",
+  },
 
-  // Reklama
-  { prefix: "/reklama/reklamni-cedule", label: "Poptat ceduli" },
-  { prefix: "/reklama/svetelna-reklama", label: "Poptat světelnou reklamu" },
-  { prefix: "/reklama/3d-loga", label: "Poptat 3D logo" },
-  { prefix: "/reklama/venkovni-reklama", label: "Poptat venkovní reklamu" },
-  { prefix: "/reklama/interierova-reklama", label: "Poptat interiérovou reklamu" },
-  { prefix: "/reklama/orientacni-systemy", label: "Poptat orientační systém" },
-  { prefix: "/reklama/reklamni-textil", label: "Nacenit textil s potiskem" },
-  { prefix: "/reklama/reklamni-predmety", label: "Poptat reklamní předměty" },
-  { prefix: "/reklamni-plochy-opava", label: "Poptat plochu" },
-  { prefix: "/reklama-ostrava", label: "Poptat reklamu" },
-  { prefix: "/reklama", label: "Poptat reklamu" },
+  "/reklama/reklamni-cedule": {
+    label: "Poptat ceduli", hint: "Kam ji připevníte?",
+    photo: "/images/realizace-rezani-betonu-hero-optimized.jpg",
+  },
+  "/reklama/svetelna-reklama": {
+    label: "Poptat světelnou reklamu", hint: "Odkud má být vidět?",
+    photo: "/images/visibly-service-reklama-optimized.jpg",
+  },
+  "/reklama/3d-loga": {
+    label: "Poptat 3D logo", hint: "Kam ho připevníme?",
+    photo: "/images/realizace-ribenhouse-3d-logo-optimized.jpg",
+  },
+  "/reklama/venkovni-reklama": {
+    label: "Poptat venkovní reklamu", hint: "Kam reklamu umístíte?",
+    photo: "/images/realizace-ribenhouse-hero-optimized.jpg",
+  },
+  "/reklama/interierova-reklama": {
+    label: "Poptat interiérovou reklamu", hint: "Který prostor chcete označit?",
+    photo: "/images/realizace-andante-kavarna-optimized.jpg",
+  },
+  "/reklama/orientacni-systemy": {
+    label: "Poptat orientační systém", hint: "Kam mají směrovky vést?",
+    photo: "/images/realizace-ribenhouse-cedulky-optimized.jpg",
+  },
+  "/reklama/reklamni-textil": {
+    label: "Nacenit textil s potiskem", hint: "Kolik kusů a kam přijde logo?",
+    photo: "/images/visibly-service-textil-optimized.jpg",
+  },
+  "/reklama/reklamni-predmety": {
+    label: "Poptat reklamní předměty", hint: "Na co dáme vaše logo?",
+    photo: "/images/visibly-home-hero-colors.jpg",
+  },
+  "/reklamni-plochy-opava": {
+    label: "Poptat plochu", hint: "Kde v Opavě a na jak dlouho?",
+    photo: "/images/realizace-rezani-betonu-hero-optimized.jpg",
+  },
+  "/reklama-ostrava": {
+    label: "Poptat reklamu", hint: "Kam v Ostravě přijedeme?",
+    photo: "/images/visibly-service-reklama-optimized.jpg",
+  },
+  "/reklama": {
+    label: "Poptat výrobu reklamy", hint: "Kde vás mají zákazníci najít?",
+    photo: "/images/realizace-ribenhouse-montaz-optimized.jpg",
+  },
 
-  // Studio a ostatní
-  { prefix: "/navrh-loga-a-vizualni-identity", label: "Poptat logo" },
-  { prefix: "/webdesign", label: "Poptat web" },
-  { prefix: "/pro-agentury", label: "Poptat partnerský tisk" },
-  // Detail předává konkrétní službu stejně jako tlačítko přímo u stroje.
-  { prefix: "/technologie/solventni-tisk", label: "Poptat tisk z role", slug: "tisk" },
-  { prefix: "/technologie/uv-tisk-na-desky", label: "Poptat tisk na desku", slug: "tisk" },
-  { prefix: "/technologie/rolovy-uv-tisk", label: "Poptat velkoformát", slug: "velkoformatovy-tisk" },
-  { prefix: "/technologie/uv-tisk-na-predmety", label: "Poptat potisk předmětu", slug: "reklamni-predmety" },
-  { prefix: "/technologie/rezaci-ploter", label: "Poptat řezanou grafiku", slug: "rezana-grafika" },
-  { prefix: "/technologie", label: "Probrat výrobu", bezPredvyplneni: true },
-  { prefix: "/moravskoslezsky-kraj", label: "Poslat poptávku", bezPredvyplneni: true },
-  { prefix: "/realizace", label: "Poptat podobnou zakázku", bezPredvyplneni: true },
-];
+  "/navrh-loga-a-vizualni-identity": {
+    label: "Probrat značku", hint: "Kde budete logo používat?",
+    photo: "/images/realizace-linealux-hero-optimized.jpg",
+  },
+  "/webdesign": {
+    label: "Poptat web", hint: "Co má web umět?",
+    photo: "/images/realizace-linealux-web-optimized.jpg",
+  },
+  "/pro-agentury": {
+    label: "Chci partnerský ceník", hint: "Co tisknete pro klienty?",
+    photo: "/images/technologie/solvent-pohled-ze-stroje.webp",
+  },
+
+  "/technologie/solventni-tisk": {
+    label: "Poptat tisk z role", slug: "tisk", hint: "Na fólii, papír, nebo plachtu?",
+    photo: "/images/technologie/solvent-pohled-ze-stroje.webp",
+  },
+  "/technologie/uv-tisk-na-desky": {
+    label: "Poptat tisk na desku", slug: "tisk", hint: "Jak silná je deska?",
+    photo: "/images/realizace-ribenhouse-cedulky-optimized.jpg",
+  },
+  "/technologie/rolovy-uv-tisk": {
+    label: "Poptat velkoformát", slug: "velkoformatovy-tisk", hint: "Jak široký má být tisk?",
+    photo: "/images/realizace-andante-hero-optimized.jpg",
+  },
+  "/technologie/uv-tisk-na-predmety": {
+    label: "Poptat potisk předmětu", slug: "reklamni-predmety", hint: "Z čeho je předmět?",
+    photo: "/images/visibly-home-hero-colors.jpg",
+  },
+  "/technologie/rezaci-ploter": {
+    label: "Poptat řezanou grafiku", slug: "rezana-grafika", hint: "Jaký tvar vyřízneme?",
+    photo: "/images/technologie/arch-po-vyrezu.webp",
+  },
+  "/technologie": {
+    label: "Probrat výrobu", slug: null, hint: "Na co budeme tisknout?",
+    photo: "/images/technologie/prehled-stroj.webp",
+  },
+
+  "/moravskoslezsky-kraj": {
+    label: "Poslat poptávku", slug: null, hint: "Kam v kraji zakázku doručíme?",
+    photo: "/images/visibly-service-polepy-optimized.jpg",
+  },
+  "/realizace": {
+    label: "Poptat podobnou zakázku", slug: null, hint: "Který detail vás zaujal?",
+    photo: "/images/realizace-bbqart-hero-optimized.jpg",
+  },
+  "/pruvodce": {
+    label: "Probrat zadání", slug: null, hint: "S čím potřebujete poradit?",
+    photo: "/images/realizace-witwit-letaky-optimized.jpg",
+  },
+  "/o-nas": {
+    label: "Probrat zakázku", slug: null, hint: "Co pro vás v Opavě vyrobíme?",
+    photo: "/images/technologie/prehled-stroj.webp",
+  },
+  "/mapa-webu": {
+    label: "Poradit s výběrem", slug: null, hint: "Jakou službu hledáte?",
+    photo: "/images/visibly-home-hero-colors.jpg",
+  },
+  "/kontakt": {
+    label: "Začít poptávku", slug: null, hint: "Stačí krátký popis.",
+    photo: "/images/visibly-home-hero-colors.jpg",
+  },
+  "/cookies": {
+    label: "Nastavení cookies", slug: null, hint: "Co smíme ukládat?",
+    photo: "/images/visibly-home-hero-colors.jpg",
+  },
+  "/": {
+    label: "Poptat výrobu", slug: null, hint: "Co pro vás vyrobíme?",
+    photo: "/images/visibly-home-hero-colors.jpg",
+  },
+};
+
+const TEXTILE = "/reklama/reklamni-textil";
+const CATALOG = TEXTILE + "/katalog-malfini";
+
+function pageTopic(pathname: string) {
+  // Podstránky katalogu a realizací přebírají téma nadřazené stránky.
+  const path = pathname === CATALOG || pathname.startsWith(CATALOG + "/") ? TEXTILE
+    : pathname.startsWith("/realizace/") ? "/realizace"
+    : pathname.startsWith("/pruvodce/") ? "/pruvodce"
+    : pathname;
+  const topic = STRANKY[path] ?? STRANKY["/"];
+  return { ...topic, slug: topic.slug === null ? undefined : topic.slug ?? slugZCesty(path) };
+}
 
 /** Téma stránky pro klientská CTA: text tlačítka a čím předvyplnit formulář. */
 export function tematStranky(pathname: string): { label: string; slug?: string } {
-  const hit = STRANKY.find(
-    (s) => pathname === s.prefix || pathname.startsWith(`${s.prefix}/`),
-  );
-  if (!hit) return { label: "Poptat výrobu" };
-  return {
-    label: hit.label,
-    slug: hit.bezPredvyplneni ? undefined : (hit.slug ?? slugZCesty(hit.prefix)),
-  };
+  const { label, slug } = pageTopic(pathname);
+  return { label, slug };
+}
+
+/** V portfoliu má výběr služby přednost před obecnou poptávkou.
+ * URL vybraného modelu ponecháváme celou včetně barvy a kódu. */
+export function temaListy(pathname: string, selection: string | null) {
+  if (selection && pathname === "/realizace") {
+    const service = Object.keys(STRANKY).find(path => poptavkaUrl(slugZCesty(path)) === selection);
+    if (service) return { ...pageTopic(service), href: selection };
+  }
+  const topic = pageTopic(pathname);
+  if (selection && (pathname === CATALOG || pathname.startsWith(CATALOG + "/"))) {
+    return { ...topic, href: selection, label: "Nacenit tento model", hint: "Výběr přeneseme do zadání." };
+  }
+  return { ...topic, href: pathname === "/kontakt" ? "#poptavka" : poptavkaUrl(topic.slug) };
 }
 
 /** Stejné zadání ve stránce stroje, hlavičce i plovoucí poptávce. */
