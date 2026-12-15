@@ -7,10 +7,13 @@ import { EMAIL, EMAIL_HREF } from "@/lib/site";
 import {
   OBLASTI, POPTAVKA_FIELD_LIMITS as LIMITS, TEXTILE_FIELD_LIMITS,
   TEXTILE_DESCRIPTION_LIMIT, normalizeTextileProduct, textileInquiryDescription,
-  type PoptavkaSluzba,
+  type Oblast, type PoptavkaSluzba,
 } from "@/lib/poptavka";
 import { CircleMotion } from "./CircleMotion";
 import styles from "./LeadForm.module.css";
+
+const MULTIPLE = "Více služeb najednou";
+const services = Object.values(OBLASTI).filter(value => value !== OBLASTI.poradit);
 
 const guidance: Record<string, { label: string; hint: string }> = {
   [OBLASTI.tisk]: { label: "Tisk", hint: "Co tiskneme a kam tisk přijde? Pokud víte rozměr, počet kusů a termín, doplňte je níže." },
@@ -18,6 +21,7 @@ const guidance: Record<string, { label: string; hint: string }> = {
   [OBLASTI.reklama]: { label: "Reklama", hint: "U cedule nebo loga popište místo montáže, povrch a zda potřebujete zaměření." },
   [OBLASTI.textil]: { label: "Reklamní textil", hint: "Napište druh oblečení, počty kusů podle velikostí a kam chcete umístit logo." },
   [OBLASTI.studio]: { label: "Logo, identita nebo web", hint: "Popište, co děláte, koho chcete oslovit a kde budete nový návrh používat." },
+  [MULTIPLE]: { label: MULTIPLE, hint: "Třeba polep výlohy, 200 letáků a 10 triček s logem. Pokud znáte rozměry a počty, napište je ke každé položce." },
   [OBLASTI.poradit]: { label: "Potřebuji poradit", hint: "Stačí popsat situaci. Třeba otevíráte kavárnu a chcete, aby lidé z ulice našli vchod." },
 };
 
@@ -131,6 +135,7 @@ export function LeadForm({ sluzby = {}, textile = false }: {
      jako „null = zatím nesaháno". Hodnota do pole se pak skládá až při
      vykreslení z toho, co víme z odkazu. */
   const [oblastRucne, setOblastRucne] = useState<string | null>(null);
+  const [selectedServices, setSelectedServices] = useState<Oblast[]>([]);
   const [popisRucne, setPopisRucne] = useState<string | null>(null);
   const [data, setData] = useState(EMPTY_FIELDS);
   const [umisteni, setUmisteni] = useState("");
@@ -173,7 +178,12 @@ export function LeadForm({ sluzby = {}, textile = false }: {
   const oblast = oblastRucne ?? predvyplneno.oblast;
   const popis = popisRucne ?? predvyplneno.popis;
   const isTextile = textile || oblast === OBLASTI.textil;
-  const description = isTextile ? textileInquiryDescription({ produkt, umisteni, velikosti, popis }) : popis.trim();
+  const isCombined = oblast === MULTIPLE;
+  // Příjem eviduje jedinou oblast. První výběr určí zařazení, celý seznam patří do zadání.
+  const serviceList = isCombined
+    ? `Více služeb najednou: ${selectedServices.map(value => guidance[value].label).join(" + ")}\n\n`
+    : "";
+  const description = isTextile ? textileInquiryDescription({ produkt, umisteni, velikosti, popis }) : serviceList + popis.trim();
   const formClass = `form-card ${styles.card}`;
 
   const zdroj = predvyplneno.zdroj;
@@ -188,6 +198,14 @@ export function LeadForm({ sluzby = {}, textile = false }: {
     const requiredText = form.elements.namedItem(step === 1 ? "popis" : "jmeno");
     if (requiredText instanceof HTMLInputElement || requiredText instanceof HTMLTextAreaElement) {
       requiredText.setCustomValidity(requiredText.value.trim() ? "" : "Vyplňte prosím toto pole.");
+    }
+    if (isCombined && step === 1) {
+      const first = form.querySelector<HTMLInputElement>('input[name="sluzby"]');
+      first?.setCustomValidity(selectedServices.length < 2 ? "Vyberte alespoň dvě služby." : "");
+      if (description.length > LIMITS.popis) {
+        setError({ message: "Zkraťte prosím zadání. Spolu s výčtem služeb může mít nejvýše 4 000 znaků.", field: "popis" });
+        return false;
+      }
     }
     const link = form.elements.namedItem("odkaz");
     if (link instanceof HTMLInputElement) {
@@ -228,7 +246,7 @@ export function LeadForm({ sluzby = {}, textile = false }: {
     }
 
     const payload = {
-      oblast,
+      oblast: isCombined ? selectedServices[0] : oblast,
       popis: description,
       rozmer: data.rozmer.trim(),
       pocet: data.pocet.trim(),
@@ -317,6 +335,7 @@ export function LeadForm({ sluzby = {}, textile = false }: {
     firstStepCompleted.current = false;
     focusHeading.current = true;
     setOblastRucne(null);
+    setSelectedServices([]);
     setPopisRucne(null);
     setData(EMPTY_FIELDS);
     setUmisteni("");
@@ -391,9 +410,32 @@ export function LeadForm({ sluzby = {}, textile = false }: {
                   {...fieldError("oblast")}
                 >
                   <option value="">Vyberte oblast…</option>
-                  {Object.values(OBLASTI).map((value) => <option key={value} value={value}>{guidance[value].label}</option>)}
+                  {[...services, MULTIPLE, OBLASTI.poradit].map((value) => <option key={value} value={value}>{guidance[value].label}</option>)}
                 </select>
               </label>}
+
+              {isCombined && (
+                <fieldset className={styles.services}>
+                  <legend>Vyberte alespoň dvě služby *</legend>
+                  <div>
+                    {services.map(value => (
+                      <label key={value}>
+                        <input
+                          type="checkbox"
+                          name="sluzby"
+                          value={value}
+                          checked={selectedServices.includes(value)}
+                          onChange={event => {
+                            const checked = event.currentTarget.checked;
+                            setSelectedServices(current => checked ? [...current, value] : current.filter(item => item !== value));
+                          }}
+                        />
+                        {guidance[value].label}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              )}
 
               {zdroj && !textile && oblast === predvyplneno.oblast && (
                 <p className="form-prefill">
@@ -404,7 +446,8 @@ export function LeadForm({ sluzby = {}, textile = false }: {
 
             <label data-pilot-enter className="field">
               <span>
-                {isTextile ? "Jaké oblečení a potisk potřebujete? *" : "Co potřebujete vyrobit? *"}
+                {isTextile ? "Jaké oblečení a potisk potřebujete? *" :
+                  isCombined ? "Co všechno potřebujete? *" : "Co potřebujete vyrobit? *"}
               </span>
               <small className={styles.hint} aria-live="polite">
                 {produkt ? "Popište motiv a kam ho na vybraný oděv umístíme." :
@@ -413,7 +456,7 @@ export function LeadForm({ sluzby = {}, textile = false }: {
               <textarea
                 name="popis"
                 required
-                maxLength={isTextile ? TEXTILE_DESCRIPTION_LIMIT : LIMITS.popis}
+                maxLength={isTextile ? TEXTILE_DESCRIPTION_LIMIT : LIMITS.popis - serviceList.length}
                 value={popis}
                 onChange={(e) => setPopisRucne(e.target.value)}
                 {...fieldError("popis")}
