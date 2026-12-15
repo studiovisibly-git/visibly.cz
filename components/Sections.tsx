@@ -12,6 +12,7 @@ export function SectionHead({
   title,
   text,
   indent,
+  circleMotion = false,
   className,
 }: {
   eyebrow?: string;
@@ -19,11 +20,13 @@ export function SectionHead({
   text?: string;
   /** Rozhozené nadpisy — 0 = vlevo, 1/2 = posun doprava. */
   indent?: 0 | 1 | 2;
+  circleMotion?: boolean;
   className?: string;
 }) {
   const indentCls = indent === 1 ? " indent-1" : indent === 2 ? " indent-2" : "";
   return (
-    <div className={`section-head${indentCls}${className ? ` ${className}` : ""}`} data-reveal>
+    <div className={`section-head${indentCls}${className ? ` ${className}` : ""}`}
+      data-reveal={circleMotion ? undefined : true} data-pilot-enter={circleMotion ? "heading" : undefined}>
       {eyebrow && <span className="eyebrow">{eyebrow}</span>}
       <h2 className="h2">{title}</h2>
       {text && <p>{text}</p>}
@@ -417,15 +420,18 @@ export function WorkCard({
   eyebrow,
   title,
   text,
+  circleMotion = false,
 }: {
   href: string;
   media: MediaSpec;
   eyebrow: string;
   title: string;
   text?: string;
+  circleMotion?: boolean;
 }) {
   return (
-    <Link href={href} className="work-card" data-reveal>
+    <Link href={href} className="work-card"
+      data-reveal={circleMotion ? undefined : true} data-pilot-enter={circleMotion || undefined}>
       <Media media={media} />
       <div className="work-card__meta">
         <span className="eyebrow">{eyebrow}</span>

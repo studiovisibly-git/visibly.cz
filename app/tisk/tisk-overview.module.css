@@ -1,0 +1,10 @@
+.sample { font-weight: 500; text-wrap: pretty; }
+.files > :global(.section-head):first-child { margin-bottom: 0; }
+.files p {
+  max-width: 25em;
+  font-weight: 500;
+  margin-block: 1.5rem .75rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.files a { min-height: 2.75rem; align-items: center; }

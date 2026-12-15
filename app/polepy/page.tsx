@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { CircleMotion } from "@/components/CircleMotion";
 import { CircleFaq } from "@/components/CircleFaq";
 import { JsonLd } from "@/components/JsonLd";
 import { LinkLabel } from "@/components/LinkLabel";
 import { Media } from "@/components/Media";
-import { ParallaxHeading } from "@/components/ParallaxHeading";
-import { ScrollCta } from "@/components/ScrollCta";
+import { ServiceOpening } from "@/components/ServiceHub";
+import styles from "@/components/ServiceHub.module.css";
 import { FinalCta, SectionHead, WorkCard } from "@/components/Sections";
 import { poptavkaUrl } from "@/lib/poptavka";
 import { serviceSchema } from "@/lib/schema";
@@ -13,7 +14,7 @@ import { buildMetadata } from "@/lib/seo";
 import { ADDRESS_FULL, MAPS_URL, SITE_URL } from "@/lib/site";
 import { SurfaceGuide } from "./SurfaceGuide";
 import { VehicleViews } from "./VehicleViews";
-import styles from "./polepy.module.css";
+import local from "./polepy.module.css";
 
 const path = "/polepy";
 const title = "Polepy aut, výloh a interiérů.";
@@ -54,26 +55,14 @@ const questions = [
 
 function Opening() {
   return (
-    <section className={`container hero ${styles.opening}`}>
-      <div>
-        <ParallaxHeading
-          text={title}
-          lines={["Polepy aut, ", "výloh ", "a interiérů."]}
-          className="display-xl"
-          fromTop
-          stagger
-        />
-        <p className={`hero__sub ${styles.lead}`}>
-          Auta a dodávky polepíme v naší dílně v Opavě.
-          Do provozoven jezdíme po celém Moravskoslezském kraji.
-        </p>
-        <div className="hero__actions">
-          <Link className="btn btn--solid btn--lg" href={inquiry.href}>{inquiry.label}</Link>
-          <ScrollCta href="#rozcestnik">Vybrat polep</ScrollCta>
-        </div>
-        <p className={styles.hint}>Vložte odkaz na fotky nebo je pošlete e-mailem.</p>
-      </div>
-      <Link className={styles.example} href="/realizace/ps-green">
+    <ServiceOpening
+      lines={["Polepy aut, ", "výloh ", "a interiérů."]}
+      lead="Auta a dodávky polepíme v naší dílně v Opavě. Do provozoven jezdíme po celém Moravskoslezském kraji."
+      inquiry={inquiry}
+      scrollLabel="Vybrat polep"
+      hint="Vložte odkaz na fotky nebo je pošlete e-mailem."
+    >
+      <Link className={`hero__example ${styles.example}`} href="/realizace/ps-green">
         <div className={styles.sticker}>
           <Media
             media={{
@@ -88,37 +77,37 @@ function Opening() {
         </div>
         <span className={`arrow-link ${styles.caption}`}><LinkLabel>PS GREEN · Opava</LinkLabel></span>
       </Link>
-    </section>
+    </ServiceOpening>
   );
 }
 
 function VehicleComparison() {
   return (
-    <section className={styles.cars} id="auta" aria-labelledby="rozsah">
-      <div className={`container ${styles.carGrid}`}>
-        <h2 className="h2" id="rozsah">Na jak dlouho budete bez auta?</h2>
+    <section className={styles.caseStudy} id="auta" aria-labelledby="rozsah">
+      <div className={`container ${styles.caseGrid}`}>
+        <h2 className="h2" data-pilot-enter="heading" id="rozsah">Na jak dlouho budete bez auta?</h2>
         <VehicleViews />
 
-        <div className={styles.extent}>
+        <div className={styles.caseText} data-pilot-sequence="reading">
           <dl>
-            <div>
+            <div data-pilot-enter>
               <dt>Logo a kontakt</dt>
               <dd>Několik hodin</dd>
               <dd>Logo a telefon vyřežeme z fólie a nalepíme na dveře nebo záď. Mezi písmeny zůstane vidět lak.</dd>
             </div>
-            <div>
+            <div data-pilot-enter>
               <dt>Částečný polep</dt>
               <dd>Obvykle 1 den</dd>
               <dd>U PS GREEN jsme protáhli motiv lesa od předních dveří až k zadnímu kolu. Zbytek vozu zůstal bílý.</dd>
             </div>
-            <div>
+            <div data-pilot-enter>
               <dt>Celopolep</dt>
               <dd>1–3 dny</dd>
               <dd>U WIT WIT jsme zakryli původní modrou i na prazích a sloupcích. Na celopolep dodávky si vyhraďte 2–3 dny.</dd>
             </div>
           </dl>
-          <p>Pro odhad času a ceny pošlete model vozu a fotky obou boků a zádi.</p>
-          <div className={styles.actions} data-inline-inquiry="">
+          <p data-pilot-enter>Pro odhad času a ceny pošlete model vozu a fotky obou boků a zádi.</p>
+          <div className={styles.actions} data-inline-inquiry="" data-pilot-enter>
             <Link className="btn btn--solid" href={inquiry.href}>{inquiry.label}</Link>
             <Link className="arrow-link" href="/pruvodce/kolik-stoji-polep-auta"><LinkLabel>Orientační ceny polepů aut</LinkLabel></Link>
           </div>
@@ -130,10 +119,11 @@ function VehicleComparison() {
 
 function ShopWindows() {
   return (
-    <section className={`container ${styles.glass}`}>
-      <SectionHead title="Kolik má být přes sklo vidět?" indent={1} />
+    <section className={`container ${local.glass}`}>
+      <SectionHead circleMotion title="Kolik má být přes sklo vidět?" indent={1} />
       <div className="stagger-gallery">
         <WorkCard
+          circleMotion
           href="/realizace/ribenhouse"
           eyebrow="Riben House · Praha"
           title="Řezaný nápis bez pozadí"
@@ -146,6 +136,7 @@ function ShopWindows() {
           }}
         />
         <WorkCard
+          circleMotion
           href="/realizace/reformlab"
           eyebrow="ReformLab · Brno"
           title="Tištěná grafika přes celou výlohu"
@@ -158,7 +149,7 @@ function ShopWindows() {
           }}
         />
       </div>
-      <div className={styles.privacy}>
+      <div className={local.privacy} data-pilot-enter data-inline-inquiry="">
         <p>Chcete soukromí i denní světlo? Mléčná fólie rozostří pohled dovnitř. Často stačí pruh ve výšce očí.</p>
         <div className={styles.actions}>
           <Link className="btn btn--solid" href={poptavkaUrl("polepy-vyloh")}>Poptat polep výlohy</Link>
@@ -171,7 +162,7 @@ function ShopWindows() {
 
 export default function PolepyPage() {
   return (
-    <div className={styles.page}>
+    <CircleMotion className={styles.page}>
       <Breadcrumbs items={[{ label: "Polepy", href: path }]} />
       <Opening />
       <SurfaceGuide inquiry={inquiry} />
@@ -179,15 +170,15 @@ export default function PolepyPage() {
       <ShopWindows />
 
       <section className={`container ${styles.handover}`}>
-        <SectionHead title="Kde se potkáme?" />
-        <div className={styles.places}>
-          <div>
+        <SectionHead circleMotion title="Kde se potkáme?" />
+        <div className={styles.places} data-pilot-sequence="reading">
+          <div data-pilot-enter>
             <h3>Vůz přivezete do Opavy</h3>
             <p>Po schválení návrhu domluvíme čas přistavení i vyzvednutí. Auto přivezte čisté a bez vosku. Firemní vozy polepíme postupně, aby mohly dál jezdit.</p>
             <a className="arrow-link" href={MAPS_URL} target="_blank" rel="noopener"><LinkLabel>{ADDRESS_FULL}</LinkLabel></a>
             <Link className="arrow-link" href="/pruvodce/jak-pripravit-auto-pred-polepem"><LinkLabel>Jak připravit auto před polepem</LinkLabel></Link>
           </div>
-          <div>
+          <div data-pilot-enter>
             <h3>Do provozovny přijedeme</h3>
             <p>Výlohu nebo stěnu u vás zaměříme. Fólii připravíme v Opavě a vrátíme se ji nalepit. Montáž můžeme naplánovat i před otevřením nebo po zavírací době.</p>
             <Link className="arrow-link" href="/polepy-ostrava"><LinkLabel>Jak probíhá montáž v Ostravě</LinkLabel></Link>
@@ -196,12 +187,13 @@ export default function PolepyPage() {
         </div>
       </section>
 
-      <section className={`container ${styles.questions}`}>
-        <SectionHead title="Než nám napíšete" />
-        <CircleFaq name="polepy-otazky" items={questions} />
+      <section className={`container ${styles.questions}`} data-pilot-sequence="reading">
+        <SectionHead circleMotion title="Než nám napíšete" />
+        <CircleFaq inSequence name="polepy-otazky" items={questions} />
       </section>
 
       <FinalCta
+        circleMotion
         title="Kolik bude stát váš polep?"
         text="K fotkám auta z boku a zezadu připište model. U výlohy stačí snímek z ulice, město a přibližné rozměry skla. Přidejte i termín, pokud už ho znáte."
         cta={inquiry}
@@ -215,6 +207,6 @@ export default function PolepyPage() {
           "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a },
         })),
       }} />
-    </div>
+    </CircleMotion>
   );
 }

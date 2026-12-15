@@ -1,9 +1,6 @@
-import Link from "next/link";
-import { LinkLabel } from "@/components/LinkLabel";
-import { ServicePreviewList } from "@/components/ServicePreviewList";
+import { ServiceGuide } from "@/components/ServiceHub";
 import { poptavkaUrl } from "@/lib/poptavka";
 import type { LinkItem } from "@/lib/types";
-import styles from "./polepy.module.css";
 
 const surfaces = [
   {
@@ -59,18 +56,13 @@ const surfaces = [
 
 export function SurfaceGuide({ inquiry }: { inquiry: LinkItem }) {
   return (
-    <section className={`container ${styles.guide}`} id="rozcestnik" aria-labelledby="vyber">
-      <h2 className="h2" id="vyber">Jaký polep hledáte?</h2>
-      <ServicePreviewList items={surfaces} />
-      <div className={styles.advice}>
-        <p>Nejste si jistí výběrem? Vyfoťte plochu a napište, co na ní má být vidět. Doporučíme fólii a spočítáme cenu.</p>
-        <div className={styles.actions} data-inline-inquiry="">
-          <Link className="btn btn--solid" href={inquiry.href}>{inquiry.label}</Link>
-          <Link className="arrow-link" href="/tisk/samolepky-a-folie">
-            <LinkLabel>Samolepky a fólie bez montáže</LinkLabel>
-          </Link>
-        </div>
-      </div>
-    </section>
+    <ServiceGuide
+      title="Jaký polep hledáte?"
+      detailLabel="Detail služby"
+      items={surfaces}
+      advice="Nejste si jistí výběrem? Vyfoťte plochu a napište, co na ní má být vidět. Doporučíme fólii a spočítáme cenu."
+      inquiry={inquiry}
+      secondary={{ label: "Samolepky a fólie bez montáže", href: "/tisk/samolepky-a-folie" }}
+    />
   );
 }

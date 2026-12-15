@@ -19,30 +19,47 @@ type ServicePreview = {
   crop?: string;
 };
 
-export function ServicePreviewList({ items }: { items: ServicePreview[] }) {
+const number = (index: number) => String(index).padStart(2, "0");
+
+export function ServicePreviewList({ items, detailLabel = "Detail služby" }: { items: ServicePreview[]; detailLabel?: string }) {
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (root.current) return mountServicePreviews(root.current);
   }, [items]);
 
   return (
-    <div className={styles.list} data-service-list="" ref={root}>
-      {items.map(({ title, href, text, cta, more, src, alt, crop }) => (
+    <div className={styles.list} data-service-list="" ref={root} style={{ "--rows": items.length } as CSSProperties}>
+      {items.map(({ title, href, text, cta, more, src, alt, crop }, index) => (
         <article className={styles.service} key={href} data-service="">
-          <div className={styles.preview} data-preview="" style={{ "--crop": crop } as CSSProperties}>
-            <Media
-              media={{ label: title, variant: "circle", src, alt }}
-              sizes={crop ? "(max-width: 720px) 540px, 920px" : "(max-width: 720px) 210px, 340px"}
-            />
-          </div>
+          {/* Fotografie a text mají stejný cíl. Klávesnicí stačí jeden krok. */}
+          <Link className={styles.preview} data-preview="" href={href} tabIndex={-1}
+            aria-label={`${detailLabel} – ${title}`} prefetch={false}>
+            <div className={styles.disc} data-pilot-enter={index === 0 ? "circle" : undefined}>
+              <div className={styles.photo} style={{ "--crop": crop } as CSSProperties}>
+                <Media
+                  media={{ label: title, variant: "circle", src, alt }}
+                  sizes={crop ? "(max-width: 720px) 640px, 1100px" : "(max-width: 720px) 72vw, (max-width: 1210px) 43vw, 528px"}
+                />
+              </div>
+              <span className={styles.open} aria-hidden="true">↗</span>
+            </div>
+            <span className={styles.counter} aria-hidden="true">
+              {number(index + 1)}<span>{number(items.length)}</span>
+            </span>
+          </Link>
+
           <div className={styles.copy} data-service-copy="">
-            <h3>
-              <Link href={href} className="arrow-link"><LinkLabel>{title}</LinkLabel></Link>
-            </h3>
-            <p>{text}</p>
-            <div className={styles.links}>
-              <Link className="btn" href={cta.href}>{cta.label}</Link>
-              {more && <Link href={more.href} className="arrow-link"><LinkLabel>{more.label}</LinkLabel></Link>}
+            <div className={styles.content} data-pilot-controls="" data-pilot-enter>
+              <Link className={styles.detail} href={href} aria-label={`${title} – ${detailLabel}`}>
+                <div className={styles.intro}>
+                  <span className={styles.number} aria-hidden="true">{number(index + 1)}</span>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+                <span className="btn"><LinkLabel>{detailLabel}</LinkLabel></span>
+              </Link>
+              <Link className={styles.inquiry} data-inquiry="" href={cta.href}>{cta.label}</Link>
+              {more && <Link className={`arrow-link ${styles.extra}`} href={more.href}><LinkLabel>{more.label}</LinkLabel></Link>}
             </div>
           </div>
         </article>
