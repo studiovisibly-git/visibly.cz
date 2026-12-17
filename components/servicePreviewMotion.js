@@ -1,16 +1,44 @@
 /** @param {HTMLElement} list */
 export function mountServicePreviews(list) {
   const mobile = matchMedia("(max-width: 720px)");
-  let unpin;
+  let cleanup;
   function updateLayout() {
-    unpin?.();
-    unpin = mobile.matches ? undefined : pinPreviews(list);
+    cleanup?.();
+    cleanup = mobile.matches ? revealThumbnails(list) : pinPreviews(list);
   }
   updateLayout();
   mobile.addEventListener("change", updateLayout);
   return () => {
     mobile.removeEventListener("change", updateLayout);
-    unpin?.();
+    cleanup?.();
+  };
+}
+
+/** Na telefonu se kruh otevře až u služby, kterou člověk právě čte.
+ * @param {HTMLElement} list
+ */
+function revealThumbnails(list) {
+  if (!("IntersectionObserver" in window)) return;
+  const previews = list.querySelectorAll("[data-preview]");
+  let observer;
+  function measure() {
+    observer?.disconnect();
+    const line = Math.max(180, Math.round(innerHeight * .36));
+    observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        entry.target.toggleAttribute("data-shown", entry.isIntersecting);
+      }
+    }, { rootMargin: `0px 0px ${line - innerHeight}px 0px` });
+    previews.forEach(preview => observer.observe(preview));
+  }
+  measure();
+  list.setAttribute("data-reveal-thumbnails", "");
+  window.addEventListener("resize", measure);
+  return () => {
+    window.removeEventListener("resize", measure);
+    observer.disconnect();
+    list.removeAttribute("data-reveal-thumbnails");
+    previews.forEach(preview => preview.removeAttribute("data-shown"));
   };
 }
 

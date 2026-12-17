@@ -224,6 +224,26 @@
   .extra:global(.arrow-link) { margin-top: 0; min-height: 2.75rem; }
   .copy a { scroll-margin-block: 6rem; }
 }
+@media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
+  .list[data-reveal-thumbnails] .preview {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease;
+  }
+  .list[data-reveal-thumbnails] .photo {
+    transform: translateY(.5rem) scale(.72);
+    transition: transform .32s var(--ease-out);
+  }
+  .list[data-reveal-thumbnails] .preview[data-shown] {
+    opacity: 1;
+    pointer-events: auto;
+    transition-duration: .36s;
+  }
+  .list[data-reveal-thumbnails] [data-shown] .photo {
+    transform: none;
+    transition-duration: .58s;
+  }
+}
 @media (max-width: 374px) {
   .content { column-gap: .875rem; }
   .detail :global(.btn), .inquiry { font-size: .875rem; }

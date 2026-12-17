@@ -17,6 +17,7 @@ type ServicePreview = {
   src: string;
   alt: string;
   crop?: string;
+  anchor?: string;
 };
 
 const number = (index: number) => String(index).padStart(2, "0");
@@ -34,7 +35,7 @@ export function ServicePreviewList({ items, detailLabel = "Detail služby" }: Pr
 
   return (
     <div className={styles.list} data-service-list="" ref={root} style={{ "--rows": items.length } as CSSProperties}>
-      {items.map(({ title, href, text, cta, more, src, alt, crop }, index) => (
+      {items.map(({ title, href, text, cta, more, src, alt, crop, anchor }, index) => (
         <article className={styles.service} key={href} data-service="">
           {/* Fotografie a text mají stejný cíl. Klávesnicí stačí jeden krok. */}
           <Link className={styles.preview} data-preview="" href={href} tabIndex={-1}
@@ -52,7 +53,7 @@ export function ServicePreviewList({ items, detailLabel = "Detail služby" }: Pr
             </div>
           </Link>
 
-          <div className={styles.copy} data-service-copy="">
+          <div className={styles.copy} id={anchor} data-service-copy="">
             <div className={styles.content} data-pilot-controls="" data-pilot-enter>
               <Link className={styles.detail} href={href} aria-label={`${title} – ${detailLabel}`}>
                 <div className={styles.intro}>

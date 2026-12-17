@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { LinkLabel } from "@/components/LinkLabel";
 import { Media } from "@/components/Media";
 import { PhotoViews } from "@/components/PhotoViews";
-import { FinalCta, SectionHead, WorkCard } from "@/components/Sections";
+import { FinalCta, SectionHead } from "@/components/Sections";
 import { ServiceGuide, ServiceOpening } from "@/components/ServiceHub";
 import styles from "@/components/ServiceHub.module.css";
 import { poptavkaUrl } from "@/lib/poptavka";
@@ -25,7 +25,7 @@ export const metadata = buildMetadata({
   description, path, image: installation,
 });
 
-const signs = [
+const services = [
   {
     title: "Reklamní cedule", slug: "reklamni-cedule", label: "Poptat ceduli",
     text: "Čtou zákazníci název firmy z chodníku, nebo z auta? Podle vzdálenosti navrhneme velikost písma a rozměr cedule.",
@@ -46,7 +46,19 @@ const signs = [
     src: "/images/realizace-andante-kavarna-optimized.jpg",
     alt: "Prostorové logo Andante na stěně ze svislých dřevěných lamel",
     crop: "translate(-16%, 16%) scale(1.34)",
-    more: { label: "Reklama v interiéru", href: "/reklama/interierova-reklama" },
+  },
+  {
+    title: "Venkovní reklama", slug: "venkovni-reklama", label: "Poptat označení",
+    text: "Kdo jde podél domu, vidí nápis nad vchodem až na poslední chvíli. Výstrč kolmo k fasádě mu ukáže cestu už z dálky.",
+    src: "/images/realizace-andante-hero-optimized.jpg",
+    alt: "Svislý výložní banner hotelu Andante na nároží domu",
+    more: { label: "Hotel Andante · Praha", href: "/realizace/hotel-andante" },
+  },
+  {
+    title: "Interiérová reklama", slug: "interierova-reklama", label: "Poptat reklamu do interiéru",
+    text: "Logo na recepci, grafika na stěnu nebo značení prodejny? Pošlete nám fotku prostoru a rozměry plochy. Navrhneme materiál i uchycení.",
+    src: "/images/realizace-andante-recepce-optimized.jpg",
+    alt: "Bílé logo hotelu Andante na černém recepčním pultu",
   },
   {
     title: "Orientační systémy", slug: "orientacni-systemy", label: "Poptat značení",
@@ -55,11 +67,14 @@ const signs = [
     alt: "Stříbrná tabulka se šipkami k apartmánům 102 a 103",
   },
   {
-    title: "Venkovní reklama", slug: "venkovni-reklama", label: "Poptat označení",
-    text: "Kdo jde podél domu, vidí nápis nad vchodem až na poslední chvíli. Výstrč kolmo k fasádě mu ukáže cestu už z dálky.",
-    src: "/images/realizace-andante-hero-optimized.jpg",
-    alt: "Svislý výložní banner hotelu Andante na nároží domu",
-    more: { label: "Hotel Andante · Praha", href: "/realizace/hotel-andante" },
+    title: "Reklamní textil", anchor: "potisk", slug: "reklamni-textil", label: "Poptat potisk textilu",
+    text: "Pro opavskou firmu PS GREEN jsme potiskli světlá i tmavá trička. Pro svůj tým nám napište počty podle velikostí a kam chcete umístit logo.",
+    src: "/images/realizace-ps-green-textil-tiskoviny-optimized.jpg", alt: "Zelené a bílé tričko s logem PS GREEN vedle firemních tiskovin",
+  },
+  {
+    title: "Reklamní předměty", slug: "reklamni-predmety", label: "Poptat potisk předmětů",
+    text: "Na dřevo, kov i sklo tiskneme v Opavě už od jednoho kusu. Máte vlastní předmět? Pošlete rozměr a materiál. Domluvíme zkoušku potisku.",
+    src: "/images/technologie/vzorek-pro-zkousku-povrchu.webp", alt: "Zkouška bílé a zelené barvy na dřevěné krabičce a průhledné destičce",
   },
 ].map(({ slug, label, ...item }) => ({
   ...item, href: `/reklama/${slug}`, cta: { label, href: poptavkaUrl(slug) },
@@ -69,19 +84,6 @@ const views = [
   { id: "ulice", label: "Z ulice", src: "/images/realizace-ribenhouse-hero-optimized.jpg", alt: "Zelený banner Riben House vyvěšený kolmo k fasádě" },
   { id: "vchod", label: "U vchodu", src: "/images/realizace-ribenhouse-vstup-optimized.jpg", alt: "Řezaná grafika na skle nad dveřmi v kamenném portálu" },
   { id: "hala", label: "V hale", src: "/images/realizace-ribenhouse-3d-logo-optimized.jpg", alt: "Zelená prostorová písmena a kruhový znak Riben House v hale" },
-];
-
-const products = [
-  {
-    title: "Reklamní textil", eyebrow: "Pro tým", slug: "reklamni-textil", label: "Poptat potisk textilu",
-    text: "Pro opavskou firmu PS GREEN jsme potiskli světlá i tmavá trička. Pro svůj tým nám napište počty podle velikostí a kam chcete umístit logo.",
-    src: "/images/realizace-ps-green-textil-tiskoviny-optimized.jpg", alt: "Zelené a bílé tričko s logem PS GREEN vedle firemních tiskovin",
-  },
-  {
-    title: "Reklamní předměty", eyebrow: "Pro zákazníky", slug: "reklamni-predmety", label: "Poptat potisk předmětů",
-    text: "Na dřevo, kov i sklo tiskneme v Opavě už od jednoho kusu. Máte vlastní předmět? Pošlete rozměr a materiál. Domluvíme zkoušku potisku.",
-    src: "/images/technologie/vzorek-pro-zkousku-povrchu.webp", alt: "Zkouška bílé a zelené barvy na dřevěné krabičce a průhledné destičce",
-  },
 ];
 
 const faq = [
@@ -117,14 +119,12 @@ function Installation() {
 }
 
 export default function ReklamaPage() {
-  const catalog = [...signs, { title: "Interiérová reklama", href: "/reklama/interierova-reklama" },
-    ...products.map(({ title, slug }) => ({ title, href: `/reklama/${slug}` }))];
   return (
     <CircleMotion className={styles.page}>
       <Breadcrumbs items={[{ label: "Reklama", href: path }]} />
       <ServiceOpening lines={["Reklamní ", "výroba ", "v Opavě."]}
         lead="Navrhneme a vyrobíme cedule, světelné nápisy i 3D loga. Montujeme v Ostravě a po celém Moravskoslezském kraji."
-        inquiry={inquiry} scrollLabel="Vybrat označení"
+        inquiry={inquiry} scrollLabel="Vybrat službu"
         hint={<a className={local.jump} href="#potisk">Hledáte potisk textilu nebo předmětů? ↓</a>}>
         <Link className={`hero__example ${styles.example}`} href="/realizace/ribenhouse">
           <div className={styles.sticker}>
@@ -134,23 +134,10 @@ export default function ReklamaPage() {
           <span className={`arrow-link ${styles.caption}`}><LinkLabel>Montáž 3D loga</LinkLabel></span>
         </Link>
       </ServiceOpening>
-      <ServiceGuide title="Jak označit provozovnu?" items={signs} inquiry={inquiry}
+      <ServiceGuide title="Co pro vás vyrobíme?" items={services} inquiry={inquiry}
         advice="Nevíte, co se na fasádu hodí? Pošlete nám odkaz na fotku vchodu, přibližnou šířku a adresu. Navrhneme označení a spočítáme cenu včetně montáže."
         secondary={{ label: "Příklad z praxe", href: "/realizace/ribenhouse" }} />
       <Installation />
-      <section id="potisk" className={`container ${styles.handover} ${local.print}`}>
-        <SectionHead circleMotion title="Co chcete potisknout?" />
-        <div className="stagger-gallery">
-          {products.map(({ slug, title, label, src, alt, eyebrow, text }) => (
-            <article key={slug} data-pilot-sequence="reading">
-              <WorkCard circleMotion title={title} eyebrow={eyebrow} text={text} href={`/reklama/${slug}`} media={{ label: title, src, alt, variant: "square" }} />
-              <div className={styles.actions} data-pilot-enter data-inline-inquiry="">
-                <Link className="btn" href={poptavkaUrl(slug)}>{label}</Link>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
       <section className={`container ${styles.handover}`}>
         <SectionHead circleMotion title="Kde reklamu namontujeme?" />
         <div className={styles.places} data-pilot-sequence="reading">
@@ -178,7 +165,7 @@ export default function ReklamaPage() {
         ...serviceSchema({ name: "Reklamní výroba v Opavě", description, url: `${SITE_URL}${path}` }),
         hasOfferCatalog: {
           "@type": "OfferCatalog", name: "Reklamní výroba",
-          itemListElement: catalog.map(({ title, href }) => ({
+          itemListElement: services.map(({ title, href }) => ({
             "@type": "Offer", url: `${SITE_URL}${href}`,
             itemOffered: { "@type": "Service", name: title, url: `${SITE_URL}${href}` },
           })),
