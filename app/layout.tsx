@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Analytics } from "@/components/Analytics";
 import { CookieBar } from "@/components/CookieBar";
-import { themeBootScript } from "@/components/ThemeToggle";
+import { themeBootScript } from "@/lib/theme";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MobileCta } from "@/components/MobileCta";

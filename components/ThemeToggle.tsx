@@ -1,17 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { THEME_KEY } from "@/lib/theme";
 
 type Appearance = "light" | "dark";
-
-export const THEME_KEY = "visibly-theme";
-
-/**
- * Skript, který běží v <head> ještě před vykreslením — jinak by stránka
- * bliknula světlou a teprve pak ztmavla. Nastaví data-theme na <html>
- * a nesmí spadnout, když je localStorage zakázané (režim bez cookies).
- */
-export const themeBootScript = `try{var t=localStorage.getItem("${THEME_KEY}");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t}}catch(e){}`;
 
 /** Popisky pojmenovávají cíl kliknutí, ne současný stav — tlačítko je pokyn. */
 const LABELS: Record<Appearance, string> = {
