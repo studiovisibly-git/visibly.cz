@@ -56,6 +56,26 @@ export function Header() {
 
   const menuRef = useRef<HTMLDialogElement>(null);
 
+  // Dialog podrží fokus i zámek stránky až do konce prolnutí.
+  useEffect(() => {
+    const menu = menuRef.current;
+    if (open || !menu?.open) return;
+    const fade = menu.getAnimations().find((animation) =>
+      "transitionProperty" in animation && animation.transitionProperty === "opacity"
+    );
+    if (!fade) {
+      menu.close();
+      return;
+    }
+    const finish = () => menu.close();
+    fade.addEventListener("finish", finish);
+    fade.addEventListener("cancel", finish);
+    return () => {
+      fade.removeEventListener("finish", finish);
+      fade.removeEventListener("cancel", finish);
+    };
+  }, [open]);
+
   useEffect(() => {
     const menu = menuRef.current;
     if (!open || !menu) return;
@@ -196,7 +216,7 @@ export function Header() {
             }}
           >
             <DotsIcon />
-            Menu
+            <span>Menu</span>
           </button>
         </div>
       </header>
@@ -206,6 +226,11 @@ export function Header() {
         className="mobile-menu"
         id="mobile-menu"
         aria-label="Menu"
+        data-closing={!open || undefined}
+        onCancel={(event) => {
+          event.preventDefault();
+          setOpen(false);
+        }}
         onClose={() => {
           setOpen(false);
           setShowMore(false);
@@ -227,16 +252,12 @@ export function Header() {
               type="button"
               className="nav-toggle mobile-menu__close"
               aria-label="Zavřít menu"
-              onClick={() => menuRef.current?.close()}
+              onClick={() => setOpen(false)}
             >
-              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M3 3L12 12M21 3L12 12M3 21L12 12M21 21L12 12"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeWidth="2.25"
-                />
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 4L20 20M20 4L4 20" stroke="currentColor" strokeWidth="2.5" />
               </svg>
+              <span>Zavřít</span>
             </button>
           </div>
         </div>

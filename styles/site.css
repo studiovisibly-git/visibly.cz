@@ -295,7 +295,7 @@ main {
   font-weight: 700;
 }
 
-/* Mobilní menu — puntíky ze šablony těsně u popisku, bez rámečku */
+/* Obě tlačítka mají shodnou osu ikony i začátek textu. */
 .nav-toggle {
   display: none;
   align-items: center;
@@ -304,25 +304,28 @@ main {
   font-size: var(--fs-body);
   padding: 0.4em 0;
   background: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.nav-toggle__dots {
+.nav-toggle svg {
   width: 1.05em;
   height: 1.05em;
-  display: block;
   flex: none;
-  transition: rotate var(--dur-medium) var(--ease-out);
 }
 
-.nav-toggle:hover .nav-toggle__dots,
-.nav-toggle:focus-visible .nav-toggle__dots {
-  rotate: 45deg;
+.nav-toggle span {
+  min-width: 2.85em;
+  text-align: left;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .nav-toggle__dots {
-    transition: none;
-  }
+.nav-toggle:focus {
+  outline: none;
+}
+
+.nav-toggle:focus-visible span {
+  text-decoration: underline 2px;
+  text-underline-offset: 0.25em;
 }
 
 .mobile-menu {
@@ -435,10 +438,11 @@ main {
     gap: 1.25rem;
   }
 
-  .mobile-menu__close {
-    min-width: 44px;
-    justify-content: center;
-    margin-inline-end: -10px;
+  .mobile-menu__tools .theme-toggle {
+    box-shadow: none;
+    padding-inline: 0.25rem;
+    color: var(--muted);
+    min-height: 44px;
   }
 
   .mobile-menu__more {
@@ -528,59 +532,46 @@ main {
 
   @media (prefers-reduced-motion: no-preference) {
     .header .nav-toggle {
-      transition: opacity 100ms 120ms;
+      transition: opacity 140ms 115ms ease-out;
     }
 
     .header .nav-toggle[aria-expanded="true"] {
       opacity: 0;
-      transition: opacity 60ms;
-    }
-
-    .mobile-menu__tools .theme-toggle {
-      animation: menu-arrive 320ms 110ms var(--ease-out) backwards;
-    }
-
-    /* Čtyři tečky se spojí ve středu křížku. */
-    .mobile-menu__close path {
-      transform-origin: center;
-      stroke-dasharray: 13;
-      stroke-dashoffset: 12.7;
-      stroke-width: 6;
-      transform: scale(0.45);
-      transition: stroke-dashoffset 150ms ease-in, stroke-width 150ms, transform 150ms ease-in;
-    }
-
-    .mobile-menu[open] .mobile-menu__close path {
-      stroke-dashoffset: 0;
-      stroke-width: 2.25;
-      transform: scale(1);
-      transition: stroke-dashoffset 280ms 100ms var(--ease-out),
-        stroke-width 300ms 40ms var(--ease-out), transform 380ms 40ms var(--ease-out);
-    }
-
-    @starting-style {
-      .mobile-menu[open] .mobile-menu__close path {
-        stroke-dashoffset: 12.7;
-        stroke-width: 6;
-        transform: scale(0.45);
-      }
-    }
-
-    .mobile-menu {
-      transition: opacity 110ms 70ms ease-in, display 180ms allow-discrete, overlay 180ms allow-discrete;
-    }
-
-    .mobile-menu:not([open]) :is(nav, .mobile-menu__cta, .mobile-menu__more, .theme-toggle) {
-      opacity: 0;
-      transition: opacity 80ms ease-out;
+      transition: opacity 65ms ease-out;
     }
 
     .mobile-menu[open] {
-      transition: opacity 120ms ease-out;
+      transition: opacity 140ms ease-out;
     }
 
     @starting-style {
       .mobile-menu[open] { opacity: 0; }
+    }
+
+    .mobile-menu__tools {
+      transition: opacity 160ms 65ms ease-out;
+    }
+
+    @starting-style {
+      .mobile-menu__tools { opacity: 0; }
+    }
+
+    /* Nejdřív ustoupí obsah, potom se odkryje stránka pod ním. */
+    .mobile-menu[open][data-closing] {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 175ms 85ms ease-in-out;
+    }
+
+    .mobile-menu[data-closing] .mobile-menu__tools {
+      opacity: 0;
+      transition: opacity 120ms ease-out;
+    }
+
+    .mobile-menu[data-closing] :is(nav, .mobile-menu__cta, .mobile-menu__more) {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 145ms ease-out, transform 180ms ease-out;
     }
 
     .mobile-menu[open] nav > *,
