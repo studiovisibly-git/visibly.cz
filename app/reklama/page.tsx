@@ -9,6 +9,7 @@ import { PhotoViews } from "@/components/PhotoViews";
 import { FinalCta, SectionHead } from "@/components/Sections";
 import { ServiceGuide, ServiceOpening } from "@/components/ServiceHub";
 import styles from "@/components/ServiceHub.module.css";
+import { byMenuOrder } from "@/lib/nav";
 import { poptavkaUrl } from "@/lib/poptavka";
 import { serviceSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
@@ -78,7 +79,7 @@ const services = [
   },
 ].map(({ slug, label, ...item }) => ({
   ...item, href: `/reklama/${slug}`, cta: { label, href: poptavkaUrl(slug) },
-}));
+})).sort(byMenuOrder(path));
 
 const views = [
   { id: "ulice", label: "Z ulice", src: "/images/realizace-ribenhouse-hero-optimized.jpg", alt: "Zelený banner Riben House vyvěšený kolmo k fasádě" },

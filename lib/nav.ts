@@ -90,6 +90,14 @@ export const groupedNav = mainNav.map(item => {
   return { ...item, groups };
 });
 
+/** Řazení podle skupin a odkazů v hlavičce. Služby mimo menu zůstanou v původním pořadí na konci. */
+export function byMenuOrder(path: string) {
+  const links = groupedNav.find(item => item.href === path)?.groups?.flatMap(group => group.links) ?? [];
+  const order = new Map(links.map(({ href }, index) => [href, index]));
+  const position = (href: string) => order.get(href) ?? links.length;
+  return (a: Pick<LinkItem, "href">, b: Pick<LinkItem, "href">) => position(a.href) - position(b.href);
+}
+
 export const footerCompanyLinks: LinkItem[] = [
   { label: "Realizace", href: "/realizace" },
   { label: "Technologie", href: "/technologie" },

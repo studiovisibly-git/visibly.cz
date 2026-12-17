@@ -1,4 +1,5 @@
 import { ServiceGuide } from "@/components/ServiceHub";
+import { byMenuOrder } from "@/lib/nav";
 import { poptavkaUrl } from "@/lib/poptavka";
 import type { LinkItem } from "@/lib/types";
 
@@ -52,7 +53,7 @@ const surfaces = [
   ...item,
   href: `/polepy/${slug}`,
   cta: { label, href: poptavkaUrl(slug) },
-}));
+})).sort(byMenuOrder("/polepy"));
 
 export function SurfaceGuide({ inquiry }: { inquiry: LinkItem }) {
   return (
