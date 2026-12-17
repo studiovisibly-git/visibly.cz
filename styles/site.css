@@ -579,6 +579,7 @@ main {
   }
 
   .mobile-nav {
+    overflow-anchor: none;
     --thumb: clamp(2.875rem, min(17vw, var(--menu-height) * 0.08), 4.75rem);
     --row-space: clamp(0.5rem, var(--menu-height) * 0.024 - 0.375rem, 1.25rem);
     --section-gap: clamp(0.5rem, var(--menu-height) * 0.06 - 1.625rem, 2.25rem);
@@ -588,8 +589,11 @@ main {
   .mobile-nav__category {
     position: relative;
     container-type: inline-size;
-    border-bottom: 1px solid var(--line);
+    background: var(--paper);
   }
+
+  /* Oddělovač cestuje s následujícím řádkem i při výměně oborů. */
+  .mobile-nav__category + * { border-top: 1px solid var(--line); }
 
   .mobile-nav__hub {
     display: flex;
@@ -702,7 +706,10 @@ main {
     white-space: nowrap;
   }
 
-  .mobile-nav__shortcuts { container-type: inline-size; }
+  .mobile-nav__shortcuts {
+    container-type: inline-size;
+    background: var(--paper);
+  }
 
   @container (max-width: 21rem) {
     .mobile-nav__actions .btn { font-size: var(--fs-small); padding-inline: 0.75rem; height: 3rem; }
@@ -722,13 +729,37 @@ main {
     }
 
     .mobile-nav__hub { font-size: clamp(1.625rem, 4vw, 2rem); gap: 1rem; }
-    .mobile-nav__shortcuts { grid-column: 2; grid-row: 1 / span 4; }
+    .mobile-nav__category:has(+ .mobile-nav__shortcuts) { border-bottom: 1px solid var(--line); }
+    .mobile-nav__shortcuts { grid-column: 2; grid-row: 1 / span 4; border-top: 0; }
     .mobile-nav__pages { font-size: var(--fs-lead); }
   }
 
   @media (prefers-reduced-motion: no-preference) {
+    /* V menu se přesouvají celé řádky. Seznam jen odkrýváme, bez
+       přepočítávání výšky všech odkazů a změny měřítka písma. */
+    .mobile-nav [data-circle-disclosure]::details-content {
+      display: block;
+      scale: none;
+      clip-path: inset(0);
+      transition: clip-path var(--dur-fast) var(--ease-out), opacity 150ms ease-out;
+    }
+
+    .mobile-nav [data-circle-disclosure]:not([open])::details-content {
+      /* Odklad skrytí jen při zavření. Při otevření musíme výšku znát ihned. */
+      transition: clip-path var(--dur-fast) var(--ease-out), opacity 120ms ease-out,
+        content-visibility var(--dur-fast) allow-discrete;
+      position: absolute;
+      inset-inline: 0;
+      clip-path: inset(0 0 100%);
+      pointer-events: none;
+    }
+
+    .mobile-nav .circle-toggle::before, .mobile-nav .circle-toggle::after {
+      transition-duration: var(--dur-fast);
+    }
+
     .header .nav-toggle {
-      transition: opacity 140ms 115ms ease-out;
+      transition: opacity 120ms 50ms ease-out;
     }
 
     .header .nav-toggle[aria-expanded="true"] {
@@ -745,7 +776,7 @@ main {
     }
 
     .mobile-menu__tools {
-      transition: opacity 160ms 65ms ease-out;
+      transition: opacity 130ms 30ms ease-out;
     }
 
     @starting-style {
@@ -756,7 +787,7 @@ main {
     .mobile-menu[open][data-closing] {
       opacity: 0;
       pointer-events: none;
-      transition: opacity 175ms 85ms ease-in-out;
+      transition: opacity 140ms 40ms ease-in-out;
     }
 
     .mobile-menu[data-closing] .mobile-menu__tools {
@@ -766,18 +797,19 @@ main {
 
     .mobile-menu[data-closing] :is(nav, .mobile-menu__cta, .mobile-menu__more) {
       opacity: 0;
-      transform: translateY(6px);
-      transition: opacity 145ms ease-out, transform 180ms ease-out;
+      transform: translateY(4px);
+      transition: opacity 110ms ease-out, transform 140ms ease-out;
     }
 
     .mobile-menu[open] nav > *,
     .mobile-menu[open] .mobile-menu__cta {
-      animation: menu-arrive 450ms var(--ease-out) 210ms backwards;
+      animation: menu-arrive var(--dur-fast) var(--ease-out) 90ms backwards;
     }
 
-    .mobile-menu[open] nav > :first-child { animation-delay: 90ms; }
-    .mobile-menu[open] nav > :nth-child(2) { animation-delay: 140ms; }
-    .mobile-menu[open] nav > :nth-child(3) { animation-delay: 180ms; }
+    .mobile-menu[open] nav > :first-child { animation-delay: 20ms; }
+    .mobile-menu[open] nav > :nth-child(2) { animation-delay: 40ms; }
+    .mobile-menu[open] nav > :nth-child(3) { animation-delay: 60ms; }
+    .mobile-menu[open] nav > :nth-child(4) { animation-delay: 75ms; }
 
     .mobile-menu__more {
       transition: opacity 160ms ease-out;
@@ -792,7 +824,7 @@ main {
     }
 
     @keyframes menu-arrive {
-      from { opacity: 0; transform: translateY(1.5rem); }
+      from { opacity: 0; transform: translateY(0.625rem); }
     }
   }
 }

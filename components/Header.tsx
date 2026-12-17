@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { DesktopNav } from "./DesktopNav";
 import { MobileNav } from "./MobileNav";
 import { ThemeToggle } from "./ThemeToggle";
@@ -44,9 +44,11 @@ function DotsIcon() {
 }
 
 export function Header() {
-  const [open, setOpen] = useState(false);
+  const [phase, setPhase] = useState<"closed" | "open" | "closing">("closed");
+  const open = phase === "open";
   const [showMore, setShowMore] = useState(false);
   const pathname = usePathname();
+  const desktopNav = useMemo(() => <DesktopNav pathname={pathname} />, [pathname]);
   /* I tlačítko v hlavičce nese, na které stránce se kliklo. */
   const productInquiry = useProductInquiry();
   // Lokální kotva zachová výběr služby i barvu modelu v adrese Kontaktu.
@@ -62,7 +64,7 @@ export function Header() {
   // Dialog podrží fokus i zámek stránky až do konce prolnutí.
   useEffect(() => {
     const menu = menuRef.current;
-    if (open || !menu?.open) return;
+    if (phase !== "closing" || !menu?.open) return;
     const fade = menu.getAnimations().find((animation) =>
       "transitionProperty" in animation && animation.transitionProperty === "opacity"
     );
@@ -77,20 +79,21 @@ export function Header() {
       fade.removeEventListener("finish", finish);
       fade.removeEventListener("cancel", finish);
     };
-  }, [open]);
+  }, [phase]);
 
   useEffect(() => {
     const menu = menuRef.current;
-    if (!open || !menu) return;
+    const nav = menu?.querySelector("nav");
+    if (!open || !menu || !nav) return;
 
     // Po prvním posunu už nápovědu nevracíme ani při otočení telefonu.
     const observer = new ResizeObserver(() => {
-      setShowMore(menu.scrollHeight > menu.clientHeight);
+      // Do scrollHeight dočasně zasahují i řádky, které právě odjíždějí.
+      const bottom = nav.offsetTop + nav.offsetHeight + parseFloat(getComputedStyle(menu).paddingBottom);
+      setShowMore(Math.round(bottom) > menu.clientHeight);
     });
     observer.observe(menu);
-    // Rozbalení oboru mění výšku navigace, samotný dialog je pořád přes celý displej.
-    const nav = menu.querySelector("nav");
-    if (nav) observer.observe(nav);
+    observer.observe(nav);
     const stop = () => {
       observer.disconnect();
       menu.removeEventListener("scroll", dismiss);
@@ -172,7 +175,7 @@ export function Header() {
             <Logo />
           </div>
 
-          <DesktopNav pathname={pathname} />
+          {desktopNav}
 
           <div className="header__actions">
             <ThemeToggle />
@@ -193,7 +196,7 @@ export function Header() {
               menu.style.setProperty("--logo-progress", progress || "0");
               menu.showModal();
               menu.scrollTop = 0;
-              setOpen(true);
+              setPhase("open");
             }}
           >
             <DotsIcon />
@@ -207,14 +210,14 @@ export function Header() {
         className="mobile-menu"
         id="mobile-menu"
         aria-label="Menu"
-        data-closing={!open || undefined}
+        data-closing={phase === "closing" || undefined}
         onCancel={(event) => {
           event.preventDefault();
-          setOpen(false);
+          setPhase("closing");
         }}
         onClose={(event) => {
           event.currentTarget.querySelectorAll("details[open]").forEach(item => item.removeAttribute("open"));
-          setOpen(false);
+          setPhase("closed");
           setShowMore(false);
         }}
         onClick={(event) => {
@@ -234,7 +237,7 @@ export function Header() {
               type="button"
               className="nav-toggle mobile-menu__close"
               aria-label="Zavřít menu"
-              onClick={() => setOpen(false)}
+              onClick={() => setPhase("closing")}
             >
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M4 4L20 20M20 4L4 20" stroke="currentColor" strokeWidth="2.5" />

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { memo, type MouseEvent } from "react";
 import { groupedNav, studioLinks } from "@/lib/nav";
 import type { LinkItem } from "@/lib/types";
 import { CircleDisclosure } from "./CircleDisclosure";
@@ -13,37 +14,48 @@ const extra = [
   { label: "Pro agentury", href: "/pro-agentury" },
 ];
 
-// Při výměně oborů se zároveň zavírá předchozí seznam, někdy nad viditelnou částí.
-async function revealCategory(event: React.SyntheticEvent) {
-  const details = event.target;
-  if (!(details instanceof HTMLDetailsElement) || !details.open) return;
-  const menu = details.closest("dialog");
-  if (!menu) return;
-  const start = menu.scrollTop;
-  const animations = details.getAnimations({ subtree: true });
-  await Promise.allSettled(animations.map(animation => animation.finished));
-  // Kdo už sám pokračuje dolů, tomu seznam nevracíme.
-  if (!details.open || menu.scrollTop > start) return;
-  details.parentElement?.scrollIntoView({
-    block: "nearest",
-    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+// Změříme jen výchozí a cílovou polohu. I posun pod pevnou hlavičku
+// je součástí jednoho pohybu, bez dalšího rolování po rozbalení.
+function toggleCategory(event: MouseEvent<HTMLElement>) {
+  const details = (event.target as Element).closest("summary")?.parentElement;
+  if (!(details instanceof HTMLDetailsElement)) return;
+  event.preventDefault();
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const rows = reduced ? [] : Array.from(event.currentTarget.children);
+  const before = rows.map(row => row.getBoundingClientRect().top);
+  // Při rychlém přepnutí pokračujeme tam, kde se řádky právě nacházejí.
+  for (const row of rows) {
+    for (const motion of row.getAnimations()) {
+      if (motion.id === "menu-row") motion.cancel();
+    }
+  }
+
+  details.open = !details.open;
+  if (details.open) details.parentElement?.scrollIntoView({ block: "nearest", behavior: "instant" });
+  const offsets = rows.map((row, i) => before[i] - row.getBoundingClientRect().top);
+  rows.forEach((row, i) => {
+    if (Math.abs(offsets[i]) < 0.5) return;
+    row.animate({ translate: [`0 ${offsets[i]}px`, "0 0"] }, {
+      id: "menu-row", duration: 260, easing: "cubic-bezier(.22, 1, .36, 1)",
+    });
   });
 }
 
-export function MobileNav({ pathname, poptat }: { pathname: string; poptat: string }) {
+export const MobileNav = memo(function MobileNav({ pathname, poptat }: { pathname: string; poptat: string }) {
   function link({ label, href }: LinkItem) {
     return (
-      <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}>
+      <Link key={href} href={href} prefetch={false} aria-current={pathname === href ? "page" : undefined}>
         <span className="link-label">{label}</span>
       </Link>
     );
   }
 
   return (
-    <nav className="mobile-nav" aria-label="Mobilní navigace" onToggle={revealCategory}>
+    <nav className="mobile-nav" aria-label="Mobilní navigace" onClick={toggleCategory}>
       {groupedNav.map(item => item.groups && (
         <div className="mobile-nav__category" key={item.href}>
-          <Link href={item.href} className="mobile-nav__hub"
+          <Link href={item.href} className="mobile-nav__hub" prefetch={false}
             aria-current={pathname === item.href ? "page" : pathname.startsWith(`${item.href}/`) ? "location" : undefined}
           >
             <Media media={{ label: item.label, variant: "circle", src: item.photo, alt: "" }} sizes="76px" />
@@ -65,10 +77,10 @@ export function MobileNav({ pathname, poptat }: { pathname: string; poptat: stri
         <div className="mobile-nav__pages">{pages.map(link)}</div>
         <div className="mobile-nav__extra">{extra.map(link)}</div>
         <div className="mobile-nav__actions">
-          <Link href={poptat} className="btn btn--solid"><LinkLabel>Poptat výrobu</LinkLabel></Link>
+          <Link href={poptat} prefetch={false} className="btn btn--solid"><LinkLabel>Poptat výrobu</LinkLabel></Link>
           <PhoneLink />
         </div>
       </div>
     </nav>
   );
-}
+});
