@@ -1,52 +1,57 @@
 import type { LinkItem } from "./types";
 
-export type NavItem = LinkItem & { children?: LinkItem[] };
+type MenuLink = LinkItem & { group: string };
+export type NavItem = LinkItem & (
+  | { children?: never }
+  | { children: MenuLink[]; photo: string; overview: string }
+);
 
-/** Slugy odpovídají schválené sitemapě — jsou součástí SEO kontraktu. */
-export const tiskLinks: LinkItem[] = [
-  { label: "Velkoformátový tisk", href: "/tisk/velkoformatovy-tisk" },
-  { label: "Bannery a plachty", href: "/tisk/bannery-a-plachty" },
-  { label: "Samolepky a fólie", href: "/tisk/samolepky-a-folie" },
-  { label: "Tisk tapet", href: "/tisk/tapety" },
-  { label: "Roll-upy", href: "/tisk/roll-upy" },
-  { label: "Billboardy a citylighty", href: "/tisk/billboardy-a-citylighty" },
-  { label: "Plakáty", href: "/tisk/plakaty" },
-  { label: "Tiskoviny", href: "/tisk/tiskoviny" },
-  { label: "POS materiály", href: "/tisk/pos-materialy" },
-  { label: "Tisk fotoobrazů", href: "/tisk/tisk-fotoobrazu" },
+/** Slugy odpovídají schválené sitemapě. Mobil a mapa webu používají pořadí
+ * odkazů, desktop je navíc seskupí podle toho, co chce návštěvník vyrobit. */
+export const tiskLinks: MenuLink[] = [
+  { label: "Velkoformátový tisk", href: "/tisk/velkoformatovy-tisk", group: "Velké formáty" },
+  { label: "Bannery a plachty", href: "/tisk/bannery-a-plachty", group: "Velké formáty" },
+  { label: "Samolepky a fólie", href: "/tisk/samolepky-a-folie", group: "Fólie a dekorace" },
+  { label: "Tisk tapet", href: "/tisk/tapety", group: "Fólie a dekorace" },
+  { label: "Roll-upy", href: "/tisk/roll-upy", group: "Velké formáty" },
+  { label: "Billboardy a citylighty", href: "/tisk/billboardy-a-citylighty", group: "Velké formáty" },
+  { label: "Plakáty", href: "/tisk/plakaty", group: "Tiskoviny a propagace" },
+  { label: "Tiskoviny", href: "/tisk/tiskoviny", group: "Tiskoviny a propagace" },
+  { label: "POS materiály", href: "/tisk/pos-materialy", group: "Tiskoviny a propagace" },
+  { label: "Tisk fotoobrazů", href: "/tisk/tisk-fotoobrazu", group: "Fólie a dekorace" },
 ];
 
-export const polepyLinks: LinkItem[] = [
-  { label: "Polepy aut", href: "/polepy/polepy-aut" },
-  { label: "Polepy dodávek", href: "/polepy/polepy-dodavek" },
-  { label: "Polepy výloh", href: "/polepy/polepy-vyloh" },
-  { label: "Interiérové polepy", href: "/polepy/interierove-polepy" },
-  { label: "Řezaná grafika", href: "/polepy/rezana-grafika" },
+export const polepyLinks: MenuLink[] = [
+  { label: "Polepy aut", href: "/polepy/polepy-aut", group: "Vozidla" },
+  { label: "Polepy dodávek", href: "/polepy/polepy-dodavek", group: "Vozidla" },
+  { label: "Polepy výloh", href: "/polepy/polepy-vyloh", group: "Výlohy a interiéry" },
+  { label: "Interiérové polepy", href: "/polepy/interierove-polepy", group: "Výlohy a interiéry" },
+  { label: "Řezaná grafika", href: "/polepy/rezana-grafika", group: "Výlohy a interiéry" },
 ];
 
-export const reklamaLinks: LinkItem[] = [
-  { label: "Reklamní cedule", href: "/reklama/reklamni-cedule" },
-  { label: "Světelná reklama", href: "/reklama/svetelna-reklama" },
-  { label: "3D loga", href: "/reklama/3d-loga" },
-  { label: "Venkovní reklama", href: "/reklama/venkovni-reklama" },
-  { label: "Interiérová reklama", href: "/reklama/interierova-reklama" },
-  { label: "Orientační systémy", href: "/reklama/orientacni-systemy" },
-  { label: "Reklamní textil", href: "/reklama/reklamni-textil" },
-  { label: "Reklamní předměty", href: "/reklama/reklamni-predmety" },
+export const reklamaLinks: MenuLink[] = [
+  { label: "Reklamní cedule", href: "/reklama/reklamni-cedule", group: "Cedule a nápisy" },
+  { label: "Světelná reklama", href: "/reklama/svetelna-reklama", group: "Cedule a nápisy" },
+  { label: "3D loga", href: "/reklama/3d-loga", group: "Cedule a nápisy" },
+  { label: "Venkovní reklama", href: "/reklama/venkovni-reklama", group: "Označení prostor" },
+  { label: "Interiérová reklama", href: "/reklama/interierova-reklama", group: "Označení prostor" },
+  { label: "Orientační systémy", href: "/reklama/orientacni-systemy", group: "Označení prostor" },
+  { label: "Reklamní textil", href: "/reklama/reklamni-textil", group: "Potisk" },
+  { label: "Reklamní předměty", href: "/reklama/reklamni-predmety", group: "Potisk" },
 ];
 
 /**
  * Technologie s vlastní stránkou. Výčet je tu schválně ručně, i když
  * `lib/technologie.ts` zná totéž: navigaci čte hlavička, tedy klientský
  * kód, a import dat technologií by do bundlu přibalil parametry, přednosti
- * i celé FAQ všech čtyř strojů. Kdo přidá technologii, přidá i řádek sem.
+ * i celé FAQ všech strojů. Kdo přidá technologii, přidá i řádek sem.
  */
-export const technologieLinks: LinkItem[] = [
-  { label: "Solventní tisk", href: "/technologie/solventni-tisk" },
-  { label: "UV tisk na desky", href: "/technologie/uv-tisk-na-desky" },
-  { label: "Rolový UV tisk", href: "/technologie/rolovy-uv-tisk" },
-  { label: "UV tisk na předměty", href: "/technologie/uv-tisk-na-predmety" },
-  { label: "Řezací plotr", href: "/technologie/rezaci-ploter" },
+export const technologieLinks: MenuLink[] = [
+  { label: "Solventní tisk", href: "/technologie/solventni-tisk", group: "Tisk z role a řezání" },
+  { label: "UV tisk na desky", href: "/technologie/uv-tisk-na-desky", group: "Přímý tisk" },
+  { label: "Rolový UV tisk", href: "/technologie/rolovy-uv-tisk", group: "Tisk z role a řezání" },
+  { label: "UV tisk na předměty", href: "/technologie/uv-tisk-na-predmety", group: "Přímý tisk" },
+  { label: "Řezací plotr", href: "/technologie/rezaci-ploter", group: "Tisk z role a řezání" },
 ];
 
 export const studioLinks: LinkItem[] = [
@@ -55,11 +60,23 @@ export const studioLinks: LinkItem[] = [
 ];
 
 export const mainNav: NavItem[] = [
-  { label: "Tisk", href: "/tisk", children: tiskLinks },
-  { label: "Polepy", href: "/polepy", children: polepyLinks },
-  { label: "Reklama", href: "/reklama", children: reklamaLinks },
+  {
+    label: "Tisk", href: "/tisk", children: tiskLinks,
+    overview: "Přehled tisku", photo: "/images/technologie/arch-po-vyrezu.webp",
+  },
+  {
+    label: "Polepy", href: "/polepy", children: polepyLinks,
+    overview: "Všechny polepy", photo: "/images/realizace-ps-green-polep-480.jpg",
+  },
+  {
+    label: "Reklama", href: "/reklama", children: reklamaLinks,
+    overview: "Přehled reklamy", photo: "/images/realizace-ribenhouse-montaz-optimized.jpg",
+  },
   { label: "Realizace", href: "/realizace" },
-  { label: "Technologie", href: "/technologie", children: technologieLinks },
+  {
+    label: "Technologie", href: "/technologie", children: technologieLinks,
+    overview: "Všechny technologie", photo: "/images/technologie/solvent-pohled-ze-stroje.webp",
+  },
   { label: "O nás", href: "/o-nas" },
   { label: "Kontakt", href: "/kontakt" },
 ];

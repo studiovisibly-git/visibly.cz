@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { DesktopNav } from "./DesktopNav";
 import { ThemeToggle } from "./ThemeToggle";
 import { ScrollCta } from "./ScrollCta";
 import { LERP, onScrollFrame } from "@/lib/motion";
@@ -162,36 +163,7 @@ export function Header() {
             <Logo />
           </div>
 
-          <nav className="nav" aria-label="Hlavní navigace">
-            {mainNav.map((item) => (
-              <div className="nav__item" key={item.href}>
-                <Link
-                  href={item.href}
-                  className="nav__link"
-                  aria-current={
-                    pathname === item.href || (item.children && pathname.startsWith(`${item.href}/`))
-                      ? "page"
-                      : undefined
-                  }
-                >
-                  {item.label}
-                </Link>
-                {item.children && (
-                  <div className="mega">
-                    <Link href={item.href} className="mega__hub">
-                      Přehled: {item.label}
-                    </Link>
-                    <span className="mega__rule" aria-hidden="true" />
-                    {item.children.map((child) => (
-                      <Link href={child.href} key={child.href} className="mega__link">
-                        {child.label}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
-          </nav>
+          <DesktopNav pathname={pathname} />
 
           <div className="header__actions">
             <ThemeToggle />

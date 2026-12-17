@@ -16,7 +16,7 @@
 /* Grid 1:1 živý web: logo | nav (střed) | CTA (vpravo) */
 .header__inner {
   display: grid;
-  grid-template-columns: minmax(130px, 0.8fr) auto minmax(130px, 0.8fr);
+  grid-template-columns: minmax(4.75rem, 1fr) auto minmax(max-content, 1fr);
   align-items: center;
   gap: 1.5rem;
   /* Konstantní výška! Dřív se padding počítal z --logo-progress, takže každý
@@ -88,116 +88,154 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(1.1rem, 2vw, 2rem);
+  gap: clamp(.85rem, 1.75vw, 1.875rem);
   justify-self: center;
+}
+
+.nav__item,
+.nav__link,
+.nav__expand {
+  display: flex;
+  align-items: center;
 }
 
 .nav__link {
   position: relative;
-  font-weight: 700;
-  font-size: 0.9375rem;
+  min-height: 44px;
+  font-size: var(--fs-small);
   line-height: 1;
-  padding-bottom: 8px;
   white-space: nowrap;
 }
 
-/* Podtržení jako živý web: 2px černá, scaleX z levého okraje */
 .nav__link::after {
   content: "";
   position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 100%;
+  inset: auto 0 .4rem;
   height: 2px;
-  background: var(--ink);
+  background: currentColor;
   transform: scaleX(0);
-  transform-origin: 0 50%;
-  transition: transform var(--dur-fast) var(--ease-out);
+  transform-origin: left center;
 }
 
-.nav__link:hover::after,
-.nav__link[aria-current="page"]::after,
-.nav__item:hover .nav__link::after,
-.nav__item:focus-within .nav__link::after {
+.nav__link:is(:hover, :focus-visible)::after,
+.nav:not(:has([aria-expanded="true"])) .nav__link[aria-current]::after,
+.nav__item:has([aria-expanded="true"]) .nav__link::after {
   transform: scaleX(1);
 }
 
-/* Mega-menu služeb */
-.nav__item {
-  position: relative;
+.nav__expand {
+  justify-content: center;
+  width: 26px;
+  min-height: 44px;
+  margin-right: -6px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav__expand[aria-expanded="true"] svg { rotate: 180deg; }
+
+/* Mezera mezi odkazy a panelem patří otevřené nabídce i při šikmém přejezdu. */
+.nav__item:has([aria-expanded="true"])::before,
+.nav:not([data-ready]) .nav__item:has(.nav__expand):is(:hover, :focus-within)::before {
+  content: "";
+  position: absolute;
+  inset: calc(50% + 22px) 10% 0;
 }
 
 .mega {
+  display: none;
   position: absolute;
+  z-index: 2;
+  inset-inline: 0;
   top: 100%;
-  left: 50%;
-  translate: -50% 0;
-  min-width: 16rem;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.15rem;
+  max-height: calc(100dvh - 100% - env(safe-area-inset-top, 0px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--paper);
-  border-radius: 8px;
-  padding: 1.1rem 1.4rem 1.2rem;
-  /* Stín odděluje rozbalené menu na světlém pozadí. V tmavém režimu je
-     černý stín na tmavé stránce neviditelný, hranu proto drží linka. */
-  box-shadow: var(--shadow), inset 0 0 0 1px var(--line);
-  opacity: 0;
-  visibility: hidden;
-  translate: -50% 8px;
-  transition: opacity var(--dur-fast) var(--ease-out), visibility var(--dur-fast) var(--ease-out),
-    translate var(--dur-medium) var(--ease-out);
+  border-bottom: 1px solid var(--line);
 }
 
-.nav__item:hover .mega,
-.nav__item:focus-within .mega {
-  opacity: 1;
-  visibility: visible;
-  translate: -50% 0;
+.nav__expand[aria-expanded="true"] + .mega,
+.nav:not([data-ready]) .nav__item:is(:hover, :focus-within) .mega { display: block; }
+.nav:not([data-ready]) .nav__expand { visibility: hidden; }
+
+@media (width > 960px) {
+  .header::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    height: 100vh;
+    background: color-mix(in srgb, var(--scrim) 42%, transparent);
+    backdrop-filter: blur(5px);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .header:has(.nav__expand[aria-expanded="true"])::after {
+    opacity: 1;
+    pointer-events: auto;
+  }
 }
 
-/* Odkazy v submenu: stejný řez (700) i stejné podtržení, žádný šedý hover */
-.mega__hub,
+@media (pointer: coarse) and (width > 960px) {
+  .header__inner { column-gap: 1rem; }
+  .nav { gap: clamp(.5rem, 3vw - 1.3rem, 1.875rem); }
+  .nav__expand { width: 40px; }
+}
+
+.mega__inner {
+  --disc: clamp(10rem, 15.3vw, 13.75rem);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  column-gap: var(--grid-gap);
+  padding-block: clamp(1.25rem, 2vw, 2rem) clamp(2rem, 3.2vw, 3rem);
+}
+
+.mega__inner:has(.mega__hub:nth-child(3)) {
+  max-width: calc(940px + var(--gutter) * 2);
+}
+
+.mega__group { padding-top: .75rem; }
+.mega__group ul { list-style: none; padding: 0; margin-top: 1rem; }
 .mega__link {
-  position: relative;
-  display: inline-block;
-  padding: 0.4rem 0;
-  font-size: 0.9375rem;
-  font-weight: 700;
-  color: var(--ink);
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 44px;
+  gap: .35em;
+  font-size: clamp(1.125rem, 1.7vw, var(--fs-h3));
+  line-height: 1.2;
+  letter-spacing: -.025em;
 }
+
+.mega__link .arr { opacity: 0; }
+.mega__link:is(:hover, :focus-visible) .arr { opacity: 1; }
+.mega__link:focus-visible { --link-arrow-x: 0; }
+.mega__link[aria-current] { --link-line: 1; }
 
 .mega__hub {
-  padding-bottom: 0.5rem;
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  justify-self: center;
+  align-self: center;
 }
 
-.mega__hub::after,
-.mega__link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0.25rem;
-  width: 100%;
-  height: 2px;
-  background: var(--ink);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  transition: transform var(--dur-fast) var(--ease-out);
+.mega__hub .media { width: var(--disc); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .header::after { transition: opacity .2s ease-out; }
+  .nav__link::after { transition: transform var(--dur-fast) var(--ease-out); }
+  .nav__expand svg { transition: rotate var(--dur-fast) var(--ease-out); }
+  .mega__inner { animation: nav-in var(--dur-fast) var(--ease-out); }
+  .mega__hub .media { animation: fade-in var(--dur-medium) var(--ease-out); }
+  .mega__hub img { transition: scale var(--dur-medium) var(--ease-out); }
+  .mega__hub:is(:hover, :focus-visible) img { scale: 1.07; }
+  .mega__link .arr { transition: opacity .16s, translate var(--dur-fast) var(--ease-out); }
 }
 
-.mega__hub:hover::after,
-.mega__hub:focus-visible::after,
-.mega__link:hover::after,
-.mega__link:focus-visible::after {
-  transform: scaleX(1);
-}
-
-.mega__rule {
-  display: block;
-  height: 1px;
-  margin: 0.35rem 0 0.6rem;
-  background: color-mix(in srgb, var(--ink) 12%, transparent);
+@keyframes nav-in {
+  from { opacity: 0; translate: 0 -.65rem; }
 }
 
 .header__cta {
