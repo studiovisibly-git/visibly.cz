@@ -23,35 +23,19 @@ export function MobileCta({ guideServices, workPhotos }: {
     if (!bar) return;
 
     const content = document.getElementById("obsah");
-    const header = document.querySelector("header");
-    const intro = content?.querySelector(
-      ".hero__actions, .overview-opening .overview-actions, .solvent-opening .solvent-actions, " +
-      ".opening-enquiry, .textile-catalog__actions, .contact-opening a[href='#poptavka'], [data-inquiry-intro]",
-    );
-    const closing = content?.querySelector(".final__actions, .textile-catalog__help") ?? document.querySelector(".footer__grid");
-    const offers = Array.from(content?.querySelectorAll(
-      "[data-inline-inquiry], [data-service] [data-inquiry], [data-product-inquiry], :is(.cta-block, .feature__actions, .split__copy) a[href$='#poptavka']",
-    ) ?? []);
-    const form = content?.querySelector("#poptavka");
-    if (pathname === "/kontakt" && form) offers.push(form);
+    const closing = content?.querySelector(".final, .textile-catalog__help") ?? document.querySelector("footer");
+    const form = pathname === "/kontakt" ? content?.querySelector("#poptavka") : null;
     let frame = 0;
 
     function update() {
       frame = 0;
       if (!bar) return;
       const height = document.documentElement.clientHeight;
-      const revealGap = bar.inert ? 24 : 0;
-      const topEdge = (header?.offsetHeight ?? 0) - revealGap;
-      const passedIntro = window.scrollY > Math.min(height * 0.28, 180) + revealGap &&
-        (!intro || intro.getBoundingClientRect().bottom <= topEdge);
-      const atClosing = closing && closing.getBoundingClientRect().top <= height + revealGap;
-      // Pokud je stejná výzva přímo v obsahu, necháme jí prostor.
-      const inlineVisible = offers.some(offer => {
-        if (offer.hasAttribute("data-inquiry") && window.innerWidth > 720) return false;
-        const { top, bottom } = offer.getBoundingClientRect();
-        return top <= height + revealGap && bottom > topEdge && bottom > top;
-      });
-      const hidden = !passedIntro || Boolean(atClosing) || inlineVisible;
+      // Jednotlivá tlačítka v obsahu viditelnost lišty nemění.
+      const atClosing = closing && closing.getBoundingClientRect().top <= height;
+      const bounds = form?.getBoundingClientRect();
+      const formVisible = bounds && bounds.top <= height && bounds.bottom > 0;
+      const hidden = Boolean(atClosing || formVisible);
       if (hidden !== bar.inert) bar.inert = hidden;
     }
 
