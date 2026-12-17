@@ -13,7 +13,7 @@ const surfaces = [
     crop: "translate(-1%, 91%) scale(2.84)",
   },
   {
-    title: "Dodávky a flotily",
+    title: "Polepy dodávek",
     slug: "polepy-dodavek",
     label: "Poptat polep dodávky",
     text: "Jeden návrh přizpůsobíme všem modelům. Vozy polepíme v Opavě postupně, aby rozvoz běžel dál.",
@@ -40,7 +40,7 @@ const surfaces = [
     crop: "translateY(-19%) scale(1.48)",
   },
   {
-    title: "Řezané nápisy",
+    title: "Řezaná grafika",
     slug: "rezana-grafika",
     label: "Poptat řezaný nápis",
     text: "Logo nebo otevírací dobu vyřežeme z fólie bez pozadí. Menší nápisy dodáme i s návodem k nalepení.",
