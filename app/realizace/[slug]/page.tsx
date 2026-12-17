@@ -1,16 +1,73 @@
-import { LinkLabel } from "@/components/LinkLabel";
+import type { CSSProperties } from "react";
 import Link from "next/link";
-import { Hero } from "@/components/Hero";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { CircleMotion } from "@/components/CircleMotion";
+import { FinalCta } from "@/components/FinalCta";
 import { JsonLd } from "@/components/JsonLd";
+import { LinkLabel } from "@/components/LinkLabel";
 import { Media } from "@/components/Media";
-import { FinalCta } from "@/components/Sections";
-import { buildMetadata } from "@/lib/seo";
+import { ScrollCta } from "@/components/ScrollCta";
+import { WorkCard } from "@/components/Sections";
 import { BUSINESS_ID } from "@/lib/schema";
-import { INQUIRY_URL, SITE_URL } from "@/lib/site";
-import { stitky } from "@/lib/stitky";
-import { works } from "@/lib/works";
+import { buildMetadata } from "@/lib/seo";
+import { SITE_URL } from "@/lib/site";
+import { stitek, stitky } from "@/lib/stitky";
+import type { MediaSpec, Work } from "@/lib/types";
+import { projectOffer } from "@/lib/workInquiries";
+import { getWork, works } from "@/lib/works";
+import { ProjectGallery } from "./ProjectGallery";
+import styles from "./project.module.css";
+
+type Chapter = Work["sections"][number];
+
+function Picture({ media, round = false }: { media: MediaSpec; round?: boolean }) {
+  return (
+    <figure data-pilot-enter={round ? "circle" : true} className={round ? styles.round : undefined}>
+      <a href={media.src} data-picture="" aria-haspopup="dialog" aria-label={`Zvětšit snímek – ${media.label}`}>
+        <Media media={{ ...media, variant: round ? "circle" : "square" }} parallax={false} />
+        <span className={styles.plus} aria-hidden="true" />
+      </a>
+      <figcaption>{media.label}</figcaption>
+    </figure>
+  );
+}
+
+function Story({ work, section, order }: { work: Work; section: Chapter; order: number }) {
+  const { media, second, action, link } = section;
+  const service = link && stitek(link);
+  const primary = action && projectOffer(work.slug, action === "alternative" ? action : "primary");
+  const extra = action === "both" && projectOffer(work.slug, "alternative");
+  const pair = media && second;
+  const layout = pair ? styles.pair : !media ? styles.reading : styles.split;
+  const heading = `kapitola-${order + 1}`;
+  return (
+    <section className={`${styles.story} ${layout}`} aria-labelledby={heading} data-pilot-sequence="reading">
+      <div className={styles.copy}>
+        <h2 className="h2" id={heading} data-pilot-enter="heading">{section.heading}</h2>
+        <p data-pilot-enter>{section.text}</p>
+        {service && <Link className="arrow-link" data-pilot-enter href={service.href}>
+          <LinkLabel>{section.linkLabel ?? service.label}</LinkLabel>
+        </Link>}
+      </div>
+      {media && (
+        <div className={styles.photos} data-compare={section.compare} data-pilot-sequence="">
+          <Picture media={media} round={!pair && order % 2 === 0 && !action} />
+          {second && <Picture media={second} />}
+        </div>
+      )}
+      {primary && (
+        <div className={styles.inline} data-inline-inquiry="">
+          <p data-pilot-enter>{primary.hint}</p>
+          <div className={styles.actions}>
+            <Link href={primary.href} className="btn">{primary.label}</Link>
+            {extra && <Link className="arrow-link" href={extra.href}><LinkLabel>{extra.label}</LinkLabel></Link>}
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
 
 export function generateStaticParams() {
   return works.map((w) => ({ slug: w.slug }));
@@ -25,7 +82,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: work.metaDescription,
     path: `/realizace/${work.slug}`,
     /* Do náhledu při sdílení patří fotka zakázky, ne firemní vizuál. */
-    image: work.hero.src,
+    image: (work.cover ?? work.hero).src,
   });
 }
 
@@ -34,157 +91,91 @@ export default async function WorkDetailPage({ params }: { params: Promise<{ slu
   const work = works.find((w) => w.slug === slug);
   if (!work) notFound();
 
-  const others = works.filter((w) => w.slug !== work.slug).slice(0, 2);
+  const primary = projectOffer(work.slug);
+  if (!primary) throw new Error(`Chybí poptávka k realizaci ${work.slug}`);
+  const alternative = projectOffer(work.slug, "alternative");
   const sluzby = stitky(work.stitky);
+  const cover = work.cover ?? work.hero;
+  const photos = [cover, ...work.sections.flatMap(s => [s.media, s.second])];
+  const pictures = photos.flatMap(p => p?.src ? [{ src: p.src, alt: p.alt ?? p.label, label: p.label }] : []);
+  const focus = work.focus;
+  const detail = pictures[focus?.photo ?? 1];
+  const crop = focus && {
+    "--zoom": focus.zoom, "--x": `${focus.x}%`, "--y": `${focus.y}%`,
+  } as CSSProperties;
+  const h1 = work.headline.join(" ");
 
   return (
-    <>
-      <Breadcrumbs
-        items={[
-          { label: "Realizace", href: "/realizace" },
-          { label: work.client, href: `/realizace/${work.slug}` },
-        ]}
-      />
-
-      <Hero
-        variant="media"
-        eyebrow={`${work.client} · ${work.location}`}
-        title={work.title}
-        sub={work.intro}
-        primary={{ label: "Chci podobné řešení", href: INQUIRY_URL }}
-        scroll={{ label: "Projít realizaci", href: "#rozsah" }}
-        media={{ ...work.hero, variant: "circle" }}
-      />
-
-      <section className="section--tight section--rule container" id="rozsah">
-        <div className="case__meta" style={{ maxWidth: "44rem", borderTop: "none", paddingTop: 0 }}>
-          <p>
-            <strong>Kde</strong>
-            <span>{work.location}</span>
-          </p>
-          <p>
-            <strong>Rok</strong>
-            <span>{work.rok}</span>
-          </p>
-          <p>
-            <strong>Dodáno</strong>
-            <span>{work.deliverables.join(" · ")}</span>
-          </p>
-          {work.clientUrl && (
-            <p>
-              <strong>Web klienta</strong>
-              <span>
-                <a href={work.clientUrl} target="_blank" rel="noopener">
-                  <LinkLabel>{new URL(work.clientUrl).hostname.replace(/^www\./, "")}</LinkLabel>
-                </a>
-              </span>
-            </p>
-          )}
-        </div>
-
-        {/* Štítky služeb. Zároveň prolink na podstránky — kdo si prohlíží
-            realizaci, se z ní dostane rovnou k tomu, co si chce objednat. */}
-        <ul className="stitky" aria-label="Služby na této realizaci">
-          {sluzby.map((s) => (
-            <li key={s.slug}>
-              <Link href={s.href} className="stitek">
-                {s.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* Jádro případovky. Fotka je tu hlavní argument, ne ilustrace k textu —
-          dostane většinu šířky a strany se po sekcích střídají, aby stránka
-          nebyla sloupec obrázků u pravého okraje. */}
-      {work.sections.map((section, i) => (
-        <section className="section section--rule container" key={section.heading}>
-          {/* Střídání stran musí přijít odsud: každá sekce je vlastní <section>,
-              takže CSS `:nth-of-type` by uvnitř vždycky vidělo jen první kus. */}
-          <div
-            className={[
-              "case-shot",
-              section.media ? "" : "case-shot--text",
-              section.media && i % 2 === 1 ? "case-shot--obraceny" : "",
-            ]
-              .filter(Boolean)
-              .join(" ")}
-          >
-            <div className="case-shot__copy" data-reveal>
-              <span className="eyebrow">{String(i + 1).padStart(2, "0")}</span>
-              <h2 className="case-shot__title">{section.heading}</h2>
-              <p className="case-shot__text">{section.text}</p>
-            </div>
-            {section.media && (
-              <figure className="case-shot__foto" data-reveal>
-                <Media
-                  media={section.media}
-                  /* Fotka drží přes půl kontejneru — bez tohohle by prohlížeč
-                     sáhl po zbytečně malé variantě. */
-                  sizes="(max-width: 900px) 92vw, 55vw"
-                />
-                <figcaption>{section.media.label}</figcaption>
-              </figure>
-            )}
-          </div>
-        </section>
-      ))}
-
-      <section className="section section--rule container">
-        <h2 className="h2 indent-1" style={{ marginBottom: "2rem" }}>
-          Služby z této realizace
-        </h2>
-        <div className="editorial">
-          {sluzby.map((s) => (
-            <article className="edit-card" key={s.slug} data-reveal>
-              <h3>{s.label}</h3>
-              <Link href={s.href} className="edit-card__link edit-card--link">
-                <LinkLabel>Projít službu</LinkLabel>
-              </Link>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="section section--rule container">
-        <h2 className="h2" style={{ marginBottom: "2rem" }}>
-          Další realizace
-        </h2>
-        <div className="stagger-gallery">
-          {others.map((other) => (
-            <Link href={`/realizace/${other.slug}`} className="work-card" key={other.slug} data-reveal>
-              <Media media={other.hero} />
-              <div className="work-card__meta">
-                <span className="eyebrow">{other.client}</span>
-                <h3>{other.title}</h3>
+    <CircleMotion className={styles.project}>
+      <Breadcrumbs items={[
+        { label: "Realizace", href: "/realizace" },
+        { label: primary.name, href: `/realizace/${slug}` },
+      ]} />
+      <ProjectGallery key={slug} pictures={pictures}>
+        <article className="container">
+          <div className={styles.opening}>
+            <div className={styles.intro}>
+              <h1 className="display-l" data-pilot-drift="hero" aria-label={h1}>
+                {work.headline.map(line => <span data-pilot-line key={line}>{line}{" "}</span>)}
+              </h1>
+              <p className="hero__sub" data-pilot-enter>{work.intro}</p>
+              <div className={styles.actions} data-inquiry-intro="">
+                <Link className="btn btn--solid btn--lg" href={primary.href}>{primary.label}</Link>
+                <ScrollCta href="#pribeh">Jak to vzniklo</ScrollCta>
               </div>
-            </Link>
+            </div>
+            <div className={styles.cover} data-pilot-sequence="">
+              <a data-picture="" href={cover.src} aria-haspopup="dialog" data-pilot-enter
+                aria-label={`Otevřít galerii – ${cover.label}`}>
+                <Media priority media={{ ...cover, variant: "square" }} sizes="(max-width: 760px) 90vw, 46vw" parallax={false} />
+                <span className={styles.plus} aria-hidden="true" />
+              </a>
+              {detail && <a className={styles.lens} style={crop} data-picture="" href={detail.src} data-pilot-enter="circle"
+                aria-haspopup="dialog" aria-label={`Zvětšit detail – ${detail.label}`}>
+                <Media priority media={{ ...detail, variant: "circle" }} sizes="(max-width: 760px) 26vw, 14vw" />
+              </a>}
+              <a className="arrow-link" data-picture="" href={cover.src} aria-haspopup="dialog">
+                <LinkLabel>Galerie ({pictures.length})</LinkLabel>
+              </a>
+            </div>
+          </div>
+          <dl id="pribeh" className={styles.facts} data-pilot-sequence="reading">
+            <div data-pilot-enter>
+              <dt>Služby</dt>
+              <dd>{sluzby.map(s => <Link key={s.slug} href={s.href}>{s.label}</Link>)}</dd>
+            </div>
+            <div data-pilot-enter>
+              <dt>Klient</dt>
+              <dd>{work.clientUrl ? <a href={work.clientUrl} className="arrow-link"><LinkLabel>{primary.name}</LinkLabel></a> : primary.name}</dd>
+            </div>
+            <div data-pilot-enter><dt>Místo a rok</dt><dd>{work.location} · {work.rok}</dd></div>
+          </dl>
+          {work.sections.map((s, i) => <Story section={s} order={i} work={work} key={s.heading} />)}
+        </article>
+      </ProjectGallery>
+      <section className={styles.related} aria-labelledby="dalsi" data-pilot-sequence="reading">
+        <div className={styles.more}>
+          <h2 id="dalsi" className="h2" data-pilot-enter="heading">Další realizace</h2>
+          <Link href="/realizace" className="arrow-link" data-pilot-enter><LinkLabel>Všechny realizace</LinkLabel></Link>
+        </div>
+        <div className={styles.cards}>
+          {work.related.map(getWork).map(other => (
+            <WorkCard key={other.slug} href={`/realizace/${other.slug}`} circleMotion
+              eyebrow={`${other.client} · ${other.location}`} title={other.previewTitle ?? other.title} media={other.hero} />
           ))}
         </div>
       </section>
-
-      <FinalCta
-        title="Chcete podobné řešení?"
-        cta={{ label: "Poptat výrobu", href: INQUIRY_URL }}
-        secondary={{ label: "Všechny realizace", href: "/realizace" }}
-      />
-
-      {/* Případová studie jako CreativeWork: schema.org nemá typ pro realizaci
-          a Article by lhal, tohle není článek. `locationCreated` říká, kde
-          zakázka vznikla — u nás Opava, u brněnských klientů Brno; nepleteme
-          to s obsluhovanou oblastí firmy. `about` váže realizaci na služby,
-          takže je z dat vidět, co se na ní dělalo. */}
+      <FinalCta title={work.closing} text={primary.hint} circleMotion cta={primary} secondary={alternative} />
       <JsonLd
         data={{
           "@context": "https://schema.org",
           "@type": "CreativeWork",
           "@id": `${SITE_URL}/realizace/${work.slug}#realizace`,
-          name: work.title,
-          headline: `${work.client} — ${work.title}`,
+          name: `${primary.name} – ${work.headline.join(" ")}`,
+          headline: work.headline.join(" "),
           description: work.metaDescription,
           url: `${SITE_URL}/realizace/${work.slug}`,
-          ...(work.hero.src && { image: `${SITE_URL}${work.hero.src}` }),
+          image: pictures.map(p => `${SITE_URL}${p.src}`),
           inLanguage: "cs-CZ",
           creator: { "@id": BUSINESS_ID },
           provider: { "@id": BUSINESS_ID },
@@ -215,6 +206,6 @@ export default async function WorkDetailPage({ params }: { params: Promise<{ slu
           },
         }}
       />
-    </>
+    </CircleMotion>
   );
 }

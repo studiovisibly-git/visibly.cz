@@ -10,6 +10,7 @@ import { LERP, onScrollFrame } from "@/lib/motion";
 import { mainNav, studioLinks } from "@/lib/nav";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/site";
 import { poptavkaUrl, tematStranky, temaListy } from "@/lib/poptavka";
+import { projectFromPath } from "@/lib/workInquiries";
 import { useProductInquiry } from "@/lib/product-inquiry";
 
 /** Logo (černý kruh „visibly") + tagline, který se scrollem mizí a logo se zmenšuje.
@@ -53,7 +54,7 @@ export function Header() {
   const poptat = pathname === "/tisk/velkoformatovy-tisk" ? temaListy(pathname, productInquiry).href
     : pathname === "/kontakt" ? "#poptavka"
     : (pathname === "/realizace" || pathname.startsWith("/reklama/reklamni-textil/katalog-malfini")) && productInquiry
-    ? productInquiry : poptavkaUrl(tematStranky(pathname).slug);
+    ? productInquiry : projectFromPath(pathname)?.href ?? poptavkaUrl(tematStranky(pathname).slug);
   const headerRef = useRef<HTMLElement>(null);
 
   const menuRef = useRef<HTMLDialogElement>(null);

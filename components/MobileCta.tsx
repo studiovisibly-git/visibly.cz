@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { openConsent } from "@/lib/consent";
+import { projectFromPath } from "@/lib/workInquiries";
 import { temaListy } from "@/lib/poptavka";
 import { useProductInquiry } from "@/lib/product-inquiry";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/site";
@@ -15,7 +16,9 @@ export function MobileCta({ guideServices, workPhotos }: {
 }) {
   const pathname = usePathname();
   const selection = useProductInquiry();
-  const topic = temaListy(guideServices[pathname] ?? pathname, selection);
+  const fallback = temaListy(guideServices[pathname] ?? pathname, selection);
+  const offer = projectFromPath(pathname);
+  const topic = offer ? { ...fallback, href: offer.href, label: offer.brief, hint: offer.name } : fallback;
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { projectForForm } from "@/lib/workInquiries";
 import { useSearchParams } from "next/navigation";
 import { trackAcceptedLead, trackLeadStep } from "@/lib/contact-analytics";
 import { printSize } from "@/lib/print-size";
@@ -171,6 +172,8 @@ export function LeadForm({ sluzby = {}, textile = false }: {
   const slug = params.get("sluzba") ?? "";
   const sluzba = Object.hasOwn(sluzby, slug) ? sluzby[slug] : undefined;
 
+  const project = !produkt && sluzba ? projectForForm(params.get("realizace"), slug) : undefined;
+
   /* Katalog má přednost: ví o zakázce víc než jméno stránky. */
   const predvyplneno = produkt
     ? {
@@ -191,7 +194,7 @@ export function LeadForm({ sluzby = {}, textile = false }: {
   const description = isTextile ? textileInquiryDescription({ produkt, umisteni, velikosti, popis }) : serviceList + popis.trim();
   const formClass = `form-card ${styles.card}`;
 
-  const zdroj = predvyplneno.zdroj;
+  const zdroj = project ? `Realizace ${project.name} · ${sluzba?.label}` : predvyplneno.zdroj;
 
   function startForm() {
     if (started.current) return;
@@ -442,7 +445,10 @@ export function LeadForm({ sluzby = {}, textile = false }: {
                 </fieldset>
               )}
 
-              {zdroj && !textile && oblast === predvyplneno.oblast && (
+              {project && (
+                <p className="form-prefill">Podle realizace <strong>{project.name}</strong>{oblast === predvyplneno.oblast && !textile ? ` · ${sluzba?.label}` : ""}</p>
+              )}
+              {!project && zdroj && !textile && oblast === predvyplneno.oblast && (
                 <p className="form-prefill">
                   Výběr ze stránky „<strong>{zdroj}</strong>“. Oblast můžete změnit.
                 </p>
@@ -456,6 +462,7 @@ export function LeadForm({ sluzby = {}, textile = false }: {
               </span>
               <small className={styles.hint} aria-live="polite">
                 {produkt ? "Popište motiv a kam ho na vybraný oděv umístíme." :
+                  project && oblast === predvyplneno.oblast ? project.hint :
                   guidance[oblast]?.hint ?? "Napište, k čemu bude výrobek sloužit. Materiál i provedení vám doporučíme."}
               </small>
               <textarea

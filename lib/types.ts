@@ -138,7 +138,22 @@ export type Work = {
   metaDescription: string;
   hero: MediaSpec;
   intro: string;
-  sections: { heading: string; text: string; media?: MediaSpec }[];
+  headline: string[];
+  cover?: MediaSpec;
+  /** Volitelný výřez z jiné části zakázky v kruhu nad hlavním snímkem. */
+  focus?: { photo: number; x: number; y: number; zoom: number };
+  sections: {
+    heading: string;
+    text: string;
+    media?: MediaSpec;
+    second?: MediaSpec;
+    compare?: boolean;
+    linkLabel?: string;
+    link?: string;
+    action?: "primary" | "alternative" | "both";
+  }[];
+  closing: string;
+  related: string[];
   deliverables: string[];
   /** Slugy služeb, které na zakázce byly. Viz lib/stitky.ts. */
   stitky: string[];

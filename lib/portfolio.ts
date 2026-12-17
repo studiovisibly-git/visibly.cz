@@ -91,7 +91,7 @@ const closeups: Record<string, string> = {
 };
 
 export function portfolioShots(work: Work) {
-  const media = [work.hero, ...work.sections.map(s => s.media)];
+  const media = [work.hero, work.cover, ...work.sections.flatMap(s => [s.media, s.second])];
   function getPhoto(key: string) {
     const photo = media.find(m => m?.src === `/images/realizace-${key}-optimized.jpg`);
     if (!photo) throw new Error(`U realizace ${work.slug} chybí fotografie ${key}`);
