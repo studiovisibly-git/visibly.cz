@@ -13,7 +13,7 @@ type OpeningProps = {
   lead: string;
   inquiry: LinkItem;
   scrollLabel: string;
-  hint: string;
+  hint: ReactNode;
   children: ReactNode;
 };
 

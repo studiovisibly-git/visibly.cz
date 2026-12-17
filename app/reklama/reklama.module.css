@@ -1,0 +1,11 @@
+.jump {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+.print { scroll-margin-top: 7rem; }
+.print :global(.work-card__meta) p { max-width: 32em; font-weight: 500; font-size: var(--fs-body); }
+.print article > div { margin-top: 1.25rem; }
