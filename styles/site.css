@@ -4,67 +4,6 @@
    full-bleed pásy. Feel podle Circle šablony.
    ============================================================ */
 
-/* ---------- Topbar (B2B) — jemná linka pod ním jako živý web ---------- */
-
-.topbar {
-  font-size: 0.9375rem;
-  font-weight: 700;
-  border-bottom: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
-}
-
-.topbar__inner {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0.85em;
-  padding-block: 0.85rem;
-}
-
-.topbar__note {
-  color: var(--muted);
-  font-weight: 700;
-}
-
-.topbar__link {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3em;
-  font-weight: 700;
-}
-
-.topbar__link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -1px;
-  width: 100%;
-  height: 1.5px;
-  background: var(--ink);
-  transform: scaleX(1);
-  transform-origin: 0 50%;
-  transition: transform var(--dur-fast) var(--ease-out);
-}
-
-.topbar__link:hover::after {
-  transform: scaleX(0);
-  transform-origin: 100% 50%;
-}
-
-.topbar__note {
-  text-align: center;
-}
-
-@media (max-width: 720px) {
-  .topbar {
-    font-size: 0.8125rem;
-  }
-
-  .topbar__inner {
-    padding-block: 0.7rem;
-  }
-}
-
 /* ---------- Header ---------- */
 
 .header {
@@ -397,8 +336,14 @@ main {
     display: none;
   }
 
-  .header {
+  .header,
+  .mobile-menu {
     --header-compact-progress: clamp(0, var(--logo-progress, 0), 1);
+    --header-shift: calc(0.5rem * var(--header-compact-progress));
+    --header-padding: 0.7rem;
+  }
+
+  .header {
     background: transparent;
     pointer-events: none;
   }
@@ -419,8 +364,8 @@ main {
      dvousloupcová mřížka a zarovnání doprava. */
   .header__inner {
     grid-template-columns: auto auto;
-    padding-block: 0.7rem;
-    transform: translateY(calc(-0.5rem * var(--header-compact-progress)));
+    padding-block: var(--header-padding);
+    transform: translateY(calc(-1 * var(--header-shift)));
   }
 
   .nav-toggle {
@@ -435,7 +380,8 @@ main {
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .header {
+    .header,
+    .mobile-menu {
       --header-compact-progress: 0;
     }
   }
@@ -446,10 +392,10 @@ main {
 
   .mobile-menu {
     position: fixed;
-    inset: 0;
+    inset: var(--menu-top, 0px) 0 0;
     width: 100%;
     max-width: none;
-    height: 100dvh;
+    height: calc(100dvh - var(--menu-top, 0px));
     max-height: none;
     margin: 0;
     border: 0;
@@ -479,18 +425,20 @@ main {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-block: calc(1rem + env(safe-area-inset-top)) 1rem;
+    padding-block: calc(var(--header-padding) - var(--header-shift)) 1rem;
     margin-bottom: 1.25rem;
-  }
-
-  .mobile-menu__top .logo__mark {
-    transform: none;
   }
 
   .mobile-menu__tools {
     display: flex;
     align-items: center;
     gap: 1.25rem;
+  }
+
+  .mobile-menu__close {
+    min-width: 44px;
+    justify-content: center;
+    margin-inline-end: -10px;
   }
 
   .mobile-menu__more {
@@ -579,8 +527,56 @@ main {
   }
 
   @media (prefers-reduced-motion: no-preference) {
+    .header .nav-toggle {
+      transition: opacity 100ms 120ms;
+    }
+
+    .header .nav-toggle[aria-expanded="true"] {
+      opacity: 0;
+      transition: opacity 60ms;
+    }
+
+    .mobile-menu__tools .theme-toggle {
+      animation: menu-arrive 320ms 110ms var(--ease-out) backwards;
+    }
+
+    /* Čtyři tečky se spojí ve středu křížku. */
+    .mobile-menu__close path {
+      transform-origin: center;
+      stroke-dasharray: 13;
+      stroke-dashoffset: 12.7;
+      stroke-width: 6;
+      transform: scale(0.45);
+      transition: stroke-dashoffset 150ms ease-in, stroke-width 150ms, transform 150ms ease-in;
+    }
+
+    .mobile-menu[open] .mobile-menu__close path {
+      stroke-dashoffset: 0;
+      stroke-width: 2.25;
+      transform: scale(1);
+      transition: stroke-dashoffset 280ms 100ms var(--ease-out),
+        stroke-width 300ms 40ms var(--ease-out), transform 380ms 40ms var(--ease-out);
+    }
+
+    @starting-style {
+      .mobile-menu[open] .mobile-menu__close path {
+        stroke-dashoffset: 12.7;
+        stroke-width: 6;
+        transform: scale(0.45);
+      }
+    }
+
     .mobile-menu {
-      transition: opacity 180ms ease-out, display 180ms allow-discrete, overlay 180ms allow-discrete;
+      transition: opacity 110ms 70ms ease-in, display 180ms allow-discrete, overlay 180ms allow-discrete;
+    }
+
+    .mobile-menu:not([open]) :is(nav, .mobile-menu__cta, .mobile-menu__more, .theme-toggle) {
+      opacity: 0;
+      transition: opacity 80ms ease-out;
+    }
+
+    .mobile-menu[open] {
+      transition: opacity 120ms ease-out;
     }
 
     @starting-style {
@@ -589,12 +585,12 @@ main {
 
     .mobile-menu[open] nav > *,
     .mobile-menu[open] .mobile-menu__cta {
-      animation: menu-arrive 450ms var(--ease-out) 160ms backwards;
+      animation: menu-arrive 450ms var(--ease-out) 210ms backwards;
     }
 
-    .mobile-menu[open] nav > :first-child { animation-delay: 30ms; }
-    .mobile-menu[open] nav > :nth-child(2) { animation-delay: 80ms; }
-    .mobile-menu[open] nav > :nth-child(3) { animation-delay: 125ms; }
+    .mobile-menu[open] nav > :first-child { animation-delay: 90ms; }
+    .mobile-menu[open] nav > :nth-child(2) { animation-delay: 140ms; }
+    .mobile-menu[open] nav > :nth-child(3) { animation-delay: 180ms; }
 
     .mobile-menu__more {
       transition: opacity 160ms ease-out;
@@ -4594,6 +4590,10 @@ a.stitek:focus-visible {
 
   .header {
     top: env(safe-area-inset-top, 0px);
+  }
+
+  .mobile-menu {
+    --menu-top: env(safe-area-inset-top, 0px);
   }
 
   .cookies {

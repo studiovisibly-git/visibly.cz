@@ -4,9 +4,6 @@
   --spread: minmax(0, 5fr) minmax(0, 7fr);
 }
 
-/* V pilotu vynecháváme dočasné oznámení o rozpracovaném webu. */
-:global(body):has(.page) :global(.topbar) { display: none; }
-
 .page :global(.section-head) { margin-bottom: var(--page-title-gap); }
 .page :global(.section-head .h2) { font-size: var(--fs-h2); line-height: 1; }
 .page :global(.btn) { max-width: 100%; white-space: normal; text-align: center; line-height: 1.25; }

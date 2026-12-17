@@ -119,6 +119,7 @@ export function Header() {
     let last = "";
     let cur: number | null = null;
     return onScrollFrame((scrollY) => {
+      if (menuRef.current?.open) return;
       const target = Math.min(scrollY / 90, 1);
       // Dojíždění (smoothing) — plynulé i při zmeškaném snímku.
       if (cur === null) cur = target;
@@ -135,14 +136,6 @@ export function Header() {
 
   return (
     <>
-      <div className="topbar">
-        <div className="container topbar__inner">
-          <span className="topbar__note">
-            Nový web právě dolaďujeme — omluvte drobné nedodělky. Vše podstatné už tu najdete.
-          </span>
-        </div>
-      </div>
-
       <header className="header" ref={headerRef}>
         <div className="container header__inner">
           <div className="header__logo">
@@ -194,6 +187,9 @@ export function Header() {
             onClick={() => {
               const menu = menuRef.current;
               if (!menu) return;
+              // Zachovat přesnou velikost a polohu loga i během dojezdu po posunu.
+              const progress = headerRef.current?.style.getPropertyValue("--logo-progress");
+              menu.style.setProperty("--logo-progress", progress || "0");
               menu.showModal();
               menu.scrollTop = 0;
               setOpen(true);
@@ -221,11 +217,26 @@ export function Header() {
         }}
       >
         <div className="mobile-menu__top">
-          <Logo compact />
+          <div className="header__logo">
+            <Logo compact />
+          </div>
           <div className="mobile-menu__tools">
             <ThemeToggle className="theme-toggle--wide" />
-            <button autoFocus className="nav-toggle" onClick={() => menuRef.current?.close()}>
-              Zavřít
+            <button
+              autoFocus
+              type="button"
+              className="nav-toggle mobile-menu__close"
+              aria-label="Zavřít menu"
+              onClick={() => menuRef.current?.close()}
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M3 3L12 12M21 3L12 12M3 21L12 12M21 21L12 12"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeWidth="2.25"
+                />
+              </svg>
             </button>
           </div>
         </div>
