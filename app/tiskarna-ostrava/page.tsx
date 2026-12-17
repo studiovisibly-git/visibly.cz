@@ -1,178 +1,209 @@
-import { Hero } from "@/components/Hero";
-import { Accordion } from "@/components/Accordion";
+import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { CircleFaq } from "@/components/CircleFaq";
+import { CircleMotion } from "@/components/CircleMotion";
 import { JsonLd } from "@/components/JsonLd";
-import { Band, Directory, FinalCta, Process, ProofStrip, SectionHead } from "@/components/Sections";
-import { TechStrip, VYROBCI } from "@/components/TechStrip";
+import { LazyVideo } from "@/components/LazyVideo";
+import { LinkLabel } from "@/components/LinkLabel";
+import { FinalCta, SectionHead, WorkStrip } from "@/components/Sections";
+import { ServiceGuide, ServiceOpening } from "@/components/ServiceHub";
+import styles from "@/components/ServiceHub.module.css";
+import { portfolioShots } from "@/lib/portfolio";
+import { poptavkaUrl } from "@/lib/poptavka";
 import { ostravaAreaServed, serviceSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
-import { SITE_URL } from "@/lib/site";
-import { poptavkaUrl } from "@/lib/poptavka";
+import { ADDRESS_FULL, SITE_URL } from "@/lib/site";
+import { getWork } from "@/lib/works";
+import print from "../tisk/tisk-overview.module.css";
+
+const path = "/tiskarna-ostrava";
+const description =
+  "Velkoformátový tisk s dodáním do Ostravy. Bannery, fólie, plakáty a cedule vyrábíme v Opavě. Pošlete rozměr a místo dodání. Naceníme i montáž.";
+const inquiry = { label: "Poptat tisk", href: poptavkaUrl("tiskarna-ostrava") };
+const press = "/images/technologie/prehled-stroj.webp";
+const largeFormat = "/tisk/velkoformatovy-tisk";
 
 export const metadata = buildMetadata({
-  title: "Tiskárna Ostrava — tisk s dodáním a montáží | Visibly",
-  description:
-    "Tiskárna pro Ostravu: velkoformátový tisk, bannery, samolepky, roll-upy i tiskoviny. Data zkontrolujeme online, vyrobíme 35 minut od Ostravy a dovezeme k vám.",
-  path: "/tiskarna-ostrava",
+  title: "Tiskárna pro Ostravu – velkoplošný tisk a bannery | Visibly",
+  description,
+  path,
+  image: press,
 });
 
-const ostravaFaq = [
+const products = [
+  {
+    title: "Bannery a plachty",
+    text: "Na stroji Agfa tiskneme z role až do šířky 3,2 m. Na plot připravíme plachtu s kovovými oky, na tyč ji zakončíme tunelem.",
+    href: "/tisk/bannery-a-plachty",
+    cta: { label: "Nacenit banner", href: poptavkaUrl("bannery-a-plachty") },
+    more: { label: "Jak vybrat uchycení", href: "/tisk/bannery-a-plachty#uchyceni" },
+    src: "/images/realizace-ribenhouse-hero-optimized.jpg",
+    alt: "Svislý zelený banner Riben House na držáku nad pražskou ulicí",
+  },
+  {
+    title: "Samolepky a fólie",
+    text: "Na dveře vyřízneme logo podle obrysu. U polepu celé výlohy rozvrhneme grafiku podle rozměrů skel, aby rámy nepřekrývaly písmo.",
+    href: "/tisk/samolepky-a-folie",
+    cta: { label: "Nacenit fólii", href: poptavkaUrl("samolepky-a-folie") },
+    more: { label: "Polepy v Ostravě", href: "/polepy-ostrava" },
+    src: "/images/technologie/polep-na-stribrne-folii.webp",
+    alt: "Černé logo opavského bistra BBQ ART s bílým obrysem na stříbrné fólii",
+  },
+  {
+    title: "Reklamní cedule",
+    text: "Čísla na dveře i ceduli nad vchod vytiskneme přímo na desku. Pro nacenění montáže nám napište, z čeho je zeď a jak vysoko má cedule viset.",
+    href: "/reklama/reklamni-cedule",
+    cta: { label: "Nacenit ceduli", href: poptavkaUrl("reklamni-cedule") },
+    more: { label: "Výroba reklamy pro Ostravu", href: "/reklama-ostrava" },
+    src: "/images/realizace-ribenhouse-cedulky-optimized.jpg",
+    alt: "Směrová cedule s čísly apartmánů v pražském Riben House",
+  },
+];
+
+const otherProducts = [
+  { label: "Plakáty", href: "/tisk/plakaty" },
+  { label: "Roll-upy", href: "/tisk/roll-upy" },
+  { label: "Billboardy a citylighty", href: "/tisk/billboardy-a-citylighty" },
+  { label: "Firemní tiskoviny", href: "/tisk/tiskoviny" },
+];
+
+const references = [
+  { slug: "hotel-andante", service: "bannery-a-plachty" },
+  { slug: "rezani-betonu", service: "reklamni-cedule" },
+  { slug: "reformlab", service: "polepy-vyloh" },
+  { slug: "bbq-art", service: "polepy-aut" },
+].map(({ slug, service }) => {
+  const work = getWork(slug);
+  const shots = portfolioShots(work);
+  const shot = shots.find(item => item.tags.includes(service)) ?? shots[0];
+  return {
+    href: `/realizace/${slug}`,
+    eyebrow: `${work.client} · ${work.location}`,
+    title: shot.title,
+    media: { ...work.hero, src: shot.src, alt: shot.alt },
+  };
+});
+
+const faq = [
   {
     q: "Musím kvůli tisku jezdit do Opavy?",
-    a: "Nemusíte. Poptávku, kontrolu dat i korektury vyřešíme online nebo telefonem a hotovou zakázku do Ostravy dovezeme — nebo rovnou namontujeme. Do výroby se ale můžete kdykoli přijet podívat.",
+    a: `Nemusíte. Podklady pošlete online a náhled schválíte e-mailem. Pro osobní odběr si s námi domluvte čas ve studiu na adrese ${ADDRESS_FULL}.`,
   },
   {
-    q: "Účtujete dopravu do Ostravy?",
-    a: "Dopravu vidíte v nabídce předem — u větších zakázek a zakázek s montáží bývá v ceně. Nikdy není překvapením na faktuře.",
+    q: "Půjde vytisknout plachta 5 × 3 m bez spoje?",
+    a: "Na dostatečně široké roli ano. Tři metry půjdou napříč rolí a pět metrů odvineme po délce. U vybraného materiálu ověříme, jestli zbývá rezerva na dokončení okrajů.",
   },
   {
-    q: "Jak rychle umíte dodat do Ostravy?",
-    a: "Běžné zakázky v řádu dní od odsouhlasení dat. Když hoří termín, napište to rovnou do poptávky — obratem řekneme, jestli ho stihneme.",
+    q: "Kdy bude tisk v Ostravě?",
+    a: "Napište nám, kdy potřebujete mít zakázku na místě. Pokud chystáte otevření prodejny, přidejte i čas, kdy se dostaneme k výloze. Po kontrole dat vám potvrdíme termín výroby i předání.",
   },
   {
-    q: "Tisknete i pro ostravské agentury a grafiky?",
-    a: "Ano, partnerský tisk je běžná část naší výroby. Vůči vašim klientům vystupujete vy — my diskrétně pohlídáme data, tisk a termín.",
+    q: "Stačí pro návrh logo a fotka místa?",
+    a: "Ano. Přidejte text, přibližné rozměry a odkaz na soubory. Fotku z telefonu můžete také přiložit k odpovědi na potvrzovací e-mail. Před tiskem vám pošleme návrh ke schválení.",
   },
   {
-    q: "Proč tiskárna z Opavy, a ne z Ostravy?",
-    a: "Protože na adrese záleží míň než na výsledku. Vlastní stroje, kontrola dat před tiskem a jedna parta, která za zakázku odpovídá — a Opava je z Ostravy 35 minut.",
+    q: "Můžete dodat tisk přímo klientovi naší agentury?",
+    a: "Ano. Zakázku můžeme zabalit do neutrálního obalu a přiložit váš dodací list. Pošlete nám adresu, kontakt pro předání a pokyny k balení.",
   },
 ];
 
 export default function TiskarnaOstravaPage() {
   return (
-    <>
-      <Breadcrumbs items={[{ label: "Tiskárna Ostrava", href: "/tiskarna-ostrava" }]} />
+    <CircleMotion className={styles.page}>
+      <Breadcrumbs items={[{ label: "Tiskárna pro Ostravu", href: path }]} />
+      <ServiceOpening
+        eyebrow="Velkoformátový tisk"
+        lines={["Tiskárna ", "pro Ostravu"]}
+        lead="Bannery, fólie, plakáty i firemní tiskoviny vyrábíme v Opavě. Do Ostravy vám je přivezeme. Po domluvě zavěsíme plachtu nebo polepíme výlohu."
+        inquiry={inquiry}
+        scrollLabel="Vybrat výrobek"
+        hint="Pro odhad ceny stačí rozměr, počet kusů a místo dodání."
+      >
+        <div className={`hero__example ${styles.example}`}>
+          <div className={styles.sticker}>
+            <div className="media media--circle">
+              <LazyVideo
+                src="/video/epson-tisk-mini.mp4"
+                webm="/video/technologie/prehled-stroj.webm"
+                poster={press}
+                label="Pohled do tiskárny Epson při tisku na roli v opavské dílně"
+                toggle
+              />
+            </div>
+          </div>
+          <Link className={`arrow-link ${styles.caption}`} href={`${largeFormat}#rozmer`}><LinkLabel>Ověřit rozměr</LinkLabel></Link>
+        </div>
+      </ServiceOpening>
 
-      <Hero
-        variant="media"
-        eyebrow="Tiskárna pro Ostravu"
-        title="Tiskárna pro Ostravu. Výroba 35 minut od vás."
-        sub="Bannery, samolepky, plakáty i firemní tiskoviny. Data zkontrolujeme online, vytiskneme na vlastních strojích a do Ostravy dovezeme — nebo rovnou namontujeme."
-        primary={{ label: "Poptat tisk", href: poptavkaUrl("tiskarna-ostrava") }}
-        scroll={{ label: "Jak funguje tisk na dálku", href: "#jak-to-funguje" }}
-        media={{
-          label: "Video z výroby",
-          variant: "circle",
-          src: "/video/epson-tisk-mini.mp4",
-          alt: "Velkoformátový tisk pro Ostravu ve výrobě Visibly",
-        }}
-      />
-
-      <ProofStrip
-        items={[
-          { title: "Celý proces na dálku", text: "Poptávka, data i korektury online nebo telefonem." },
-          { title: "Vlastní výroba", text: "Tisk, řez i laminace pod jednou střechou — žádné přeprodávání." },
-          { title: "Dodání i montáž v Ostravě", text: "Hotovou zakázku přivezeme, polepy a cedule aplikujeme u vás." },
-        ]}
-      />
-
-      <section className="section container" id="jak-to-funguje">
-        <SectionHead
-          title="Z Ostravy k nám nemusíte. Zakázka dojede sama."
-          text="Celý průběh je stavěný na dálku — od první fotky po předání."
-          indent={1}
+      <div id="sluzby">
+        <ServiceGuide
+          title="Velkoplošný tisk pro Ostravu"
+          items={products}
+          shortcuts={otherProducts}
+          advice={<>Příklad poptávky<br /><span className={print.sample}>„Na plot v Ostravě-Porubě potřebujeme do pátku dvě plachty 3 × 1 m. Máme logo a fotku plotu. Kolik zaplatíme i s dopravou a zavěšením?“</span></>}
+          inquiry={inquiry}
+          secondary={{ label: "Velkoformátový tisk", href: largeFormat }}
         />
-        <Process
-          steps={[
-            { title: "Pošlete poptávku", text: "Stačí fotka, rozměr nebo krátký popis toho, co potřebujete." },
-            { title: "Zkontrolujeme data", text: "Rozlišení, spadávky a barevnost projdou kontrolou před tiskem." },
-            { title: "Vyrobíme v Opavě", text: "Vlastní stroje Epson a Agfa, laminace i řez na jednom místě." },
-            { title: "Dovezeme do Ostravy", text: "Dodání na adresu, nebo montáž a aplikace přímo u vás." },
-          ]}
-        />
+      </div>
+
+      <WorkStrip items={references} />
+
+      <section id="jak-to-funguje" className={`container ${styles.handover}`}>
+        <SectionHead circleMotion title="Doprava a montáž v Ostravě" />
+        <div className={styles.places} data-pilot-sequence="reading">
+          <div data-pilot-enter>
+            <h3>Doručení na adresu</h3>
+            <p>Pošlete nám adresu a termín předání. Pokud tisk míří do obchodního centra, přidejte vjezd pro zásobování a čas příjmu zboží. Doručení domluvíme po celém Moravskoslezském kraji.</p>
+            <Link className="arrow-link" href="/moravskoslezsky-kraj"><LinkLabel>Dodání po kraji</LinkLabel></Link>
+          </div>
+          <div data-pilot-enter>
+            <h3>Montáž u vás</h3>
+            <p>Vyfoťte celou fasádu i prostor před ní. Podle snímku posoudíme přístup k místu montáže a domluvíme se, jestli bude potřeba přijet do Ostravy na zaměření.</p>
+            <Link className="arrow-link" href="/polepy/polepy-vyloh"><LinkLabel>Polep výlohy na místě</LinkLabel></Link>
+          </div>
+        </div>
       </section>
 
-      <section className="section section--rule container" id="sluzby">
-        <SectionHead
-          title="Co pro Ostravu tiskneme nejčastěji"
-          text="Každá služba má vlastní stránku s detaily, materiály a cenami."
-        />
-        <Directory
-          cols={3}
-          items={[
-            { title: "Velkoformátový tisk", text: "Bannery, fólie a plakáty v metrech, ne centimetrech.", href: "/tisk/velkoformatovy-tisk", cta: "Velkoformát" },
-            { title: "Bannery a plachty", text: "Na plot, fasádu, lešení i akce — s konfekcí podle místa.", href: "/tisk/bannery-a-plachty", cta: "Bannery" },
-            { title: "Samolepky a fólie", text: "Tištěné i řezané, s laminací pro delší životnost.", href: "/tisk/samolepky-a-folie", cta: "Samolepky" },
-            { title: "Roll-upy", text: "Kvalitní konstrukce a grafika čitelná ze tří metrů.", href: "/tisk/roll-upy", cta: "Roll-upy" },
-            { title: "Billboardy a citylighty", text: "Přesné formáty pro pronajaté plochy v Ostravě.", href: "/tisk/billboardy-a-citylighty", cta: "Billboardy" },
-            { title: "Firemní tiskoviny", text: "Vizitky, letáky a brožury sladěné se zbytkem značky.", href: "/tisk/tiskoviny", cta: "Tiskoviny" },
-          ]}
-        />
-      </section>
-
-      {/* Ostravská stránka slibuje výrobu v Opavě pro Ostravu — pás strojů
-          dokládá, že se veze hotová práce, ne přeprodaná zakázka. */}
-      <section className="section--tight container">
-        <TechStrip
-          eyebrow="Vlastní výroba v Opavě"
-          title="Do Ostravy vezeme hotovou práci."
-          text="Nejsme překupník, který zakázku pošle dál. Tiskneme, řežeme a laminujeme na svých strojích, 30 minut od Ostravy."
-          items={[
-            { ...VYROBCI.epson, what: "Devět barev, ne jen CMYK" },
-            { ...VYROBCI.agfa, what: "Až 3,2 m bez spoje" },
-            { ...VYROBCI.roland, what: "Tvar podle grafiky" },
-          ]}
-          href="/technologie"
-          cta="Projít technologie"
-        />
-      </section>
-
-      <section className="section--tight container">
-        <Band
-          eyebrow="B2B cesta"
-          title="Tiskneme i pro ostravské agentury."
-          text="Dodáte data, my pohlídáme výrobu — diskrétně vůči vašim klientům."
-          cta={{ label: "Partnerský tisk", href: "/pro-agentury" }}
-        />
-      </section>
-
-      <section className="section section--rule container">
-        <SectionHead
-          title="Polepy a reklamu řešíme pro Ostravu také"
-          text="Montáž i aplikace probíhá u vás — přijedeme na zaměření."
-        />
-        <Directory
-          items={[
-            { title: "Polepy v Ostravě", text: "Auta, dodávky, výlohy i interiéry — aplikace u vás nebo u nás.", href: "/polepy-ostrava", cta: "Polepy Ostrava" },
-            { title: "Výroba reklamy pro Ostravu", text: "Cedule, světelná reklama a 3D loga včetně montáže.", href: "/reklama-ostrava", cta: "Reklama Ostrava" },
-          ]}
-        />
-      </section>
-
-      <section className="section section--rule container">
-        <SectionHead eyebrow="Časté dotazy" title="Než pošlete poptávku z Ostravy" />
-        <Accordion items={ostravaFaq} />
+      <section className={`container ${styles.questions}`} data-pilot-sequence="reading">
+        <div className={print.files}>
+          <SectionHead circleMotion title="Jak naceníme velkoformátový tisk?" />
+          <p data-pilot-enter>U dvou plachet 3 × 1 m na plot počítáme 6 m² tisku a 16 metrů lemu po obvodu. Počet ok závisí na způsobu zavěšení. Dopravu a montáž v nabídce vyčíslíme zvlášť.</p>
+          <Link className="arrow-link" data-pilot-enter href="/tisk/bannery-a-plachty#cena"><LinkLabel>Spočítat plochu a lem</LinkLabel></Link>
+        </div>
+        <CircleFaq items={faq} name="tiskarna-ostrava" inSequence />
       </section>
 
       <FinalCta
-        title="Potřebujete tisk v Ostravě?"
-        text="Napište, co má vzniknout — vrátíme nabídku s termínem i dopravou."
-        cta={{ label: "Poslat poptávku", href: poptavkaUrl("tiskarna-ostrava") }}
-        secondary={{ label: "Prohlédnout realizace", href: "/realizace" }}
+        circleMotion
+        title="Kam v Ostravě tisk dodáme?"
+        text="Napište nám výrobek, rozměr, počet kusů, adresu a termín. Pokud chcete i montáž, přidejte odkaz na fotku místa."
+        cta={inquiry}
+        secondary={{ label: "Tisk pro agentury", href: "/pro-agentury" }}
       />
 
-      {/* Structured data: Service (Ostrava) + FAQ */}
-      <JsonLd
-        data={serviceSchema({
-          name: "Tiskárna Ostrava — velkoformátový tisk a tiskoviny",
-          description:
-            "Tisk pro firmy z Ostravy: velkoformátový tisk, bannery, samolepky, roll-upy a firemní tiskoviny s dodáním a montáží v Ostravě.",
-          url: `${SITE_URL}/tiskarna-ostrava`,
+      <JsonLd data={{
+        ...serviceSchema({
+          name: "Velkoplošný tisk pro Ostravu",
+          description,
+          url: `${SITE_URL}${path}`,
           area: ostravaAreaServed,
-        })}
-      />
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: ostravaFaq.map((f) => ({
-            "@type": "Question",
-            name: f.q,
-            acceptedAnswer: { "@type": "Answer", text: f.a },
+        }),
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Tisk s dodáním do Ostravy",
+          itemListElement: [...products, ...otherProducts].map(item => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: "title" in item ? item.title : item.label, url: `${SITE_URL}${item.href}` },
           })),
-        }}
-      />
-    </>
+        },
+      }} />
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faq.map(({ q, a }) => ({
+          "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a },
+        })),
+      }} />
+    </CircleMotion>
   );
 }
