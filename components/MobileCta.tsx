@@ -23,6 +23,13 @@ export function MobileCta({ guideServices, workPhotos }: {
     if (!bar) return;
 
     const content = document.getElementById("obsah");
+    const header = document.querySelector("header");
+    const introActions = content?.querySelector(
+      ".hero__actions, .overview-opening .overview-actions, .solvent-opening .solvent-actions, " +
+      ".opening-enquiry, .textile-catalog__actions, .contact-opening a[href='#poptavka'], [data-inquiry-intro]",
+    );
+    // Na telefonu může být druhý odkaz až pod hlavním tlačítkem.
+    const intro = introActions?.querySelector(".btn") ?? introActions;
     const closing = content?.querySelector(".final, .textile-catalog__help") ?? document.querySelector("footer");
     const form = pathname === "/kontakt" ? content?.querySelector("#poptavka") : null;
     let frame = 0;
@@ -32,10 +39,13 @@ export function MobileCta({ guideServices, workPhotos }: {
       if (!bar) return;
       const height = document.documentElement.clientHeight;
       // Jednotlivá tlačítka v obsahu viditelnost lišty nemění.
+      const passedIntro = intro
+        ? intro.getBoundingClientRect().bottom <= (header?.getBoundingClientRect().bottom ?? 0)
+        : window.scrollY > Math.min(height * 0.28, 180);
       const atClosing = closing && closing.getBoundingClientRect().top <= height;
       const bounds = form?.getBoundingClientRect();
       const formVisible = bounds && bounds.top <= height && bounds.bottom > 0;
-      const hidden = Boolean(atClosing || formVisible);
+      const hidden = !passedIntro || Boolean(atClosing || formVisible);
       if (hidden !== bar.inert) bar.inert = hidden;
     }
 
