@@ -66,7 +66,7 @@ const products = [
     crop: "translate(20%, 15%) scale(1.42)",
   },
   {
-    title: "Firemní tiskoviny",
+    title: "Tiskoviny",
     slug: "tiskoviny",
     text: "Vizitky, letáky a brožury. U skládaného letáku nám napište, jak velký má být po složení a kolik má mít stran.",
     label: "Nacenit tiskoviny",
@@ -74,7 +74,7 @@ const products = [
     alt: "Vytištěné letáky WIT WIT s fotografiemi hotelových pokojů",
   },
   {
-    title: "Tapety na míru",
+    title: "Tisk tapet",
     slug: "tapety",
     text: "Fototapetu vytiskneme na přesný rozměr stěny. Pošlete nám její šířku, výšku a fotku, na které uvidíme i okna a dveře.",
     label: "Nacenit tapetu",
@@ -98,7 +98,7 @@ const products = [
     alt: "Detail barevného tisku ve velkoformátové tiskárně",
   },
   {
-    title: "POS materiály pro prodejny",
+    title: "POS materiály",
     slug: "pos-materialy",
     text: "Vyrábíme stojánky na pult, regálové lišty i cenovky. Pro více prodejen vám vše zabalíme po jednotlivých pobočkách.",
     label: "Nacenit POS materiály",

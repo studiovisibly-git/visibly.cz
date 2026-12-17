@@ -41,7 +41,7 @@ const services = [
     crop: "translate(-4%, 16%) scale(1.36)",
   },
   {
-    title: "3D loga a písmena", slug: "3d-loga", label: "Poptat 3D logo",
+    title: "3D loga", slug: "3d-loga", label: "Poptat 3D logo",
     text: "Na hladké stěně vynikne i jemný stín písmen. U dřevěných lamel řešíme také to, jak logo překlene mezery.",
     src: "/images/realizace-andante-kavarna-optimized.jpg",
     alt: "Prostorové logo Andante na stěně ze svislých dřevěných lamel",
