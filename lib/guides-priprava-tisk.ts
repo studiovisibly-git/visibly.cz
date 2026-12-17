@@ -273,7 +273,7 @@ export const guidesPripravaTisk: Guide[] = [
         },
       },
     ],
-    service: { label: "Tisk fotoobrazů", href: "/tisk-fotoobrazu" },
+    service: { label: "Tisk fotoobrazů", href: "/tisk/tisk-fotoobrazu" },
     related: [{ label: "Jak připravit data pro tisk", href: "/pruvodce/jak-pripravit-data-pro-tisk" }],
   },
   {

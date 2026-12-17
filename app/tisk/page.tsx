@@ -73,18 +73,51 @@ const products = [
     src: "/images/realizace-witwit-letaky-optimized.jpg",
     alt: "Vytištěné letáky WIT WIT s fotografiemi hotelových pokojů",
   },
+  {
+    title: "Tapety na míru",
+    slug: "tapety",
+    text: "Fototapetu vytiskneme na přesný rozměr stěny. Pošlete nám její šířku, výšku a fotku, na které uvidíme i okna a dveře.",
+    label: "Nacenit tapetu",
+    src: "/images/technologie/solvent-role-media.webp",
+    alt: "Role potištěného materiálu se zeleným vzorem",
+  },
+  {
+    title: "Roll-upy",
+    slug: "roll-upy",
+    text: "Na veletrh vám připravíme roll-up i s konstrukcí a přepravní taškou. Máte už vlastní stojan? Vyměníme v něm jen banner.",
+    label: "Nacenit roll-up",
+    src: "/images/visibly-service-tisk-optimized.jpg",
+    alt: "Velkoformátová tiskárna Epson při tisku loga na roli",
+  },
+  {
+    title: "Billboardy a citylighty",
+    slug: "billboardy-a-citylighty",
+    text: "Pošlete nám rozměry od provozovatele plochy. Na billboard vytiskneme plakát na výlep, do citylightu zvolíme materiál pro prosvětlení.",
+    label: "Nacenit tisk",
+    src: "/images/technologie/prehled-stroj.webp",
+    alt: "Detail barevného tisku ve velkoformátové tiskárně",
+  },
+  {
+    title: "POS materiály pro prodejny",
+    slug: "pos-materialy",
+    text: "Vyrábíme stojánky na pult, regálové lišty i cenovky. Pro více prodejen vám vše zabalíme po jednotlivých pobočkách.",
+    label: "Nacenit POS materiály",
+    src: "/images/technologie/vzorek-sendvicove-desky.webp",
+    alt: "Detail hrany a zeleného potisku na sendvičové desce",
+  },
+  {
+    title: "Tisk fotoobrazů",
+    slug: "tisk-fotoobrazu",
+    text: "Pošlete nám původní fotku a napište, jak velký obraz chcete. Ověříme, jestli bude snímek po zvětšení dost ostrý.",
+    label: "Nacenit fotoobraz",
+    src: "/images/realizace-andante-fotoobrazy-optimized.jpg",
+    alt: "Dva fotoobrazy nad postelí v pokoji hotelu Andante",
+  },
 ].map(({ slug, label, ...product }) => ({
   ...product,
   href: `/tisk/${slug}`,
   cta: { label, href: poptavkaUrl(slug) },
 }));
-
-const moreProducts = [
-  { label: "Tapety na míru", href: "/tisk/tapety" },
-  { label: "Roll-upy", href: "/tisk/roll-upy" },
-  { label: "Billboardy a citylighty", href: "/tisk/billboardy-a-citylighty" },
-  { label: "POS materiály pro prodejny", href: "/tisk/pos-materialy" },
-];
 
 const views = [
   { id: "arch", label: "Arch", src: "/images/realizace-bbqart-samolepky-optimized.jpg", alt: "Kulaté věrnostní body BBQ ART ve dvou barvách na společném archu" },
@@ -185,7 +218,6 @@ export default function TiskPage() {
         title="Tisk podle použití"
         detailLabel="Detail výrobku"
         items={products}
-        shortcuts={moreProducts}
         advice={<>Jak může vypadat poptávka?<br /><span className={print.sample}>„Potřebujeme dvě plachty 3 × 1 m na plot v Ostravě. Máme logo a fotku plotu. Kolik budou stát i s dopravou?“</span></>}
         inquiry={inquiry}
         secondary={{ label: "Tisk pro agentury a grafiky", href: "/pro-agentury" }}
@@ -229,12 +261,11 @@ export default function TiskPage() {
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Tisk podle použití",
-          itemListElement: [...products.map(({ title, href }) => ({ label: title, href })), ...moreProducts]
-            .map(({ label, href }) => ({
-              "@type": "Offer",
-              url: `${SITE_URL}${href}`,
-              itemOffered: { "@type": "Service", name: label, url: `${SITE_URL}${href}` },
-            })),
+          itemListElement: products.map(({ title, href }) => ({
+            "@type": "Offer",
+            url: `${SITE_URL}${href}`,
+            itemOffered: { "@type": "Service", name: title, url: `${SITE_URL}${href}` },
+          })),
         },
       }} />
       <JsonLd data={{

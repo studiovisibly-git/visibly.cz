@@ -257,7 +257,7 @@ export const tiskServices: ServicePage[] = [
     variants: [
       { title: "Do kanceláře a na recepci", text: "Značka na stěně za recepcí nebo klidný motiv do zasedačky.", href: "/kontakt#poptavka", cta: "Poptat tapetu" },
       { title: "Do provozovny a prodejny", text: "Stěna, která ladí s označením i výlohou.", href: "/reklama/interierova-reklama", cta: "Projít interiérovou reklamu" },
-      { title: "Domů a do dětského pokoje", text: "Vlastní fotka nebo motiv na míru v interiérové kvalitě.", href: "/tisk-fotoobrazu", cta: "Projít fotoobrazy" },
+      { title: "Domů a do dětského pokoje", text: "Vlastní fotka nebo motiv na míru v interiérové kvalitě.", href: "/tisk/tisk-fotoobrazu", cta: "Projít fotoobrazy" },
       { title: "Na sklo a příčky", text: "Kde má prosvítat světlo, řešíme mléčné a děrované fólie.", href: "/polepy/interierove-polepy", cta: "Projít interiérové polepy" },
     ],
     band: {
@@ -476,7 +476,7 @@ export const tiskServices: ServicePage[] = [
     variants: [
       { title: "Kultura a akce", text: "Koncerty, festivaly, divadlo — série na výlepy.", href: "/kontakt#poptavka", cta: "Poptat plakáty" },
       { title: "Do výlohy provozovny", text: "Akční nabídky a sezónní komunikace.", href: "/polepy/polepy-vyloh", cta: "Projít výlohy" },
-      { title: "Do interiéru", text: "Dekorační tisky a fotoobrazy řešíme samostatně.", href: "/tisk-fotoobrazu", cta: "Projít fotoobrazy" },
+      { title: "Do interiéru", text: "Dekorační tisky a fotoobrazy řešíme samostatně.", href: "/tisk/tisk-fotoobrazu", cta: "Projít fotoobrazy" },
       { title: "Na pronajaté plochy", text: "Billboardy a citylighty v přesných formátech.", href: "/tisk/billboardy-a-citylighty", cta: "Projít billboardy" },
     ],
     band: {
@@ -668,5 +668,82 @@ export const tiskServices: ServicePage[] = [
     works: ["reformlab"],
     finalTitle: "Potřebujete podporu prodeje?",
     finalCta: "Poptat POS materiály",
+  },
+  {
+    slug: "tisk-fotoobrazu",
+    hub: "tisk",
+    navLabel: "Tisk fotoobrazů",
+    metaTitle: "Tisk fotoobrazů Opava — fotky na stěnu | Visibly",
+    metaDescription:
+      "Tisk fotoobrazů v Opavě: vaše fotografie jako obraz do interiéru. Fotografická kvalita tisku, poradíme s výběrem fotky i formátu.",
+    eyebrow: "Tisk · Fotoobrazy",
+    h1: "Fotoobrazy: vaše fotky si zaslouží stěnu.",
+    intro:
+      "Fotka z dovolené, rodinný portrét nebo záběr z dronu nad vaší firmou. Vytiskneme ji ve fotografické kvalitě jako obraz, který dělá interiéru radost.",
+    heroMedia: {
+      label: "Fotoobraz v\u00a0interiéru",
+      variant: "circle",
+      src: "/images/visibly-service-fotoobrazy-optimized.jpg",
+      alt: "Zarámovaná kresba a\u00a0fotoobraz na stěně v\u00a0obývacím pokoji",
+    },
+    split: {
+      title: "Z galerie v mobilu na stěnu v obýváku.",
+      text: "Nejlepší fotky si nezaslouží zůstat v telefonu. Poradíme s výběrem snímku, ověříme kvalitu dat a doporučíme formát podle stěny, na kterou obraz míří.",
+      media: { label: "Detail · tisk fotografie", variant: "circle" },
+    },
+    proof: [
+      { title: "Fotografická kvalita", text: "Tisk s věrnými barvami a jemným detailem." },
+      { title: "Kontrola snímku", text: "Ověříme, že fotka na daný formát stačí." },
+      { title: "Formát na míru stěně", text: "Od malých formátů po metrové kusy." },
+    ],
+    variantsTitle: "Jaký obraz chystáte?",
+    variants: [
+      { title: "Do domácnosti", text: "Rodinné fotky, svatba, cestování.", href: "/kontakt#poptavka", cta: "Poptat fotoobraz" },
+      { title: "Do firmy či ordinace", text: "Atmosféra prostoru, které si klienti všimnou.", href: "/kontakt#poptavka", cta: "Poptat do firmy" },
+      { title: "Jako dárek", text: "Obraz z fotky je dárek, který se nevrací.", href: "/kontakt#poptavka", cta: "Stihnout dárek" },
+      { title: "Sérii do interiéru", text: "Více obrazů v jednotném stylu a rozměrech.", href: "/polepy/interierove-polepy", cta: "Projít interiéry" },
+    ],
+    band: {
+      title: "Nevíte, jestli fotka stačí?",
+      text: "Pošlete ji nám — posoudíme rozlišení a řekneme, do jakého formátu se dá tisknout.",
+      cta: "Jak kvalitní fotku potřebuji",
+      href: "/pruvodce/jak-kvalitni-fotku-na-fotoobraz",
+    },
+    process: {
+      title: "Od fotky po obraz na stěně.",
+      steps: [
+        { title: "Fotka", text: "Pošlete snímek v plné kvalitě." },
+        { title: "Kontrola a formát", text: "Ověříme data a doporučíme rozměr." },
+        { title: "Tisk", text: "Fotografická kvalita na správném materiálu." },
+        { title: "Předání", text: "Připravený k pověšení, bezpečně zabalený." },
+      ],
+    },
+    faqTitle: "Než necháte fotku vytisknout",
+    faq: [
+      {
+        q: "Jak kvalitní fotku potřebuji?",
+        a: "Záleží na formátu — na menší obraz stačí běžná fotka z novějšího telefonu, na metrové formáty je potřeba víc. Fotku posoudíme zdarma a na rovinu řekneme, kam až se dá zvětšit.",
+      },
+      {
+        q: "Jaké formáty fotoobrazů děláte?",
+        a: "Standardní řady i rozměry přesně na míru vaší stěně. S výběrem poradíme podle místa — pošlete fotku stěny a rozměr sedne napoprvé.",
+      },
+      {
+        q: "Pošlu fotku mobilem. Stačí to?",
+        a: "Většinou ano — jen ji posílejte v originální velikosti (ne přes chat, který ji zmenší). Nejlépe úschovnou, e-mailem v příloze nebo přes cloud.",
+      },
+      {
+        q: "Jak dlouho výroba trvá?",
+        a: "Běžně do týdne. Před svátky doporučujeme objednat s předstihem — fotoobrazy jsou oblíbený dárek.",
+      },
+      {
+        q: "Vydrží barvy roky?",
+        a: "Ano, tiskneme pigmentovými inkousty s vysokou stálostí. Obraz nevystavujte přímému slunci celý den a vydrží věrný mnoho let.",
+      },
+    ],
+    guides: [{ label: "Jak kvalitní fotku na fotoobraz", href: "/pruvodce/jak-kvalitni-fotku-na-fotoobraz" }],
+    works: [],
+    finalTitle: "Dostaňte fotky z telefonu na stěnu.",
+    finalCta: "Poptat fotoobraz",
   },
 ];

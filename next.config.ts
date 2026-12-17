@@ -22,6 +22,7 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       // Bezpečnostní přesměrování starých variant URL
+      { source: "/tisk-fotoobrazu", destination: "/tisk/tisk-fotoobrazu", permanent: true },
       { source: "/index.html", destination: "/", permanent: true },
       { source: "/home", destination: "/", permanent: true },
       { source: "/kontakt-formular", destination: "/kontakt#poptavka", permanent: true },

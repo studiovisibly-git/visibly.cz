@@ -43,7 +43,7 @@ export const solventDetail: TechnologyDetailContent = {
         links: [
           { label: "Plakáty", href: "/tisk/plakaty" },
           { label: "Tisk tapet", href: "/tisk/tapety" },
-          { label: "Tisk fotoobrazů", href: "/tisk-fotoobrazu" },
+          { label: "Tisk fotoobrazů", href: "/tisk/tisk-fotoobrazu" },
         ],
       },
       {

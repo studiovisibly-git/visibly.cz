@@ -54,9 +54,11 @@ export type HubPage = {
 /** Přehledová (hub) stránka služby — /tisk, /polepy, /reklama. */
 export function HubPageTemplate({
   hub,
+  mobileDirectory,
   afterDirectory,
 }: {
   hub: HubPage;
+  mobileDirectory?: React.ReactNode;
   /** Volitelný blok pod rozcestníkem — dnes pás katalogu na /reklama. */
   afterDirectory?: React.ReactNode;
 }) {
@@ -99,6 +101,7 @@ export function HubPageTemplate({
       {/* Rozcestník */}
       <section className="section container" id="rozcestnik">
         <SectionHead title={hub.directoryTitle} text={hub.directoryText} indent={1} />
+        {mobileDirectory && <div className="mobile-directory">{mobileDirectory}</div>}
         <Directory items={hub.directory.map((d) => ({ ...d, href: sKontextem(d.href) }))} />
       </section>
 

@@ -13,7 +13,7 @@ export const tiskLinks: LinkItem[] = [
   { label: "Plakáty", href: "/tisk/plakaty" },
   { label: "Tiskoviny", href: "/tisk/tiskoviny" },
   { label: "POS materiály", href: "/tisk/pos-materialy" },
-  { label: "Tisk fotoobrazů", href: "/tisk-fotoobrazu" },
+  { label: "Tisk fotoobrazů", href: "/tisk/tisk-fotoobrazu" },
 ];
 
 export const polepyLinks: LinkItem[] = [
@@ -52,7 +52,6 @@ export const technologieLinks: LinkItem[] = [
 export const studioLinks: LinkItem[] = [
   { label: "Návrh loga a vizuální identity", href: "/navrh-loga-a-vizualni-identity" },
   { label: "Webdesign", href: "/webdesign" },
-  { label: "Tisk fotoobrazů", href: "/tisk-fotoobrazu" },
 ];
 
 export const mainNav: NavItem[] = [

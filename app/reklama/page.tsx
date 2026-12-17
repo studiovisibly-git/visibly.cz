@@ -1,6 +1,8 @@
 import { CatalogStrip } from "@/components/CatalogStrip";
 import { TechStrip, VYROBCI } from "@/components/TechStrip";
 import { HubPageTemplate, type HubPage } from "@/components/HubPageTemplate";
+import { ServicePreviewList } from "@/components/ServicePreviewList";
+import { temaListy } from "@/lib/poptavka";
 import { buildMetadata } from "@/lib/seo";
 
 const metaDescription =
@@ -135,10 +137,16 @@ const hub: HubPage = {
   finalCta: "Poptat reklamu",
 };
 
+const mobileServices = hub.directory.map(({ title, text, href }) => {
+  const { photo, label, href: inquiry } = temaListy(href, null);
+  return { title, text: text ?? "", href, src: photo, alt: "", cta: { label, href: inquiry } };
+});
+
 export default function ReklamaPage() {
   return (
     <HubPageTemplate
       hub={hub}
+      mobileDirectory={<ServicePreviewList items={mobileServices} />}
       afterDirectory={
         <>
           <CatalogStrip />

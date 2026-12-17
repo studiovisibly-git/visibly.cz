@@ -21,7 +21,12 @@ type ServicePreview = {
 
 const number = (index: number) => String(index).padStart(2, "0");
 
-export function ServicePreviewList({ items, detailLabel = "Detail služby" }: { items: ServicePreview[]; detailLabel?: string }) {
+type PreviewListProps = {
+  items: ServicePreview[];
+  detailLabel?: string;
+};
+
+export function ServicePreviewList({ items, detailLabel = "Detail služby" }: PreviewListProps) {
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (root.current) return mountServicePreviews(root.current);
@@ -38,22 +43,23 @@ export function ServicePreviewList({ items, detailLabel = "Detail služby" }: { 
               <div className={styles.photo} style={{ "--crop": crop } as CSSProperties}>
                 <Media
                   media={{ label: title, variant: "circle", src, alt }}
-                  sizes={crop ? "(max-width: 720px) 640px, 1100px" : "(max-width: 720px) 72vw, (max-width: 1210px) 43vw, 528px"}
+                  sizes={crop
+                    ? "(max-width: 720px) 310px, 1100px"
+                    : "(max-width: 720px) 23vw, (max-width: 1210px) 43vw, 528px"}
                 />
               </div>
               <span className={styles.open} aria-hidden="true">↗</span>
             </div>
-            <span className={styles.counter} aria-hidden="true">
-              {number(index + 1)}<span>{number(items.length)}</span>
-            </span>
           </Link>
 
           <div className={styles.copy} data-service-copy="">
             <div className={styles.content} data-pilot-controls="" data-pilot-enter>
               <Link className={styles.detail} href={href} aria-label={`${title} – ${detailLabel}`}>
                 <div className={styles.intro}>
-                  <span className={styles.number} aria-hidden="true">{number(index + 1)}</span>
-                  <h3>{title}</h3>
+                  <div className={styles.heading}>
+                    <span className={styles.number} aria-hidden="true">{number(index + 1)}</span>
+                    <h3>{title}</h3>
+                  </div>
                   <p>{text}</p>
                 </div>
                 <span className="btn"><LinkLabel>{detailLabel}</LinkLabel></span>

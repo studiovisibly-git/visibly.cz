@@ -71,16 +71,9 @@ export function textileInquiryDescription(fields: {
 /** Co formulář předvyplní: oblast do selectu, název stránky do e-mailu. */
 export type PoptavkaSluzba = { oblast: Oblast; label: string };
 
-/**
- * Do které oblasti služba patří. Rozhoduje rozcestí, ke kterému stránka
- * patří — až na dvě služby, které svému rozcestí utekly:
- *
- *  · reklamní textil je pod /reklama, ale ve formuláři má vlastní volbu,
- *  · fotoobrazy jsou studiová služba, ale zákazník je vnímá jako tisk.
- */
+/** Reklamní textil má v poptávce vlastní volbu. Ostatní služby přebírají svůj obor. */
 export function oblastSluzby(slug: string, hub: string | null): Oblast {
   if (slug === "reklamni-textil") return OBLASTI.textil;
-  if (slug === "tisk-fotoobrazu") return OBLASTI.tisk;
   if (hub === "tisk") return OBLASTI.tisk;
   if (hub === "polepy") return OBLASTI.polep;
   if (hub === "reklama") return OBLASTI.reklama;
@@ -164,7 +157,7 @@ const STRANKY: Record<string, Stranka> = {
     label: "Poptat POS materiály", hint: "Co v prodejně zvýrazníme?",
     photo: "/images/visibly-service-tisk-optimized.jpg",
   },
-  "/tisk-fotoobrazu": {
+  "/tisk/tisk-fotoobrazu": {
     label: "Poptat fotoobraz", hint: "Jak velký má být obraz?",
     photo: "/images/visibly-service-fotoobrazy-optimized.jpg",
   },

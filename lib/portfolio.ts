@@ -3,7 +3,7 @@ import { allServices } from "./services";
 import { vsechnyStitky } from "./stitky";
 import type { Work } from "./types";
 
-/** Používáme stejné obory jako v poptávce, včetně výjimek pro textil a fotoobrazy. */
+/** Používáme stejné obory jako v poptávce, včetně samostatné volby pro textil. */
 const groups = [
   ["tisk", "Tisk", OBLASTI.tisk],
   ["polepy", "Polepy", OBLASTI.polep],

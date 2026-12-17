@@ -1946,6 +1946,12 @@ main {
 
 /* ---------- Directory (rozcestník) — bez rámečků, jen typografie ---------- */
 
+.mobile-directory { display: none; }
+@media (max-width: 720px) {
+  .mobile-directory { display: block; }
+  .mobile-directory + .directory { display: none; }
+}
+
 .directory {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

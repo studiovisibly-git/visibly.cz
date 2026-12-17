@@ -1,15 +1,29 @@
 /** @param {HTMLElement} list */
 export function mountServicePreviews(list) {
+  const mobile = matchMedia("(max-width: 720px)");
+  let unpin;
+  function updateLayout() {
+    unpin?.();
+    unpin = mobile.matches ? undefined : pinPreviews(list);
+  }
+  updateLayout();
+  mobile.addEventListener("change", updateLayout);
+  return () => {
+    mobile.removeEventListener("change", updateLayout);
+    unpin?.();
+  };
+}
+
+/** @param {HTMLElement} list */
+function pinPreviews(list) {
   const rows = Array.from(list.querySelectorAll("[data-service]"));
   if (!rows.length || !("ResizeObserver" in window)) return;
   const copies = rows.map(row => row.querySelector("[data-service-copy]"));
   const controller = new AbortController();
   const { signal } = controller;
-  const mobile = matchMedia("(max-width: 720px)");
   let current;
   let frame = 0;
   let readingLine;
-  let pinnedBottom;
 
   function select(row) {
     if (row === current) return;
@@ -31,13 +45,7 @@ export function mountServicePreviews(list) {
   }
 
   function measure() {
-    const preview = current.querySelector("[data-preview]");
-    pinnedBottom = mobile.matches ? parseFloat(getComputedStyle(preview).top) + preview.offsetHeight : 0;
-    // Na telefonu čteme pod snímkem. Na větším monitoru nesmí skok z úvodu přeskočit první volbu.
-    readingLine = pinnedBottom
-      ? pinnedBottom + Math.min(80, innerHeight * .11)
-      : Math.min(innerHeight * .5, copies[0].offsetHeight * 1.28);
-    list.style.setProperty("--last-height", copies.at(-1).offsetHeight + "px");
+    readingLine = Math.min(innerHeight * .5, copies[0].offsetHeight * 1.28);
     schedule();
   }
 
@@ -45,7 +53,7 @@ export function mountServicePreviews(list) {
   select(rows[0]);
   list.addEventListener("pointermove", event => {
     // Přechod z textu na obrázek nesmí pod kurzorem zaměnit cíl odkazu.
-    if (event.pointerType !== "mouse" || mobile.matches) return;
+    if (event.pointerType !== "mouse") return;
     const copy = event.target.closest("[data-service-copy]");
     if (copy) select(copy.closest("[data-service]"));
   }, { signal, passive: true });
@@ -57,8 +65,8 @@ export function mountServicePreviews(list) {
     select(row);
     const box = row.querySelector("[data-service-copy]").getBoundingClientRect();
     if (box.top > readingLine || box.bottom < readingLine ||
-        box.top < pinnedBottom || box.bottom > innerHeight - 24) {
-      const top = pinnedBottom || Math.max(90, readingLine - box.height / 2);
+        box.top < 0 || box.bottom > innerHeight - 24) {
+      const top = Math.max(90, readingLine - box.height / 2);
       window.scrollBy({ top: box.top - top, behavior: "instant" });
     }
   }, { signal });
@@ -74,6 +82,5 @@ export function mountServicePreviews(list) {
     cancelAnimationFrame(frame);
     current.removeAttribute("data-current");
     list.removeAttribute("data-ready");
-    list.style.removeProperty("--last-height");
   };
 }

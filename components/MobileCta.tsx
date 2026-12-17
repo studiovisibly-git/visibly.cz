@@ -30,7 +30,7 @@ export function MobileCta({ guideServices, workPhotos }: {
     );
     const closing = content?.querySelector(".final__actions, .textile-catalog__help") ?? document.querySelector(".footer__grid");
     const offers = Array.from(content?.querySelectorAll(
-      "[data-inline-inquiry], [data-product-inquiry], :is(.cta-block, .feature__actions, .split__copy) a[href$='#poptavka']",
+      "[data-inline-inquiry], [data-service] [data-inquiry], [data-product-inquiry], :is(.cta-block, .feature__actions, .split__copy) a[href$='#poptavka']",
     ) ?? []);
     const form = content?.querySelector("#poptavka");
     if (pathname === "/kontakt" && form) offers.push(form);
@@ -47,6 +47,7 @@ export function MobileCta({ guideServices, workPhotos }: {
       const atClosing = closing && closing.getBoundingClientRect().top <= height + revealGap;
       // Pokud je stejná výzva přímo v obsahu, necháme jí prostor.
       const inlineVisible = offers.some(offer => {
+        if (offer.hasAttribute("data-inquiry") && window.innerWidth > 720) return false;
         const { top, bottom } = offer.getBoundingClientRect();
         return top <= height + revealGap && bottom > topEdge && bottom > top;
       });

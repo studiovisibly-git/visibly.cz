@@ -44,6 +44,7 @@ const services = [
       { label: "Velkoformátový tisk", href: "/tisk/velkoformatovy-tisk" },
       { label: "Tiskoviny", href: "/tisk/tiskoviny" },
       { label: "Samolepky", href: "/tisk/samolepky-a-folie" },
+      { label: "Tisk fotoobrazů", href: "/tisk/tisk-fotoobrazu" },
     ],
   },
   {
@@ -327,7 +328,6 @@ export default function HomePage() {
           <CircleRow circleMotion items={[
             { title: "Logo a vizuální identita", href: "/navrh-loga-a-vizualni-identity" },
             { title: "Webdesign", href: "/webdesign" },
-            { title: "Tisk fotoobrazů", href: "/tisk-fotoobrazu" },
             { title: "Tisk pro agentury", href: "/pro-agentury" },
           ]} />
         </section>

@@ -175,7 +175,7 @@ export const technologie: Technologie[] = [
           { label: "Tisk tapet", href: "/tisk/tapety" },
           { label: "Roll-upy", href: "/tisk/roll-upy" },
           { label: "Plakáty", href: "/tisk/plakaty" },
-          { label: "Tisk fotoobrazů", href: "/tisk-fotoobrazu" },
+          { label: "Tisk fotoobrazů", href: "/tisk/tisk-fotoobrazu" },
         ],
       },
       {
@@ -750,7 +750,7 @@ export const technologie: Technologie[] = [
         text: "Malé série a kusovky, kde se velký formát nevyplatí.",
         items: [
           { label: "POS materiály", href: "/tisk/pos-materialy" },
-          { label: "Tisk fotoobrazů", href: "/tisk-fotoobrazu" },
+          { label: "Tisk fotoobrazů", href: "/tisk/tisk-fotoobrazu" },
         ],
       },
     ],

@@ -37,7 +37,7 @@
 }
 .studio :global(.circle-row) {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   justify-items: center;
   gap: 0;
 }
@@ -398,7 +398,6 @@
   .film { justify-self: center; }
   .why { width: min(100%, 720px); justify-self: center; }
   .why h2 { font-size: 47px; }
-  .studio :global(.circle-row) { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 50px; }
   .formats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.5rem; }
 }
 @media (max-width: 767px) {
@@ -416,12 +415,11 @@
   .advice { grid-area: 5 / 1; margin-top: 2rem; }
   .formatsBtn { grid-area: 6 / 1; margin-top: 1.5rem; }
   .scale { margin-block: .5rem .875rem; }
-  .studio :global(.circle-row) { row-gap: 30px; }
+  .studio :global(.circle-row) { grid-template-columns: minmax(0, 1fr); row-gap: 30px; }
   .studio a:global(.circle-chip) { width: min(100%, 230px); }
   .actions { margin-top: 1.5rem; gap: 1rem 1.25rem; }
 }
 @media (max-width: 479px) {
-  .studio :global(.circle-row) { grid-template-columns: minmax(0, 1fr); }
   .film { width: min(250px, 82vw); }
   .why h2 { font-size: 22px; }
   .surfaces { justify-content: space-between; gap: 0 .45rem; }

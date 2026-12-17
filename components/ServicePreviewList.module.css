@@ -15,7 +15,9 @@
   column-gap: var(--column-gap);
   align-items: center;
 }
-.service + .service { margin-top: 3rem; }
+@media (min-width: 721px) {
+  .service + .service { margin-top: 3rem; }
+}
 .copy {
   grid-area: 1 / 1;
   isolation: isolate;
@@ -115,7 +117,6 @@
   border-radius: 50%;
   transition: transform .42s var(--ease-out);
 }
-.counter { display: none; }
 @media (hover: hover) {
   .preview:hover .open, .service:has(.detail:hover) .open { transform: translate(5%, -5%) scale(1.12); }
 }
@@ -176,81 +177,56 @@
   .detail :global(.btn) { padding-inline: .75rem; }
   .detail :global(.btn), .inquiry { font-size: .875rem; }
 }
+/* U dlouhého seznamu zůstává snímek u názvu, popis využije celou šířku. */
 @media (max-width: 720px) {
   .list {
-    --diameter: min(69vw, 32svh, 18rem);
-    --top: 5.75rem;
-    --between: clamp(2.125rem, 4.5svh, 3rem);
     max-width: 30rem;
     margin-inline: auto;
+    --diameter: clamp(4.5rem, 23vw, 6.5rem);
+    --between: clamp(1.5rem, 7vw, 2rem);
   }
-  .service { display: block; }
-  .copy { padding-bottom: var(--between); }
-  .service:first-child .copy, .list:not([data-ready]) .copy { padding-top: 1.875rem; }
-  .service:first-child .copy::before, .list[data-ready] .service .copy::after { display: none; }
+  .service {
+    grid-template-columns: minmax(0, 1fr);
+    border-top: 1px solid var(--line);
+    padding-block: var(--between);
+  }
+  .copy { padding: 0; }
   .content { padding: 0; column-gap: 1.125rem; }
-  .intro { padding-bottom: 1.25rem; }
-  .detail :global(.btn) { padding-inline: .875rem; }
-  .intro h3 { font-size: clamp(1.8rem, 8.25vw, 2.25rem); }
-  .intro p { font-size: 1rem; margin-top: .75rem; }
-  .number { display: none; }
-  .preview { width: 100%; }
-  .disc { width: var(--diameter); margin-left: auto; }
-  .open { width: clamp(2.875rem, 14vw, 3.625rem); font-size: 1.9rem; }
-  .counter {
+  .copy::before, .open { display: none; }
+  .preview {
+    grid-area: 1 / 1;
+    place-self: start end;
+    width: var(--diameter);
+    z-index: 1;
+  }
+  .intro { padding-bottom: .75rem; }
+  .heading {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    position: absolute;
-    top: 50%;
-    left: 0;
-    translate: 0 -50%;
-    font-size: 1.625rem;
-    line-height: 1;
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -.025em;
+    justify-content: center;
+    min-height: var(--diameter);
+    margin-right: calc(var(--diameter) + 1rem);
+    gap: .625rem;
   }
-  .counter span {
+  .number {
     display: block;
-    font-size: .9375rem;
+    position: static;
+    font-size: .8125rem;
     color: var(--muted);
-    padding-top: .7rem;
-    margin-top: .7rem;
-    border-top: 1px solid var(--ink);
-    width: 100%;
-    text-align: center;
+    line-height: 1;
   }
-  .list[data-ready] {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: var(--diameter);
-  }
-  .list[data-ready]::before, .list[data-ready] .preview {
-    position: sticky;
-    top: var(--top);
-    grid-area: 1 / 1;
-    align-self: start;
-    margin-bottom: var(--last-height);
-  }
-  .list[data-ready]::before {
-    content: "";
-    z-index: 1;
-    height: calc(var(--diameter) + 2.75rem);
-    background: linear-gradient(var(--paper) calc(100% - 1.25rem), transparent);
-    margin-top: -1.5rem;
-    top: calc(var(--top) - 1.5rem);
-    margin-bottom: calc(var(--last-height) - 1.25rem);
-  }
-  .copy a { scroll-margin-block: calc(var(--top) + var(--diameter) + 1.25rem) 4rem; }
+  .intro h3 { font-size: clamp(1.5rem, 7.25vw, 2rem); }
+  .intro p { margin-top: 1rem; max-width: none; }
+  .detail :global(.btn) { --btn-active-text: var(--ink); padding: 0; }
+  .detail :global(.btn)::after,
+  .detail :global(.btn)::before { display: none; }
+  .inquiry { justify-self: end; text-align: right; text-wrap: balance; }
+  .extra:global(.arrow-link) { margin-top: 0; min-height: 2.75rem; }
+  .copy a { scroll-margin-block: 6rem; }
 }
 @media (max-width: 374px) {
   .content { column-gap: .875rem; }
-  .detail :global(.btn) { padding-inline: .75rem; }
   .detail :global(.btn), .inquiry { font-size: .875rem; }
-}
-@media (max-height: 650px) and (max-width: 720px) {
-  .list { --diameter: min(64vw, 27svh); }
-  .service:first-child .copy { padding-top: 1.25rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .list[data-ready] .photo :global(.media),
