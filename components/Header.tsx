@@ -9,7 +9,7 @@ import { ScrollCta } from "./ScrollCta";
 import { LERP, onScrollFrame } from "@/lib/motion";
 import { mainNav, studioLinks } from "@/lib/nav";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/site";
-import { poptavkaUrl, tematStranky } from "@/lib/poptavka";
+import { poptavkaUrl, tematStranky, temaListy } from "@/lib/poptavka";
 import { useProductInquiry } from "@/lib/product-inquiry";
 
 /** Logo (černý kruh „visibly") + tagline, který se scrollem mizí a logo se zmenšuje.
@@ -50,7 +50,8 @@ export function Header() {
   /* I tlačítko v hlavičce nese, na které stránce se kliklo. */
   const productInquiry = useProductInquiry();
   // Lokální kotva zachová výběr služby i barvu modelu v adrese Kontaktu.
-  const poptat = pathname === "/kontakt" ? "#poptavka"
+  const poptat = pathname === "/tisk/velkoformatovy-tisk" ? temaListy(pathname, productInquiry).href
+    : pathname === "/kontakt" ? "#poptavka"
     : (pathname === "/realizace" || pathname.startsWith("/reklama/reklamni-textil/katalog-malfini")) && productInquiry
     ? productInquiry : poptavkaUrl(tematStranky(pathname).slug);
   const headerRef = useRef<HTMLElement>(null);

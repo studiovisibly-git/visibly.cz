@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { trackAcceptedLead, trackLeadStep } from "@/lib/contact-analytics";
+import { printSize } from "@/lib/print-size";
 import { EMAIL, EMAIL_HREF } from "@/lib/site";
 import {
   OBLASTI, POPTAVKA_FIELD_LIMITS as LIMITS, TEXTILE_FIELD_LIMITS,
@@ -137,7 +138,12 @@ export function LeadForm({ sluzby = {}, textile = false }: {
   const [oblastRucne, setOblastRucne] = useState<string | null>(null);
   const [selectedServices, setSelectedServices] = useState<Oblast[]>([]);
   const [popisRucne, setPopisRucne] = useState<string | null>(null);
-  const [data, setData] = useState(EMPTY_FIELDS);
+  const params = useSearchParams();
+  const [data, setData] = useState(() => {
+    if (params.get("sluzba") !== "velkoformatovy-tisk" || params.has("produkt")) return EMPTY_FIELDS;
+    const size = printSize(params.get("sirka"), params.get("vyska"));
+    return size ? { ...EMPTY_FIELDS, rozmer: size.size } : EMPTY_FIELDS;
+  });
   const [umisteni, setUmisteni] = useState("");
   const [velikosti, setVelikosti] = useState("");
 
@@ -154,7 +160,6 @@ export function LeadForm({ sluzby = {}, textile = false }: {
     ...fieldError(name),
   });
 
-  const params = useSearchParams();
 
   /* Vybraný kus z katalogu textilu: /kontakt?produkt=…#poptavka.
      Zákazník tak nemusí kód produktu nikam opisovat. */

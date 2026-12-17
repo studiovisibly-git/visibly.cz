@@ -343,6 +343,9 @@ export function temaListy(pathname: string, selection: string | null) {
     if (service) return { ...pageTopic(service), href: selection };
   }
   const topic = pageTopic(pathname);
+  if (pathname === "/tisk/velkoformatovy-tisk" && selection?.startsWith("/kontakt?sluzba=velkoformatovy-tisk&")) {
+    return { ...topic, href: selection, hint: "Rozměr přeneseme do zadání." };
+  }
   if (selection && (pathname === CATALOG || pathname.startsWith(CATALOG + "/"))) {
     return { ...topic, href: selection, label: "Nacenit tento model", hint: "Výběr přeneseme do zadání." };
   }

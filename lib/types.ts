@@ -12,6 +12,8 @@ export type MediaSpec = {
   src?: string;
   /** Náhledový obrázek videa. */
   poster?: string;
+  /** Volitelná verze stejné ukázky pro prohlížeče bez podpory H.264. */
+  webm?: string;
   alt?: string;
   /** Produktová fotka na bílém — pozadí splyne s plochou (mix-blend-mode). */
   blend?: boolean;
@@ -53,7 +55,7 @@ export type FeatureBlock = {
 };
 
 /** SEO podstránka služby (např. /polepy/polepy-aut). */
-export type ServicePage = {
+type ServicePageBase = {
   slug: string;
   hub: "tisk" | "polepy" | "reklama" | null;
   /** Krátký název do navigace, footeru a rozcestníků. */
@@ -64,6 +66,14 @@ export type ServicePage = {
   h1: string;
   intro: string;
   heroMedia: MediaSpec;
+  faqTitle: string;
+  faq: Faq[];
+  guides: LinkItem[];
+  finalTitle: string;
+  finalCta: string;
+};
+
+export type StandardServicePage = ServicePageBase & {
   /** Sekce s postojem — proč to děláme takhle. */
   split: { title: string; text: string; media: MediaSpec };
   proof: { title: string; text: string }[];
@@ -75,14 +85,18 @@ export type ServicePage = {
   variants: DirItem[];
   band: { title: string; text: string; cta: string; href: string };
   process: { title: string; steps: ProcessStep[] };
-  faqTitle: string;
-  faq: Faq[];
-  guides: LinkItem[];
   /** Slugy souvisejících realizací. */
   works: string[];
-  finalTitle: string;
-  finalCta: string;
 };
+
+export type PrintDetailPage = ServicePageBase & {
+  printLayout: "large-format";
+  hint?: string;
+  finalText: string;
+  scroll: LinkItem;
+};
+
+export type ServicePage = StandardServicePage | PrintDetailPage;
 
 export type GuideBlock =
   | { h2: string }

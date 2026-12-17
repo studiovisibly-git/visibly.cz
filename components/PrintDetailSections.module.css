@@ -1,0 +1,15 @@
+.request { margin-top: 2rem; }
+
+.partner h3 {
+  font-size: clamp(1.45rem, 2.2vw, var(--fs-project));
+  letter-spacing: -.025em;
+  line-height: 1.14;
+  text-wrap: balance;
+}
+
+.partner p { margin-top: .75rem; font-weight: 500; }
+.partner > div:last-child { flex-shrink: 0; max-width: 46%; }
+
+@media (max-width: 720px) {
+  .partner > div:last-child { max-width: 100%; }
+}

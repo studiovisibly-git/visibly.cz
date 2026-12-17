@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { LinkLabel } from "./LinkLabel";
 import { ParallaxHeading } from "./ParallaxHeading";
+import { useProductInquiry } from "@/lib/product-inquiry";
 import type { LinkItem } from "@/lib/types";
 
 /**
@@ -36,9 +37,7 @@ export function FinalCta({
         <ParallaxHeading as="h2" text={title} className="final__title" revealLines={circleMotion} />
         {text && <p {...enter}>{text}</p>}
         <div className="final__actions" {...enter}>
-          <Link href={cta.href} className="btn btn--solid btn--lg">
-            {cta.label}
-          </Link>
+          <InquiryButton {...cta} />
           {secondary && (
             <Link href={secondary.href} className="arrow-link">
               <LinkLabel>{secondary.label}</LinkLabel>
@@ -48,4 +47,12 @@ export function FinalCta({
       </div>
     </section>
   );
+}
+
+/** Změnit lze jen odkaz na právě upravovanou službu. */
+export function InquiryButton({ href, label }: LinkItem) {
+  const selected = useProductInquiry();
+  const target = href === "/kontakt?sluzba=velkoformatovy-tisk#poptavka" && selected?.startsWith(href.split("#")[0] + "&")
+    ? selected : href;
+  return <Link href={target} className="btn btn--solid btn--lg">{label}</Link>;
 }

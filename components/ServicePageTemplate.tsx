@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { ServiceDetail } from "./ServiceDetail";
+import { LargeFormatSections } from "./PrintDetailSections";
 import { Accordion } from "./Accordion";
 import { Breadcrumbs } from "./Breadcrumbs";
 import { JsonLd } from "./JsonLd";
@@ -38,6 +40,15 @@ export function ServicePageTemplate({ page }: { page: ServicePage }) {
         { label: page.navLabel, href: path },
       ]
     : [{ label: page.navLabel, href: path }];
+
+  if ("printLayout" in page) {
+    const quote = { label: page.finalCta, href: poptavkaUrl(page.slug) };
+    return (
+      <ServiceDetail page={page} crumbs={crumbs} quote={quote}>
+        <LargeFormatSections quote={quote} />
+      </ServiceDetail>
+    );
+  }
 
   /* Realizace se štítkem téhle služby napřed, ručně vypsané za nimi.
      Detaily v lib/works.ts. */
