@@ -88,7 +88,7 @@ export default async function TextileServicePage() {
           </div>
           <figure className={styles.openingPhoto} data-reveal>
             <Media media={{ src: "/images/textil/tricko-vzorek-ai.webp", alt: "Černé tričko s jednoduchým stříbrným potiskem na hrudi", label: "Ilustrační vzorek potisku", variant: "square" }} sizes="(max-width: 700px) 90vw, 42vw" priority parallax={false} />
-            <figcaption>Ilustrační vzorek potisku vytvořený pomocí AI.</figcaption>
+            <figcaption>Stříbrný potisk na hrudi</figcaption>
           </figure>
         </div>
         <nav className={styles.index} aria-label="Na této stránce">
@@ -156,7 +156,7 @@ export default async function TextileServicePage() {
         <div className={styles.process}>
           <figure data-reveal>
             <Media media={{ src: "/images/textil/detail-potisku-ai.webp", alt: "Detail tenkého stříbrného potisku a struktury černé látky", label: "Ilustrační detail potisku", variant: "wide" }} className={styles.processPhoto} parallax={false} />
-            <figcaption>Ilustrační detail potisku vytvořený pomocí AI.</figcaption>
+            <figcaption>Detail potisku na černé látce</figcaption>
           </figure>
           <ol className={styles.steps}>{steps.map(([title, text]) => <li key={title} data-reveal><h3>{title}</h3><p>{text}</p></li>)}</ol>
         </div>

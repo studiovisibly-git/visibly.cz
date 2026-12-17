@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return buildMetadata({
     title: page.metaTitle,
     description: page.metaDescription,
-    image: page.heroMedia.poster,
+    image: page.heroMedia.poster ?? page.heroMedia.src,
     path: `/tisk/${page.slug}`,
   });
 }

@@ -671,9 +671,9 @@ export const technologie: Technologie[] = [
     brand: "mutoh",
     navLabel: "UV tisk na předměty",
     nazevVeVete: "UV tisk na předměty",
-    metaTitle: "Potisk předmětů Opava — UV tisk na sklo, dřevo i kov | Visibly",
+    metaTitle: "UV tisk na předměty – Mutoh XpertJet 461UF | Visibly",
     metaDescription:
-      "Přímý UV tisk na předměty v Opavě na Mutoh XpertJet 461UF. Sklo, dřevo, kov, plast i kůže do výšky 150 mm. Krycí bílá, parciální lak a reliéf. Už od jednoho kusu.",
+      `Jak funguje UV tisk na předměty na tiskárně Mutoh XpertJet 461UF? Tisková plocha ${mutohPrintWidthMm} × 329 mm, výška předmětu, krycí bílá, parciální lak a zkouška přilnavosti.`,
     eyebrow: "Technologie · Tisk na předměty",
     h1: "Potisk rovnou na věc, ne na nálepku.",
     intro:

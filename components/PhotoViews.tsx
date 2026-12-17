@@ -12,7 +12,7 @@ type PhotoViewsProps = {
   legend: string;
   views: { id: string; label: string; src: string; alt: string }[];
   initial: string;
-  project: { href: string; label: string };
+  project?: { href: string; label: string };
 };
 
 export function PhotoViews({ name, legend, views, initial, project }: PhotoViewsProps) {
@@ -38,11 +38,11 @@ export function PhotoViews({ name, legend, views, initial, project }: PhotoViews
           </div>
         ))}
       </fieldset>
-      <figcaption>
+      {project && <figcaption>
         <Link href={project.href} className="arrow-link">
           <LinkLabel>{project.label}</LinkLabel>
         </Link>
-      </figcaption>
+      </figcaption>}
     </figure>
   );
 }

@@ -18,7 +18,7 @@ import print from "./tisk-overview.module.css";
 
 const path = "/tisk";
 const description =
-  "Vyberte si velkoformátový tisk, bannery, samolepky, plakáty nebo firemní tiskoviny. Tiskneme v Opavě, před výrobou zkontrolujeme data a domluvíme předání.";
+  "V Opavě tiskneme bannery, samolepky, plakáty i firemní tiskoviny. Potiskneme také vaše předměty od jednoho kusu. Vyberte si výrobek a požádejte o cenu.";
 const press = "/images/technologie/solvent-pohled-ze-stroje.webp";
 const inquiry = { label: "Nacenit tisk", href: poptavkaUrl("tisk") };
 
@@ -56,6 +56,14 @@ const products = [
     src: "/images/technologie/polep-na-stribrne-folii.webp",
     alt: "Černé logo BBQ ART na stříbrné fólii",
     more: { label: "Polepy s montáží", href: "/polepy" },
+  },
+  {
+    title: "Potisk předmětů",
+    slug: "potisk-predmetu",
+    text: "Logo na propisky a svinovací metry, čísla na cedulky nebo lesklý vzor na matné víko. Tiskneme přímo na předmět, včetně bílé barvy a čirého laku.",
+    label: "Nacenit potisk předmětů",
+    src: "/images/potisk-predmetu-metry.webp",
+    alt: "Stejné logo na modrém krytu svinovacího metru a na boku bílého skládacího metru",
   },
   {
     title: "Plakáty",
@@ -194,7 +202,7 @@ export default function TiskPage() {
       <ServiceOpening
         eyebrow="Tiskárna v Opavě"
         lines={["Co potřebujete ", "vytisknout?"]}
-        lead="Od vizitek po jedenáctimetrový banner. Tisk si vyzvednete v Opavě nebo ho dodáme do Ostravy i dalších měst v kraji."
+        lead={<>Od <Link href="/tisk/potisk-predmetu" className={print.objects}>potisku propisek a metrů</Link> po jedenáctimetrový banner. Tisk si vyzvednete v Opavě nebo ho dodáme do Ostravy i dalších měst v kraji.</>}
         inquiry={inquiry}
         scrollLabel="Vybrat výrobek"
         hint="Pro cenu stačí rozměr, počet kusů a město."

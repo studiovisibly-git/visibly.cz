@@ -44,6 +44,7 @@ const services = [
       { label: "Velkoformátový tisk", href: "/tisk/velkoformatovy-tisk" },
       { label: "Tiskoviny", href: "/tisk/tiskoviny" },
       { label: "Samolepky", href: "/tisk/samolepky-a-folie" },
+      { label: "Potisk předmětů", href: "/tisk/potisk-predmetu" },
       { label: "Tisk fotoobrazů", href: "/tisk/tisk-fotoobrazu" },
     ],
   },
@@ -124,8 +125,8 @@ const surfaces = [
   },
   {
     label: "Předmět", process: "Předměty", slug: "uv-tisk-na-predmety",
-    detail: "Na sklo, dřevo i kov tiskneme už od jednoho kusu. Bez stolu se do stroje vejdou předměty vysoké až 150 mm.",
-    product: { label: "Reklamní předměty", href: "/reklama/reklamni-predmety" },
+    detail: "Logo na metru, číslo na cedulce nebo lesklý vzor na krabičce. Na dřevo, plast, sklo i kov tiskneme už od jednoho kusu.",
+    product: { label: "Potisk předmětů", href: "/tisk/potisk-predmetu" },
   },
 ].map(surface => {
   const machine = getTechnologie(surface.slug)!;
@@ -261,7 +262,7 @@ export default function HomePage() {
         title="Tiskneme a vyrábíme reklamu, která je vidět v Opavě i dál."
         titleLines={["Tiskneme ", "a vyrábíme reklamu, ", "která je vidět ", "v Opavě i dál."]}
         sub={<>
-          <Link href="/tisk/velkoformatovy-tisk">Velkoformátový tisk</Link>, <Link href="/tisk/tiskoviny">tiskoviny</Link> a <Link href="/polepy">polepy</Link>. Potiskneme <Link href="/reklama/reklamni-textil">textil</Link> pro celý tým i <Link href="/reklama/reklamni-predmety">reklamní předměty</Link> od jednoho kusu.
+          <Link href="/tisk/velkoformatovy-tisk">Velkoformátový tisk</Link>, <Link href="/tisk/tiskoviny">tiskoviny</Link> a <Link href="/polepy">polepy</Link>. Potiskneme <Link href="/reklama/reklamni-textil">textil</Link> pro celý tým i <Link href="/tisk/potisk-predmetu">reklamní předměty</Link> od jednoho kusu.
         </>}
         primary={{ label: "Poptat výrobu", href: INQUIRY_URL }}
         scroll={{ label: "Naše služby", href: "#rozcestnik" }}

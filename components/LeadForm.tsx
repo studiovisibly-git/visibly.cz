@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { projectForForm } from "@/lib/workInquiries";
 import { useSearchParams } from "next/navigation";
 import { trackAcceptedLead, trackLeadStep } from "@/lib/contact-analytics";
+import { objectDescription } from "@/lib/print-objects";
 import { bannerSize, printSize } from "@/lib/print-size";
 import { EMAIL, EMAIL_HREF } from "@/lib/site";
 import {
@@ -189,9 +190,11 @@ export function LeadForm({ sluzby = {}, textile = false }: {
     : { oblast: sluzba?.oblast ?? "", popis: "", zdroj: sluzba?.label };
 
   const oblast = oblastRucne ?? predvyplneno.oblast;
-  const popis = popisRucne ?? predvyplneno.popis;
   const isTextile = textile || oblast === OBLASTI.textil;
   const isBanner = !project && slug === "bannery-a-plachty" && oblast === OBLASTI.tisk && !isTextile;
+  const isObjectPrint = !project && slug === "potisk-predmetu" && oblast === OBLASTI.tisk && !isTextile;
+  const objects = isObjectPrint ? objectDescription(params.get("predmety")) : "";
+  const popis = popisRucne ?? (objects || predvyplneno.popis);
   const isCombined = oblast === MULTIPLE;
   // Příjem eviduje jedinou oblast. První výběr určí zařazení, celý seznam patří do zadání.
   const serviceList = isCombined
@@ -465,12 +468,15 @@ export function LeadForm({ sluzby = {}, textile = false }: {
               <span>
                 {isTextile ? "Jaké oblečení a potisk potřebujete? *" :
                   isBanner ? "Kam banner pověsíte? *" :
+                  isObjectPrint ? "Co chcete potisknout? *" :
                   isCombined ? "Co všechno potřebujete? *" : "Co potřebujete vyrobit? *"}
               </span>
               <small className={styles.hint} aria-live="polite">
                 {produkt ? "Popište motiv a kam ho na vybraný oděv umístíme." :
                   project && oblast === predvyplneno.oblast ? project.hint :
                   isBanner ? "Popište místo a způsob uchycení. Připište, jestli si plachtu vyzvednete v Opavě, nebo potřebujete dopravu či montáž." :
+                  objects ? "Ke každé položce připište počet kusů a co na ně vytiskneme. Seznam můžete upravit." :
+                  isObjectPrint ? "Popište předmět, materiál a místo pro potisk. Má se logo lesknout nebo se na každém kusu mění jméno?" :
                   guidance[oblast]?.hint ?? "Napište, k čemu bude výrobek sloužit. Materiál i provedení vám doporučíme."}
               </small>
               <textarea
@@ -490,13 +496,13 @@ export function LeadForm({ sluzby = {}, textile = false }: {
               </label>}
               <label data-pilot-enter className="field">
                 <span>
-                  {isTextile ? <>Velikost potisku <small>— pokud ji znáte</small></> : <>Rozměr <small>— stačí orientačně</small></>}
+                  {isTextile ? <>Velikost potisku <small>— pokud ji znáte</small></> : isObjectPrint ? "Rozměry předmětu a motivu" : <>Rozměr <small>— stačí orientačně</small></>}
                 </span>
-                <input {...inputProps("rozmer")} placeholder={isTextile ? "Např. logo na hrudi 8 cm" : "např. 3 × 1 m"} />
+                <input {...inputProps("rozmer")} placeholder={isTextile ? "Např. logo na hrudi 8 cm" : isObjectPrint ? "Např. štítek 8 × 3 cm" : "např. 3 × 1 m"} />
               </label>
               <label data-pilot-enter className="field">
                 <span>
-                  {isTextile || isBanner ? "Počet kusů" : <>Počet <small>— kusy, plocha, rozsah</small></>}
+                  {isTextile || isObjectPrint || isBanner ? "Počet kusů" : <>Počet <small>— kusy, plocha, rozsah</small></>}
                 </span>
                 <input {...inputProps("pocet")} placeholder={isTextile ? "Např. 12 ks" : "např. 2 ks"} />
               </label>
@@ -512,7 +518,7 @@ export function LeadForm({ sluzby = {}, textile = false }: {
               </label>
               <label data-pilot-enter className="field">
                 <span>
-                  {isTextile ? "Odkaz na logo" : isBanner ? "Odkaz na fotku místa nebo grafiku" : "Odkaz na data"} <small>— volitelné</small>
+                  {isTextile ? "Odkaz na logo" : isBanner ? "Odkaz na fotku místa nebo grafiku" : isObjectPrint ? "Odkaz na fotku nebo logo" : "Odkaz na data"} <small>— volitelné</small>
                 </span>
                 <input {...inputProps("odkaz")} type="url" placeholder="https://…" />
               </label>

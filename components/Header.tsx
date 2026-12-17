@@ -52,7 +52,7 @@ export function Header() {
   /* I tlačítko v hlavičce nese, na které stránce se kliklo. */
   const productInquiry = useProductInquiry();
   // Lokální kotva zachová výběr služby i barvu modelu v adrese Kontaktu.
-  const poptat = pathname === "/tisk/velkoformatovy-tisk" || pathname === "/tisk/bannery-a-plachty"
+  const poptat = pathname === "/tisk/velkoformatovy-tisk" || pathname === "/tisk/bannery-a-plachty" || pathname === "/tisk/potisk-predmetu"
     ? temaListy(pathname, productInquiry).href
     : pathname === "/kontakt" ? "#poptavka"
     : (pathname === "/realizace" || pathname.startsWith("/reklama/reklamni-textil/katalog-malfini")) && productInquiry

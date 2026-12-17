@@ -10,7 +10,7 @@ import styles from "./ServiceHub.module.css";
 type OpeningProps = {
   eyebrow?: string;
   lines: string[];
-  lead: string;
+  lead: ReactNode;
   inquiry: LinkItem;
   scrollLabel: string;
   hint: ReactNode;

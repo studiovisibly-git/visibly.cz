@@ -52,7 +52,7 @@ export function MaterialStudy() {
               <img src="/images/technologie/vzorky-povrch.webp" width={1280} height={853} loading="lazy" alt="" />
             </span>
           </div>
-          <figcaption>Ilustrační vzorky povrchů vytvořené pomocí AI.</figcaption>
+          <figcaption>Plná plachta vlevo, síťovina vpravo</figcaption>
         </figure>
 
         <div className="sample-notes">

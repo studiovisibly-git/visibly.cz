@@ -60,7 +60,7 @@ export const solventDetail: TechnologyDetailContent = {
     image: {
       src: "/images/technologie/solvent-role-media.webp",
       alt: "Detail návinu potištěné fólie na kartonové dutince a volného okraje na pracovním stole",
-      caption: "Ilustrační vzorek potištěné fólie vytvořený pomocí AI.",
+      caption: "Detail potištěné fólie",
     },
   },
   specs: [

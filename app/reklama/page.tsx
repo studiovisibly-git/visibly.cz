@@ -73,9 +73,10 @@ const services = [
     src: "/images/realizace-ps-green-textil-tiskoviny-optimized.jpg", alt: "Zelené a bílé tričko s logem PS GREEN vedle firemních tiskovin",
   },
   {
-    title: "Reklamní předměty", slug: "reklamni-predmety", label: "Poptat potisk předmětů",
-    text: "Na dřevo, kov i sklo tiskneme v Opavě už od jednoho kusu. Máte vlastní předmět? Pošlete rozměr a materiál. Domluvíme zkoušku potisku.",
-    src: "/images/technologie/vzorek-pro-zkousku-povrchu.webp", alt: "Zkouška bílé a zelené barvy na dřevěné krabičce a průhledné destičce",
+    title: "Reklamní předměty", slug: "reklamni-predmety", label: "Poptat reklamní předměty",
+    text: "Podle počtu kusů a rozpočtu vám vybereme firemní dárky. Zajistíme dodání i potisk vaším logem.",
+    src: "/images/potisk-predmetu-krabicky.webp", alt: "Dvě dřevěné dárkové krabičky se stejným logem a jmény Eva a Jan",
+    more: { label: "Potisk vlastních předmětů", href: "/tisk/potisk-predmetu" },
   },
 ].map(({ slug, label, ...item }) => ({
   ...item, href: `/reklama/${slug}`, cta: { label, href: poptavkaUrl(slug) },

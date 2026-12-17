@@ -56,10 +56,10 @@ export function ServiceDetail({ page, crumbs, quote, children }: DetailProps) {
             </figcaption>
           </figure>
         ) : (
-          <div className={styles.film} data-pilot-enter>
+          <div className={`${styles.film} ${page.printLayout === "objects" ? styles.collection : ""}`} data-pilot-enter>
             {film.src?.endsWith(".mp4")
               ? <LazyVideo src={film.src} webm={film.webm} poster={film.poster} label={film.alt} toggle />
-              : <Media media={film} priority sizes="100vw" />}
+              : <Media media={film} priority parallax={page.printLayout !== "objects"} sizes="(max-width: 1440px) 94vw, 1344px" />}
           </div>
         )}
       </section>
@@ -92,26 +92,68 @@ export function ServiceDetail({ page, crumbs, quote, children }: DetailProps) {
   );
 }
 
-export function ProductChoices({ title, items, extra }: {
+type ProductChoiceProps = {
   title: string;
+} & ({
   items: (LinkItem & { src: string; alt: string; note: string })[];
   extra?: LinkItem;
-}) {
+} | { text: string; children: ReactNode });
+
+export function ProductChoices(props: ProductChoiceProps) {
   return (
     <section id="varianty" className={`container ${hub.handover}`}>
-      <SectionHead circleMotion title={title} />
-      <div className={styles.choices} data-pilot-sequence>
-        {items.map(({ label, href, src, alt, note }) => (
-          <Link key={href} href={href} className={styles.choice} data-pilot-enter="circle" prefetch={false}>
-            <Media media={{ label, src, alt, variant: "circle" }} sizes="(max-width: 760px) 42vw, 22vw" />
-            <h3><LinkLabel>{label}</LinkLabel></h3>
-            <p>{note}</p>
-          </Link>
+      <SectionHead circleMotion title={props.title} text={"text" in props ? props.text : undefined} />
+      {"children" in props ? props.children : <>
+        <div className={styles.choices} data-pilot-sequence>
+          {props.items.map(({ label, href, src, alt, note }) => (
+            <Link key={href} href={href} className={styles.choice} data-pilot-enter="circle" prefetch={false}>
+              <Media media={{ label, src, alt, variant: "circle" }} sizes="(max-width: 760px) 42vw, 22vw" />
+              <h3><LinkLabel>{label}</LinkLabel></h3>
+              <p>{note}</p>
+            </Link>
+          ))}
+        </div>
+        {props.extra && <div className={styles.extra} data-pilot-enter>
+          <Link className="arrow-link" href={props.extra.href}><LinkLabel>{props.extra.label}</LinkLabel></Link>
+        </div>}
+      </>}
+    </section>
+  );
+}
+
+export function ProductIndex({ items }: { items: LinkItem[] }) {
+  return (
+    <nav className={`container product-index ${styles.index}`} aria-label="Na této stránce">
+      {items.map(item => (
+        <Link key={item.href} className="arrow-link" href={item.href}><LinkLabel arrow="↓">{item.label}</LinkLabel></Link>
+      ))}
+    </nav>
+  );
+}
+
+export function PrintPair({ id, title, items, square }: {
+  id: string;
+  title: string;
+  items: { src: string; alt: string; title: string; text: string; link?: LinkItem; detail?: string }[];
+  square?: boolean;
+}) {
+  return (
+    <section className={`container finish-gallery ${hub.handover}`} id={id} data-pilot-sequence>
+      <SectionHead title={title} circleMotion />
+      <div className={`finish-pair ${styles.pair}`}>
+        {items.map(item => (
+          <figure key={item.title}>
+            <div className={`finish-mask ${styles.mask}`} data-pilot-enter data-pilot-mask>
+              <img src={item.src} className={item.detail} width={1280} height={square ? 1280 : 853} loading="lazy" alt={item.alt} />
+            </div>
+            <figcaption data-pilot-enter>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+              {item.link && <Link className="arrow-link" href={item.link.href}><LinkLabel>{item.link.label}</LinkLabel></Link>}
+            </figcaption>
+          </figure>
         ))}
       </div>
-      {extra && <div className={styles.extra} data-pilot-enter>
-        <Link className="arrow-link" href={extra.href}><LinkLabel>{extra.label}</LinkLabel></Link>
-      </div>}
     </section>
   );
 }

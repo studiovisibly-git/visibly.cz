@@ -554,13 +554,13 @@ export const reklamaServices: ServicePage[] = [
     slug: "reklamni-predmety",
     hub: "reklama",
     navLabel: "Reklamní předměty",
-    metaTitle: "Potisk reklamních předmětů Opava — vlastní výroba | Visibly",
+    metaTitle: "Reklamní předměty s logem a firemní dárky v Opavě | Visibly",
     metaDescription:
-      "Potisk reklamních předmětů v Opavě na vlastní UV tiskárně. Hrnky, lahve, dřevo, sklo i kov — už od jednoho kusu, i na tmavé a průhledné povrchy. Předměty umíme i dodat.",
+      "Vybereme a dodáme reklamní předměty s vaším logem. Firemní dárky pro klienty i drobnosti na akce navrhneme podle počtu kusů, termínu a rozpočtu.",
     eyebrow: "Reklama · Předměty",
-    h1: "Reklamní předměty potiskujeme u sebe. Od jednoho kusu.",
+    h1: "Reklamní předměty s vaším logem.",
     intro:
-      "Hrnek, ze kterého se pije každé ráno, dělá značce víc než tisíc letáků. Předměty teď potiskujeme přímo v Opavě na vlastní UV tiskárně — a nečekáme, až jich nasbíráte padesát.",
+      "Hledáte dárek pro klienty nebo drobnost na veletrh? Napište, pro koho je, kolik kusů potřebujete a kolik chcete utratit. Vybereme vhodné předměty a zajistíme potisk.",
     heroMedia: { label: "Kruhová fotografie · reklamní předměty s logem", variant: "circle" },
     split: {
       title: "Kritérium je jediné: zůstane to na stole?",
@@ -575,7 +575,7 @@ export const reklamaServices: ServicePage[] = [
     variantsTitle: "Co potřebujete potisknout?",
     variantsText: "Ať už předměty máte, nebo je teprve vybíráte — obojí umíme.",
     variants: [
-      { title: "Vlastní předměty", text: "Přineste své kusy, potiskneme je u nás. I jeden.", href: "/kontakt#poptavka", cta: "Poslat fotku předmětu" },
+      { title: "Vlastní předměty", text: "Už máte nakoupeno? Na vaše výrobky vytiskneme logo, jména i čísla od jednoho kusu.", href: "/tisk/potisk-predmetu", cta: "Potisk vlastních předmětů" },
       { title: "Dárky pro klienty", text: "Hodnotnější věci, kde se vyplatí i malá série.", href: "/kontakt#poptavka", cta: "Poptat dárky" },
       { title: "Rozdávačky na akce", text: "Propisky, bloky, tašky — velké série za dobré ceny.", href: "/kontakt#poptavka", cta: "Poptat na akci" },
       { title: "Merch pro fanoušky", text: "Samolepky, placky a potisk oblečení.", href: "/reklama/reklamni-textil", cta: "Projít textil" },

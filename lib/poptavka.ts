@@ -120,6 +120,11 @@ type Stranka = {
   slug?: string | null;
 };
 
+const POTISK_PREDMETU: Stranka = {
+  label: "Nacenit potisk předmětů", slug: "potisk-predmetu", hint: "Z čeho je předmět?",
+  photo: "/images/technologie/vzorek-primeho-potisku.webp",
+};
+
 const STRANKY: Record<string, Stranka> = {
   "/tisk/velkoformatovy-tisk": {
     label: "Nacenit velkoformátový tisk", hint: "Jak velký bude tisk?",
@@ -133,6 +138,7 @@ const STRANKY: Record<string, Stranka> = {
     label: "Poptat samolepky", hint: "Na jaký povrch je nalepíte?",
     photo: "/images/realizace-bbqart-samolepky-optimized.jpg",
   },
+  "/tisk/potisk-predmetu": POTISK_PREDMETU,
   "/tisk/tapety": {
     label: "Poptat tapetu", hint: "Jak široká a vysoká je stěna?",
     photo: "/images/technologie/solvent-pohled-ze-stroje.webp",
@@ -269,10 +275,7 @@ const STRANKY: Record<string, Stranka> = {
     label: "Poptat velkoformát", slug: "velkoformatovy-tisk", hint: "Jak široký má být tisk?",
     photo: "/images/realizace-andante-hero-optimized.jpg",
   },
-  "/technologie/uv-tisk-na-predmety": {
-    label: "Poptat potisk předmětu", slug: "reklamni-predmety", hint: "Z čeho je předmět?",
-    photo: "/images/visibly-home-hero-colors.jpg",
-  },
+  "/technologie/uv-tisk-na-predmety": POTISK_PREDMETU,
   "/technologie/rezaci-ploter": {
     label: "Poptat řezanou grafiku", slug: "rezana-grafika", hint: "Jaký tvar vyřízneme?",
     photo: "/images/technologie/arch-po-vyrezu.webp",
@@ -343,6 +346,9 @@ export function temaListy(pathname: string, selection: string | null) {
     if (service) return { ...pageTopic(service), href: selection };
   }
   const topic = pageTopic(pathname);
+  if (pathname === "/tisk/potisk-predmetu" && selection?.startsWith("/kontakt?sluzba=potisk-predmetu&predmety=")) {
+    return { ...topic, href: selection, hint: "Výběr přeneseme do zadání." };
+  }
   if (pathname === "/tisk/bannery-a-plachty" && selection?.startsWith("/kontakt?sluzba=bannery-a-plachty&")) {
     return { ...topic, href: selection, hint: "Rozměr a počet máte vyplněné." };
   }

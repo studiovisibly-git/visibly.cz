@@ -42,17 +42,17 @@ function specs(slug: string, subtitles: Record<string, string>, source: LinkItem
 const compositeSample: TechnologyPhoto = {
   src: "/images/technologie/vzorek-sendvicove-desky.webp",
   alt: "Řez hliníkovou kompozitní deskou s tmavým jádrem mezi dvěma tenkými povrchy",
-  caption: "Hrana kompozitní desky · AI ilustrace",
+  caption: "Hrana kompozitní desky",
 };
 const printSample: TechnologyPhoto = {
   src: "/images/technologie/vzorek-primeho-potisku.webp",
   alt: "Bílý motiv a průsvitný lesklý lak na tmavě zeleném kovovém štítku",
-  caption: "Bílá a lak na tmavém štítku · AI ilustrace",
+  caption: "Bílá a lak na tmavém štítku",
 };
 const objectSample: TechnologyPhoto = {
-  src: "/images/technologie/vzorek-pro-zkousku-povrchu.webp",
+  src: "/images/potisk-predmetu-vzorky.webp",
   alt: "Dřevěná krabička a čirý vzorek se zkušebním potiskem",
-  caption: "Zkouška na dvou površích · AI ilustrace",
+  caption: "Zkouška na dvou površích",
 };
 
 export const technologyDetails: Record<string, TechnologyDetailContent> = {
@@ -112,7 +112,7 @@ export const technologyDetails: Record<string, TechnologyDetailContent> = {
     intro: "Z role široké až 3,2 metru tiskneme plachty na lešení, bannery mezi sloupy i grafiku do světelných rámů.",
     cta: poptavkaTechnologie("rolovy-uv-tisk"),
     machineCaption: "Širokoformátový UV LED tisk z role",
-    hero: { src: "/images/technologie/vzorky-povrch.webp", alt: "Blízký pohled na plnou potištěnou bannerovinu vedle síťoviny mesh", caption: "Plná plachta a síťovina · AI ilustrace", demo: { label: "Video výrobce · Agfa RTR3200i LED", href: "https://www.youtube.com/watch?v=j05jp5WJSw4", youtubeId: "j05jp5WJSw4" } },
+    hero: { src: "/images/technologie/vzorky-povrch.webp", alt: "Blízký pohled na plnou potištěnou bannerovinu vedle síťoviny mesh", caption: "Plná plachta a síťovina", demo: { label: "Video výrobce · Agfa RTR3200i LED", href: "https://www.youtube.com/watch?v=j05jp5WJSw4", youtubeId: "j05jp5WJSw4" } },
     highlight: {
       title: "Plná plachta, síťovina nebo prosvětlení?",
       intro: "Na plotě rozhoduje vítr, v nasvíceném rámu průchod světla. Stejná grafika proto může potřebovat jiný materiál.",
@@ -134,7 +134,7 @@ export const technologyDetails: Record<string, TechnologyDetailContent> = {
     capacity: {
       value: "3,2", unit: "m", label: "Maximální šířka tisku",
       note: "Jde o šířku napříč rolí. U hotové plachty k ní započítáme lemy a tunely, u větší plochy předem vyznačíme spoje.",
-      image: { src: "/images/technologie/vzorek-tunel.webp", alt: "Tyč protažená svařeným tunelem na stočené hraně banneroviny", caption: "Tunel zabírá část šířky plachty · AI ilustrace" },
+      image: { src: "/images/technologie/vzorek-tunel.webp", alt: "Tyč protažená svařeným tunelem na stočené hraně banneroviny", caption: "Tunel zabírá část šířky plachty" },
     },
     specs: specs("rolovy-uv-tisk", { Tisk: "UV LED, kapka a čitelnost", Materiál: "Šířka a hmotnost role", "Rychlost tisku": "Režimy pro blízký pohled i velkou plochu" }, { label: "Technický list Agfa RTR3200i LED (PDF)", href: "https://www.agfa.com/printing/wp-content/uploads/sites/19/2019/09/anapurna-rtr3200i-led-brochure-en-web.pdf#page=8" }),
     preparation: {
@@ -144,7 +144,7 @@ export const technologyDetails: Record<string, TechnologyDetailContent> = {
         { title: "Lemy a spoje", text: "V náhledu vyznačíme švy a oka. Text, obličej ani logo tak neskončí přes spoj nebo pod lemem." },
         { title: "Soubory a termín", text: "Pošlete tiskové PDF, měřítko a počet variant. U venkovní kampaně připojte termín instalace." },
       ],
-      image: { src: "/images/technologie/vzorek-oko.webp", alt: "Kovové oko v zesíleném rohu potištěné plachty", caption: "Zesílený lem s kovovým okem · AI ilustrace" },
+      image: { src: "/images/technologie/vzorek-oko.webp", alt: "Kovové oko v zesíleném rohu potištěné plachty", caption: "Zesílený lem s kovovým okem" },
     },
     reference: {
       title: "Jedenáct metrů na nároží.", text: "Hotel Andante · Praha", href: "/realizace/hotel-andante",
@@ -179,7 +179,7 @@ export const technologyDetails: Record<string, TechnologyDetailContent> = {
       items: [
         { title: "Dárek nebo předmět se jménem", text: "Krabičku, pouzdro nebo dřevěný předmět potiskneme na dostupné rovné části. Pro různé příjemce stačí společný motiv a seznam jmen.", detail: { label: "Co změřit", value: "Plochou část určenou pro logo" }, links: [{ label: "Reklamní předměty", href: "/reklama/reklamni-predmety" }] },
         { title: "Štítek, plaketu nebo jmenovku", text: "Na čirém nebo tmavém podkladu pomůže bílá vrstva. U kovu, skla a upraveného plastu nejprve ověříme přilnavost.", detail: { label: "Povrchy", value: "Kov, plexisklo, sklo nebo dřevo" }, links: [{ label: "Orientační systémy", href: "/reklama/orientacni-systemy" }] },
-        { title: "Vzorek pro schválení série", text: "Vyzkoušíme umístění loga, podání barev i lak na jednom skutečném kusu. Schválený vzorek pak použijeme při kontrole série.", links: [{ label: "Reklamní předměty", href: "/reklama/reklamni-predmety" }] },
+        { title: "Vzorek pro schválení série", text: "Vyzkoušíme umístění loga, podání barev i lak na jednom skutečném kusu. Schválený vzorek pak použijeme při kontrole série.", links: [{ label: "Potisk vlastních předmětů", href: "/tisk/potisk-predmetu" }] },
       ],
     },
     capacity: {

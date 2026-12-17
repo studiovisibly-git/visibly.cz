@@ -175,6 +175,63 @@ export const tiskServices: ServicePage[] = [
     finalCta: "Poptat samolepky",
   },
   {
+    slug: "potisk-predmetu",
+    hub: "tisk",
+    printLayout: "objects",
+    navLabel: "Potisk předmětů",
+    metaTitle: "Potisk předmětů v Opavě – UV tisk od 1 kusu | Visibly",
+    metaDescription:
+      "Potisk reklamních předmětů i vlastních výrobků v Opavě od 1 kusu. Propisky, metry, cedulky a štítky s logem. Přímý UV tisk, krycí bílá a parciální lak.",
+    eyebrow: "Tisk · Potisk předmětů",
+    h1: "Potisk\npředmětů.",
+    intro: "Na klip propisky vytiskneme logo, na metr telefonní číslo a na matnou krabičku vzor, který se ukáže až při naklonění.",
+    hint: "Přímý UV tisk v Opavě už od 1 kusu. Potiskneme i vaše výrobky.",
+    heroMedia: {
+      label: "Sada reklamních předmětů s logem",
+      variant: "wide",
+      src: "/images/potisk-predmetu-kolekce.webp",
+      alt: "Logo RYS na svinovacím metru, dvou propiskách, cedulce s číslem 12, přívěsku na klíče a zápisníku",
+    },
+    scroll: { label: "Vybrat předměty", href: "#varianty" },
+    faqTitle: "Než nám předměty pošlete",
+    faq: [
+      {
+        q: "Můžu přinést vlastní předměty k potisku?",
+        a: "Ano. Nejdřív nám je vyfoťte shora a z boku, vyznačte místo pro potisk a připište rozměry. U plastu, kovu, dřeva, skla i plexiskla záleží na povrchové úpravě. Na neznámém materiálu vyzkoušíme, jak barva drží.",
+      },
+      {
+        q: "Kam se vejde logo na propisce nebo metru?",
+        a: "U propisky hledáme široký plochý klip nebo rovnou plošku na těle. Na svinovacím metru měříme místo mezi vystouplými okraji krytu. Na skládacím metru můžeme využít bok složených dílů. Pošlete nám fotku konkrétního modelu s pravítkem.",
+      },
+      {
+        q: "Jak velký předmět můžete potisknout?",
+        a: "Tisková plocha je 483 × 329 mm. Na standardním stole může být předmět vysoký až 70 mm, po vyjmutí stolu až 150 mm. U vyšších kusů ověříme tvar, upevnění a přístup k ploše pro tisk.",
+      },
+      {
+        q: "Můžu si nejdřív objednat jeden kus na zkoušku?",
+        a: "Ano. Na jednom z vašich kusů ověříme přilnavost barvy, umístění i velikost motivu. Po schválení nám vzorek poslouží ke kontrole celé série.",
+      },
+      {
+        q: "Jak připravit logo, lak a seznam jmen?",
+        a: "Logo pošlete nejlépe v křivkách jako PDF nebo SVG. Stačí označit, co se má lesknout. Vrstvu pro lak připravíme. Jména nebo čísla zapište do tabulky, každý kus na samostatný řádek.",
+      },
+      {
+        q: "Vydrží potisk mytí?",
+        a: "Záleží na povrchu i způsobu čištění. Napište, jak často a čím budete předmět mýt. Před větší objednávkou doporučujeme vyzkoušet běžné čištění na potištěném vzorku.",
+      },
+      {
+        q: "Kde vám můžu předměty předat?",
+        a: "Po domluvě je přivezte do naší dílny v Opavě na Komárovské 2662/2. Pokud je chcete poslat, nejdřív nám ukažte fotku. Domluvíme se, jestli pro začátek stačí jeden kus.",
+      },
+    ],
+    guides: [
+      { label: "Jaký formát loga poslat", href: "/pruvodce/jaky-format-loga-poslat-do-tiskarny" },
+    ],
+    finalTitle: "Máte vlastní předmět?",
+    finalText: "Ukažte nám ho shora a z boku. Připište počet kusů, rozměry a termín. Odkaz na fotku vložte do formuláře nebo ji pošlete e‑mailem.",
+    finalCta: "Nacenit potisk předmětů",
+  },
+  {
     slug: "tapety",
     hub: "tisk",
     navLabel: "Tisk tapet",

@@ -43,7 +43,6 @@ export function BannerSections({ quote }: { quote: LinkItem }) {
             </figure>
           ))}
         </div>
-        <p className="photo-credit">Detaily lemu a tunelu jsou ilustrace vytvořené pomocí AI.</p>
       </section>
 
       <BannerPrice label={quote.label} />

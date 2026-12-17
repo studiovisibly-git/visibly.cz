@@ -105,6 +105,11 @@ export default function ProAgenturyPage() {
             </Link>
           </article>
         </div>
+        <p style={{ marginTop: "2rem" }}>
+          <Link className="arrow-link" href="/tisk/potisk-predmetu">
+            <LinkLabel>Potisk předmětů dodaných klientem</LinkLabel>
+          </Link>
+        </p>
       </section>
 
       {/* Agentury se na stroje ptají jako na první — pás proto stojí hned

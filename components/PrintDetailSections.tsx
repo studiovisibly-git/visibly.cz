@@ -2,7 +2,9 @@ import Link from "next/link";
 import { SectionHead, WorkCard } from "./Sections";
 import { InquiryButton } from "./FinalCta";
 import { LinkLabel } from "./LinkLabel";
-import { ProductChoices } from "./ServiceDetail";
+import { ObjectPicker } from "./ObjectPicker";
+import { PhotoViews } from "./PhotoViews";
+import { PrintPair, ProductChoices, ProductIndex } from "./ServiceDetail";
 import { SizeStudy } from "./SizeStudy";
 import { poptavkaUrl } from "@/lib/poptavka";
 import hub from "./ServiceHub.module.css";
@@ -69,6 +71,104 @@ export function LargeFormatSections({ quote }: { quote: LinkItem }) {
           <div className={hub.actions} data-pilot-enter>
             <Link className="btn" href={poptavkaUrl("pro-agentury")}>Chci partnerský ceník</Link>
             <Link className="arrow-link" href="/pro-agentury"><LinkLabel>Jak spolupráce funguje</LinkLabel></Link>
+          </div>
+        </aside>
+      </section>
+    </>
+  );
+}
+
+export function ObjectPrintSections({ quote }: { quote: LinkItem }) {
+  return (
+    <>
+      <ProductIndex items={[
+        { label: "Předměty", href: "#varianty" },
+        { label: "Tisk a lak", href: "#povrchy" },
+        { label: "Sady", href: "#sady" },
+        { label: "Cena", href: "#cena" },
+      ]} />
+
+      <ProductChoices title="Co všechno potiskneme?" text="Vyberte jeden nebo více předmětů. Přidáme je do poptávky.">
+        <ObjectPicker quote={quote} />
+      </ProductChoices>
+
+      <section id="povrchy" className={hub.caseStudy} aria-labelledby="primy-tisk">
+        <div className={`container ${hub.caseGrid}`}>
+          <h2 className="h2" id="primy-tisk" data-pilot-enter="heading">Jedno logo, tři způsoby tisku.</h2>
+          <PhotoViews
+            name="potisk"
+            legend="Porovnat provedení tří pruhů na modrém víku"
+            initial="lak"
+            views={[
+              { id: "lak", label: "Čirý lak", src: "/images/potisk-predmetu-lak.webp",
+                alt: "Na matném modrém víku se v bočním světle lesknou tři pruhy čirého laku" },
+              { id: "bila", label: "Krycí bílá", src: "/images/potisk-predmetu-bila.webp",
+                alt: "Stejné tři pruhy vytištěné sytou bílou na tmavém víku" },
+              { id: "barva", label: "Plná barva", src: "/images/potisk-predmetu-barva.webp",
+                alt: "Oranžová barva ve třech pruzích na modrém víku přechází do červené" },
+            ]}
+          />
+          <div className={hub.caseText} data-pilot-sequence="reading">
+            <p data-pilot-enter>Pod obrázkem si porovnejte tři provedení stejného motivu. Na tiskárně Mutoh XpertJet 461UF umíme vrstvy také kombinovat.</p>
+            <dl>
+              <div data-pilot-enter>
+                <dt>Parciální UV lak</dt>
+                <dd>Na matném víku se lesknou jen tři pruhy. Čirým lakem můžeme na diáři zvýraznit iniciály nebo z více vrstev vytvořit jemný reliéf, který ucítíte pod prsty.</dd>
+              </div>
+              <div data-pilot-enter>
+                <dt>Bílá na tmavém i čirém podkladu</dt>
+                <dd>Na černém pouzdře vynikne bílý nápis. Na skle nebo plexiskle vytiskneme bílou vrstvu jen pod barevnou část loga. Okolí zůstane průhledné.</dd>
+              </div>
+              <div data-pilot-enter>
+                <dt>Barvy, přechody a fotografie</dt>
+                <dd>Na krabičce přechází oranžová do červené. Stejně vytiskneme ilustraci na kryt telefonu nebo fotku na dřevěnou pohlednici. Na fotce můžeme lakem zvýraznit třeba hladinu jezera.</dd>
+              </div>
+            </dl>
+            <div className={hub.actions} data-pilot-enter>
+              <Link className="arrow-link" href="/technologie/uv-tisk-na-predmety"><LinkLabel>Jak funguje UV tisk na předměty</LinkLabel></Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <PrintPair id="sady" title="Jeden penzion, každý pokoj jiný." items={[
+        {
+          title: "Od dveří ke klíčům",
+          src: "/images/potisk-predmetu-pokoj.webp",
+          alt: "Motiv stromů a číslo 12 na zelené cedulce ke dveřím a na průhledné klíčence",
+          text: "Číslo 12 na kovové cedulce zopakujeme na přívěsku z plexiskla. Pro další pokoje stačí dodat seznam čísel.",
+          link: { label: "Značení celého penzionu", href: "/reklama/orientacni-systemy" },
+        },
+        {
+          title: "Pro každého hosta jiná krabička",
+          src: "/images/potisk-predmetu-krabicky.webp",
+          alt: "Dřevěné krabičky se stejným motivem stromů a různými jmény Eva a Jan",
+          text: "Na víko dárku přidáme ke stejnému motivu jméno hosta. Při potisku na dřevo necháme mezi písmeny vyniknout kresbu víka.",
+          link: { label: "Vybrat firemní dárky", href: "/reklama/reklamni-predmety" },
+        },
+      ]} />
+
+      <section id="cena" className={`container ${hub.handover}`}>
+        <SectionHead circleMotion title="Kolik stojí potisk reklamních předmětů?" />
+        <div className={hub.places} data-pilot-sequence="reading">
+          <div data-pilot-enter>
+            <h3>Potisk vlastních předmětů</h3>
+            <p>Potisk propisek a metrů naceníme zvlášť, i když na nich bude stejné logo. Každý tvar vyžaduje jiné upevnění. Cenu ovlivní počet kusů, velikost motivu, počet potištěných stran i vrstvy bílé a laku.</p>
+            <Link className="arrow-link" href="/technologie/uv-tisk-na-predmety#parametry"><LinkLabel>Rozměry a možnosti tiskárny</LinkLabel></Link>
+          </div>
+          <div data-pilot-enter>
+            <h3>Vzorek a opakované série</h3>
+            <p>První kus si můžete prohlédnout i osahat. U výrobních štítků s QR kódy na něm ověříme i čitelnost. K další sérii pošlete nová čísla a odkazy. Polohu a barvu porovnáme se schváleným vzorkem.</p>
+            <Link className="arrow-link" href="/pro-agentury"><LinkLabel>Partnerský tisk pro agentury</LinkLabel></Link>
+          </div>
+        </div>
+        <aside className={`${hub.advice} ${styles.partner}`} data-pilot-sequence="reading">
+          <div data-pilot-enter>
+            <h3>Takto může vypadat vaše poptávka</h3>
+            <p>„Máme 80 svinovacích metrů a 200 propisek. Na obojí chceme barevné logo, na metr navíc telefon na servis. V pátek máme den otevřených dveří. Stihneme předem jeden kus na zkoušku?“</p>
+          </div>
+          <div className={hub.actions} data-inline-inquiry="" data-pilot-enter>
+            <InquiryButton {...quote} />
           </div>
         </aside>
       </section>

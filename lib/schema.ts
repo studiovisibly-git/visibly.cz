@@ -72,6 +72,7 @@ const knowsAbout = [
   "webdesign",
   "reklamní textil",
   "reklamní předměty",
+  "potisk předmětů",
 ];
 
 const makesOffer = allServices.map((s) => ({
