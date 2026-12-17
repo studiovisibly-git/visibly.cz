@@ -2,18 +2,9 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { mainNav } from "@/lib/nav";
+import { groupedNav } from "@/lib/nav";
 import { LinkLabel } from "./LinkLabel";
 import { Media } from "./Media";
-
-const items = mainNav.map(item => {
-  if (!item.children) return { ...item, groups: null };
-  const links = item.children;
-  const groups = Array.from(new Set(links.map(link => link.group)), title => ({
-    title, links: links.filter(link => link.group === title),
-  }));
-  return { ...item, groups };
-});
 
 export function DesktopNav({ pathname }: { pathname: string }) {
   const nav = useRef<HTMLElement>(null);
@@ -73,7 +64,7 @@ export function DesktopNav({ pathname }: { pathname: string }) {
         if (event.target instanceof Element && event.target.closest("a")) show(null);
       }}
     >
-      {items.map(item => {
+      {groupedNav.map(item => {
         const expanded = item.href === active;
         const panelId = `nabidka-${item.href.slice(1)}`;
         return (

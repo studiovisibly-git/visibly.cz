@@ -4,11 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { DesktopNav } from "./DesktopNav";
+import { MobileNav } from "./MobileNav";
 import { ThemeToggle } from "./ThemeToggle";
 import { ScrollCta } from "./ScrollCta";
 import { LERP, onScrollFrame } from "@/lib/motion";
-import { mainNav, studioLinks } from "@/lib/nav";
-import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/site";
 import { poptavkaUrl, tematStranky, temaListy } from "@/lib/poptavka";
 import { projectFromPath } from "@/lib/workInquiries";
 import { useProductInquiry } from "@/lib/product-inquiry";
@@ -89,6 +88,9 @@ export function Header() {
       setShowMore(menu.scrollHeight > menu.clientHeight);
     });
     observer.observe(menu);
+    // Rozbalení oboru mění výšku navigace, samotný dialog je pořád přes celý displej.
+    const nav = menu.querySelector("nav");
+    if (nav) observer.observe(nav);
     const stop = () => {
       observer.disconnect();
       menu.removeEventListener("scroll", dismiss);
@@ -109,12 +111,16 @@ export function Header() {
 
     // Navážeme prvním řádkem, který už zasahuje do přechodu.
     const edge = event.currentTarget.getBoundingClientRect().top - 16;
-    const links = menu.querySelectorAll<HTMLAnchorElement>("nav a, .mobile-menu__cta a");
-    const next = Array.from(links).find((link) => link.getBoundingClientRect().bottom > edge);
+    const links = menu.querySelectorAll<HTMLAnchorElement>("nav a");
+    const next = Array.from(links).find(link =>
+      !link.closest("details:not([open])") && link.getBoundingClientRect().bottom > edge
+    );
     if (!next) return;
 
     next.focus({ preventScroll: true });
-    next.scrollIntoView({
+    const group = next.closest(".mobile-nav__group");
+    const target = group?.querySelector("a") === next ? group : next;
+    target.scrollIntoView({
       block: "start",
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
     });
@@ -206,7 +212,8 @@ export function Header() {
           event.preventDefault();
           setOpen(false);
         }}
-        onClose={() => {
+        onClose={(event) => {
+          event.currentTarget.querySelectorAll("details[open]").forEach(item => item.removeAttribute("open"));
           setOpen(false);
           setShowMore(false);
         }}
@@ -241,50 +248,7 @@ export function Header() {
           <ScrollCta onClick={scrollToMore}>Další položky</ScrollCta>
         </div>
 
-        <nav aria-label="Mobilní navigace">
-          {mainNav.map((item) => (
-            <div className="mobile-menu__group" key={item.href}>
-              <Link
-                href={item.href}
-                className="mobile-menu__link"
-                aria-current={pathname === item.href ? "page" : undefined}
-              >
-                {item.label}
-              </Link>
-              {item.children && (
-                <div className="mobile-menu__sub">
-                  {item.children.map((child) => (
-                    <Link
-                      href={child.href}
-                      key={child.href}
-                      aria-current={pathname === child.href ? "page" : undefined}
-                    >
-                      {child.label}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-          ))}
-          <div className="mobile-menu__sub mobile-menu__extra">
-            {studioLinks.map((link) => (
-              <Link href={link.href} key={link.href} aria-current={pathname === link.href ? "page" : undefined}>
-                {link.label}
-              </Link>
-            ))}
-            <Link href="/pruvodce" aria-current={pathname === "/pruvodce" ? "page" : undefined}>Průvodce</Link>
-            <Link href="/pro-agentury" aria-current={pathname === "/pro-agentury" ? "page" : undefined}>Pro agentury</Link>
-          </div>
-        </nav>
-
-        <div className="mobile-menu__cta">
-          <Link href={poptat} className="btn">
-            Poptat výrobu
-          </Link>
-          <p className="hero__note" style={{ marginTop: "1rem" }}>
-            Nebo rovnou zavolejte: <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>
-          </p>
-        </div>
+        <MobileNav pathname={pathname} poptat={poptat} />
       </dialog>
     </>
   );

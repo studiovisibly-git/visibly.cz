@@ -6,8 +6,8 @@ export type NavItem = LinkItem & (
   | { children: MenuLink[]; photo: string; overview: string }
 );
 
-/** Slugy odpovídají schválené sitemapě. Mobil a mapa webu používají pořadí
- * odkazů, desktop je navíc seskupí podle toho, co chce návštěvník vyrobit. */
+/** Slugy odpovídají schválené sitemapě. Pořadí odkazů využívá mapa webu.
+ * Obě nabídky v hlavičce je seskupí podle toho, co chce návštěvník vyrobit. */
 export const tiskLinks: MenuLink[] = [
   { label: "Velkoformátový tisk", href: "/tisk/velkoformatovy-tisk", group: "Velké formáty" },
   { label: "Bannery a plachty", href: "/tisk/bannery-a-plachty", group: "Velké formáty" },
@@ -54,8 +54,8 @@ export const technologieLinks: MenuLink[] = [
   { label: "Řezací plotr", href: "/technologie/rezaci-ploter", group: "Tisk z role a řezání" },
 ];
 
-export const studioLinks: LinkItem[] = [
-  { label: "Návrh loga a vizuální identity", href: "/navrh-loga-a-vizualni-identity" },
+export const studioLinks: (LinkItem & { shortLabel?: string })[] = [
+  { label: "Návrh loga a vizuální identity", shortLabel: "Logo a identita", href: "/navrh-loga-a-vizualni-identity" },
   { label: "Webdesign", href: "/webdesign" },
 ];
 
@@ -80,6 +80,15 @@ export const mainNav: NavItem[] = [
   { label: "O nás", href: "/o-nas" },
   { label: "Kontakt", href: "/kontakt" },
 ];
+
+export const groupedNav = mainNav.map(item => {
+  if (!item.children) return { ...item, groups: null };
+  const links = item.children;
+  const groups = Array.from(new Set(links.map(link => link.group)), title => ({
+    title, links: links.filter(link => link.group === title),
+  }));
+  return { ...item, groups };
+});
 
 export const footerCompanyLinks: LinkItem[] = [
   { label: "Realizace", href: "/realizace" },

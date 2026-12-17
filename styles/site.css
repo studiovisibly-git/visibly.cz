@@ -432,6 +432,8 @@ main {
   }
 
   .mobile-menu {
+    /* Pro rozestupy počítáme jen s místem mezi výřezem a spodním okrajem. */
+    --menu-height: calc(100dvh - var(--menu-top, 0px) - env(safe-area-inset-bottom));
     position: fixed;
     inset: var(--menu-top, 0px) 0 0;
     width: 100%;
@@ -444,9 +446,17 @@ main {
     background: var(--paper);
     overflow-y: auto;
     overscroll-behavior: contain;
-    scroll-padding-top: calc(6.75rem + env(safe-area-inset-top));
-    padding: 0 var(--gutter) calc(3rem + env(safe-area-inset-bottom));
+    scroll-padding-top: calc(5.875rem - var(--header-shift));
+    padding-block: 0 calc(1rem + env(safe-area-inset-bottom));
     opacity: 0;
+  }
+
+  .header__inner, .mobile-menu {
+    padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
+  }
+
+  .mobile-menu:has(.mobile-menu__more:not([inert])) {
+    scroll-padding-bottom: calc(4rem + env(safe-area-inset-bottom));
   }
 
   .mobile-menu::backdrop {
@@ -467,7 +477,7 @@ main {
     justify-content: space-between;
     align-items: center;
     padding-block: calc(var(--header-padding) - var(--header-shift)) 1rem;
-    margin-bottom: 1.25rem;
+    margin-bottom: clamp(0rem, var(--menu-height) * 0.08 - 3rem, 1.25rem);
   }
 
   .mobile-menu__tools {
@@ -549,12 +559,12 @@ main {
   }
 
   @media (hover: hover) {
-    .mobile-menu nav a:hover {
+    .mobile-menu nav a:not(.btn):hover {
       color: var(--ink);
     }
   }
 
-  .mobile-menu nav a:is(:focus-visible, :active, [aria-current]) {
+  .mobile-menu nav a:not(.btn):is(:focus-visible, :active, [aria-current]) {
     color: var(--ink);
     text-decoration: underline;
     text-underline-offset: 0.18em;
@@ -566,6 +576,154 @@ main {
 
   .mobile-menu__cta {
     margin-top: 2.5rem;
+  }
+
+  .mobile-nav {
+    --thumb: clamp(2.875rem, min(17vw, var(--menu-height) * 0.08), 4.75rem);
+    --row-space: clamp(0.5rem, var(--menu-height) * 0.024 - 0.375rem, 1.25rem);
+    --section-gap: clamp(0.5rem, var(--menu-height) * 0.06 - 1.625rem, 2.25rem);
+    --toggle: 3.25rem;
+  }
+
+  .mobile-nav__category {
+    position: relative;
+    container-type: inline-size;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .mobile-nav__hub {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.875rem, 4.5vw, 2rem);
+    margin-right: var(--toggle);
+    padding-block: var(--row-space);
+    font-weight: 700;
+    font-size: clamp(1.625rem, 8.5vw, 2.75rem);
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+
+  .mobile-nav__hub .media {
+    flex: none;
+    width: var(--thumb);
+  }
+
+  /* Název a snímek vedou na obor. Plus má vlastní plochu pro dotyk vedle odkazu. */
+  .mobile-nav__category summary {
+    position: absolute;
+    inset: 0 0 auto auto;
+    width: var(--toggle);
+    height: calc(var(--thumb) + 2 * var(--row-space));
+    display: flex;
+    align-items: center;
+  }
+
+  .mobile-nav__category .circle-summary {
+    justify-content: flex-end;
+  }
+
+  .mobile-nav__groups {
+    display: grid;
+    gap: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .mobile-nav__group .eyebrow {
+    letter-spacing: 0.07em;
+    margin-bottom: 0.175rem;
+  }
+
+  .mobile-nav__group .mobile-menu__sub {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0;
+    row-gap: 0;
+  }
+
+  .mobile-nav__group .mobile-menu__sub a {
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  @container (min-width: 35rem) {
+    .mobile-nav__groups { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+    .mobile-nav__group .mobile-menu__sub { grid-template-columns: 1fr; }
+    .mobile-nav__group .mobile-menu__sub a { font-size: var(--fs-body); }
+  }
+
+  .mobile-nav__pages, .mobile-nav__extra {
+    justify-content: space-between;
+    column-gap: 1rem;
+    font-weight: 700;
+  }
+
+  .mobile-nav__pages {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: var(--section-gap);
+    font-size: clamp(1.125rem, 5.3vw, 1.75rem);
+  }
+
+  .mobile-nav__extra {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: clamp(0rem, var(--menu-height) * 0.04 - 1.5rem, 0.75rem);
+    font-size: var(--fs-small);
+    color: var(--muted);
+  }
+
+  .mobile-nav__pages a, .mobile-nav__extra a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .mobile-nav__actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: var(--section-gap);
+  }
+
+  .mobile-nav__actions .btn {
+    height: 3.25rem;
+    padding-inline: clamp(0.875rem, 5cqi, 2rem);
+    font-size: var(--fs-body);
+  }
+
+  .mobile-nav__actions a[href^="tel"] {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    gap: 0.4em;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .mobile-nav__shortcuts { container-type: inline-size; }
+
+  @container (max-width: 21rem) {
+    .mobile-nav__actions .btn { font-size: var(--fs-small); padding-inline: 0.75rem; height: 3rem; }
+    .mobile-nav__actions a[href^="tel"] { font-size: var(--fs-small); gap: 0.25rem; }
+  }
+
+  @container (min-width: 35rem) {
+    .mobile-nav__extra { grid-template-columns: repeat(4, auto); font-size: var(--fs-body); }
+  }
+
+  /* Na ležato zůstanou hlavní cíle vedle oborů, i když se některý rozbalí. */
+  @media (min-width: 660px) and (max-height: 540px) {
+    .mobile-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 5vw;
+    }
+
+    .mobile-nav__hub { font-size: clamp(1.625rem, 4vw, 2rem); gap: 1rem; }
+    .mobile-nav__shortcuts { grid-column: 2; grid-row: 1 / span 4; }
+    .mobile-nav__pages { font-size: var(--fs-lead); }
   }
 
   @media (prefers-reduced-motion: no-preference) {
