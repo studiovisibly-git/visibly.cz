@@ -3442,23 +3442,21 @@ body:has([role="dialog"][aria-modal="true"], dialog[open], :fullscreen) .mobile-
 @media (max-width: 760px) {
   .mobile-cta {
     --bar-bottom: .875rem;
+    --bar-edge: clamp(1.75rem, 50vw - 10rem, 2.25rem);
     width: auto;
-    max-width: 26rem;
+    max-width: 22rem;
   }
-  .mobile-cta__inquiry { padding: .625rem .875rem .625rem .75rem; font-size: 1rem; gap: .75rem; }
-  .mobile-cta__photo { width: 2.5rem; }
-  .mobile-cta__arrow { width: 1.125rem; margin-left: 0; }
-  .mobile-cta__call { padding-inline: 1.125rem; }
+  .mobile-cta__inquiry {
+    padding: .5rem .375rem .5rem .75rem;
+    gap: .625rem;
+    font-size: clamp(.875rem, 3.5vw, var(--fs-small));
+  }
+  .mobile-cta__copy { letter-spacing: -.02em; }
+  .mobile-cta__photo { width: 2rem; }
+  .mobile-cta__arrow { width: 1rem; margin-left: 0; }
+  .mobile-cta__call { padding-inline: .75rem; }
   .mobile-cta__call span { display: none; }
   .mobile-cta__hint { font-size: .8125rem; }
-}
-
-@media (max-width: 419px) {
-  .mobile-cta { --bar-edge: clamp(.75rem, 50vw - 175px, var(--gutter)); }
-  .mobile-cta__inquiry { padding-inline: .75rem .5rem; gap: .625rem; font-size: var(--fs-small); }
-  .mobile-cta__copy { letter-spacing: -.01em; }
-  .mobile-cta__photo { width: 2.25rem; }
-  .mobile-cta__call { padding-inline: .875rem; }
 }
 
 @media (max-width: 374px), (max-height: 500px) {
