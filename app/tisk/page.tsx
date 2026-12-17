@@ -9,6 +9,7 @@ import { PhotoViews } from "@/components/PhotoViews";
 import { FinalCta, SectionHead } from "@/components/Sections";
 import { ServiceGuide, ServiceOpening } from "@/components/ServiceHub";
 import styles from "@/components/ServiceHub.module.css";
+import { groupedNav } from "@/lib/nav";
 import { poptavkaUrl } from "@/lib/poptavka";
 import { serviceSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
@@ -27,6 +28,11 @@ export const metadata = buildMetadata({
   path,
   image: press,
 });
+
+// Hlavička řadí výrobky po skupinách. Stejné pořadí používá přehled i strukturovaná data.
+const menuLinks = groupedNav.find(item => item.href === path)?.groups?.flatMap(group => group.links) ?? [];
+const menuOrder = new Map(menuLinks.map(({ href }, index) => [href, index]));
+const position = (href: string) => menuOrder.get(href) ?? menuLinks.length;
 
 const products = [
   {
@@ -117,7 +123,7 @@ const products = [
   ...product,
   href: `/tisk/${slug}`,
   cta: { label, href: poptavkaUrl(slug) },
-}));
+})).sort((a, b) => position(a.href) - position(b.href));
 
 const views = [
   { id: "arch", label: "Arch", src: "/images/realizace-bbqart-samolepky-optimized.jpg", alt: "Kulaté věrnostní body BBQ ART ve dvou barvách na společném archu" },
