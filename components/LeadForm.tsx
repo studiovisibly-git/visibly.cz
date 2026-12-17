@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { projectForForm } from "@/lib/workInquiries";
 import { useSearchParams } from "next/navigation";
 import { trackAcceptedLead, trackLeadStep } from "@/lib/contact-analytics";
-import { printSize } from "@/lib/print-size";
+import { bannerSize, printSize } from "@/lib/print-size";
 import { EMAIL, EMAIL_HREF } from "@/lib/site";
 import {
   OBLASTI, POPTAVKA_FIELD_LIMITS as LIMITS, TEXTILE_FIELD_LIMITS,
@@ -141,7 +141,12 @@ export function LeadForm({ sluzby = {}, textile = false }: {
   const [popisRucne, setPopisRucne] = useState<string | null>(null);
   const params = useSearchParams();
   const [data, setData] = useState(() => {
-    if (params.get("sluzba") !== "velkoformatovy-tisk" || params.has("produkt")) return EMPTY_FIELDS;
+    if (params.has("produkt")) return EMPTY_FIELDS;
+    if (params.get("sluzba") === "bannery-a-plachty") {
+      const banner = bannerSize(params.get("sirka"), params.get("vyska"), params.get("pocet"));
+      return banner ? { ...EMPTY_FIELDS, rozmer: banner.size, pocet: String(banner.count) } : EMPTY_FIELDS;
+    }
+    if (params.get("sluzba") !== "velkoformatovy-tisk") return EMPTY_FIELDS;
     const size = printSize(params.get("sirka"), params.get("vyska"));
     return size ? { ...EMPTY_FIELDS, rozmer: size.size } : EMPTY_FIELDS;
   });
@@ -186,6 +191,7 @@ export function LeadForm({ sluzby = {}, textile = false }: {
   const oblast = oblastRucne ?? predvyplneno.oblast;
   const popis = popisRucne ?? predvyplneno.popis;
   const isTextile = textile || oblast === OBLASTI.textil;
+  const isBanner = !project && slug === "bannery-a-plachty" && oblast === OBLASTI.tisk && !isTextile;
   const isCombined = oblast === MULTIPLE;
   // Příjem eviduje jedinou oblast. První výběr určí zařazení, celý seznam patří do zadání.
   const serviceList = isCombined
@@ -458,11 +464,13 @@ export function LeadForm({ sluzby = {}, textile = false }: {
             <label data-pilot-enter className="field">
               <span>
                 {isTextile ? "Jaké oblečení a potisk potřebujete? *" :
+                  isBanner ? "Kam banner pověsíte? *" :
                   isCombined ? "Co všechno potřebujete? *" : "Co potřebujete vyrobit? *"}
               </span>
               <small className={styles.hint} aria-live="polite">
                 {produkt ? "Popište motiv a kam ho na vybraný oděv umístíme." :
                   project && oblast === predvyplneno.oblast ? project.hint :
+                  isBanner ? "Popište místo a způsob uchycení. Připište, jestli si plachtu vyzvednete v Opavě, nebo potřebujete dopravu či montáž." :
                   guidance[oblast]?.hint ?? "Napište, k čemu bude výrobek sloužit. Materiál i provedení vám doporučíme."}
               </small>
               <textarea
@@ -488,7 +496,7 @@ export function LeadForm({ sluzby = {}, textile = false }: {
               </label>
               <label data-pilot-enter className="field">
                 <span>
-                  {isTextile ? "Počet kusů" : <>Počet <small>— kusy, plocha, rozsah</small></>}
+                  {isTextile || isBanner ? "Počet kusů" : <>Počet <small>— kusy, plocha, rozsah</small></>}
                 </span>
                 <input {...inputProps("pocet")} placeholder={isTextile ? "Např. 12 ks" : "např. 2 ks"} />
               </label>
@@ -504,7 +512,7 @@ export function LeadForm({ sluzby = {}, textile = false }: {
               </label>
               <label data-pilot-enter className="field">
                 <span>
-                  {isTextile ? "Odkaz na logo" : "Odkaz na data"} <small>— volitelné</small>
+                  {isTextile ? "Odkaz na logo" : isBanner ? "Odkaz na fotku místa nebo grafiku" : "Odkaz na data"} <small>— volitelné</small>
                 </span>
                 <input {...inputProps("odkaz")} type="url" placeholder="https://…" />
               </label>

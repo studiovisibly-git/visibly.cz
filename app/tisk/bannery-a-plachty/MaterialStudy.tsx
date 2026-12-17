@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { SectionHead } from "@/components/Sections";
+import hub from "@/components/ServiceHub.module.css";
 import { LinkLabel } from "@/components/LinkLabel";
 
 const surfaces = [
-  { id: "plachta", title: "Plná plachta", text: "Souvislá plocha pro syté barvy a drobné detaily. Na plot nebo pevné oplocení." },
-  { id: "sitovina", title: "Síťovina", text: "Drobnými otvory prochází vzduch. Pro velké plochy na lešení nebo fasádě." },
+  { id: "plachta", title: "Plná plachta", text: "Na plot u prodejny nebo na akci. Na hladké ploše dobře vyniknou barvy, fotky i menší písmo." },
+  { id: "sitovina", title: "Síťovina", text: "Na lešení a velké fasády. Otvory v síťovině (mesh) propouštějí vzduch i světlo. Motiv je průsvitnější." },
 ] as const;
 
 export function MaterialStudy() {
@@ -27,7 +29,8 @@ export function MaterialStudy() {
     const { top, bottom } = lens.current.getBoundingClientRect();
     const header = document.querySelector(".header");
     const safeTop = (header?.getBoundingClientRect().bottom ?? 0) + 10;
-    const safeBottom = window.innerHeight - 22;
+    const bar = document.querySelector(".mobile-cta:not([inert])");
+    const safeBottom = (bar?.getBoundingClientRect().top ?? window.innerHeight) - 16;
     const offset = bottom > safeBottom ? bottom - safeBottom : Math.min(0, top - safeTop);
     if (offset) {
       window.scrollBy({
@@ -38,14 +41,16 @@ export function MaterialStudy() {
   }
 
   return (
-    <section className="material-study content-frame product-section" id="material" aria-labelledby="material-title" data-pilot-sequence>
-      <h2 id="material-title" data-pilot-drift data-pilot-enter="heading"><span data-pilot-line>Plachta, nebo síťovina?</span></h2>
-      <div className="material-spread">
+    <section className={`material-study container ${hub.handover}`} id="material" data-pilot-sequence>
+      <SectionHead circleMotion title="Plná plachta, nebo síťovina?" />
+      <div className="material-spread" id="varianty">
         <figure className="sample-figure" data-pilot-enter>
           <div className="sample-stage" id="povrch" data-focus={surface}>
             <img src="/images/technologie/vzorky-povrch.webp" width={1280} height={853} loading="lazy"
               alt="Plná plachta vlevo a průhledná struktura síťoviny vpravo, se stejnou černou a žlutou kresbou" />
-            <span className="sample-lens" ref={lens} aria-hidden="true" />
+            <span className="sample-lens" ref={lens} aria-hidden="true">
+              <img src="/images/technologie/vzorky-povrch.webp" width={1280} height={853} loading="lazy" alt="" />
+            </span>
           </div>
           <figcaption>Ilustrační vzorky povrchů vytvořené pomocí AI.</figcaption>
         </figure>
@@ -55,7 +60,7 @@ export function MaterialStudy() {
           {surfaces.map(({ id, title, text }) => (
             <div className="sample-option" data-sample={id} key={id} data-pilot-controls>
               <h3>{interactive ? (
-                <button type="button" aria-controls="povrch" aria-pressed={surface === id} onClick={() => toggleSurface(id)}>
+                <button type="button" aria-label={`Přiblížit povrch – ${title}`} aria-controls="povrch" aria-pressed={surface === id} onClick={() => toggleSurface(id)}>
                   {title}<span className="lens-control" aria-hidden="true">{surface === id ? "−" : "+"}</span>
                 </button>
               ) : title}</h3>
@@ -63,6 +68,7 @@ export function MaterialStudy() {
             </div>
           ))}
           <Link className="arrow-link text-action" href="/pruvodce/jak-vybrat-reklamni-banner"><LinkLabel>Jak vybrat banner</LinkLabel></Link>
+          <Link className="arrow-link text-action" href="/technologie/rolovy-uv-tisk"><LinkLabel>Rolový UV tisk do 3,2 m</LinkLabel></Link>
         </div>
       </div>
     </section>

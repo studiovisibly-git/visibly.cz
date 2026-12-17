@@ -35,20 +35,23 @@ export function MobileCta({ guideServices, workPhotos }: {
     const intro = introActions?.querySelector(".btn") ?? introActions;
     const closing = content?.querySelector(".final, .textile-catalog__help") ?? document.querySelector("footer");
     const form = pathname === "/kontakt" ? content?.querySelector("#poptavka") : null;
+    const calculation = content?.querySelector("[data-inquiry-clearance]");
     let frame = 0;
 
     function update() {
       frame = 0;
       if (!bar) return;
       const height = document.documentElement.clientHeight;
-      // Jednotlivá tlačítka v obsahu viditelnost lišty nemění.
+      // U interaktivní ukázky ponecháme místo pro výsledek a jeho tlačítko.
       const passedIntro = intro
         ? intro.getBoundingClientRect().bottom <= (header?.getBoundingClientRect().bottom ?? 0)
         : window.scrollY > Math.min(height * 0.28, 180);
       const atClosing = closing && closing.getBoundingClientRect().top <= height;
       const bounds = form?.getBoundingClientRect();
       const formVisible = bounds && bounds.top <= height && bounds.bottom > 0;
-      const hidden = !passedIntro || Boolean(atClosing || formVisible);
+      const result = calculation?.getBoundingClientRect();
+      const nearResult = result && result.top < height && result.bottom > (header?.getBoundingClientRect().bottom ?? 0);
+      const hidden = !passedIntro || Boolean(atClosing || formVisible || nearResult);
       if (hidden !== bar.inert) bar.inert = hidden;
     }
 

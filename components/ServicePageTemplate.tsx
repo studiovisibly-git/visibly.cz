@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ServiceDetail } from "./ServiceDetail";
+import { BannerSections } from "@/app/tisk/bannery-a-plachty/BannerSections";
 import { LargeFormatSections } from "./PrintDetailSections";
 import { Accordion } from "./Accordion";
 import { Breadcrumbs } from "./Breadcrumbs";
@@ -45,7 +46,7 @@ export function ServicePageTemplate({ page }: { page: ServicePage }) {
     const quote = { label: page.finalCta, href: poptavkaUrl(page.slug) };
     return (
       <ServiceDetail page={page} crumbs={crumbs} quote={quote}>
-        <LargeFormatSections quote={quote} />
+        {page.printLayout === "banners" ? <BannerSections quote={quote} /> : <LargeFormatSections quote={quote} />}
       </ServiceDetail>
     );
   }

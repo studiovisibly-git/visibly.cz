@@ -126,7 +126,7 @@ const STRANKY: Record<string, Stranka> = {
     photo: "/images/technologie/solvent-pohled-ze-stroje.webp",
   },
   "/tisk/bannery-a-plachty": {
-    label: "Poptat banner", hint: "Kam ho zavěsíte?",
+    label: "Nacenit banner", hint: "Kam ho zavěsíte?",
     photo: "/images/realizace-andante-hero-optimized.jpg",
   },
   "/tisk/samolepky-a-folie": {
@@ -343,6 +343,9 @@ export function temaListy(pathname: string, selection: string | null) {
     if (service) return { ...pageTopic(service), href: selection };
   }
   const topic = pageTopic(pathname);
+  if (pathname === "/tisk/bannery-a-plachty" && selection?.startsWith("/kontakt?sluzba=bannery-a-plachty&")) {
+    return { ...topic, href: selection, hint: "Rozměr a počet máte vyplněné." };
+  }
   if (pathname === "/tisk/velkoformatovy-tisk" && selection?.startsWith("/kontakt?sluzba=velkoformatovy-tisk&")) {
     return { ...topic, href: selection, hint: "Rozměr přeneseme do zadání." };
   }

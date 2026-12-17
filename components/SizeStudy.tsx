@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { printSize } from "@/lib/print-size";
 import { registerProductInquiry } from "@/lib/product-inquiry";
 import { LinkLabel } from "./LinkLabel";
@@ -9,7 +9,7 @@ import styles from "./SizeStudy.module.css";
 
 const example = printSize("400", "200")!;
 
-function Proof({ w, h }: { w: number; h: number }) {
+export function PrintProof({ w, h, children }: { w: number; h: number; children?: ReactNode }) {
   const scale = Math.min(100 / w, 62 / h);
   return (
     <div className={styles.proof} aria-hidden="true">
@@ -17,7 +17,7 @@ function Proof({ w, h }: { w: number; h: number }) {
         <div className={styles.sheet}>
           <div className={styles.horizontal}><span>{String(w).replace(".", ",")} cm</span></div>
           <div className={styles.vertical}><span>{String(h).replace(".", ",")} cm</span></div>
-          <svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" focusable="false">
+          {children ?? <svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" focusable="false">
             <rect width="800" height="400" fill="#ffef30" />
             <circle cx="200" cy="200" r="200" fill="#00b6f1" />
             <circle cx="600" cy="200" r="200" fill="#ff3782" />
@@ -26,7 +26,7 @@ function Proof({ w, h }: { w: number; h: number }) {
             </g>
             <circle cx="400" cy="200" r="70" fill="white" />
             <image href="/visibly-logo.svg" x="331" y="131" width="138" height="138" />
-          </svg>
+          </svg>}
         </div>
       </div>
     </div>
@@ -49,7 +49,7 @@ export function SizeStudy() {
       <h2 className="h2" id="format-title" data-pilot-enter="heading">Půjde to bez spoje?</h2>
       <div className={styles.layout}>
         <div className={styles.diagram} data-invalid={!print || undefined} data-pilot-enter>
-          <Proof {...(print ?? example)} />
+          <PrintProof {...(print ?? example)} />
         </div>
         <div className={styles.fields} data-pilot-enter>
           <p>Zadejte rozměr plachty, fólie nebo plakátu.</p>

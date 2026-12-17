@@ -26,11 +26,12 @@ type DetailProps = {
 /** Společný rám detailu. Mezi úvod a otázky patří výběr, praktická ukázka a zakázky. */
 export function ServiceDetail({ page, crumbs, quote, children }: DetailProps) {
   const film = page.heroMedia;
+  const mark = page.heightMark;
   const lines = page.h1.split("\n");
   return (
     <CircleMotion className={`${hub.page} ${styles.detail}`} fullViewport>
       <Breadcrumbs items={crumbs} />
-      <section className={`container product-opening ${styles.opening}`} aria-labelledby="nazev">
+      <section className={`container product-opening ${styles.opening} ${mark ? styles.measured : ""}`} id="uvod" aria-labelledby="nazev">
         <div className={styles.spread}>
           <h1 className="display-xl" id="nazev" data-pilot-drift="hero">
             {lines.map((line, i) => <span data-pilot-line key={line}>{i ? " " : ""}{line}</span>)}
@@ -44,16 +45,28 @@ export function ServiceDetail({ page, crumbs, quote, children }: DetailProps) {
             {page.hint && <p className={styles.hint} data-pilot-enter>{page.hint}</p>}
           </div>
         </div>
-        <div className={styles.film} data-pilot-enter>
-          {film.src?.endsWith(".mp4")
-            ? <LazyVideo src={film.src} webm={film.webm} poster={film.poster} label={film.alt} toggle />
-            : <Media media={film} priority sizes="100vw" />}
-        </div>
+        {mark ? (
+          <figure className={styles.installation} data-pilot-enter>
+            <div className={styles.measuredPhoto}>
+              <Media media={film} priority parallax={false} sizes="(max-width: 800px) 92vw, 44vw" />
+              <span className={styles.measure} aria-hidden="true"><span>{mark.value}</span></span>
+            </div>
+            <figcaption>
+              <Link className="arrow-link" href={mark.href}><LinkLabel arrow="↓">{film.label}</LinkLabel></Link>
+            </figcaption>
+          </figure>
+        ) : (
+          <div className={styles.film} data-pilot-enter>
+            {film.src?.endsWith(".mp4")
+              ? <LazyVideo src={film.src} webm={film.webm} poster={film.poster} label={film.alt} toggle />
+              : <Media media={film} priority sizes="100vw" />}
+          </div>
+        )}
       </section>
 
       {children}
 
-      <section className={`container ${hub.questions}`} data-pilot-sequence="reading">
+      <section id="otazky" className={`container ${hub.questions}`} data-pilot-sequence="reading">
         <div className={styles.guides}>
           <SectionHead circleMotion title={page.faqTitle} />
           {page.guides.map(item => (

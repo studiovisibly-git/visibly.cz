@@ -92,3 +92,61 @@
   .film { aspect-ratio: 1.35; margin-top: 1.5rem; }
   .detail .guides :global(.section-head) { margin-bottom: .85rem; }
 }
+
+/* Celá instalace s kótou je vedle textu, aby se u vysoké plachty neodřízly konce. */
+.measured {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  gap: var(--page-grid-gap);
+  align-items: center;
+}
+.measured .spread { display: block; }
+.measured .spread h1 { font-size: min(5.62vw, 81px); --pilot-travel: min(1.7vw, 24px); }
+.measured .spread h1 span + span { margin-left: 9%; }
+.measured .copy { display: block; padding: 0; margin-top: clamp(2rem, 3.25vw, 3rem); }
+.measured .copy p { max-width: 24em; }
+.measured .copy .hint { max-width: none; }
+.measured .copy :global(.hero__actions) { flex-direction: row; align-items: center; margin-top: 1.6rem; }
+.installation { width: min(100%, 66svh); margin: 0; justify-self: end; }
+.measuredPhoto { position: relative; }
+.measure {
+  position: absolute;
+  left: 58%;
+  top: 2%;
+  bottom: 6%;
+  width: .9rem;
+  display: grid;
+  place-items: center;
+  color: #141414;
+}
+.measure::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-block: 1px solid;
+  background: linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+  filter: drop-shadow(0 0 1px #fff);
+}
+.measure span {
+  position: absolute;
+  left: 0;
+  padding: .24em .44em;
+  font-size: clamp(.85rem, 1.3vw, 1.125rem);
+  line-height: 1;
+  background: white;
+}
+.installation figcaption a { font-size: var(--fs-small); min-height: 2.75rem; align-items: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .installation:global(.pilot-entering) .measure::before {
+    transform-origin: top;
+    animation: markLine .65s .34s var(--ease-out) backwards;
+  }
+}
+@keyframes markLine { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@media (max-width: 800px) {
+  .measured { grid-template-columns: 1fr; gap: 1.75rem; }
+  .measured .spread h1 { font-size: min(10.3vw, 68px); }
+  .measured .copy { margin-top: 1.8rem; }
+  .measured .copy :global(.hero__actions) { margin-top: 1.2rem; }
+  .installation { width: min(100%, 34rem); justify-self: start; }
+}

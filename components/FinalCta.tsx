@@ -52,7 +52,8 @@ export function FinalCta({
 /** Změnit lze jen odkaz na právě upravovanou službu. */
 export function InquiryButton({ href, label }: LinkItem) {
   const selected = useProductInquiry();
-  const target = href === "/kontakt?sluzba=velkoformatovy-tisk#poptavka" && selected?.startsWith(href.split("#")[0] + "&")
+  const target = (href === "/kontakt?sluzba=velkoformatovy-tisk#poptavka" || href === "/kontakt?sluzba=bannery-a-plachty#poptavka")
+    && selected?.startsWith(href.split("#")[0] + "&")
     ? selected : href;
   return <Link href={target} className="btn btn--solid btn--lg">{label}</Link>;
 }
