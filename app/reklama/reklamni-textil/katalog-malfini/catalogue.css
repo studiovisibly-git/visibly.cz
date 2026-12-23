@@ -47,6 +47,9 @@
 .textile-catalog__unavailable { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding-block: 28px; }
 .textile-catalog__unavailable p { flex-basis: 100%; max-width: 52ch; }
 .textile-catalog__product-page { padding-top: 16px; }
+.textile-catalog .prod__stage .prod__note {
+  display: grid; place-items: center; height: 100%; margin: 0; padding: 1rem; text-align: center; color: var(--l-ink);
+}
 .textile-catalog .prod__view {
   width: min(4rem, calc((100% - 2rem) / 5)); aspect-ratio: 1; height: auto;
 }

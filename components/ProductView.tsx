@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useMalfiniPrices } from "@/lib/malfini-prices";
 import { TEXTILE_SELECTION_HREF, useTextileSelection, sameVariant } from "@/lib/textile-selection";
@@ -14,6 +14,7 @@ import {
   lowestPrice,
   fileUrl,
   inquiryHref,
+  productGallery,
   productImage,
   productPath,
   type MalfiniColor,
@@ -50,50 +51,48 @@ export function ProductView({
   heading?: "h1" | "h2";
 }) {
   const [color, setColor] = useState(initialColor);
-  const [view, setView] = useState(initialDetail?.views?.[0] ?? PRIMARY_VIEW);
-  const [detail, setDetail] = useState<MalfiniDetail | null>(initialDetail ?? null);
+  const [selectedView, setSelectedView] = useState<string>();
+  const [unavailable, setUnavailable] = useState<string[]>([]);
+  const [reservedViews, setReservedViews] = useState(0);
+  const [details, setDetails] = useState(() => new Map<string, MalfiniDetail>(
+    initialDetail ? [[initialColor, initialDetail]] : [],
+  ));
   const [failed, setFailed] = useState(false);
   const [copied, setCopied] = useState(false);
+  const detail = details.get(color);
+  const { views, view } = productGallery(details, color, selectedView, unavailable);
 
-  const cache = useRef<Map<string, MalfiniDetail> | null>(null);
-  if (cache.current === null) {
-    cache.current = new Map();
-    if (initialDetail) {
-      cache.current.set(initialColor, initialDetail);
-    }
+  function chooseColor(next: string) {
+    if (next === color) return;
+    // Zachováme jen rozměr řádku, ne adresy fotek předchozí barvy.
+    if (detail) setReservedViews(views.length);
+    setColor(next);
+    setSelectedView(undefined);
+    setUnavailable([]);
+    setFailed(false);
+  }
+
+  function missingImage(id: string) {
+    setUnavailable(current => current.includes(id) ? current : [...current, id]);
   }
 
   useEffect(() => {
-    const hit = cache.current?.get(color);
-    if (hit) {
-      setDetail(hit);
-      setView(hit.views?.[0] ?? PRIMARY_VIEW);
-      setFailed(false);
-      return;
-    }
-
-    let alive = true;
-    setDetail(null);
-    setFailed(false);
-    setView(PRIMARY_VIEW);
-
-    const q = `code=${encodeURIComponent(product.code)}&color=${encodeURIComponent(color)}`;
+    if (detail) return;
+    const q = new URLSearchParams({ code: product.code, color });
     const controller = new AbortController();
     fetch(`/api/katalog?${q}`, { signal: controller.signal })
-      .then((r) => r.ok ? r.json() : Promise.reject())
-      .then((d: MalfiniDetail) => {
-        if (!alive) return;
-        cache.current?.set(color, d);
-        setDetail(d);
-        setView(d.views?.[0] ?? PRIMARY_VIEW);
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then((data: MalfiniDetail) => {
+        if (!controller.signal.aborted) {
+          setDetails(current => new Map(current).set(color, data));
+        }
       })
-      .catch(() => alive && setFailed(true));
+      .catch(() => {
+        if (!controller.signal.aborted) setFailed(true);
+      });
 
-    return () => {
-      alive = false;
-      controller.abort();
-    };
-  }, [color, product.code]);
+    return () => controller.abort();
+  }, [color, product.code, detail]);
 
   /* Adresa musí ukazovat na barvu, kterou má návštěvník před sebou — jinak by
      zkopírovaný odkaz vedl na jinou variantu. `replaceState` schválně: 48 barev
@@ -104,9 +103,6 @@ export function ProductView({
     setCopied(false);
   }, [product.code, color]);
 
-  // Při změně barvy ponecháme místo pro pohledy na stejný střih.
-  // Při čekání na detail tak vzorník na telefonu neodskočí pod prstem.
-  const views = detail?.views ?? (failed ? [] : initialDetail?.views ?? []);
   const colorName = colors[color]?.name ?? "";
   const prices = useMalfiniPrices(product.code, color);
   const from = prices === undefined ? undefined : lowestPrice(prices);
@@ -128,31 +124,36 @@ export function ProductView({
 
   return (
     <>
-      <div className="prod__media">
+      <div className="prod__media" aria-busy={!detail && !failed}>
         {/* Fotka potřebuje vlastní světlou plochu, na které splyne její bílé
             pozadí. Nestačí ji dát obrázku — multiply se míchá s tím, co je
             pod ním, ne s jeho vlastním pozadím. */}
         <span className="prod__stage">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={productImage(product.code, color, view, 900)}
-            alt={`${product.subName} ${product.name} — ${colorName}`}
-            width={900}
-            height={900}
-          />
+          {view ? (
+            <img key={color + ":" + view}
+              src={productImage(product.code, color, view, 900)}
+              alt={`${product.subName} ${product.name} — ${colorName}`}
+              width={900} height={900} onError={() => missingImage(view)}
+            />
+          ) : <span className="prod__note">Fotografie této barvy není dostupná.</span>}
         </span>
+        {!detail && !failed && reservedViews > 1 && (
+          <div className="prod__views" aria-hidden="true" style={{ visibility: "hidden" }}>
+            {Array.from({ length: reservedViews }, (_, i) => <span className="prod__view" key={i} />)}
+          </div>
+        )}
         {views.length > 1 && (
-          <div className="prod__views" aria-busy={!detail}>
-            {views.map((v) => (
+          <div className="prod__views">
+            {views.map(v => (
               <button
-                key={v}
+                key={color + ":" + v}
                 className={`prod__view${v === view ? " is-on" : ""}`}
-                disabled={!detail}
-                onClick={() => setView(v)}
-                aria-label={`Pohled ${v.toUpperCase()}`}
+                onClick={() => setSelectedView(v)}
+                aria-pressed={v === view}
+                aria-label={`Pohled ${v.replace(/^view_/i, "").toUpperCase()}`}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={productImage(product.code, color, v, 120)} alt="" width={120} height={120} />
+                <img src={productImage(product.code, color, v, 120)} alt="" width={120} height={120}
+                  onError={() => missingImage(v)} />
               </button>
             ))}
           </div>
@@ -188,7 +189,7 @@ export function ProductView({
               <button
                 key={c}
                 className={`prod__swatch${c === color ? " is-on" : ""}`}
-                onClick={() => { if (c !== color) { setColor(c); setView(PRIMARY_VIEW); setDetail(null); } }}
+                onClick={() => chooseColor(c)}
                 title={`${colors[c]?.name ?? c} · ${c}`}
                 aria-label={`${colors[c]?.name ?? c} (${c})`}
                 aria-pressed={c === color}

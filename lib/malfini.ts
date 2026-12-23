@@ -82,11 +82,25 @@ const cs = (v: Localized | string | undefined | null): string =>
  */
 const apiCode = (code: string): string => code.toLowerCase();
 
-/**
- * Hlavní pohled na produkt. API vrací pohledy v pořadí a „c" je konzistentně
- * první — u obuvi je to bota z boku, kdežto „a" je podrážka.
- */
+/** Výchozí fotka v přehledu a ve vzorníku. Detail může začínat jiným pohledem. */
 export const PRIMARY_VIEW = "c";
+
+/**
+ * Pohledy se liší i mezi barvami stejného modelu. Pořadí a názvy souborů
+ * určuje dodavatel (např. „view_d“ a „d“ nemusí být stejná fotka).
+ */
+export function productGallery(
+  details: ReadonlyMap<string, Pick<MalfiniDetail, "views">>,
+  color: string,
+  selected?: string,
+  unavailable: readonly string[] = [],
+) {
+  const available = details.get(color)?.views ?? [];
+  const views = available.filter(v => !unavailable.includes(v));
+  const fallback = !available.length && !unavailable.includes(PRIMARY_VIEW) ? PRIMARY_VIEW : undefined;
+  const view = selected && views.includes(selected) ? selected : views[0] ?? fallback;
+  return { view, views };
+}
 
 /** URL fotky produktu. `view` je pohled (a/b/c/e…), `width` šířka v px. */
 export function productImage(code: string, colorCode: string, view = PRIMARY_VIEW, width = 640): string {
@@ -254,7 +268,8 @@ export async function getProductDetail(
               ),
             ),
       ),
-      views: (d.views ?? ["a"]) as string[],
+      views: [...new Set<string>(Array.isArray(d.views)
+        ? d.views.filter((v: unknown) => typeof v === "string" && v.length > 0) : [])],
       sizeChartPdf: (d.sizeChartPdf as string) ?? null,
     };
   } catch {
