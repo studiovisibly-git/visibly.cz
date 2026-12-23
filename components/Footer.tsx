@@ -44,7 +44,7 @@ export function Footer() {
             </p>
           </div>
 
-          <nav data-pilot-enter="footer" aria-label="Mapa webu">
+          <nav className="footer__sitemap" data-pilot-enter="footer" aria-label="Mapa webu">
             <h3>Sitemap</h3>
             <ul>
               <li>

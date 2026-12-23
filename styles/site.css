@@ -3488,9 +3488,72 @@ a.circle-chip:hover small {
   color: var(--ink);
 }
 
-@media (max-width: 860px) {
+@media (540px < width < 1200px) {
   .footer__grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem clamp(1.25rem, 3vw, 2rem);
+    padding-bottom: 2rem;
+  }
+
+  .footer__brand {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .footer-logo {
+    flex-shrink: 0;
+  }
+
+  .footer__brand p {
+    margin-top: 0;
+    max-width: 40em;
+    text-wrap: balance;
+  }
+
+  .footer__sitemap {
+    grid-row: span 2;
+  }
+
+  .footer h3 {
+    margin-bottom: 0.75rem;
+  }
+}
+
+@media (width < 1200px) {
+  .footer__legal {
+    font-size: 0.875rem;
+    text-wrap: balance;
+  }
+
+  .footer__legal .underline-slide {
+    white-space: nowrap;
+  }
+}
+
+@media (960px <= width < 1200px) {
+  .footer__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .footer__sitemap {
+    grid-column: span 2;
+    grid-row: auto;
+  }
+
+  .footer__sitemap ul {
+    display: block;
+    columns: 2;
+    column-gap: 3vw;
+  }
+
+  .footer__sitemap li {
+    break-inside: avoid;
+  }
+
+  .footer__sitemap li + li {
+    margin-top: 0.55rem;
   }
 }
 
