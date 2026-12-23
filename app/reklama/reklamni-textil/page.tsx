@@ -79,7 +79,7 @@ export default async function TextileServicePage() {
         <div className={styles.opening}>
           <div className={styles.openingCopy}>
             <ParallaxHeading text="Potisk textilu v Opavě." lines={["Potisk textilu", "v Opavě."]} className={styles.title} fromTop />
-            <p className={styles.intro}>Trička pro obsluhu, mikiny pro tým nebo pracovní oblečení s vaším logem.</p>
+            <p className={`hero__sub ${styles.intro}`}>Trička pro obsluhu, mikiny pro tým nebo pracovní oblečení s vaším logem.</p>
             <p className={styles.help}>Pomůžeme vybrat oděv i potisk. Pro první nabídku stačí počet kusů a představa, co budete nosit.</p>
             <div className={styles.actions} data-inquiry-intro="">
               <QuoteLink />
@@ -99,7 +99,7 @@ export default async function TextileServicePage() {
       <section className={`${styles.frame} ${styles.catalogue}`} id="katalog" aria-labelledby="katalog-title">
         <div className={styles.catalogueHeading}>
           <span className="eyebrow">Katalog MALFINI</span>
-          <h2 id="katalog-title">Vyberte model.<br />Pak svou barvu.</h2>
+          <h2 className="h2" id="katalog-title">Vyberte model.<br />Pak svou barvu.</h2>
         </div>
         <ul className={styles.catalogueCategories}>
           {categories.map(({ name, slug, image, style, sizes }) => (
@@ -130,7 +130,7 @@ export default async function TextileServicePage() {
       </section>
 
       <section className={`${styles.frame} ${styles.section}`} id="pouziti">
-        <ParallaxHeading as="h2" text="Co bude váš tým nosit?" lines={["Co bude váš", "tým nosit?"]} className={styles.indent} />
+        <ParallaxHeading as="h2" text="Co bude váš tým nosit?" lines={["Co bude váš", "tým nosit?"]} className={`h2 ${styles.indent}`} />
         <div className={styles.useGrid}>
           <article data-reveal><h3>Pro obsluhu<br /> a gastro</h3><p>Trička a polokošile s logem provozovny. Při výběru zohledníme střih, materiál a to, jak často se oblečení pere.</p></article>
           <article data-reveal><h3>Pro práci<br /> v terénu</h3><p>Trička, mikiny a pracovní oděvy s označením firmy. Napište, při jaké práci je budete nosit a kam má přijít logo.</p></article>
@@ -139,12 +139,12 @@ export default async function TextileServicePage() {
       </section>
 
       <section className={`${styles.frame} ${styles.section} ${styles.price}`} id="cena">
-        <div><h2>Kolik stojí textil<br /> s potiskem?</h2><p className={styles.priceIntro}>Cenu celé zakázky sestavíme podle konkrétního oděvu a vašeho motivu.</p><QuoteLink /></div>
+        <div><h2 className="h2">Kolik stojí textil<br /> s potiskem?</h2><p className={styles.priceIntro}>Cenu celé zakázky sestavíme podle konkrétního oděvu a vašeho motivu.</p><QuoteLink /></div>
         <dl className={styles.priceParts}>{priceParts.map(([title, text]) => <div key={title} data-reveal><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
       </section>
 
       <section className={`${styles.frame} ${styles.section}`} id="realizace">
-        <h2>Textil pro firmy<br /> z Opavy.</h2>
+        <h2 className="h2">Textil pro firmy<br /> z Opavy.</h2>
         <div className={styles.workGrid}>
           <WorkCard href="/realizace/bbq-art" media={{ src: "/images/realizace-bbqart-textil-optimized.jpg", alt: "Černé triko BBQ ART se stříbrným logem pro obsluhu", label: "Tričko BBQ ART", variant: "square" }} eyebrow="BBQ ART · Opava" title="Trička pro obsluhu." text="Stříbrný potisk na černých tricích navazuje na vzhled food trucku." />
           <WorkCard href="/realizace/ps-green" media={{ src: "/images/realizace-ps-green-textil-tiskoviny-optimized.jpg", alt: "Zelené a bílé tričko PS GREEN s firemními tiskovinami", label: "Textil PS GREEN", variant: "square" }} eyebrow="PS GREEN · Opava" title="Oblečení pro firemní tým." text="Trička a mikiny se stejným logem a barvami jako na autě a tiskovinách firmy." />
@@ -152,7 +152,7 @@ export default async function TextileServicePage() {
       </section>
 
       <section className={`${styles.frame} ${styles.section}`}>
-        <ParallaxHeading as="h2" text="Od loga k hotovému oblečení." lines={["Od loga", "k hotovému oblečení."]} className={styles.indent} />
+        <ParallaxHeading as="h2" text="Od loga k hotovému oblečení." lines={["Od loga", "k hotovému oblečení."]} className={`h2 ${styles.indent}`} />
         <div className={styles.process}>
           <figure data-reveal>
             <Media media={{ src: "/images/textil/detail-potisku-ai.webp", alt: "Detail tenkého stříbrného potisku a struktury černé látky", label: "Ilustrační detail potisku", variant: "wide" }} className={styles.processPhoto} parallax={false} />
@@ -164,7 +164,7 @@ export default async function TextileServicePage() {
       </section>
 
       <section className={`${styles.frame} ${styles.section} ${styles.faq}`} id="otazky">
-        <h2>Než zadáte<br /> potisk.</h2>
+        <h2 className="h2">Než zadáte<br /> potisk.</h2>
         <Accordion items={questions} />
       </section>
 

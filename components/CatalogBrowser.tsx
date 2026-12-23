@@ -59,7 +59,9 @@ export function CatalogBrowser({
   const [category, setCategory] = useState("");
   const [trademark, setTrademark] = useState("");
   const [color, setColor] = useState("");
-  const [loading, setLoading] = useState(false);
+  // Zobrazené modely smějí patřit jen k právě zvoleným filtrům dodavatele.
+  const filterKey = JSON.stringify([category, trademark, color]);
+  const [loadedKey, setLoadedKey] = useState(filterKey);
   const [failed, setFailed] = useState(false);
 
   const defaultGroup = initial.groups[0]?.name ?? "";
@@ -83,6 +85,7 @@ export function CatalogBrowser({
    * by přepsal na holý katalog.
    */
   const [urlRead, setUrlRead] = useState(false);
+  const loading = loadedKey !== filterKey;
 
   const applyFilters = (f: CatalogFilters) => {
     setCategory(f.category);
@@ -96,7 +99,7 @@ export function CatalogBrowser({
   /**
    * Filtry se čtou z adresy až po připojení, ne na serveru: stránka se díky
    * tomu dál předgeneruje a načítá rychle i při prvním příchodu.
-   * Odkaz se tedy na okamžik ukáže s celým katalogem, než se filtr projeví.
+   * Do načtení výběru drží mřížka místo pro výsledky.
    *
    * `popstate` je tu kvůli návratu z produktu — prohlížeč obnoví adresu
    * i s filtry a mřížka se podle ní musí srovnat.
@@ -143,12 +146,11 @@ export function CatalogBrowser({
     if (!category && !trademark && !color) {
       setCatalog(initial);
       setFailed(false);
-      setLoading(false);
+      setLoadedKey(filterKey);
       setGroup((g) => (initial.groups.some((x) => x.name === g) ? g : (initial.groups[0]?.name ?? "")));
       return;
     }
     let alive = true;
-    setLoading(true);
     setFailed(false);
     const qs = new URLSearchParams();
     if (category) qs.set("category", category);
@@ -167,13 +169,13 @@ export function CatalogBrowser({
       .catch(() => {
         if (alive) { setFailed(true); setCatalog({ ...initial, groups: [] }); }
       })
-      .finally(() => alive && setLoading(false));
+      .finally(() => alive && setLoadedKey(filterKey));
 
     return () => {
       alive = false;
       controller.abort();
     };
-  }, [category, trademark, color, initial]);
+  }, [category, trademark, color, initial, filterKey]);
 
   const facet = (code: string) =>
     catalog.facets.find((f) => f.code === code) ?? initial.facets.find((f) => f.code === code);
@@ -349,7 +351,7 @@ export function CatalogBrowser({
               : `${products.length} ${products.length === 1 ? "produkt" : products.length < 5 ? "produkty" : "produktů"}`}
         </p>
 
-        <div className="cat__grid">
+        <div className="cat__grid" aria-busy={!urlRead || loading}>
           {shown.map((p) => (
             /* Karta je odkaz na vlastní adresu produktu — jde zkopírovat,
                otevřít na nové kartě i poslat dál. Z mřížky se přesto otevře
@@ -385,7 +387,7 @@ export function CatalogBrowser({
           ))}
         </div>
 
-        {limit < products.length && (
+        {!loading && limit < products.length && (
           <div className="cat__more">
             <button className="btn" onClick={() => setLimit((l) => l + PAGE * 2)}>
               Zobrazit další produkty

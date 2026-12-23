@@ -26,7 +26,7 @@ export function CatalogStrip() {
     <Link href={KATALOG} className="cat-strip" data-reveal>
       <div className="cat-strip__copy">
         <span className="eyebrow">Online katalog</span>
-        <h2 className="cat-strip__title">Firemní textil si vyberete sami.</h2>
+        <h2 className="h2">Firemní textil si vyberete sami.</h2>
         <p className="cat-strip__text">
           Trička, mikiny, polokošile i pracovní oblečení. Přes 390 modelů s barvami, velikostmi
           a cenou za kus — potisk doděláme my.

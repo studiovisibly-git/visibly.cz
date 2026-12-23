@@ -28,7 +28,7 @@ export default async function KatalogMalfiniPage() {
         ]} />
         <ParallaxHeading text="Vyberte model. A jeho barvu." lines={["Vyberte model.", "A jeho barvu."]} fromTop className="textile-catalog__title" />
         <div className="textile-catalog__opening-foot">
-          <p>Trička, polokošile, mikiny a pracovní oděvy. U modelu vyberte barvu a přejděte k nacenění s potiskem.</p>
+          <p className="hero__sub">Trička, polokošile, mikiny a pracovní oděvy. U modelu vyberte barvu a přejděte k nacenění s potiskem.</p>
           <div className="textile-catalog__actions">
             <a className="btn btn--solid" href="#katalog">Vybrat model a barvu <span aria-hidden="true">↓</span></a>
             <Link className="arrow-link" href={inquiry}>Pomoci s výběrem textilu <span aria-hidden="true">↗</span></Link>
@@ -36,7 +36,7 @@ export default async function KatalogMalfiniPage() {
         </div>
       </section>
       <section className="textile-catalog__frame textile-catalog__models" id="katalog" aria-labelledby="models-title">
-        <h2 id="models-title" className="textile-catalog__section-title" data-reveal>Textil pro vaše logo.</h2>
+        <h2 id="models-title" className="h2" data-reveal>Textil pro vaše logo.</h2>
         <p className="textile-catalog__intro">Prohledejte katalog podle názvu či kódu nebo vyberte typ oblečení, značku a barvu.</p>
         {catalog ? <CatalogBrowser catalog={catalog} brandIndex={brandIndex} /> : (
           <div className="textile-catalog__unavailable" role="status">
@@ -49,7 +49,7 @@ export default async function KatalogMalfiniPage() {
         <p className="catalog__source">Produktová data a fotografie: <strong>MALFINI®.</strong> <a href={CATALOG_DIRECT} target="_blank" rel="noopener">Prohlédnout katalog dodavatele ↗</a></p>
       </section>
       <section className="textile-catalog__frame textile-catalog__help">
-        <h2 className="textile-catalog__section-title" data-reveal>S výběrem<br /> vám pomůžeme.</h2>
+        <h2 className="h2" data-reveal>S výběrem<br /> vám pomůžeme.</h2>
         <div>
           <p>Napište, kdo bude oblečení nosit, při jaké práci a kolik kusů potřebujete.</p>
           <Link className="btn btn--solid" href={inquiry}>Pomoci s výběrem textilu <span aria-hidden="true">↗</span></Link>

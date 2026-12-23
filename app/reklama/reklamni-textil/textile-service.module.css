@@ -8,7 +8,6 @@
 .page h1, .page h2, .page h3 { text-wrap: balance; }
 .page h1 { font-weight: var(--weight-display); }
 .page h2, .page h3 { font-weight: var(--weight-heading); }
-.page h2 { font-size: clamp(36px, 4.4vw, 60px); line-height: 1; letter-spacing: -.042em; }
 .page h3 { letter-spacing: -.025em; }
 .page p { text-wrap: pretty; }
 .page figure { margin: 0; }
@@ -42,7 +41,7 @@
 .openingCopy { grid-area: copy; }
 .openingPhoto { grid-area: photo; overflow: hidden; }
 .title { font-size: clamp(62px, 6.7vw, 96px); line-height: .96; letter-spacing: -.038em; margin: 0 0 25px; }
-.intro { max-width: 29ch; font-size: clamp(23px, 2vw, 29px); line-height: 1.16; letter-spacing: -.024em; }
+.intro { max-width: 29ch; }
 .help { max-width: 37ch; margin-top: 20px; font-size: 17px; line-height: 1.45; }
 .index { display: flex; flex-wrap: wrap; gap: 4px 30px; border-block: 1px solid var(--line); padding-block: 8px; margin-top: 40px; }
 .index a { display: inline-flex; gap: 10px; align-items: center; min-height: 40px; font-size: 15px; font-weight: 700; }
@@ -153,7 +152,6 @@
 @media (max-width: 991px) {
   .title { font-size: clamp(50px, 6.2vw, 63px); }
   .opening { gap: 28px; }
-  .intro { font-size: 23px; }
   .useGrid { gap: 26px; }
   .indent { margin-left: 0; }
 }
@@ -163,7 +161,7 @@
   .breadcrumbs ol { padding-top: 2.25rem; }
   .opening { grid-template-columns: 1fr; grid-template-areas: "copy" "photo"; gap: 30px; }
   .title { font-size: clamp(48px, 12.5vw, 74px); line-height: .98; margin-bottom: 22px; }
-  .intro { max-width: 28ch; font-size: 24px; }
+  .intro { max-width: 28ch; }
   .help { max-width: 40ch; margin-top: 16px; font-size: 16px; }
   .opening .actions { margin-top: 20px; gap: 13px; }
   .openingPhoto { max-width: 490px; }

@@ -9,12 +9,14 @@
 .textile-catalog__title { margin: clamp(24px, 3vw, 42px) 0; font-size: clamp(54px, 7.6vw, 104px); line-height: .96; letter-spacing: -.038em; font-weight: var(--weight-display); }
 .textile-catalog__title .tline { --amp: clamp(6px, 1.4vw, 20px); }
 .textile-catalog__opening-foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--page-grid-gap); align-items: start; }
-.textile-catalog__opening-foot > p { max-width: 31ch; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.24; letter-spacing: -.025em; }
+.textile-catalog__opening-foot > p { max-width: 31ch; }
 .textile-catalog__actions { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
 .textile-catalog__models { margin-top: var(--page-section-space); scroll-margin-top: 125px; }
-.textile-catalog__section-title { font-size: clamp(30px, 3.3vw, 46px); font-weight: var(--weight-heading); line-height: 1.03; letter-spacing: -.04em; }
 .textile-catalog__intro { margin: 20px 0 var(--page-title-gap); max-width: 52ch; }
 .textile-catalog .cat__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 26px; }
+@media (scripting: enabled) {
+  .textile-catalog .cat__grid[aria-busy="true"] { visibility: hidden; }
+}
 .textile-catalog .cat-card { border: 0; overflow: visible; }
 .textile-catalog .cat-card:hover { transform: none; }
 .textile-catalog .cat-card__img { padding: 18px; aspect-ratio: 4 / 5; }
