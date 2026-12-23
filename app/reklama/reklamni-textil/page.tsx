@@ -11,23 +11,25 @@ import { displayColor, featuredTextiles, textileCategories } from "@/lib/textile
 import { getCatalogIndex } from "@/lib/malfini-index";
 import { catalogCodebooks } from "@/lib/katalog-url";
 import { poptavkaUrl } from "@/lib/poptavka";
+import { reklamaServices } from "@/lib/services-reklama";
 import { buildMetadata } from "@/lib/seo";
 import hub from "@/components/ServiceHub.module.css";
 import detail from "@/components/ServiceDetail.module.css";
 import s from "./textile-service.module.css";
 
 const path = "/reklama/reklamni-textil";
+const service = reklamaServices.find(item => item.slug === "reklamni-textil")!;
 const page: TextileDetailPage = {
   slug: "reklamni-textil",
   hub: "reklama",
   printLayout: "textile",
   navLabel: "Potisk textilu",
-  metaTitle: "Potisk textilu Opava a Ostrava | Trička, tašky a čepice | Visibly",
-  metaDescription: "V Opavě potiskneme trička, tašky, čepice i pracovní oděvy vaším logem. Vyberte si v katalogu MALFINI. Dodání do Ostravy i po Moravskoslezském kraji.",
+  metaTitle: service.metaTitle,
+  metaDescription: service.metaDescription,
   eyebrow: "Reklamní textil",
-  h1: "Potisk textilu\nv Opavě.",
-  intro: "Trička a mikiny pro tým, čepice na závody nebo plátěné tašky na veletrh. Vyberte si textil, my na něj přeneseme vaše logo.",
-  hint: "Vyzvednutí v Opavě. Dodání do Ostravy i po kraji.",
+  h1: "Potisk textilu\ns vaším logem.",
+  intro: "Firemní trička a mikiny, čepice na závody i tašky na veletrh. Dodáme je do Ostravy, Opavy i celého Moravskoslezského kraje.",
+  hint: "Výběr textilu i schválení náhledu vyřídíte online.",
   scroll: { label: "Katalog MALFINI", href: CATALOG_PATH },
   heroMedia: {
     variant: "square", label: "Firemní textil z Opavy",
@@ -44,12 +46,15 @@ const page: TextileDetailPage = {
       a: "Pošlete fotku místa pro potisk a štítku se složením látky. Nejdřív ověříme, jestli materiál a švy dovolí požadovaný potisk." },
     { q: "V jakém formátu poslat logo?",
       a: "Ideální je logo v křivkách v PDF. Máte jen obrázek? Pošlete ho v největším rozlišení, které máte. Zkontrolujeme, jak velký potisk z něj půjde připravit." },
-    { q: "Jak dostaneme oblečení do Ostravy?",
-      a: "K poptávce připište město a termín, kdy má mít tým oblečení k dispozici. Dodání do Ostravy i dalších měst Moravskoslezského kraje domluvíme spolu s cenou. Hotovou zakázku si můžete vyzvednout také v Opavě na Komárovské." },
+    { q: "Jak objednáme potisk triček z Ostravy?",
+      a: "V katalogu vyberte trička a doplňte počty kusů a velikosti. Logo můžete poslat e-mailem. Náhled schválíte online a hotová trička vám doručíme do Ostravy. Do dílny jezdit nemusíte." },
+    { q: "Dodáte textil i do dalších měst v kraji?",
+      a: "Ano, po celém Moravskoslezském kraji, od Krnova přes Havířov až po Třinec. Do poptávky napište místo a požadovaný termín. Dopravu zahrneme do nabídky. Osobní odběr si můžete domluvit v Opavě na Komárovské 2662/2." },
   ],
   guides: [
     { label: "Jak vybrat potisk textilu", href: "/pruvodce/jak-vybrat-potisk-textilu-pro-firmu" },
-    { label: "Dodání do Ostravy", href: "/tiskarna-ostrava" },
+    { label: "Tisk pro firmy v Ostravě", href: "/tiskarna-ostrava" },
+    { label: "Dodání po celém kraji", href: "/moravskoslezsky-kraj" },
     { label: "Kde nás v Opavě najdete", href: "/kontakt#studio" },
   ],
   finalTitle: "Co ponese vaše logo?",
@@ -89,11 +94,11 @@ export default async function TextileServicePage() {
     <ServiceDetail page={page} quote={quote}
       crumbs={[{ label: "Reklama", href: "/reklama" }, { label: page.navLabel, href: path }]}
       aside={
-        <figure className={detail.installation} data-pilot-enter>
-          <Link href={CATALOG_PATH} aria-label="Vybrat oblečení v katalogu MALFINI">
-            <Media media={page.heroMedia} priority parallax={false} sizes="(max-width: 800px) 92vw, 44vw" />
+        <figure className={detail.installation} data-pilot-sequence>
+          <Link href={CATALOG_PATH} className={s.heroPhoto} data-pilot-enter aria-label="Vybrat textil v katalogu MALFINI">
+            <Media media={page.heroMedia} priority sizes="(max-width: 800px) 92vw, 44vw" />
           </Link>
-          <figcaption className={s.categories}>
+          <figcaption className={s.categories} data-pilot-enter>
             {textileCategories.map(([code, label]) => (
               <Link key={code} className="arrow-link" href={`${CATALOG_PATH}?typ=${categories?.toSlug.get(code) ?? code}#katalog`} prefetch={false}>
                 <LinkLabel>{label}</LinkLabel>
@@ -108,8 +113,8 @@ export default async function TextileServicePage() {
       ]} />
 
       <section id="katalog" className={`container ${hub.handover}`}>
-        <SectionHead title="Na co dáme vaše logo?" circleMotion
-          text="Barvu vyberete v detailu. Tlačítkem plus přidáte model rovnou do poptávky. Ceny jsou za kus bez potisku a DPH." />
+        <SectionHead title="Na co dáme vaše logo?" circleMotion="reading"
+          text="Barvu vyberete v detailu. Tlačítkem plus přidáte model rovnou do poptávky. Ceny jsou za kus bez potisku a DPH." />
         {catalog && index && samples.length > 0 && (
           <div className={s.samples} data-pilot-sequence>
             {samples.map(product => {
@@ -142,7 +147,7 @@ export default async function TextileServicePage() {
           <div data-pilot-enter><dt>Kde a kdy budete textil potřebovat?</dt><dd>Pokud chystáte akci, napište její datum a místo. Domluvíme předání v Opavě nebo dodání k vám.</dd></div>
         </dl>
       </section>
-      <PrintPair id="realizace" title="Koho oblékáme v Opavě?" items={examples} square />
+      <PrintPair id="realizace" title="Jak vypadá hotový potisk?" items={examples} square />
     </ServiceDetail>
   );
 }

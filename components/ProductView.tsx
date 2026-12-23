@@ -104,6 +104,9 @@ export function ProductView({
     setCopied(false);
   }, [product.code, color]);
 
+  // Při změně barvy ponecháme místo pro pohledy na stejný střih.
+  // Při čekání na detail tak vzorník na telefonu neodskočí pod prstem.
+  const views = detail?.views ?? (failed ? [] : initialDetail?.views ?? []);
   const colorName = colors[color]?.name ?? "";
   const prices = useMalfiniPrices(product.code, color);
   const from = prices === undefined ? undefined : lowestPrice(prices);
@@ -138,12 +141,13 @@ export function ProductView({
             height={900}
           />
         </span>
-        {detail && detail.views.length > 1 && (
-          <div className="prod__views">
-            {detail.views.map((v) => (
+        {views.length > 1 && (
+          <div className="prod__views" aria-busy={!detail}>
+            {views.map((v) => (
               <button
                 key={v}
                 className={`prod__view${v === view ? " is-on" : ""}`}
+                disabled={!detail}
                 onClick={() => setView(v)}
                 aria-label={`Pohled ${v.toUpperCase()}`}
               >
@@ -161,20 +165,25 @@ export function ProductView({
         <p className="prod__code">
           {brand && <>{brand} · </>}
           kód produktu <strong>{product.code}</strong>
-          {colorName && <> · barva {colorName}</>}
         </p>
 
-        <div className="prod__price" aria-live="polite">
+        <div className="prod__price" aria-live="polite" aria-atomic="true" aria-busy={from === undefined}>
           {from === undefined ? "Načítám cenu…" : from ? (
-            <><strong>od {formatPrice(from.value)}</strong> bez DPH / ks
-              <span className="prod__price-note">od {formatPrice(from.valueWithVat)} s DPH · bez potisku</span>
+            <>
+              <div className="prod__amount"><strong>od {formatPrice(from.value)}</strong> bez DPH / ks</div>
+              <span className="prod__price-note">od {formatPrice(from.valueWithVat)} s DPH · bez potisku</span>
             </>
           ) : "Cenu této barvy ověříme na dotaz."}
         </div>
 
         <div className="prod__colors">
-          <span className="prod__label">Barvy ({product.colors.length})</span>
-          <div className="prod__swatches">
+          <div className="prod__palette">
+            <span className="prod__label">Barvy ({product.colors.length})</span>
+            <span className="prod__selected-color" aria-live="polite">
+              <span className="sr-only">Vybraná barva </span>{colorName || color} · {color}
+            </span>
+          </div>
+          <div className="prod__swatches" role="group" aria-label="Barva textilu">
             {product.colors.map((c) => (
               <button
                 key={c}
@@ -195,7 +204,6 @@ export function ProductView({
               </button>
             ))}
           </div>
-          <p className="prod__selected-color" aria-live="polite">Vybraná barva {colorName || color} · {color}</p>
         </div>
 
         {prices && prices.length > 0 && (

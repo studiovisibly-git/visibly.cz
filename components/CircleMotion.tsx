@@ -146,15 +146,18 @@ function animateCircle(root: HTMLElement, fullViewport: boolean) {
   };
 }
 
-export function CircleMotion({ children, className, sequence, fullViewport = false }: {
+export function CircleMotion({ children, className, sequence, fullViewport = false, persist = false }: {
   children: ReactNode;
   className: string;
   sequence?: "reading";
   /** V úvodu zobrazit i akce těsně nad spodním okrajem obrazovky. */
   fullViewport?: boolean;
+  /** Zachovat průběh při změně adresy v dialogu nad stejným obsahem. */
+  persist?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
+  const motionKey = persist ? null : pathname;
   useEffect(() => {
     const root = ref.current;
     if (!root || !("IntersectionObserver" in window) || !("ResizeObserver" in window)) return;
@@ -175,6 +178,6 @@ export function CircleMotion({ children, className, sequence, fullViewport = fal
         element.style.removeProperty("--pilot-entry-delay");
       });
     };
-  }, [pathname, fullViewport]);
+  }, [motionKey, fullViewport]);
   return <div ref={ref} className={className} data-pilot-sequence={sequence}>{children}</div>;
 }

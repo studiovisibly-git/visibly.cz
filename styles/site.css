@@ -1829,8 +1829,6 @@ main {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-  max-height: 11rem;
-  overflow: auto;
 }
 
 .prod__swatch {
@@ -1962,21 +1960,9 @@ main {
   max-height: none;
 }
 
-/* Na šířku je stěna barev přehled, ne překážka — vejde se vedle fotky. */
-.prod--page .prod__swatches {
-  max-height: none;
-}
-
 @media (max-width: 860px) {
   .prod--page {
     grid-template-columns: 1fr;
-  }
-
-  /* Na mobilu ale 48 barev pod sebou odsune ceník o obrazovku níž,
-     tak se vrací k rolování jako v modálu. */
-  .prod--page .prod__swatches {
-    max-height: 14rem;
-    overflow: auto;
   }
 }
 

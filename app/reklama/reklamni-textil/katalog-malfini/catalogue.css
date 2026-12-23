@@ -23,7 +23,7 @@
   content: ""; height: 2px; position: absolute; inset: auto 0 3px; background: currentColor;
   transform-origin: left; scale: 0 1; transition: scale .3s var(--ease-out);
 }
-.catalog-shortcuts button:is(:hover,[aria-pressed=true])::after { scale: 1; }
+.catalog-shortcuts button:is(:hover,:focus-visible,[aria-pressed=true])::after { scale: 1; }
 .catalog-inputs { display: grid; grid-template-columns: 1.4fr repeat(4,1fr); gap: 1.5rem; margin-block: 1.25rem; }
 .catalog-inputs .cat__field { min-width: 0; grid-template-columns: minmax(0,1fr); }
 .catalog-inputs :is(select,input) {
@@ -47,30 +47,51 @@
 .textile-catalog__unavailable { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding-block: 28px; }
 .textile-catalog__unavailable p { flex-basis: 100%; max-width: 52ch; }
 .textile-catalog__product-page { padding-top: 16px; }
-.textile-catalog .prod__price { border: none; padding: 0; font-size: .95rem; }
+.textile-catalog .prod__view {
+  width: min(4rem, calc((100% - 2rem) / 5)); aspect-ratio: 1; height: auto;
+}
+.textile-catalog .prod__price {
+  display: flex; flex-direction: column; justify-content: center;
+  min-height: max(6rem, clamp(2rem, 3.2vw, 2.625rem) + 3.4rem); padding: .8rem 0; margin-top: 1rem;
+  border: 0; border-block: 1px solid var(--line); font-size: .95rem;
+}
+.prod__amount { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .65rem; }
+.textile-catalog .prod__price strong {
+  font-size: clamp(2rem, 3.2vw, 2.625rem); line-height: 1; letter-spacing: -.04em;
+}
+.textile-catalog .prod__price-note { margin-top: .45rem; font-size: .9rem; color: var(--muted); }
 .textile-catalog .prod__sizes { margin-top: .75rem; }
 .prod__sizes summary { font-weight: 700; padding-block: .75rem; cursor: pointer; }
-.textile-catalog .prod__table-wrap { border: 0; max-height: 14rem; }
+.textile-catalog .prod__table-wrap { border: 0; max-height: none; }
 .textile-catalog .prod__table thead th { text-transform: none; letter-spacing: 0; }
 .prod__table small { display: block; font-size: .7rem; }
-.textile-catalog .prod__label { text-transform: none; letter-spacing: 0; font-size: 1rem; }
-.textile-catalog .prod__swatch { border-radius: 50%; border-width: 1px; }
-.textile-catalog .prod__swatch.is-on { box-shadow: inset 0 0 0 2px var(--ink); }
-.textile-catalog .prod__swatch img { scale: .8; }
-.textile-catalog .prod__swatches { padding: .3rem; margin: -.3rem; }
+.prod__palette { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; margin-bottom: .85rem; }
+.textile-catalog .prod__label { text-transform: none; letter-spacing: 0; font-size: 1rem; margin: 0; }
+.prod__selected-color { font-size: .9375rem; font-weight: 700; }
+.textile-catalog .prod__swatches {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(2.45rem, 1fr)); gap: .55rem;
+}
+.textile-catalog .prod__swatch {
+  width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; border-width: 1px;
+  position: relative; isolation: isolate;
+}
+.textile-catalog .prod__swatch img { scale: .85; mix-blend-mode: multiply; }
+.textile-catalog .prod__swatch.is-on { outline: 2px solid var(--ink); outline-offset: 2px; }
+.textile-catalog .prod__swatch.is-on::after {
+  content: ""; position: absolute; inset: auto auto 12% 50%;
+  width: .5rem; height: .5rem; translate: -50% 0;
+  background: #fff; border: 2px solid #111; border-radius: 50%;
+}
+.textile-catalog .prod__swatch:focus-visible { outline: 2px dashed var(--ink); outline-offset: 3px; }
 .textile-catalog .prod__cta { justify-content: space-between; }
 .textile-catalog .prod__cta .btn { order: -1; }
 .textile-catalog :is(.prod__stage, .prod__view) img { mix-blend-mode: multiply; }
 .textile-catalog .prod__title { font-size: clamp(36px, 4vw, 54px); font-weight: 500; line-height: 1.04; letter-spacing: -.04em; }
 .textile-catalog .prod__attrs strong { min-width: 0; flex: 0 0 45%; }
 .textile-catalog .prod__attrs li { overflow-wrap: anywhere; }
-.textile-catalog .prod__selected-color { margin-top: 12px; font-size: 14px; }
 .textile-catalog .prod__inquiry-note { font-size: 15px; line-height: 1.45; margin-top: 22px; max-width: 40ch; }
 .textile-catalog .prod__cta { margin-top: 16px; gap: 18px; }
 .textile-catalog .prod__cta .btn { width: 100%; justify-content: space-between; gap: 12px; font-size: 16px; }
-.textile-catalog .prod__price-note { margin-top: 15px; font-size: 13px; line-height: 1.4; color: var(--muted); }
-.textile-catalog .prod__swatches { max-height: 176px; }
-.textile-catalog .prod__swatch:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .catalog-dialog { border: 0; padding: 0; width: min(1050px, calc(100vw - 48px)); max-width: none; max-height: calc(100dvh - 48px); margin: auto; overflow: auto; background: var(--paper); color: var(--ink); box-shadow: var(--shadow); }
 .catalog-dialog::backdrop { background: rgb(0 0 0 / .6); }
 .catalog-dialog__top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 28px; background: var(--paper); border-bottom: 1px solid var(--line); font-size: 14px; }
@@ -78,6 +99,10 @@
 .catalog-dialog__top button span { font-size: 26px; line-height: 1; }
 .catalog-dialog__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; padding: 28px; align-items: start; }
 .catalog-dialog .prod__stage { padding: 24px; }
+@media (min-width: 861px) and (min-height: 680px) {
+  .catalog-dialog .prod__media { position: sticky; top: 5.75rem; }
+  .catalog-dialog .prod__stage { height: min(475px, 100dvh - 275px); width: 100%; }
+}
 @media (max-width: 1100px) {
   .textile-catalog .cat__grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
   .catalog-inputs { gap: 1rem; }
@@ -104,11 +129,51 @@
   .catalog-dialog__body { gap: 24px; padding: 20px; grid-template-columns: 1fr; }
   .catalog-dialog__top { padding: 8px 20px; }
   .catalog-dialog .prod__stage { aspect-ratio: auto; height: 240px; padding: 14px; }
-  .catalog-dialog .prod__views { max-height: 72px; overflow: auto; }
+  .catalog-dialog .prod__view { max-width: 3.25rem; }
   .textile-catalog .prod__cta .btn { white-space: normal; }
 }
 @media (max-width: 479px) {
   .catalog-shortcuts { column-gap: .3rem; }
+  .textile-catalog .prod__swatches { grid-template-columns: repeat(auto-fill, minmax(2.15rem, 1fr)); gap: .5rem; }
   .catalog-dialog { width: 100vw; max-height: 100dvh; height: 100dvh; }
-  .catalog-dialog .prod__stage { height: 200px; }
+  .catalog-dialog__body { padding-top: 14px; gap: 16px; }
+  .catalog-dialog .prod__stage { height: clamp(150px, 20dvh, 190px); }
+  .catalog-dialog .prod__price { margin-top: .75rem; min-height: 5.4rem; padding-block: .65rem; }
+  .catalog-dialog .prod__colors { margin-top: 1rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .catalog-tools .pilot-entering {
+    --pilot-in-y: 1.25rem;
+    --pilot-time: .5s;
+  }
+  .catalog-tools .pilot-entering[data-pilot-enter="heading"] { --pilot-in-x: -2.5rem; --pilot-in-y: 0px; }
+  .catalog-arrived {
+    animation: catalog-card-in .5s cubic-bezier(.22,1,.36,1) var(--card-delay,0ms) backwards;
+  }
+  .catalog-arrived:focus-within { animation-duration: 0s; animation-delay: 0s; }
+  .catalog-dialog[open] { animation: catalog-open .28s cubic-bezier(.22,1,.36,1) backwards; }
+  .catalog-dialog[open]::backdrop { animation: catalog-light-in .2s ease-out backwards; }
+  .prod__amount { animation: catalog-light-in .2s ease-out; }
+  .prod__swatch img { transition: scale .25s var(--ease-out); }
+  .textile-catalog .prod__swatch:is(:hover,:focus-visible) img { scale: .98; }
+  .prod__sizes[open] .prod__table-wrap { animation: catalog-open .25s var(--ease-out) backwards; }
+}
+@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .catalog-filters[data-open=true] { animation: catalog-open .25s var(--ease-out) backwards; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .catalog-shortcuts button::after { transition: none; }
+}
+@keyframes catalog-card-in {
+  from { opacity: .35; translate: 0 24px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes catalog-open {
+  from { opacity: 0; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes catalog-light-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

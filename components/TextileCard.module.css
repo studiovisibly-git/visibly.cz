@@ -7,7 +7,7 @@
 .image:global(.cat-card__img) img { min-height: 0; padding-inline: 8%; }
 .image :global(.cat-card__price) {
   align-self: center; margin: 0; padding-inline: 1rem 64px;
-  color: var(--l-ink); font-size: 1.125rem; line-height: 1.12;
+  color: var(--l-ink); font-size: clamp(1.2rem, 1.65vw, 1.55rem); line-height: 1.1; letter-spacing: -.025em;
 }
 .copy { display: block; padding-block: 1rem; }
 .copy :global(.cat-card__sub) { text-transform: none; letter-spacing: 0; font-size: .98rem; }
@@ -19,10 +19,17 @@
 @media (max-width: 700px) {
   .image:global(.cat-card__img) { grid-template-rows: 48px minmax(0, 1fr); aspect-ratio: 1 / 1.16; }
   .image:global(.cat-card__img) img { padding-inline: 4%; }
-  .image :global(.cat-card__price) { padding-inline: .5rem 46px; font-size: clamp(.8rem,3.6vw,1rem); }
+  .image :global(.cat-card__price) { padding-inline: .5rem 46px; font-size: clamp(.83rem,4vw,1.15rem); }
   .copy { padding-block: .8rem; }
   .copy :global(.cat-card__sub), .action :global(.arrow-link) { font-size: .875rem; }
   .copy :global(.cat-card__meta) { font-size: .79rem; }
   .copy :global(.cat-card__name) { font-size: 1.25rem; }
   .action { flex-direction: column; align-items: flex-start; padding-top: .65rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card:focus-visible .image img { scale: 1.05; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card:global(.cat-card):hover .image img { scale: 1; transition: none; }
 }

@@ -1,3 +1,4 @@
+.heroPhoto { display: block; }
 .categories {
   display: grid;
   grid-template-columns: repeat(3, auto);

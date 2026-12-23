@@ -450,9 +450,9 @@ export const reklamaServices: ServicePage[] = [
     slug: "reklamni-textil",
     hub: "reklama",
     navLabel: "Reklamní textil",
-    metaTitle: "Potisk textilu Opava — firemní trička a mikiny | Visibly",
+    metaTitle: "Potisk textilu a triček | Ostrava, Opava a celý kraj | Visibly",
     metaDescription:
-      "Potisk firemního textilu v Opavě: trička, mikiny a pracovní oblečení s logem. Termolis pro malé i větší série, kvalitní textil, rychlé termíny.",
+      "Firemní trička, mikiny, čepice a tašky s logem dodáme do Ostravy, Opavy i celého Moravskoslezského kraje. Vyberte si textil a pošlete logo k nacenění.",
     eyebrow: "Reklama · Textil",
     h1: "Firemní textil, který tým rád nosí.",
     intro:

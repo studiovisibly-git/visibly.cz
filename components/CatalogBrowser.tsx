@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { preconnect } from "react-dom";
 import { displayColor, featuredTextiles, textileCategories } from "@/lib/textile-range";
 import { CATALOG_PATH, type MalfiniCatalog } from "@/lib/malfini";
 import { filterCatalog, type CatalogIndex } from "@/lib/malfini-filter";
 import { catalogCodebooks, readFilters, replaceUrl, writeFilters, EMPTY_FILTERS, type CatalogFilters } from "@/lib/katalog-url";
+import { CircleMotion } from "./CircleMotion";
 import { TextileCard } from "./TextileCard";
 
 const PAGE = 12;
@@ -93,6 +94,26 @@ export function CatalogBrowser({ catalog: initial, index }: { catalog: MalfiniCa
   const facet = (code: string) => (catalog ?? initial).facets.find(f => f.code === code)?.options ?? [];
   const count = products.length;
   const busy = !urlRead || catalog === undefined;
+  const grid = useRef<HTMLDivElement>(null);
+
+  // Po změně filtrů se karty připojují průběžně. Pohyb nesmí být podmínkou jejich zobrazení.
+  useEffect(() => {
+    if (busy || !grid.current || !("IntersectionObserver" in window) ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver(entries => {
+      let delay = 0;
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting || !(target instanceof HTMLElement)) continue;
+        observer.unobserve(target);
+        target.style.setProperty("--card-delay", Math.min(120, delay) + "ms");
+        target.classList.add("catalog-arrived");
+        delay += 40;
+      }
+    }, { rootMargin: "0px 0px 24px" });
+    grid.current.querySelectorAll("article:not(.catalog-arrived)").forEach(card => observer.observe(card));
+    return () => observer.disconnect();
+  }, [busy, products, limit, color]);
+
   const reset = () => change(EMPTY_FILTERS);
   const copyLink = async () => {
     try {
@@ -104,8 +125,8 @@ export function CatalogBrowser({ catalog: initial, index }: { catalog: MalfiniCa
 
   return (
     <>
-      <div className="catalog-tools">
-        <div className="catalog-shortcuts" role="group" aria-label="Rychlý výběr">
+      <CircleMotion persist className="catalog-tools" fullViewport>
+        <div className="catalog-shortcuts" data-pilot-enter="heading" role="group" aria-label="Rychlý výběr">
           {shortcuts.map(([code, label]) => (
             <button type="button" key={code} aria-pressed={code ? category === code : !active}
               onClick={() => code ? change({ category: code, query: "" }) : reset()}>
@@ -113,7 +134,7 @@ export function CatalogBrowser({ catalog: initial, index }: { catalog: MalfiniCa
             </button>
           ))}
         </div>
-        <div className="catalog-inputs">
+        <div className="catalog-inputs" data-pilot-enter>
           <label className="cat__field catalog-search">
             <span className="sr-only">Hledat název nebo kód</span>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -143,7 +164,7 @@ export function CatalogBrowser({ catalog: initial, index }: { catalog: MalfiniCa
             ))}
           </div>
         </div>
-        <div className="catalog-status">
+        <div className="catalog-status" data-pilot-enter>
           <span className="cat__count" aria-live="polite">
             {busy ? "Načítám…" : !catalog ? "Filtr není dostupný" : `${count} ${count === 1 ? "model" : count > 1 && count < 5 ? "modely" : "modelů"}`}
           </span>
@@ -153,13 +174,13 @@ export function CatalogBrowser({ catalog: initial, index }: { catalog: MalfiniCa
           </>}
           <span>Cena za kus ve vyobrazené barvě, bez potisku a DPH.</span>
         </div>
-      </div>
+      </CircleMotion>
       {!busy && !count && <div className="textile-catalog__unavailable" role="status">
         <p>{catalog ? "Pro tuto kombinaci jsme nenašli žádný model." : "Výběr se teď nepodařilo načíst."}</p>
         <button className="btn btn--solid" type="button" onClick={reset}>Zobrazit vše</button>
         <Link className="arrow-link" href="/kontakt?sluzba=reklamni-textil#poptavka">Pomoci s výběrem ↗</Link>
       </div>}
-      <div className="cat__grid" aria-busy={busy}>
+      <div className="cat__grid" ref={grid} aria-busy={busy}>
         {!busy && products.slice(0, limit).map(product => {
           const selected = color || displayColor(product);
           return <TextileCard key={product.code + ":" + selected} product={product} color={selected}

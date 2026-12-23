@@ -20,16 +20,18 @@ export function SectionHead({
   text?: string;
   /** Rozhozené nadpisy — 0 = vlevo, 1/2 = posun doprava. */
   indent?: 0 | 1 | 2;
-  circleMotion?: boolean;
+  circleMotion?: boolean | "reading";
   className?: string;
 }) {
+  const reading = circleMotion === "reading";
   const indentCls = indent === 1 ? " indent-1" : indent === 2 ? " indent-2" : "";
   return (
     <div className={`section-head${indentCls}${className ? ` ${className}` : ""}`}
-      data-reveal={circleMotion ? undefined : true} data-pilot-enter={circleMotion ? "heading" : undefined}>
-      {eyebrow && <span className="eyebrow">{eyebrow}</span>}
-      <h2 className="h2">{title}</h2>
-      {text && <p>{text}</p>}
+      data-reveal={circleMotion ? undefined : true} data-pilot-enter={circleMotion === true ? "heading" : undefined}
+      data-pilot-sequence={reading ? "reading" : undefined}>
+      {eyebrow && <span className="eyebrow" data-pilot-enter={reading || undefined}>{eyebrow}</span>}
+      <h2 className="h2" data-pilot-enter={reading ? "heading" : undefined}>{title}</h2>
+      {text && <p data-pilot-enter={reading || undefined}>{text}</p>}
     </div>
   );
 }

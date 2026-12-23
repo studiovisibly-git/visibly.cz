@@ -16,9 +16,10 @@ const inquiry = { label: "Poptat textil s potiskem", href: poptavkaUrl("reklamni
 export const revalidate = 43200;
 
 export const metadata = buildMetadata({
-  title: "Katalog MALFINI | Trička, tašky a čepice k potisku | Visibly",
-  description: "Porovnejte ceny textilu podle barvy a velikosti. Vyberte více modelů MALFINI do jedné poptávky. Potisk pro Opavu, Ostravu a okolí naceníme podle vašeho motivu.",
+  title: "Katalog MALFINI s cenami | Reklamní textil k potisku | Visibly",
+  description: "Vyberte trička, mikiny, tašky i čepice MALFINI. Porovnejte ceny podle barev a velikostí. Textil s potiskem dodáme do Ostravy, Opavy i po celém kraji.",
   path: CATALOG_PATH,
+  image: "/images/visibly-service-textil-optimized.jpg",
 });
 
 export default async function KatalogMalfiniPage() {
@@ -27,7 +28,7 @@ export default async function KatalogMalfiniPage() {
   return (
     <>
       <Breadcrumbs items={[service, { label: "Katalog MALFINI", href: CATALOG_PATH }]} />
-      <CircleMotion className="container textile-catalog__opening" sequence="reading">
+      <CircleMotion persist className="container textile-catalog__opening" sequence="reading">
         <h1 className="display-xl" data-pilot-drift="hero"><span data-pilot-line>Katalog MALFINI</span></h1>
         <div className="textile-catalog__actions" data-pilot-enter>
           <TextileSelection>
@@ -47,8 +48,8 @@ export default async function KatalogMalfiniPage() {
         <noscript><p>Pro filtrování a ceny zapněte JavaScript nebo <a href={supplier}>otevřete katalog dodavatele</a>.</p></noscript>
         <p className="catalog__source">Fotografie a údaje o textilu dodává <a href={supplier} target="_blank" rel="noopener">MALFINI® ↗</a>. Dostupnost ověříme před potvrzením zakázky.</p>
       </section>
-      <CircleMotion className="textile-catalog__help">
-        <FinalCta circleMotion title="Jaký textil vybrat?" text="Napište, pro koho textil chystáte, při jaké příležitosti a kolik kusů potřebujete. Doporučíme model i potisk." cta={inquiry} secondary={service} />
+      <CircleMotion persist className="textile-catalog__help">
+        <FinalCta circleMotion title="Jaký textil vybrat?" text="Napište, pro koho textil chystáte a kolik kusů potřebujete. Doporučíme model i potisk a domluvíme dodání do Ostravy, Opavy nebo kamkoli v Moravskoslezském kraji." cta={inquiry} secondary={service} />
       </CircleMotion>
     </>
   );

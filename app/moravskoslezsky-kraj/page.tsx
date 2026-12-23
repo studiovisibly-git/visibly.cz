@@ -104,11 +104,12 @@ export default function MoravskoslezskyKrajPage() {
           text="Tisk dodáme kamkoli. Polepy a reklamu přijedeme namontovat."
         />
         <Directory
-          cols={3}
+          cols={2}
           items={[
             { title: "Tisk", text: "Bannery, samolepky, plakáty, roll-upy i firemní tiskoviny.", href: "/tisk", cta: "Prohlédnout tisk" },
             { title: "Polepy", text: "Auta a dodávky u nás, výlohy a interiéry u vás.", href: "/polepy", cta: "Prohlédnout polepy" },
             { title: "Reklama", text: "Cedule, světelná reklama a 3D loga včetně montáže.", href: "/reklama", cta: "Prohlédnout reklamu" },
+            { title: "Potisk textilu", text: "Firemní trička, mikiny a tašky s logem dodáme po celém kraji. Náhled schválíte online.", href: "/reklama/reklamni-textil", cta: "Vybrat textil k potisku" },
           ]}
         />
       </section>
