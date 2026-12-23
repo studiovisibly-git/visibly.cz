@@ -3,20 +3,11 @@
 .banner-page h3 { letter-spacing: -.025em; }
 .banner-page p { text-wrap: pretty; }
 .banner-page figure { margin: 0; }
-.banner-page .product-index {
-  display: flex;
-  gap: 1.5rem clamp(2rem, 5vw, 5rem);
-  align-items: center;
-  justify-content: center;
-  padding-block: .9rem;
-  margin-top: 2rem;
-  border-block: 1px solid var(--line);
-}
-.banner-page .product-index a, .banner-page .text-action { display: flex; width: fit-content; min-height: 44px; align-items: center; }
+.banner-page .text-action { display: flex; width: fit-content; min-height: 44px; align-items: center; }
 /* Open groups from Home 2 meet the photographic masks of the project detail. */
 .banner-page .material-spread { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(230px, .75fr); gap: var(--frame-gap); align-items: center; margin-top: var(--page-title-gap); }
 .banner-page .sample-stage { position: relative; overflow: hidden; }
-.banner-page .sample-stage img, .banner-page .finish-mask img { display: block; width: 100%; height: auto; }
+.banner-page .sample-stage img { display: block; width: 100%; height: auto; }
 .banner-page .sample-figure figcaption { margin-top: 11px; color: var(--muted); font: 500 13px/1.35 var(--font-sans); }
 .banner-page .sample-lens {
   position: absolute;
@@ -46,17 +37,12 @@
 .banner-page .sample-stage[data-focus] .sample-lens { opacity: 1; transform: translate(-50%,-50%) scale(1); }
 .banner-page .sample-prompt { margin: 0 0 12px; color: var(--muted); font-size: 13px; font-weight: 500; }
 .banner-page .sample-option { border-top: 1px solid var(--line); padding-block: 17px 22px; }
-.banner-page .sample-option h3, .banner-page .finish-pair h3 { font-weight: 700; font-size: clamp(21px, 2vw, 29px); line-height: 1.15; }
-.banner-page .sample-option p, .banner-page .finish-pair figcaption p { max-width: 34ch; margin: 8px 0 0; font-size: clamp(16px, 1.25vw, 18px); font-weight: 500; line-height: 1.4; }
+.banner-page .sample-option h3 { font-weight: 700; font-size: clamp(21px, 2vw, 29px); line-height: 1.15; }
+.banner-page .sample-option p { max-width: 34ch; margin: 8px 0 0; font-size: clamp(16px, 1.25vw, 18px); font-weight: 500; line-height: 1.4; }
 .banner-page .sample-option button { display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 20px; min-height: 42px; text-align: left; padding: 0; color: inherit; background: transparent; font: inherit; }
 .banner-page .sample-option .lens-control { display: grid; place-items: center; flex: 0 0 27px; height: 27px; font-size: 17px; border: 1px solid var(--ink); border-radius: 50%; transition: background-color .2s, color .2s; }
 .banner-page .sample-option button[aria-pressed=true] .lens-control, .banner-page .sample-option button:is(:hover,:focus-visible) .lens-control { background: var(--ink); color: var(--paper); }
 .banner-page .sample-notes > .text-action { margin-top: 0; font-size: 1rem; }
-/* The two detail photos keep the photography / title / short annotation order of Work 3. */
-.banner-page .finish-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 3.4vw, 45px); max-width: max(940px, 80%); margin: 0 auto; }
-.banner-page .finish-pair > figure:nth-child(2) { margin-top: clamp(42px, 5vw, 80px); }
-.banner-page .finish-mask { overflow: hidden; }
-.banner-page .finish-pair figcaption { margin-top: clamp(14px, 1.6vw, 22px); }
 
 .banner-page .banner-presets {
   display: flex; gap: .3rem 1.1rem; align-items: center; flex-wrap: wrap;
@@ -99,8 +85,6 @@
   .banner-page .material-spread { grid-template-columns: minmax(0, 1.2fr) minmax(200px, .85fr); gap: 28px; }
 }
 @media (max-width: 700px) {
-  .banner-page .product-index { justify-content: space-between; flex-wrap: wrap; gap: 0 .45rem; margin-top: .8rem; padding-block: .5rem; }
-  .banner-page .product-index a { font-size: clamp(.8rem, 3.65vw, 1rem); gap: .22em; }
   .banner-page .material-spread { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px; }
   .banner-page .sample-notes, .banner-page .sample-option { display: contents; }
   .banner-page .sample-prompt, .banner-page .sample-figure, .banner-page .sample-notes > .text-action { grid-column: 1 / -1; }
@@ -112,21 +96,16 @@
   .banner-page .sample-option[data-sample=sitovina] > * { grid-column: 2; }
   .banner-page .sample-notes > .text-action + .text-action { margin-top: -.5rem; }
   .banner-page .sample-option button { gap: 8px; }
-  .banner-page .finish-pair { gap: 24px; }
   .banner-page .banner-presets { gap: .25rem .95rem; }
   .banner-page .banner-fields { gap: .85rem; }
 }
 @media (max-width: 479px) {
-  .banner-page .finish-pair { grid-template-columns: 1fr; gap: 36px; }
-  .banner-page .finish-pair > figure:nth-child(2) { margin-top: 0; }
   .banner-page .material-spread { column-gap: 14px; }
   .banner-page .sample-option h3 { font-size: clamp(1rem, 4.9vw, 1.25rem); }
   .banner-page .sample-option p { font-size: 15px; }
   .banner-page .sample-option .lens-control { flex-basis: 21px; height: 21px; font-size: 14px; }
 }
 @media (max-width: 365px) {
-  .banner-page .product-index { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.25rem; }
-  .banner-page .product-index a { font-size: .9rem; }
   .banner-page .banner-fields label, .banner-presets span, .banner-presets button { font-size: .8125rem; }
 }
 @media (prefers-reduced-motion: reduce) {

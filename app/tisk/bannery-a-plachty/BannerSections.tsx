@@ -1,7 +1,5 @@
-import Link from "next/link";
-import { LinkLabel } from "@/components/LinkLabel";
 import { PhotoViews } from "@/components/PhotoViews";
-import { SectionHead } from "@/components/Sections";
+import { PrintPair, ProductIndex } from "@/components/ServiceDetail";
 import hub from "@/components/ServiceHub.module.css";
 import type { LinkItem } from "@/lib/types";
 import { MaterialStudy } from "./MaterialStudy";
@@ -22,28 +20,16 @@ const finishes = [
 export function BannerSections({ quote }: { quote: LinkItem }) {
   return (
     <div className="banner-page">
-      <nav className="container product-index" aria-label="Na této stránce">
-        <Link className="arrow-link" href="#material"><LinkLabel arrow="↓">Materiál</LinkLabel></Link>
-        <Link className="arrow-link" href="#uchyceni"><LinkLabel arrow="↓">Uchycení</LinkLabel></Link>
-        <Link className="arrow-link" href="#cena"><LinkLabel arrow="↓">Cena</LinkLabel></Link>
-        <Link className="arrow-link" href="#realizace"><LinkLabel arrow="↓">Montáž</LinkLabel></Link>
-      </nav>
+      <ProductIndex items={[
+        { label: "Materiál", href: "#material" },
+        { label: "Uchycení", href: "#uchyceni" },
+        { label: "Cena", href: "#cena" },
+        { label: "Montáž", href: "#realizace" },
+      ]} />
 
       <MaterialStudy />
 
-      <section className={`container finish-gallery ${hub.handover}`} id="uchyceni" data-pilot-sequence>
-        <SectionHead title="Jak banner upevníte?" circleMotion />
-        <div className="finish-pair">
-          {finishes.map(({ title, src, alt, text }) => (
-            <figure key={title}>
-              <div className="finish-mask" data-pilot-enter data-pilot-mask>
-                <img src={src} width={1280} height={853} loading="lazy" alt={alt} />
-              </div>
-              <figcaption data-pilot-enter><h3>{title}</h3><p>{text}</p></figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
+      <PrintPair id="uchyceni" title="Jak banner upevníte?" items={finishes} />
 
       <BannerPrice label={quote.label} />
 
