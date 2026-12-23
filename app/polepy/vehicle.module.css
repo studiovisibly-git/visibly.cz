@@ -96,7 +96,7 @@
   .vehicle {
     --approach: calc(50vw + 50cqw);
     --lengths: 1.06;
-    --drive-time: 1s;
+    --drive-time: 1.25s;
     --drive-delay: calc(var(--pilot-entry-delay, 0ms) + var(--index) * .17s);
   }
   /* V řadě vjíždějí všechny vozy od pravého okraje obrazovky. Každý další
@@ -105,8 +105,8 @@
     .vehicle {
       --approach: calc(50vw + 50cqw + (1 - var(--index)) * (100cqw + var(--spacing)));
       --lengths: calc(3.44 - var(--index) * 1.16);
-      --drive-time: calc(1.3s - var(--index) * .17s);
-      --drive-delay: calc(var(--index) * .68s);
+      --drive-time: calc(1.65s - var(--index) * .2s);
+      --drive-delay: calc(var(--index) * .76s);
     }
   }
   /* Počet otáček podle skutečné ujeté vzdálenosti v délkách vozu. */
@@ -115,7 +115,7 @@
   }
   :global(.pilot-motion-ready) .vehicle:not(:has([data-ready])) { visibility: hidden; }
   :global(.pilot-motion-ready) .option:global(.pilot-entered) .vehicle:has([data-ready=""]) {
-    animation: arrive var(--drive-time) cubic-bezier(.26,.46,.45,1) var(--drive-delay) backwards;
+    animation: arrive var(--drive-time) cubic-bezier(.4,.74,.55,1) var(--drive-delay) backwards;
     animation-play-state: var(--drive-state, running);
   }
   /* Otáčí se jen výřezy disků z téže fotky. Poměr os zachovává perspektivu kol. */
