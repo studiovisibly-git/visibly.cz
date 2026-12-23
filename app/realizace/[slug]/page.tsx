@@ -16,6 +16,7 @@ import { stitek, stitky } from "@/lib/stitky";
 import type { MediaSpec, Work } from "@/lib/types";
 import { projectOffer } from "@/lib/workInquiries";
 import { getWork, works } from "@/lib/works";
+import { ProjectCover } from "./ProjectCover";
 import { ProjectGallery } from "./ProjectGallery";
 import styles from "./project.module.css";
 
@@ -124,20 +125,7 @@ export default async function WorkDetailPage({ params }: { params: Promise<{ slu
                 <ScrollCta href="#pribeh">Jak to vzniklo</ScrollCta>
               </div>
             </div>
-            <div className={styles.cover} data-pilot-sequence="">
-              <a data-picture="" href={cover.src} aria-haspopup="dialog" data-pilot-enter
-                aria-label={`Otevřít galerii – ${cover.label}`}>
-                <Media priority media={{ ...cover, variant: "square" }} sizes="(max-width: 760px) 90vw, 46vw" parallax={false} />
-                <span className={styles.plus} aria-hidden="true" />
-              </a>
-              {detail && <a className={styles.lens} style={crop} data-picture="" href={detail.src} data-pilot-enter="circle"
-                aria-haspopup="dialog" aria-label={`Zvětšit detail – ${detail.label}`}>
-                <Media priority media={{ ...detail, variant: "circle" }} sizes="(max-width: 760px) 26vw, 14vw" />
-              </a>}
-              <a className="arrow-link" data-picture="" href={cover.src} aria-haspopup="dialog">
-                <LinkLabel>Galerie ({pictures.length})</LinkLabel>
-              </a>
-            </div>
+            <ProjectCover cover={cover} detail={detail} crop={crop} label={`Galerie (${pictures.length})`} />
           </div>
           <dl id="pribeh" className={styles.facts} data-pilot-sequence="reading">
             <div data-pilot-enter>

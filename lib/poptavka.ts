@@ -106,6 +106,32 @@ export function poptavkaUrl(slug?: string): string {
   return slug ? `/kontakt?sluzba=${encodeURIComponent(slug)}#poptavka` : "/kontakt#poptavka";
 }
 
+type VehicleService = "polepy-aut" | "polepy-dodavek";
+const vehicleScopes = {
+  logo: "Logo a kontakt",
+  castecny: "Částečný polep",
+  celopolep: "Celopolep",
+};
+export type VehicleScope = keyof typeof vehicleScopes;
+
+export function vehicleInquiryUrl(slug: VehicleService, scope: VehicleScope): string {
+  return `/kontakt?sluzba=${slug}&rozsah=${scope}#poptavka`;
+}
+
+/** I bez výběru rozsahu ukážeme, které údaje o voze pomohou s naceněním. */
+export function vehicleFields(slug: string, scope: string | null) {
+  if (slug !== "polepy-aut" && slug !== "polepy-dodavek") return null;
+  const choice = scope && Object.hasOwn(vehicleScopes, scope) ? vehicleScopes[scope as VehicleScope] : "";
+  const van = slug === "polepy-dodavek";
+  return {
+    description: choice ? `${choice}\n` : "",
+    question: van ? "Jaké dodávky chcete polepit?" : "Jaké auto chcete polepit?",
+    hint: van
+      ? "Uveďte značky, modely a počet vozů. Co má být na dodávkách vidět a jak dlouho se bez nich obejdete?"
+      : "Připište značku, model a rok výroby. Co chcete na autě ukázat a které části máme polepit?",
+  };
+}
+
 /** Slug z cesty. Poslední segment, stejně jako klíče v mapě služeb. */
 export function slugZCesty(pathname: string): string | undefined {
   return pathname.split("/").filter(Boolean).pop();
@@ -346,6 +372,10 @@ export function temaListy(pathname: string, selection: string | null) {
     if (service) return { ...pageTopic(service), href: selection };
   }
   const topic = pageTopic(pathname);
+  if ((pathname === "/polepy/polepy-aut" || pathname === "/polepy/polepy-dodavek") &&
+      selection?.startsWith(`/kontakt?sluzba=${topic.slug}&rozsah=`)) {
+    return { ...topic, href: selection, hint: "Rozsah přeneseme do zadání." };
+  }
   if (pathname === "/tisk/potisk-predmetu" && selection?.startsWith("/kontakt?sluzba=potisk-predmetu&predmety=")) {
     return { ...topic, href: selection, hint: "Výběr přeneseme do zadání." };
   }

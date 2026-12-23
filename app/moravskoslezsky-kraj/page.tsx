@@ -12,7 +12,7 @@ import { INQUIRY_URL, SITE_URL } from "@/lib/site";
 export const metadata = buildMetadata({
   title: "Tisk a reklama pro Moravskoslezský kraj | Visibly",
   description:
-    "Tisk, polepy a výroba reklamy pro firmy z celého Moravskoslezského kraje — Ostrava, Opava, Krnov, Havířov, Karviná, Frýdek-Místek i Třinec. Dodání a montáž u vás.",
+    "Tisk a reklama pro Moravskoslezský kraj. Auta a dodávky polepíme v Opavě. Na polepy výloh a interiérů i montáž cedulí přijedeme k vám.",
   path: "/moravskoslezsky-kraj",
 });
 
@@ -23,7 +23,7 @@ const krajFaq = [
   },
   {
     q: "Jak probíhá zakázka na dálku?",
-    a: "Poptávka, kontrola dat i schvalování náhledů probíhá online nebo telefonem. Vy odsouhlasíte náhled, my vyrobíme a přivezeme — osobně se potkáme až u předání nebo montáže.",
+    a: "Podklady nám pošlete online. Po schválení náhledu domluvíme dodání tiskovin, montáž u vás nebo termín, kdy vůz přistavíte do dílny v Opavě.",
   },
   {
     q: "Montujete i mimo Opavu a Ostravu?",
@@ -57,7 +57,7 @@ export default function MoravskoslezskyKrajPage() {
         variant="media"
         eyebrow="Působnost · MS kraj"
         title="Tisk a reklama pro celý Moravskoslezský kraj."
-        sub="Vyrábíme v Opavě a jezdíme tam, kde nás potřebujete — z Krnova do Třince, z Hlučína do Frýdku. Tisk dovezeme, polepy a reklamu namontujeme u vás."
+        sub="Tiskoviny dovezeme po celém kraji. Výlohy a interiéry polepíme u vás, auta a dodávky v naší dílně v Opavě."
         primary={{ label: "Poslat poptávku", href: INQUIRY_URL }}
         scroll={{ label: "Kam jezdíme", href: "#regiony" }}
         media={{
@@ -72,7 +72,7 @@ export default function MoravskoslezskyKrajPage() {
         items={[
           { title: "Jedna výroba v Opavě", text: "Tisk, řez, laminace i kompletace pod jednou střechou." },
           { title: "Dodání po celém kraji", text: "Termín i dopravu potvrzujeme předem v nabídce." },
-          { title: "Montáž u vás", text: "Polepy, cedule a světelná reklama včetně aplikace na místě." },
+          { title: "Montáž u vás", text: "Polepíme výlohy a interiéry, namontujeme cedule i světelnou reklamu." },
         ]}
       />
 
@@ -99,10 +99,14 @@ export default function MoravskoslezskyKrajPage() {
       </section>
 
       <section className="section section--rule container">
-        <SectionHead
-          title="Co vozíme po kraji nejčastěji"
-          text="Tisk dodáme kamkoli. Polepy a reklamu přijedeme namontovat."
-        />
+        <div className="section-head" data-reveal>
+          <h2 className="h2">Co zařídíme u vás a co v Opavě?</h2>
+          <p>
+            <Link href="/polepy/polepy-aut" className="arrow-link"><LinkLabel>Polepy aut</LinkLabel></Link>{" "}
+            i <Link href="/polepy/polepy-dodavek" className="arrow-link"><LinkLabel>polepy dodávek</LinkLabel></Link>{" "}
+            děláme v Opavě. U každé varianty uvádíme, kolik přibližně stojí a jak dlouho vůz zůstane v dílně.
+          </p>
+        </div>
         <Directory
           cols={2}
           items={[
@@ -117,8 +121,8 @@ export default function MoravskoslezskyKrajPage() {
       <section className="section--tight container">
         <Band
           eyebrow="Nejčastější směr"
-          title="Pro Ostravu jezdíme nejčastěji."
-          text="Tisk, polepy i montáže — celý proces vyřešíme na dálku."
+          title="Nejčastěji jezdíme do Ostravy."
+          text="Návrh schválíte na dálku. Tiskoviny vám dovezeme a na montáž reklamy domluvíme termín."
           cta={{ label: "Tiskárna pro Ostravu", href: "/tiskarna-ostrava" }}
         />
       </section>
@@ -140,7 +144,7 @@ export default function MoravskoslezskyKrajPage() {
         data={serviceSchema({
           name: "Tisk, polepy a reklama — Moravskoslezský kraj",
           description:
-            "Tisk, polepy a reklamní výroba pro firmy z celého Moravskoslezského kraje s dodáním a montáží na místě.",
+            "Tisk a reklamní výroba pro firmy z Moravskoslezského kraje. Auta a dodávky polepíme v Opavě, výlohy a interiéry přímo u vás.",
           url: `${SITE_URL}/moravskoslezsky-kraj`,
         })}
       />

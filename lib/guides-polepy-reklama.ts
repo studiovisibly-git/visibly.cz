@@ -1,4 +1,5 @@
 import type { Guide } from "./types";
+import { vehiclePrices } from "./vehicle-wrap";
 
 /** Články průvodce: polepy, reklama a textil. Slugy zachovány z původního webu. */
 export const guidesPolepyReklama: Guide[] = [
@@ -20,15 +21,16 @@ export const guidesPolepyReklama: Guide[] = [
         table: {
           head: ["Rozsah", "Orientační cena"],
           rows: [
-            ["Logo + kontakt (dveře, záď)", "od 3 000 Kč"],
-            ["Částečný polep (boky, záď, kapota)", "10 000 – 25 000 Kč"],
-            ["Celopolep osobního vozu", "od 30 000 Kč"],
-            ["Celopolep dodávky", "od 40 000 Kč"],
+            ["Logo a kontakt na dveřích a zádi", vehiclePrices.logo],
+            ["Částečný polep osobního vozu", vehiclePrices.carPartial],
+            ["Částečný polep dodávky", vehiclePrices.vanPartial],
+            ["Celopolep osobního vozu", vehiclePrices.carFull],
+            ["Celopolep dodávky", vehiclePrices.vanFull],
           ],
         },
       },
       {
-        p: "Ceny jsou orientační včetně aplikace; návrh grafiky se liší podle složitosti. Nejlepší poměr viditelnost/cena má obvykle výrazný částečný polep — proto ho doporučujeme nejčastěji.",
+        p: "Ceny za jeden vůz jsou orientační a zahrnují nalepení. Grafický návrh i odstranění staré fólie naceníme podle rozsahu. U dodávky připište k modelu také délku karoserie a výšku střechy, pokud je znáte.",
       },
       { h2: "2. Typ fólie" },
       {
@@ -51,6 +53,7 @@ export const guidesPolepyReklama: Guide[] = [
     ],
     service: { label: "Polepy aut", href: "/polepy/polepy-aut" },
     related: [
+      { label: "Polepy dodávek a flotil", href: "/polepy/polepy-dodavek" },
       { label: "Jak dlouho vydrží polep auta", href: "/pruvodce/jak-dlouho-vydrzi-polep-auta" },
       { label: "Jak připravit auto před polepem", href: "/pruvodce/jak-pripravit-auto-pred-polepem" },
     ],
@@ -139,14 +142,13 @@ export const guidesPolepyReklama: Guide[] = [
       {
         p: "Přijeďte s čistým suchým vozem, vyklizeným prostorem kolem polepovaných ploch (nosiče, reklamní magnety, samolepky dolů) a s trochou časové rezervy. Aplikujeme v temperované dílně — počasí venku roli nehraje.",
       },
-      { h2: "Po aplikaci: prvních 48 hodin" },
-      {
-        ul: [
-          "Nemýt vůz minimálně týden, ať lepidlo dosedne.",
-          "Vyhnout se vysokotlakému mytí hran minimálně měsíc.",
-          "Drobné bublinky? Nemačkat — většina zmizí sama, zbytek doladíme my.",
-        ],
-      },
+      { h2: "Péče po polepu" },
+      { h3: "Prvních 48 hodin" },
+      { p: "Fólii nechte v klidu. Drobné bublinky nemačkejte ani nepropichujte. Když se někde zvedá okraj, vyfoťte ho a ozvěte se nám." },
+      { h3: "První týden" },
+      { p: "Auto nemyjte alespoň týden od převzetí, ani ručně. Lepidlo potřebuje čas, aby se spojilo s povrchem." },
+      { h3: "První mytí a další péče" },
+      { p: "Začněte šetrným ručním mytím. Minimálně první měsíc vynechte vysokotlaké mytí hran. Ani později nemiřte tryskou zblízka na okraje fólie. Řiďte se pokyny pro konkrétní polep, které dostanete při předání." },
       {
         tip: {
           title: "Nestíháte přípravu?",

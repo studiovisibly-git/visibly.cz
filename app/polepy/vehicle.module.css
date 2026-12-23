@@ -1,0 +1,250 @@
+:global(.product-opening) .preview {
+  overflow: visible;
+  width: min(100%, 66svh);
+  justify-self: end;
+}
+.preview :global(.arrow-link) { font-size: var(--fs-small); }
+.preview a:first-child :global(.media) { aspect-ratio: 1.14; }
+@media (min-width: 801px) {
+  .preview a[data-picture]:nth-child(2) { left: -9%; }
+}
+.options {
+  --spacing: var(--page-grid-gap);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+.option {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  cursor: pointer;
+  scroll-margin-block: 7rem;
+}
+.option:has(:focus-visible) { outline: 2px solid currentColor; outline-offset: 6px; }
+.lane {
+  display: block;
+  width: 100%;
+  pointer-events: none;
+  margin-bottom: clamp(1.25rem, 2vw, 2rem);
+}
+.vehicle { display: block; position: relative; }
+.vehicle img { display: block; width: 100%; height: auto; }
+.vehicle img[data-ready="error"] + .mark { display: none; }
+/* Původní značka z hlavičky v perspektivě dveří a bočního panelu. */
+.mark {
+  position: absolute;
+  left: 61.9%;
+  top: 54.4%;
+  width: 14.2%;
+  aspect-ratio: 1;
+  background: url("/visibly-logo.svg") center / contain no-repeat;
+  opacity: .94;
+  transform: translate(-50%, -50%) skewY(-6deg) scaleX(.85);
+}
+.vehicle[data-van] .mark {
+  left: 60.3%;
+  top: 34.2%;
+  width: 17%;
+  transform: translate(-50%, -50%) skewY(-1deg) scaleX(.88);
+}
+.name {
+  display: flex;
+  gap: .75rem;
+  justify-content: space-between;
+  align-items: center;
+  font-size: clamp(1.35rem, 2vw, 1.875rem);
+  line-height: 1.12;
+  letter-spacing: -.025em;
+}
+.name span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: clamp(1.75rem, 2.5vw, 2.25rem);
+  aspect-ratio: 1;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transition: background .3s, color .3s;
+}
+.name span::after {
+  content: "";
+  width: 48%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+  transform: scale(0);
+  transition: transform .4s var(--ease-out);
+}
+.option :checked ~ .name span::after { transform: scale(1); }
+@media (hover: hover) {
+  .option:hover input:not(:checked) ~ .name span::after { transform: scale(.56); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .option:global(.pilot-entering) { --pilot-in-y: 0px; }
+  .vehicle { transition: transform .6s var(--ease-out); }
+  .option:has(:focus-visible) .vehicle, .option:has(:checked) .vehicle { transform: translateX(-1.6%); }
+  @media (hover: hover) {
+    .option:hover .vehicle { transform: translateX(-1.6%); }
+  }
+  /* Všechny vozy vjíždějí ze stejného místa za pravým okrajem. Čelo dalšího
+     se přiblíží k zádi předchozího právě ve chvíli, kdy se ten posune vpřed. */
+  @media (min-width: 801px) {
+    .options:has(img:not([data-ready])) { --drive-state: paused; }
+    .vehicle {
+      --step: calc(100% + var(--spacing));
+      --half-gap: calc(var(--spacing) / 2 + 1.8%);
+      --approach: calc(100vw - var(--index) * var(--step));
+      --lengths: calc(3.55 - var(--index) * 1.16);
+      --drive-delay: calc(var(--index) * .6s);
+      --contact: calc(-1 * var(--half-gap));
+      --contact-turn: -.09;
+      --rebound: var(--half-gap);
+      --rebound-turn: .09;
+    }
+    .option:nth-of-type(1) .vehicle {
+      --index: 0;
+      --contact: var(--half-gap);
+      --contact-turn: .09;
+    }
+    .option:nth-of-type(2) .vehicle { --index: 1; }
+    .option:nth-of-type(3) .vehicle {
+      --index: 2;
+      --rebound: 2px;
+      --rebound-turn: .005;
+    }
+  }
+  :global(.pilot-motion-ready) .vehicle:not(:has([data-ready])) { visibility: hidden; }
+  :global(.pilot-motion-ready) .option:global(.pilot-entered) .vehicle:has([data-ready=""]) {
+    animation: arrive var(--drive-time, 2s) cubic-bezier(.19,.57,.35,1) var(--drive-delay) backwards;
+    animation-play-state: var(--drive-state, running);
+  }
+  /* Otáčí se jen výřezy disků z téže fotky. Poměr os zachovává perspektivu kol. */
+  :global(.pilot-motion-ready) .option:global(.pilot-entered) .vehicle:has([data-ready=""])::before,
+  :global(.pilot-motion-ready) .option:global(.pilot-entered) .vehicle:has([data-ready=""])::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--photo) center / 100% 100% no-repeat;
+    clip-path: ellipse(var(--radii) at var(--center));
+    transform-origin: var(--center);
+    visibility: hidden;
+    animation: inherit;
+    animation-name: roll;
+  }
+  .vehicle::before { --center: 44.9% 73.3%; --radii: 5.55% 17.7%; --ratio: .68; }
+  .vehicle::after { --center: 88.8% 65.7%; --radii: 4.12% 15.1%; --ratio: .59; }
+  .vehicle { --turn: 610deg; }
+  .vehicle[data-van] { --turn: 820deg; }
+  .vehicle[data-van]::before { --center: 35.9% 80.3%; --radii: 4.05% 10.4%; --ratio: .74; }
+  .vehicle[data-van]::after { --center: 81% 77.3%; --radii: 3.1% 8.9%; --ratio: .66; }
+}
+/* Příjezd zabere první polovinu. V 80 % přijede další vůz (odstup 600 ms). */
+@keyframes arrive {
+  from { translate: var(--approach) 0; }
+  50% { translate: var(--contact) 0; }
+  70%, 80% { translate: var(--rebound) 0; }
+  to { translate: 0 0; }
+}
+@keyframes roll {
+  from { visibility: visible; transform: scaleX(var(--ratio)) rotate(calc(var(--turn) * var(--lengths))) scaleX(calc(1 / var(--ratio))); }
+  50% { transform: scaleX(var(--ratio)) rotate(calc(var(--turn) * var(--contact-turn))) scaleX(calc(1 / var(--ratio))); }
+  70%, 80% { transform: scaleX(var(--ratio)) rotate(calc(var(--turn) * var(--rebound-turn))) scaleX(calc(1 / var(--ratio))); }
+  to { visibility: visible; transform: scaleX(var(--ratio)) rotate(0deg) scaleX(calc(1 / var(--ratio))); }
+}
+.cost {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem clamp(1rem, 10vw - 6rem, 3rem);
+  margin: 1.15rem 0 .9rem;
+  line-height: 1.35;
+}
+.cost > span { white-space: nowrap; }
+.cost > span:first-child { min-width: 9.7em; }
+.cost span span {
+  display: block;
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 500;
+  margin-bottom: .15em;
+}
+.note { max-width: 37ch; text-wrap: pretty; font-weight: 500; line-height: 1.48; }
+.selection, .explanation, .region {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 2rem;
+  text-wrap: pretty;
+  line-height: 1.45;
+}
+.selection, .region {
+  margin-top: clamp(2.5rem, 4vw, 4rem);
+  border-block: 1px solid var(--line);
+  padding-block: 1.5rem;
+}
+.selection > div { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.3rem; }
+.selection button {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+  min-height: 44px;
+  font-size: var(--fs-small);
+  cursor: pointer;
+}
+.selection a, .region a, .explanation a { flex-shrink: 0; align-items: center; min-height: 44px; }
+.explanation { margin-top: 1.35rem; }
+.explanation p { max-width: 70ch; color: var(--muted); font-weight: 500; font-size: var(--fs-small); }
+.region p { max-width: 56ch; }
+.projects { max-width: 68rem; margin-inline: auto; }
+.projects :global(.work-card__meta) p { max-width: 43ch; font-size: var(--fs-body); font-weight: 500; text-wrap: pretty; }
+.projects a[href="/realizace/ps-green"] img { scale: 2.8; transform-origin: 57% 2%; }
+@media (max-width: 1120px) {
+  .cost { font-size: 1rem; column-gap: 1rem; }
+}
+@media (min-width: 801px) and (max-width: 980px) {
+  .cost { flex-direction: column; }
+}
+@media (max-width: 1000px) {
+  .options { --spacing: 1.6rem; }
+  .name { font-size: 1.28rem; }
+  .note { font-size: 1rem; }
+}
+@media (max-width: 800px) {
+  :global(.product-opening) .preview { width: min(100%, 33rem); justify-self: center; }
+  .options { grid-template-columns: 1fr; gap: 0; }
+  .option {
+    --drive-time: 1.55s;
+    --drive-delay: calc(2 * var(--pilot-entry-delay, 0ms));
+    --approach: 100vw;
+    --lengths: 1.12;
+    --contact: -1.3%;
+    --contact-turn: -.013;
+    --rebound: .3%;
+    --rebound-turn: .003;
+    padding-block: 1.6rem;
+    border-top: 1px solid var(--line);
+  }
+  .lane { max-width: 28rem; margin: 0 auto 1rem; }
+  .name { font-size: 1.4rem; }
+  .note { max-width: none; }
+  .cost { margin: .9rem 0 .7rem; column-gap: clamp(1rem, 10vw - 1rem, 2rem); }
+  .selection { margin-top: .5rem; }
+}
+@media (max-width: 720px) {
+  .selection, .explanation, .region { flex-direction: column; align-items: start; gap: .75rem; }
+  .selection > div { justify-content: space-between; width: 100%; }
+  .selection a { width: 100%; }
+  .preview :global(.arrow-link) { min-height: 44px; align-items: center; margin-top: .5rem; }
+}
+@media (max-width: 540px) {
+  :global(#uvod):has(.preview) { padding-top: 1.4rem; gap: 1.25rem; }
+  :global(#uvod):has(.preview) :global(.hero__actions) { gap: .25rem .75rem; }
+  :global(#uvod):has(.preview) :global(.hero__actions) a { font-size: .875rem; }
+  :global(#uvod):has(.preview) :global(.btn) { padding-inline: .8rem; height: 3.25rem; }
+  .name span { width: 2rem; }
+  .preview :global(.arrow-link) { font-size: .85rem; }
+  .region { margin-top: 2rem; }
+}

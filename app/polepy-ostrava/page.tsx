@@ -11,18 +11,18 @@ import { poptavkaUrl } from "@/lib/poptavka";
 export const metadata = buildMetadata({
   title: "Polepy Ostrava — auta, dodávky, výlohy | Visibly",
   description:
-    "Polepy aut, dodávek a výloh pro Ostravu. Návrh a výroba ve vlastní dílně, auto polepíme v krytém zázemí, výlohy a interiéry aplikujeme přímo u vás v Ostravě.",
+    "Auta a dodávky pro firmy z Ostravy polepíme v dílně v Opavě. Porovnejte ceny a dobu polepu. Na výlohy a interiéry přijedeme přímo do Ostravy.",
   path: "/polepy-ostrava",
 });
 
 const polepyFaq = [
   {
     q: "Kde probíhá polep auta?",
-    a: "V kryté dílně v Opavě — kvalitní polep potřebuje čisto, stálou teplotu a klid na práci. U běžného rozsahu auto přebíráme ráno a večer odjíždí polepené.",
+    a: "V kryté dílně v Opavě. Na logo a kontakt obvykle stačí několik hodin, na částečný polep jeden den. U celopolepu dodávky počítejte se dvěma až třemi dny.",
   },
   {
-    q: "Vyplatí se polep, když jsme z Ostravy?",
-    a: "Ano. Cesta do Opavy trvá 35 minut a kvůli autu k nám pojedete jednou. Výlohy, interiéry a označení provozovny polepíme přímo u vás v Ostravě.",
+    q: "Musím kvůli návrhu jezdit z Ostravy do Opavy?",
+    a: "Návrh připravíme na fotkách vašeho auta. Pošlete oba boky a záď, připište model a rok výroby. Náhled schválíte na dálku a předem si domluvíme přistavení i vyzvednutí vozu.",
   },
   {
     q: "Polepíte výlohu přímo v Ostravě?",
@@ -30,7 +30,7 @@ const polepyFaq = [
   },
   {
     q: "Zvládnete jednotný polep pro celou flotilu?",
-    a: "Ano — připravíme šablonu pro každý typ vozu a termíny rozložíme tak, aby flotila nikdy nestála celá naráz. Jednotný vzhled hlídáme na všech autech.",
+    a: "Ano. U každého modelu upravíme velikost a polohu grafiky podle dveří, oken a lišt. Podle vašich tras domluvíme, které vozy přistavíte do Opavy jako první.",
   },
   {
     q: "Kolik polep auta stojí?",
@@ -47,14 +47,14 @@ export default function PolepyOstravaPage() {
         variant="media"
         eyebrow="Polepy · Ostrava"
         title="Polepy pro Ostravu. Od jednoho auta po flotilu."
-        sub="Auta, dodávky, výlohy i interiéry. Grafiku navrhneme a vyrobíme ve vlastní dílně — auto polepíme v krytém zázemí, výlohy aplikujeme přímo u vás v Ostravě."
+        sub="Auta a dodávky polepíme v naší dílně v Opavě. U flotily rozložíme termíny podle vašeho provozu. Na výlohy a interiéry přijedeme za vámi do Ostravy."
         primary={{ label: "Poptat polep", href: poptavkaUrl("polepy-ostrava") }}
-        scroll={{ label: "Co v Ostravě polepujeme", href: "#sluzby" }}
+        scroll={{ label: "Vybrat polep", href: "#sluzby" }}
         media={{
           label: "Polep firemního vozu",
           variant: "circle",
           src: "/images/realizace-ps-green-polep-optimized.jpg",
-          alt: "Polep firemního auta z výroby Visibly",
+          alt: "Bílý pick-up PS GREEN s logem na dveřích a zeleným lesem na boku",
         }}
       />
 
@@ -69,13 +69,13 @@ export default function PolepyOstravaPage() {
       <section className="section container" id="sluzby">
         <SectionHead
           title="Co pro Ostravu polepujeme"
-          text="Každý typ polepu má vlastní stránku s materiály, postupem a cenami."
+          text="U aut a dodávek si podle rozsahu polepu porovnejte orientační ceny a čas v dílně."
           indent={1}
         />
         <Directory
           items={[
-            { title: "Polepy aut", text: "Řezaná grafika i tištěné fólie, částečný i celopolep.", href: "/polepy/polepy-aut", cta: "Polepy aut" },
-            { title: "Polepy dodávek", text: "Velké plochy, které prodávají — jednotný styl pro flotilu.", href: "/polepy/polepy-dodavek", cta: "Polepy dodávek" },
+            { title: "Polepy aut", text: "Od loga na dveřích přes grafiku na boku až po celopolep osobního vozu.", href: "/polepy/polepy-aut#varianty", cta: "Ceny a doba polepu auta" },
+            { title: "Polepy dodávek", text: "U jedné dodávky naplánujte odstávku, u flotily postupné předání vozů.", href: "/polepy/polepy-dodavek#varianty", cta: "Ceny a doba polepu dodávky" },
             { title: "Polepy výloh", text: "Řezaná grafika, tisk i mléčné fólie — aplikace v Ostravě.", href: "/polepy/polepy-vyloh", cta: "Polepy výloh" },
             { title: "Interiérové polepy", text: "Stěny, sklo a navigace v kancelářích a provozovnách.", href: "/polepy/interierove-polepy", cta: "Interiéry" },
           ]}
@@ -85,15 +85,15 @@ export default function PolepyOstravaPage() {
       <section className="section section--rule container">
         <SectionHead
           title="Jak probíhá polep, když jste z Ostravy"
-          text="Většinu vyřešíme na dálku — osobně se potkáme až u aplikace."
+          text="Zadání i náhled vyřešíme na dálku. Výlohu u vás před výrobou zaměříme."
           indent={1}
         />
         <Process
           steps={[
             { title: "Fotka a zadání", text: "Pošlete fotku auta nebo výlohy a představu, co má polep říct." },
-            { title: "Návrh na míru", text: "Grafika sedne na konkrétní karoserii nebo sklo — ne na šablonu." },
+            { title: "Návrh na míru", text: "V náhledu uvidíte, kde budou kliky, spáry dveří nebo rámy skel." },
             { title: "Výroba fólií", text: "Tisk, laminace a řez ve vlastní dílně v Opavě." },
-            { title: "Aplikace", text: "Auto u nás v krytém zázemí, výlohy a interiéry u vás v Ostravě." },
+            { title: "Aplikace", text: "Vůz přistavíte do Opavy, výlohy a interiéry polepíme u vás v Ostravě." },
           ]}
         />
       </section>
@@ -101,9 +101,9 @@ export default function PolepyOstravaPage() {
       <section className="section--tight container">
         <Band
           eyebrow="Flotily"
-          title="Jedna značka na všech autech."
-          text="Šablony pro každý typ vozu a termíny, při kterých flotila nestojí."
-          cta={{ label: "Probrat flotilu", href: poptavkaUrl("polepy-ostrava") }}
+          title="Kolik dodávek můžete uvolnit najednou?"
+          text="Pošlete seznam modelů, počet vozů od každého a termíny, kdy se bez nich obejdete. Navrhneme pořadí a čas předání v Opavě."
+          cta={{ label: "Probrat polep flotily", href: poptavkaUrl("polepy-dodavek") }}
         />
       </section>
 
@@ -113,7 +113,7 @@ export default function PolepyOstravaPage() {
       </section>
 
       <FinalCta
-        title="Chcete polep v Ostravě?"
+        title="Co pro vás polepíme?"
         text="Pošlete fotku auta nebo výlohy — vrátíme návrh řešení s cenou."
         cta={{ label: "Poslat poptávku", href: poptavkaUrl("polepy-ostrava") }}
         secondary={{ label: "Tiskárna pro Ostravu", href: "/tiskarna-ostrava" }}
@@ -124,7 +124,7 @@ export default function PolepyOstravaPage() {
         data={serviceSchema({
           name: "Polepy Ostrava — auta, dodávky a výlohy",
           description:
-            "Polepy aut, dodávek, výloh a interiérů pro firmy z Ostravy. Návrh a výroba ve vlastní dílně, aplikace v krytém zázemí nebo přímo v Ostravě.",
+            "Polepy aut a dodávek pro firmy z Ostravy v naší opavské dílně. Výlohy a interiéry polepíme přímo v Ostravě.",
           url: `${SITE_URL}/polepy-ostrava`,
           area: ostravaAreaServed,
         })}

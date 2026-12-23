@@ -8,7 +8,7 @@ import { MobileNav } from "./MobileNav";
 import { ThemeToggle } from "./ThemeToggle";
 import { ScrollCta } from "./ScrollCta";
 import { LERP, onScrollFrame } from "@/lib/motion";
-import { poptavkaUrl, tematStranky, temaListy } from "@/lib/poptavka";
+import { temaListy } from "@/lib/poptavka";
 import { projectFromPath } from "@/lib/workInquiries";
 import { useProductInquiry } from "@/lib/product-inquiry";
 
@@ -51,12 +51,7 @@ export function Header() {
   const desktopNav = useMemo(() => <DesktopNav pathname={pathname} />, [pathname]);
   /* I tlačítko v hlavičce nese, na které stránce se kliklo. */
   const productInquiry = useProductInquiry();
-  // Lokální kotva zachová výběr služby i barvu modelu v adrese Kontaktu.
-  const poptat = pathname === "/tisk/velkoformatovy-tisk" || pathname === "/tisk/bannery-a-plachty" || pathname === "/tisk/potisk-predmetu"
-    ? temaListy(pathname, productInquiry).href
-    : pathname === "/kontakt" ? "#poptavka"
-    : (pathname === "/realizace" || pathname.startsWith("/reklama/reklamni-textil")) && productInquiry
-    ? productInquiry : projectFromPath(pathname)?.href ?? poptavkaUrl(tematStranky(pathname).slug);
+  const poptat = projectFromPath(pathname)?.href ?? temaListy(pathname, productInquiry).href;
   const headerRef = useRef<HTMLElement>(null);
 
   const menuRef = useRef<HTMLDialogElement>(null);

@@ -89,15 +89,25 @@ export type StandardServicePage = ServicePageBase & {
   works: string[];
 };
 
-export type PrintDetailPage = ServicePageBase & {
-  printLayout: "large-format" | "banners" | "stickers" | "objects";
-  heightMark?: { value: string; href: string };
+type DetailPageBase = ServicePageBase & {
   hint?: string;
   finalText: string;
   scroll: LinkItem;
 };
 
-export type ServicePage = StandardServicePage | PrintDetailPage;
+export type PrintDetailPage = DetailPageBase & {
+  printLayout: "large-format" | "banners" | "stickers" | "objects";
+  heightMark?: { value: string; href: string };
+};
+
+export type VehicleDetailPage = DetailPageBase & {
+  hub: "polepy";
+  slug: "polepy-aut" | "polepy-dodavek";
+  vehicleProject: string;
+  heroMedia: MediaSpec & { src: string; alt: string };
+};
+
+export type ServicePage = StandardServicePage | PrintDetailPage | VehicleDetailPage;
 
 export type GuideBlock =
   | { h2: string }

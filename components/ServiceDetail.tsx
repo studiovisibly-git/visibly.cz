@@ -12,14 +12,14 @@ import { ScrollCta } from "./ScrollCta";
 import { FinalCta, SectionHead } from "./Sections";
 import { serviceSchema } from "@/lib/schema";
 import { EMAIL, EMAIL_HREF, SITE_URL } from "@/lib/site";
-import type { LinkItem, PrintDetailPage } from "@/lib/types";
+import type { LinkItem, PrintDetailPage, VehicleDetailPage } from "@/lib/types";
 import hub from "./ServiceHub.module.css";
 import styles from "./ServiceDetail.module.css";
 
 export type TextileDetailPage = Omit<PrintDetailPage, "printLayout"> & { printLayout: "textile" };
 
 type DetailProps = {
-  page: PrintDetailPage | TextileDetailPage;
+  page: PrintDetailPage | VehicleDetailPage | TextileDetailPage;
   crumbs: LinkItem[];
   quote: LinkItem;
   aside?: ReactNode;
@@ -29,7 +29,8 @@ type DetailProps = {
 /** Společný rám detailu. Mezi úvod a otázky patří výběr, praktická ukázka a zakázky. */
 export function ServiceDetail({ page, crumbs, quote, aside, children }: DetailProps) {
   const film = page.heroMedia;
-  const mark = page.heightMark;
+  const mark = "heightMark" in page ? page.heightMark : undefined;
+  const collection = "printLayout" in page && page.printLayout === "objects";
   const lines = page.h1.split("\n");
   return (
     <CircleMotion className={`${hub.page} ${styles.detail}`} fullViewport>
@@ -61,10 +62,10 @@ export function ServiceDetail({ page, crumbs, quote, aside, children }: DetailPr
             </figcaption>
           </figure>
         ) : (
-          <div className={`${styles.film} ${page.printLayout === "objects" ? styles.collection : ""}`} data-pilot-enter>
+          <div className={`${styles.film} ${collection ? styles.collection : ""}`} data-pilot-enter>
             {film.src?.endsWith(".mp4")
               ? <LazyVideo src={film.src} webm={film.webm} poster={film.poster} label={film.alt} toggle />
-              : <Media media={film} priority parallax={page.printLayout !== "objects"} sizes="(max-width: 1440px) 94vw, 1344px" />}
+              : <Media media={film} priority parallax={!collection} sizes="(max-width: 1440px) 94vw, 1344px" />}
           </div>
         )}
       </section>

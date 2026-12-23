@@ -14,6 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return buildMetadata({
     title: page.metaTitle,
     description: page.metaDescription,
+    image: page.heroMedia.src,
     path: `/polepy/${page.slug}`,
   });
 }
