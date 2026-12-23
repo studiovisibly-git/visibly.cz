@@ -165,6 +165,10 @@
 .measured .copy { display: block; padding: 0; margin-top: clamp(2rem, 3.25vw, 3rem); }
 .measured .copy p { max-width: 24em; }
 .measured .copy .hint { max-width: none; }
+@media (min-width: 761px) and (max-width: 960px) {
+  .withAside .copy .hint { margin-top: .85rem; }
+  .withAside .copy :global(.hero__actions) { gap: .75rem 1.25rem; }
+}
 .measured .copy :global(.hero__actions) { flex-direction: row; align-items: center; margin-top: 1.6rem; }
 .installation { width: min(100%, 66svh); margin: 0; justify-self: end; }
 .measuredPhoto { position: relative; }

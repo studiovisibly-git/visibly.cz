@@ -135,7 +135,7 @@ const STRANKY: Record<string, Stranka> = {
     photo: "/images/realizace-andante-hero-optimized.jpg",
   },
   "/tisk/samolepky-a-folie": {
-    label: "Poptat samolepky", hint: "Na jaký povrch je nalepíte?",
+    label: "Nacenit samolepky", hint: "Na jaký povrch je nalepíte?",
     photo: "/images/realizace-bbqart-samolepky-optimized.jpg",
   },
   "/tisk/potisk-predmetu": POTISK_PREDMETU,
@@ -348,6 +348,9 @@ export function temaListy(pathname: string, selection: string | null) {
   const topic = pageTopic(pathname);
   if (pathname === "/tisk/potisk-predmetu" && selection?.startsWith("/kontakt?sluzba=potisk-predmetu&predmety=")) {
     return { ...topic, href: selection, hint: "Výběr přeneseme do zadání." };
+  }
+  if (pathname === "/tisk/samolepky-a-folie" && selection?.startsWith("/kontakt?sluzba=samolepky-a-folie&")) {
+    return { ...topic, href: selection, hint: "Tvar, rozměr i počet přeneseme do zadání." };
   }
   if (pathname === "/tisk/bannery-a-plachty" && selection?.startsWith("/kontakt?sluzba=bannery-a-plachty&")) {
     return { ...topic, href: selection, hint: "Rozměr a počet máte vyplněné." };

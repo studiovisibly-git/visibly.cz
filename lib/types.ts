@@ -90,7 +90,7 @@ export type StandardServicePage = ServicePageBase & {
 };
 
 export type PrintDetailPage = ServicePageBase & {
-  printLayout: "large-format" | "banners" | "objects";
+  printLayout: "large-format" | "banners" | "stickers" | "objects";
   heightMark?: { value: string; href: string };
   hint?: string;
   finalText: string;

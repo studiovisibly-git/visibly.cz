@@ -9,14 +9,14 @@ import styles from "./SizeStudy.module.css";
 
 const example = printSize("400", "200")!;
 
-export function PrintProof({ w, h, children }: { w: number; h: number; children?: ReactNode }) {
+export function PrintProof({ w, h, unit = "cm", children }: { w: number; h: number; unit?: "cm" | "mm"; children?: ReactNode }) {
   const scale = Math.min(100 / w, 62 / h);
   return (
     <div className={styles.proof} aria-hidden="true">
       <div className={styles.frame} style={{ "--w": w * scale + "%", "--h": h * scale / .62 + "%" } as CSSProperties}>
         <div className={styles.sheet}>
-          <div className={styles.horizontal}><span>{String(w).replace(".", ",")} cm</span></div>
-          <div className={styles.vertical}><span>{String(h).replace(".", ",")} cm</span></div>
+          <div className={styles.horizontal}><span>{String(w).replace(".", ",")} {unit}</span></div>
+          <div className={styles.vertical}><span>{String(h).replace(".", ",")} {unit}</span></div>
           {children ?? <svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" focusable="false">
             <rect width="800" height="400" fill="#ffef30" />
             <circle cx="200" cy="200" r="200" fill="#00b6f1" />

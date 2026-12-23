@@ -20,18 +20,19 @@ type DetailProps = {
   page: PrintDetailPage;
   crumbs: LinkItem[];
   quote: LinkItem;
+  aside?: ReactNode;
   children: ReactNode;
 };
 
 /** Společný rám detailu. Mezi úvod a otázky patří výběr, praktická ukázka a zakázky. */
-export function ServiceDetail({ page, crumbs, quote, children }: DetailProps) {
+export function ServiceDetail({ page, crumbs, quote, aside, children }: DetailProps) {
   const film = page.heroMedia;
   const mark = page.heightMark;
   const lines = page.h1.split("\n");
   return (
     <CircleMotion className={`${hub.page} ${styles.detail}`} fullViewport>
       <Breadcrumbs items={crumbs} />
-      <section className={`container product-opening ${styles.opening} ${mark ? styles.measured : ""}`} id="uvod" aria-labelledby="nazev">
+      <section className={`container product-opening ${styles.opening} ${mark || aside ? styles.measured : ""}${aside ? " " + styles.withAside : ""}`} id="uvod" aria-labelledby="nazev">
         <div className={styles.spread}>
           <h1 className="display-xl" id="nazev" data-pilot-drift="hero">
             {lines.map((line, i) => <span data-pilot-line key={line}>{i ? " " : ""}{line}</span>)}
@@ -45,7 +46,7 @@ export function ServiceDetail({ page, crumbs, quote, children }: DetailProps) {
             {page.hint && <p className={styles.hint} data-pilot-enter>{page.hint}</p>}
           </div>
         </div>
-        {mark ? (
+        {aside ? aside : mark ? (
           <figure className={styles.installation} data-pilot-enter>
             <div className={styles.measuredPhoto}>
               <Media media={film} priority parallax={false} sizes="(max-width: 800px) 92vw, 44vw" />

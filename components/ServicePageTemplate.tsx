@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { StickerSections } from "./StickerSections";
+import { StickerSheet } from "./StickerSheet";
 import { ServiceDetail } from "./ServiceDetail";
 import { BannerSections } from "@/app/tisk/bannery-a-plachty/BannerSections";
 import { LargeFormatSections, ObjectPrintSections } from "./PrintDetailSections";
@@ -48,9 +50,11 @@ export function ServicePageTemplate({ page }: { page: ServicePage }) {
       "large-format": LargeFormatSections,
       banners: BannerSections,
       objects: ObjectPrintSections,
+      stickers: StickerSections,
     }[page.printLayout];
     return (
-      <ServiceDetail page={page} crumbs={crumbs} quote={quote}>
+      <ServiceDetail page={page} crumbs={crumbs} quote={quote}
+        aside={page.printLayout === "stickers" ? <StickerSheet media={page.heroMedia} /> : undefined}>
         <PrintSections quote={quote} />
       </ServiceDetail>
     );
