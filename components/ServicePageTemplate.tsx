@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { StickerSections } from "./StickerSections";
 import { PosterSections } from "./PosterSections";
+import { FlyerSections } from "./FlyerSections";
 import { StickerSheet } from "./StickerSheet";
 import { ServiceDetail } from "./ServiceDetail";
 import { BannerSections } from "@/app/tisk/bannery-a-plachty/BannerSections";
@@ -57,6 +58,7 @@ export function ServicePageTemplate({ page }: { page: ServicePage }) {
       banners: BannerSections,
       objects: ObjectPrintSections,
       posters: PosterSections,
+      flyers: FlyerSections,
       stickers: StickerSections,
     }[page.printLayout];
     return (

@@ -1,0 +1,63 @@
+.presets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  margin: 1rem 0 0;
+  padding: 0;
+  min-width: 0;
+  border: none;
+}
+.presets label {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+}
+.presets span {
+  position: relative;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.presets span::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -.3rem;
+  height: 2px;
+  background: currentColor;
+  transform-origin: left center;
+  scale: 0 1;
+}
+.presets :checked + span, .presets label:hover span { color: var(--ink); }
+.presets :checked + span::after { scale: 1; }
+.presets :focus-visible + span { outline: 2px solid currentColor; outline-offset: 6px; }
+.rotate { display: grid; place-items: center; width: 44px; height: 3.25rem; }
+.rotate:is(:hover, :focus-visible) svg { rotate: 180deg; }
+.fields .dimensions, .fields .quantities { margin-top: 1.25rem; }
+.fields .quantities { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.fields .quantities input { font-size: clamp(1.35rem, 2.4vw, 2rem); }
+.fields input[aria-invalid] { border-bottom-style: dashed; }
+.stock { display: block; margin-top: 1.25rem; font-size: var(--fs-small); }
+.stock select {
+  display: block;
+  width: 100%;
+  appearance: none;
+  padding: .5rem 1.5rem .5rem 0;
+  color: inherit;
+  background: var(--select-arrow) right .3rem center / .8rem auto no-repeat;
+  border: none;
+  border-bottom: 2px solid currentColor;
+  border-radius: 0;
+  font: 500 clamp(1.1rem, 1.6vw, 1.375rem)/1.35 var(--font-sans);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .presets span::after { transition: scale .35s var(--ease-out); }
+  .rotate svg { transition: rotate .55s var(--ease-out); }
+}
+@media (max-width: 800px) {
+  .presets { margin-top: .45rem; }
+  .fields .dimensions, .fields .quantities, .stock { margin-top: .85rem; }
+  .fields .quantities { gap: 1rem; }
+  .rotate { height: 44px; }
+}

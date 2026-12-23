@@ -490,6 +490,65 @@ export const tiskServices: ServicePage[] = [
     finalCta: "Nacenit plakáty",
   },
   {
+    slug: "letaky",
+    hub: "tisk",
+    printLayout: "flyers",
+    navLabel: "Letáky",
+    metaTitle: "Tisk letáků Opava a Ostrava – A6, A5, A4 i DL | Visibly",
+    metaDescription:
+      "Tisk letáků v Opavě od pár kusů po tisícové série. Vyberte si papír, vyzkoušejte skládání a porovnejte dva náklady. Dodáme do Ostravy i po celém kraji.",
+    eyebrow: "Tisk · Letáky",
+    h1: "Tisk letáků\nv Opavě.",
+    intro: "Padesát pozvánek na otevření kavárny. Padesát tisíc letáků do schránek. Vytiskneme vám jednoduchý lístek i skládaný leták, který se vejde do kapsy.",
+    hint: "Osobní odběr v Opavě. Dodání do Ostravy i po celém Moravskoslezském kraji.",
+    heroMedia: {
+      label: "Letáky na trhy",
+      variant: "wide",
+      src: "/images/letaky/hero.webp",
+      alt: "Růžové a žluté letáky s ilustracemi rajčat a ředkviček pro trhy v Opavě a Ostravě",
+    },
+    scroll: { label: "Vyzkoušet skládání", href: "#skladani" },
+    faqTitle: "Než dáte leták do tisku",
+    faq: [
+      {
+        q: "Jaký formát letáku vybrat do schránky a jaký na pult?",
+        a: "Na jednu akční nabídku do schránky se hodí A5 (148 × 210 mm). Na pozvánku s datem a adresou stačí A6 (105 × 148 mm). Do úzkého stojánku na pultě se vejde leták DL (99 × 210 mm). U vlastního stojánku změřte i výšku přední hrany, aby nezakryla název.",
+      },
+      {
+        q: "Jaký je rozdíl mezi letákem DL a A4 složenou na DL?",
+        a: "Samostatný DL je jeden úzký list. Když vytiskneme A4 na šířku z obou stran a dvakrát ji přeložíme, získáte ve stejném stojánku šest ploch pro text a fotky. Na přední stranu se vejde nabídka, dovnitř ceník a dozadu mapa s kontaktem.",
+      },
+      {
+        q: "Kolik stojí tisk 1 000 letáků A5?",
+        a: "U stejného počtu rozhoduje papír, tisk na jednu nebo obě strany a dokončení. Vyberte A5, nastavte počet na 1 000 a připište, kam mají letáky dorazit. Pokud zvažujete i 2 000 kusů, doplňte druhé množství. U obou variant dostanete cenu za kus i celkem.",
+      },
+      {
+        q: "Mám jen logo a pár fotek. Navrhnete i grafiku?",
+        a: "Ano. Napište, komu leták předáte a co má člověk po přečtení udělat. Třeba přinést kupon do prodejny. Pomůžeme zkrátit text, navrhneme obě strany a pošleme náhled ke schválení. Grafiku v nabídce vyčíslíme zvlášť.",
+      },
+      {
+        q: "Jak připravit PDF pro oboustranný nebo skládaný leták?",
+        a: "Do jednoho PDF uložte dvě stránky v rozloženém formátu. Na první dejte líc, na druhou rub. Vložte písma, fotky připravte ideálně ve 300 DPI a pozadí protáhněte o 3 mm za ořez. Text a QR kód nechte alespoň 5 mm od řezu i přehybů. Pro sklad do C si před návrhem vyžádejte přesnou šablonu.",
+      },
+      {
+        q: "Můžu mít pro každou prodejnu jinou akci?",
+        a: "Ano. K souborům přiložte seznam poboček, adresy a počty pro každou z nich. Můžeme změnit jen cenu, datum nebo kontakt na zadní straně. Před tiskem vám pošleme jednotlivé verze ke kontrole.",
+      },
+      {
+        q: "Stihnete letáky před začátkem akce?",
+        a: "Pošlete nám termín, kdy letáky potřebuje obsluha, pořadatel nebo distributor. Započítáme i čas na skládání, balení a cestu. Potvrdíme vám datum předání a řekneme, do kdy potřebujeme schválenou grafiku.",
+      },
+    ],
+    guides: [
+      { label: "Jak připravit data pro tisk", href: "/pruvodce/jak-pripravit-data-pro-tisk" },
+      { label: "Vizitky, brožury a další tiskoviny", href: "/tisk/tiskoviny" },
+      { label: "Plakáty ke stejné akci", href: "/tisk/plakaty" },
+    ],
+    finalTitle: "Co bude na vašem letáku?",
+    finalText: "„Otevíráme bistro v Ostravě. Potřebujeme 500 letáků A5, z jedné strany menu a z druhé kupon na první kávu. Logo a fotky máme. Zvládnete i návrh?“",
+    finalCta: "Nacenit letáky",
+  },
+  {
     slug: "tiskoviny",
     hub: "tisk",
     navLabel: "Tiskoviny",
@@ -514,7 +573,7 @@ export const tiskServices: ServicePage[] = [
     variantsTitle: "Co dáváte lidem do ruky?",
     variants: [
       { title: "Vizitky", text: "Klasické i s povrchovou úpravou, která je poznat hmatem.", href: "/kontakt#poptavka", cta: "Poptat vizitky" },
-      { title: "Letáky a akční nabídky", text: "Do schránek, na pulty i k objednávkám.", href: "/kontakt#poptavka", cta: "Poptat letáky" },
+      { title: "Letáky a akční nabídky", text: "Do schránek, na pulty i k objednávkám. Vyberte formát a vyzkoušejte skládání.", href: "/tisk/letaky", cta: "Tisk letáků" },
       { title: "Brožury a katalogy", text: "Vázané prezentace produktů a služeb.", href: "/kontakt#poptavka", cta: "Poptat brožury" },
       { title: "Poukázky a pozvánky", text: "Tiskoviny, které se darují — s papírem, který to unese.", href: "/kontakt#poptavka", cta: "Poptat poukázky" },
     ],

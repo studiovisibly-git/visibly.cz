@@ -6,13 +6,13 @@ import {
   posterCount, posterFormats, posterMm, posterOrder, posterPaperHref, posterPapers, type PosterPaper,
 } from "@/lib/poster-order";
 import { registerProductInquiry } from "@/lib/product-inquiry";
-import { PhotoViews } from "./PhotoViews";
+import { SheetFields } from "./SheetFields";
+import { PaperChoice, type PaperView } from "./PaperChoice";
 import { LinkLabel } from "./LinkLabel";
-import hub from "./ServiceHub.module.css";
 import shared from "./SizeStudy.module.css";
 import styles from "./Posters.module.css";
 
-const papers: { id: PosterPaper; label: string; src: string; alt: string; title: string; text: string }[] = [
+const papers: PaperView<PosterPaper>[] = [
   {
     id: "vylep", label: "Na výlep", src: "/images/plakaty/papir-vylep.webp",
     alt: "Fotografie trumpety na tenkém plakátovém papíru ve stohu",
@@ -32,36 +32,6 @@ const papers: { id: PosterPaper; label: string; src: string; alt: string; title:
     text: "Na lesklém fotopapíru vyniknou syté barvy i jemné přechody ve stínech. Hodí se na výstavní fotografii i na velký portrét z vašeho vlastního snímku.",
   },
 ];
-
-function PaperChoice({ onSelect }: { onSelect: (paper: PosterPaper) => void }) {
-  const [sample, setSample] = useState<PosterPaper>("foto");
-  return (
-    <section id="papir" className={hub.caseStudy} aria-labelledby="papir-title">
-      <div className={`container ${hub.caseGrid}`} data-pilot-sequence="reading">
-        <h2 className="h2" id="papir-title" data-pilot-enter="heading">Na jaký papír tisknout?</h2>
-        <PhotoViews name="papir" legend="Porovnat stejný motiv na třech papírech" initial="foto" views={papers} onViewChange={setSample}>
-          <a className="arrow-link" href="#formaty" data-inquiry-clearance="" onClick={() => onSelect(sample)}>
-            <LinkLabel arrow="↓">Použít tento papír</LinkLabel>
-          </a>
-        </PhotoViews>
-        <div className={hub.caseText}>
-          <p data-pilot-enter>Porovnejte si tři povrchy na stejném motivu. Všimněte si hlavně odlesků na tmavém pozadí.</p>
-          <dl>
-            {papers.map(({ id, title, text }) => (
-              <div key={id} data-pilot-enter>
-                <dt>{title}</dt>
-                <dd>{text}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className={hub.actions} data-pilot-enter data-inquiry-clearance="">
-            <Link className="arrow-link" href="/tisk/billboardy-a-citylighty"><LinkLabel>Tisk do prosvětlených rámů</LinkLabel></Link>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 function PosterScale({ w, h }: { w: number; h: number }) {
   // Standardní formáty ve stejné scéně 3 × 2,25 m. U atypů oddálíme i postavu a její kótu.
@@ -109,7 +79,10 @@ export function PosterStudy({ label }: { label: string }) {
   const [paper, setPaper] = useState<PosterPaper>();
   return (
     <>
-      <PaperChoice onSelect={setPaper} />
+      <PaperChoice papers={papers} initial="foto" target="#formaty" onSelect={setPaper}
+        intro="Porovnejte si tři povrchy na stejném motivu. Všimněte si hlavně odlesků na tmavém pozadí.">
+        <Link className="arrow-link" href="/tisk/billboardy-a-citylighty"><LinkLabel>Tisk do prosvětlených rámů</LinkLabel></Link>
+      </PaperChoice>
       <PosterSize label={label} paper={paper} onSelect={setPaper} />
     </>
   );
@@ -127,7 +100,6 @@ function PosterSize({ label, paper, onSelect }: {
   const w = posterMm(width), h = posterMm(height);
   const count = posterCount(pieces);
   const other = posterCount(compare);
-  const invalid = { width: !w, height: !h, pieces: !count, compare: !!compare && (!other || count === other) };
 
   // Dokud se nezmění rozměr ani náklad, ostatní výzvy přenášejí jen vědomou volbu papíru.
   const selected = edited ? order?.href : paper && posterPaperHref(paper);
@@ -140,54 +112,15 @@ function PosterSize({ label, paper, onSelect }: {
     setEdited(true);
   }
 
-  function field(key: keyof typeof values, title: string) {
-    return (
-      <label>{title}
-        <input value={values[key]} inputMode="numeric" autoComplete="off"
-          placeholder={key === "compare" ? "Volitelně" : undefined}
-          aria-invalid={invalid[key] || undefined} aria-describedby={invalid[key] ? "plakat-stav" : undefined}
-          onFocus={e => e.currentTarget.select()} onChange={e => update({ [key]: e.target.value })} />
-      </label>
-    );
-  }
-
   return (
     <section id="formaty" className={`container ${shared.section}`} aria-labelledby="formaty-title" data-pilot-sequence="reading">
       <h2 className="h2" id="formaty-title" data-pilot-enter="heading">Jak velký bude váš plakát?</h2>
       <div className={shared.layout} data-pilot-controls="" data-inquiry-clearance="">
         <div className={shared.fields} data-pilot-enter>
           <p>Vyberte formát nebo zadejte vlastní rozměry.</p>
-          <fieldset className={styles.presets}>
-            <legend className="sr-only">Formát plakátu</legend>
-            {Object.entries(posterFormats).map(([name, [a, b]]) => (
-              <label key={name}>
-                <input type="radio" name="format" className="sr-only" value={name}
-                  checked={w === a && h === b || w === b && h === a}
-                  onChange={() => update({ width: String(w > h ? b : a), height: String(w > h ? a : b) })} />
-                <span>{name === "50 × 70" ? "50 × 70 cm" : name}</span>
-              </label>
-            ))}
-          </fieldset>
-          <div className={`${shared.pair} ${styles.dimensions}`}>
-            {field("width", "Šířka v mm")}
-            <button type="button" className={styles.rotate} aria-label="Prohodit šířku a výšku" title="Otočit plakát"
-              onClick={() => update({ width: height, height: width })}>
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-                <path d="M3 8h17l-5-5M21 16H4l5 5" />
-              </svg>
-            </button>
-            {field("height", "Výška v mm")}
-          </div>
-          <label className={styles.stock}>Papír
-            <select value={paper ?? ""} onChange={e => onSelect((e.target.value || undefined) as PosterPaper | undefined)}>
-              <option value="">Nechám si poradit</option>
-              {Object.entries(posterPapers).map(([id, name]) => <option value={id} key={id}>{name}</option>)}
-            </select>
-          </label>
-          <div className={`${shared.pair} ${styles.quantities}`}>
-            {field("pieces", "Počet kusů")}
-            {field("compare", "Druhý počet")}
-          </div>
+          <SheetFields values={values} update={update} w={w} h={h} count={count} other={other}
+            formats={posterFormats} legend="Formát plakátu" status="plakat-stav"
+            paper={paper} papers={posterPapers} onSelect={onSelect} />
         </div>
 
         <figure className={`${shared.diagram} ${styles.preview}`} data-pilot-enter>

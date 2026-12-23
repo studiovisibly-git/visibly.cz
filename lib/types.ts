@@ -96,7 +96,7 @@ type DetailPageBase = ServicePageBase & {
 };
 
 export type PrintDetailPage = DetailPageBase & {
-  printLayout: "large-format" | "banners" | "stickers" | "objects" | "posters";
+  printLayout: "large-format" | "banners" | "stickers" | "objects" | "posters" | "flyers";
   heightMark?: { value: string; href: string };
 };
 

@@ -1,0 +1,58 @@
+.preview { grid-area: picture; min-width: 0; margin: 0; container-type: inline-size; }
+.stage {
+  display: grid;
+  place-items: center;
+  --size: min(78cqw, 55svh);
+  height: min(71.43cqw, 50.36svh);
+  overflow: clip;
+  background: var(--surface);
+}
+.model { position: relative; }
+.panel {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 100%;
+  box-shadow: .45cqw 1cqw 1.45cqw -.55cqw #160b0638;
+}
+.panel svg, .panel span { width: 100%; height: 100%; position: absolute; inset: 0; }
+.panel span { background: linear-gradient(90deg, #1d1000, #381e001c 55%); }
+.stage:not([data-fold="bez"]) .panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #200a0018, transparent 4%, transparent 95%, #381e0012);
+}
+.tools { display: flex; align-items: center; gap: clamp(.85rem, 4cqw, 1.8rem); padding-top: .5rem; }
+.tools button {
+  position: relative;
+  font-size: clamp(.875rem, 3cqw, 1.0625rem);
+  min-height: 44px;
+  color: var(--muted);
+  cursor: pointer;
+}
+.tools button:is([aria-pressed="true"],:hover,.flip) { color: var(--ink); }
+.tools button[aria-pressed]::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 .3em;
+  height: 2px;
+  background: currentColor;
+  transform-origin: left;
+  scale: 0 1;
+}
+.tools button[aria-pressed="true"]::before { scale: 1; }
+.tools .flip { display: flex; gap: .35rem; align-items: center; margin-left: auto; }
+.preview figcaption { font-size: var(--fs-small); color: var(--muted); font-weight: 500; margin-top: .75rem; }
+@container (max-width: 22rem) {
+  .tools { justify-content: space-between; gap: .4rem; }
+  .tools .flip { margin: 0; gap: .2rem; }
+  .flip svg { width: 17px; }
+  .preview figcaption { font-size: .82rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .model { transition: width .55s var(--ease-out), height .55s var(--ease-out); }
+  .tools button::before { transition: scale .35s var(--ease-out); }
+  .flip svg { transition: rotate .55s var(--ease-out); }
+  .flip:is(:hover, :focus-visible) svg { rotate: -65deg; }
+}

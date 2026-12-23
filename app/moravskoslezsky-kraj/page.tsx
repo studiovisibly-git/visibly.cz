@@ -112,7 +112,8 @@ export default function MoravskoslezskyKrajPage() {
           </p>
           <p>
             Chystáte akci ve více městech? U <Link href="/tisk/plakaty" className="arrow-link"><LinkLabel>tisku plakátů</LinkLabel></Link>{" "}
-            si vyberete papír a porovnáte formáty. Pro každé město můžeme vytisknout jiný termín i počet kusů.
+            si vyberete papír a porovnáte formáty. Přidáme i <Link href="/tisk/letaky" className="arrow-link"><LinkLabel>letáky s programem</LinkLabel></Link>{" "}
+            a pro každé město zabalíme správný počet kusů.
           </p>
         </div>
         <Directory

@@ -536,6 +536,7 @@ a:where(:has(h3)) > :where(span[aria-hidden="true"]),
 }
 
 .arr[data-direction="↓"] { translate: 0 var(--link-arrow-x, 0); }
+.arr[data-direction="↑"] { translate: 0 var(--link-arrow-y, 0); }
 .arr[data-direction="→"] { translate: var(--link-arrow-x, 0) 0; }
 
 /* V souvislém textu se linka klonuje pod každý skutečně zalomený řádek. */

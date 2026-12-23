@@ -17,6 +17,7 @@ export const tiskLinks: MenuLink[] = [
   { label: "Roll-upy", href: "/tisk/roll-upy", group: "Velké formáty" },
   { label: "Billboardy a citylighty", href: "/tisk/billboardy-a-citylighty", group: "Velké formáty" },
   { label: "Plakáty", href: "/tisk/plakaty", group: "Tiskoviny a propagace" },
+  { label: "Letáky", href: "/tisk/letaky", group: "Tiskoviny a propagace" },
   { label: "Tiskoviny", href: "/tisk/tiskoviny", group: "Tiskoviny a propagace" },
   { label: "POS materiály", href: "/tisk/pos-materialy", group: "Tiskoviny a propagace" },
   { label: "Tisk fotoobrazů", href: "/tisk/tisk-fotoobrazu", group: "Fólie a dekorace" },

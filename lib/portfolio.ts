@@ -51,7 +51,7 @@ const selection: Record<string, Shot[]> = {
   ],
   witwit: [
     ["witwit-logo", "Celopolep dodávky do matné černé", "polepy-dodavek"],
-    ["witwit-letaky", "Letáky pro hotelové recepce", "tiskoviny"],
+    ["witwit-letaky", "Letáky pro hotelové recepce", "tiskoviny", "letaky"],
     ["witwit-logo", "Bílé logo na tmavém skle", "rezana-grafika"],
   ],
   "ps-green": [
