@@ -65,7 +65,7 @@ const otherProducts = [
   { label: "Tisk letáků", href: "/tisk/letaky" },
   { label: "Roll-upy", href: "/tisk/roll-upy" },
   { label: "Billboardy a citylighty", href: "/tisk/billboardy-a-citylighty" },
-  { label: "Firemní tiskoviny", href: "/tisk/tiskoviny" },
+  { label: "Vizitky a firemní tiskoviny", href: "/tisk/tiskoviny" },
   { label: "Potisk textilu", href: "/reklama/reklamni-textil" },
 ];
 

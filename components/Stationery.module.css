@@ -1,0 +1,60 @@
+.stationery p { text-wrap: pretty; }
+.stationery .study {
+  grid-template-areas: "finishes order" "picture order" "tip order";
+  grid-template-rows: auto auto 1fr;
+  row-gap: 1.15rem;
+  align-items: start;
+}
+.order { grid-area: order; align-self: center; }
+.order > div + div { margin-top: 1.75rem; }
+.finishes, .sides { min-width: 0; border: 0; margin: 0; padding: 0; }
+.finishes {
+  grid-area: finishes;
+  display: grid;
+  grid-template-columns: 1fr .75fr .75fr 1.24fr 1fr;
+  border-bottom: 1px solid var(--line);
+}
+.tip { grid-area: tip; max-width: 32em; line-height: 1.4; font-size: clamp(1.05rem, 1.4vw, 1.25rem); }
+.tip h3 { font-size: 1.16em; line-height: 1.16; letter-spacing: -.025em; }
+.tip p { margin-top: .5rem; }
+.finishes label { text-align: center; cursor: pointer; }
+.finishes span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding-block: .45rem .8rem;
+  color: var(--muted);
+  font-size: clamp(.94rem, 1.45vw, 1.25rem);
+}
+.finishes span::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: currentColor;
+  transform-origin: left center;
+  scale: 0 1;
+}
+.finishes :checked + span, .finishes label:hover span { color: var(--ink); }
+.finishes :checked + span::after { scale: 1; }
+.finishes :focus-visible + span { outline: 2px solid currentColor; outline-offset: 3px; }
+.sides { display: flex; flex-wrap: wrap; column-gap: 1.2rem; margin-top: .9rem; }
+.sides label { display: flex; gap: .45rem; align-items: center; cursor: pointer; min-height: 44px; }
+.sides input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .stationery section :global(.pilot-entering[data-pilot-enter="heading"]) { --pilot-in-x: -100px; --pilot-in-y: 0px; }
+  .finishes span::after { transition: scale .35s var(--ease-out); }
+}
+@media (max-width: 800px) {
+  .stationery .study {
+    grid-template-areas: "finishes" "picture" "tip" "order";
+    row-gap: 1rem;
+    max-width: 33rem;
+    margin-inline: auto;
+  }
+  .finishes span { font-size: clamp(.8rem, 3.65vw, 1.05rem); }
+  .tip { font-size: 1rem; }
+  .order { margin-top: .9rem; }
+  .sides { margin-top: .6rem; font-size: .94rem; gap: 0 .85rem; }
+}

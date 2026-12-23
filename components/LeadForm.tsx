@@ -8,6 +8,7 @@ import { flyerFields } from "@/lib/flyer-order";
 import { posterFields } from "@/lib/poster-order";
 import { objectDescription } from "@/lib/print-objects";
 import { bannerSize, printSize } from "@/lib/print-size";
+import { stationeryFields } from "@/lib/stationery-order";
 import { stickerFields } from "@/lib/sticker-order";
 import { storefrontFields } from "@/lib/storefront";
 import { EMAIL, EMAIL_HREF } from "@/lib/site";
@@ -149,9 +150,10 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const storefront = textile || textileSelection ? null : storefrontFields(params);
   const poster = textile || textileSelection ? null : posterFields(params);
   const flyer = textile || textileSelection ? null : flyerFields(params);
+  const stationery = textile || textileSelection ? null : stationeryFields(params);
   const [data, setData] = useState(() => {
     if (params.has("produkt")) return EMPTY_FIELDS;
-    const initial = storefront ?? poster ?? flyer;
+    const initial = storefront ?? poster ?? flyer ?? stationery;
     if (initial) return { ...EMPTY_FIELDS, rozmer: initial.rozmer, pocet: initial.pocet };
     if (params.get("sluzba") === "samolepky-a-folie") {
       return { ...EMPTY_FIELDS, ...stickerFields(params) };
@@ -209,11 +211,14 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const isSticker = !project && slug === "samolepky-a-folie" && oblast === OBLASTI.tisk && !isTextile;
   const isPoster = poster !== null && oblast === OBLASTI.tisk;
   const isFlyer = flyer !== null && oblast === OBLASTI.tisk;
+  const isStationery = stationery !== null && oblast === OBLASTI.tisk;
+  const isPaperPrint = isPoster || isFlyer || isStationery;
+  const printItem = isStationery ? params.get("tiskovina") : null;
   const vehicle = !project && !produkt && !isTextile && oblast === OBLASTI.polep
     ? vehicleFields(slug, params.get("rozsah")) : null;
   const isStorefront = storefront !== null && oblast === OBLASTI.polep;
   const objects = isObjectPrint ? objectDescription(params.get("predmety")) : "";
-  const selection = isPoster ? poster : isFlyer ? flyer : isStorefront ? storefront : null;
+  const selection = isPaperPrint ? poster ?? flyer ?? stationery : isStorefront ? storefront : null;
   const popis = popisRucne ?? (objects || vehicle?.description || selection?.description || predvyplneno.popis);
   const isCombined = oblast === MULTIPLE;
   // Příjem eviduje jedinou oblast. První výběr určí zařazení, celý seznam patří do zadání.
@@ -498,6 +503,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
                   isBanner ? "Kam banner pověsíte? *" :
                   isPoster ? "Kde budou plakáty viset? *" :
                   isFlyer ? "Jaké letáky potřebujete a kam je dodáme? *" :
+                  isStationery ? "Jaké tiskoviny potřebujete a kam je dodáme? *" :
                   isSticker ? "Na co samolepky nalepíte? *" :
                   isObjectPrint ? "Co chcete potisknout? *" :
                   isStorefront ? "Kde je výloha a co na ní chcete mít? *" :
@@ -513,6 +519,10 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
                   isBanner ? "Popište místo a způsob uchycení. Připište, jestli si plachtu vyzvednete v Opavě, nebo potřebujete dopravu či montáž." :
                   isPoster ? "Třeba ve výloze, v rámu nebo na výlepové ploše. Napište, jestli si plakáty vyzvednete v Opavě, nebo kam je máme dodat." :
                   isFlyer ? "Připište, jestli máte hotovou grafiku a kde letáky převezmete. Pro více poboček uveďte počet kusů pro každou zvlášť." :
+                  printItem === "vizitky" ? "Pokud má každý dostat jiný počet vizitek, rozepište množství. Připište, jaký papír si přejete, nebo si nechte poradit." :
+                  printItem === "brozury" ? "Vzor si upravte podle své brožury. Uveďte počet stran včetně obálky, papír a typ vazby." :
+                  printItem === "poukazy" ? "Vzor si upravte podle svého poukazu. Napište, které údaje budete dopisovat ručně a co máme vytisknout." :
+                  isStationery ? "U vizitek uveďte počet jmen a kusů na osobu, u brožury počet stran a vazbu. Papír i úpravu vám doporučíme." :
                   isSticker ? "Popište povrch a použití. Třeba sklenice do lednice nebo venkovní cedule na slunci. Připište, jestli se budou samolepky často otírat." :
                   objects ? "Ke každé položce připište počet kusů a co na ně vytiskneme. Seznam můžete upravit." :
                   isObjectPrint ? "Popište předmět, materiál a místo pro potisk. Má se logo lesknout nebo se na každém kusu mění jméno?" :
@@ -538,23 +548,25 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
                   {isTextile ? <>Velikost potisku <small>— pokud ji znáte</small></> :
                     isPoster ? "Formát nebo rozměr plakátu" :
                     isFlyer ? "Rozměr rozloženého letáku" :
+                    isStationery ? "Formát po ořezu" :
                     isSticker ? "Tvar a rozměr samolepky" :
                     isStorefront ? <>Šířka × výška skel <small>— stačí přibližně</small></> :
                     vehicle ? <>Rozměr polepu <small>— pokud ho znáte</small></> :
                     isObjectPrint ? "Rozměry předmětu a motivu" : <>Rozměr <small>— stačí orientačně</small></>}
                 </span>
-                <input {...inputProps("rozmer")} placeholder={isPoster ? "Např. A2 nebo 50 × 70 cm" : isFlyer ? "Např. A5 nebo 99 × 210 mm" : isStorefront ? "Např. 120 × 200 cm" : vehicle ? "Např. logo 40 × 20 cm" : isTextile ? "Např. logo na hrudi 8 cm" : isSticker ? "Např. kruh, Ø 40 mm" : isObjectPrint ? "Např. štítek 8 × 3 cm" : "např. 3 × 1 m"} />
+                <input {...inputProps("rozmer")} placeholder={isPoster ? "Např. A2 nebo 50 × 70 cm" : isFlyer ? "Např. A5 nebo 99 × 210 mm" : isStationery ? "Např. 90 × 50 mm nebo A5" : isStorefront ? "Např. 120 × 200 cm" : vehicle ? "Např. logo 40 × 20 cm" : isTextile ? "Např. logo na hrudi 8 cm" : isSticker ? "Např. kruh, Ø 40 mm" : isObjectPrint ? "Např. štítek 8 × 3 cm" : "např. 3 × 1 m"} />
               </label>
               {!textileSelection && <label data-pilot-enter className="field">
                 <span>
                   {isSticker ? "Počet kusů a motivů" :
                     isPoster ? "Počet plakátů" :
                     isFlyer ? "Počet letáků" :
+                    isStationery ? "Celkový počet kusů" :
                     isStorefront ? "Počet skel" :
                     vehicle ? "Počet vozů" :
                     isTextile || isObjectPrint || isBanner ? "Počet kusů" : <>Počet <small>— kusy, plocha, rozsah</small></>}
                 </span>
-                <input {...inputProps("pocet")} placeholder={isPoster ? "Např. porovnat 50 a 100 ks" : isFlyer ? "Např. porovnat 500 a 1 000 ks" : isStorefront ? "Např. 3 skla" : vehicle ? "Např. 2 vozy" : isTextile ? "Např. 12 ks" : isSticker ? "Např. 3 motivy po 100 ks" : "např. 2 ks"} />
+                <input {...inputProps("pocet")} placeholder={isPoster ? "Např. porovnat 50 a 100 ks" : isFlyer ? "Např. porovnat 500 a 1 000 ks" : isStationery ? "Např. 300 ks" : isStorefront ? "Např. 3 skla" : vehicle ? "Např. 2 vozy" : isTextile ? "Např. 12 ks" : isSticker ? "Např. 3 motivy po 100 ks" : "např. 2 ks"} />
               </label>}
               {isTextile && !textileSelection && <label data-pilot-enter={textile || undefined} className="field">
                 <span>Velikosti a počty</span>
@@ -562,13 +574,13 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
               </label>}
               <label data-pilot-enter className="field">
                 <span>
-                  {isPoster ? "Termín předání plakátů" : isFlyer ? "Termín předání letáků" : <>Termín <small>— kdy výsledek potřebujete</small></>}
+                  {isPoster ? "Termín předání plakátů" : isFlyer ? "Termín předání letáků" : isStationery ? "Termín předání tiskovin" : <>Termín <small>— kdy výsledek potřebujete</small></>}
                 </span>
                 <input {...inputProps("termin")} placeholder="např. do konce měsíce" />
               </label>
               <label data-pilot-enter className="field">
                 <span>
-                  {isPoster || isFlyer ? "Odkaz na podklady k tisku" : isStorefront ? "Odkaz na fotku výlohy" : vehicle ? "Odkaz na fotky vozu" : isTextile ? "Odkaz na logo" : isBanner ? "Odkaz na fotku místa nebo grafiku" : isSticker ? "Odkaz na motiv nebo fotku" : isObjectPrint ? "Odkaz na fotku nebo logo" : "Odkaz na data"} <small>— volitelné</small>
+                  {isPaperPrint ? "Odkaz na podklady k tisku" : isStorefront ? "Odkaz na fotku výlohy" : vehicle ? "Odkaz na fotky vozu" : isTextile ? "Odkaz na logo" : isBanner ? "Odkaz na fotku místa nebo grafiku" : isSticker ? "Odkaz na motiv nebo fotku" : isObjectPrint ? "Odkaz na fotku nebo logo" : "Odkaz na data"} <small>— volitelné</small>
                 </span>
                 <input {...inputProps("odkaz")} type="url" placeholder="https://…" />
               </label>
@@ -577,7 +589,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
             <p data-pilot-enter className={styles.files}>
               {isStorefront
                 ? "Vyfoťte z ulice celou výlohu včetně rámů a dveří. Fotku můžete přiložit i k odpovědi na potvrzovací e-mail."
-                : isPoster || isFlyer
+                : isPaperPrint
                 ? "Máte hotové PDF? Vložte odkaz nebo soubor přiložte k odpovědi na potvrzovací e-mail. Pokud chcete návrh od nás, pošlete nám text, logo nebo fotku."
                 : vehicle
                 ? "Vyfoťte oba boky a záď vozu. Fotky můžete přiložit i k odpovědi na potvrzovací e-mail."

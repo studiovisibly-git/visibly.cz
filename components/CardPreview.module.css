@@ -1,0 +1,47 @@
+.preview { grid-area: picture; margin: 0; min-width: 0; }
+.stage {
+  display: grid;
+  place-items: center;
+  grid-template: 100% / 100%;
+  aspect-ratio: 1.6;
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+  background: linear-gradient(130deg, #f8f2e7, #ded7c9 80%, #ede7db);
+  color: #09332f;
+}
+.card { position: relative; perspective: 1100px; }
+.print {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  box-shadow: 0 1px #cec9b7, 0 2px #8e897b, 1px 5px 5px #34251926, 5px 14px 20px -7px #34251959, 12px 30px 42px -10px #34251930;
+}
+/* WebKit při vnoření do nakloněné plochy občas kreslí i odvrácený líc. */
+.print:last-child { transform: rotateY(-180deg); opacity: 0; }
+.card[data-back=true] .print:first-child { transform: rotateY(180deg); opacity: 0; }
+.card[data-back=true] .print:last-child { transform: rotateY(0); opacity: 1; }
+.print svg { display: block; width: 100%; height: 100%; }
+.glint stop { stop-color: #fffef3; }
+.grain { opacity: .14; }
+.diffuse { opacity: .11; }
+.stage[data-finish="bez"] .grain { opacity: .41; }
+.stage[data-finish="bez"] .diffuse { opacity: .03; }
+.stage[data-finish="soft"] .grain { opacity: .18; }
+.stage[data-finish="soft"] .diffuse { opacity: .055; }
+.stage[data-finish="lesk"] .grain { opacity: .04; }
+.caption, .caption label, .caption button { display: flex; align-items: center; min-height: 44px; }
+.caption { gap: 1.5rem; justify-content: space-between; margin-block: .6rem .25rem; }
+.caption label { gap: 1rem; flex: 1; min-width: 0; }
+.caption input { min-width: 0; margin: 0; max-width: 14rem; width: 100%; height: 44px; accent-color: var(--ink); cursor: ew-resize; }
+.caption button { gap: .45rem; }
+.note { color: var(--muted); font-size: var(--fs-small); }
+@media (prefers-reduced-motion: no-preference) {
+  .card { transition: width .52s var(--ease-out), height .52s var(--ease-out), transform .1s linear; }
+  .print { transition: transform .68s ease-in-out, opacity 0s .34s; }
+  .grain, .diffuse { transition: opacity .38s; }
+  .caption button svg { transition: rotate .6s var(--ease-out); }
+  .caption button[aria-pressed=true] svg { rotate: -180deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card { transform: none !important; }
+}

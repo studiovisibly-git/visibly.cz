@@ -137,28 +137,37 @@ export function ProductIndex({ items }: { items: LinkItem[] }) {
   );
 }
 
-export function PrintPair({ id, title, items, square }: {
+export function PrintPair({ id, title, items, square, linkPhotos }: {
   id: string;
   title: string;
-  items: { src: string; alt: string; title: string; text: string; link?: LinkItem; detail?: string }[];
+  items: { id?: string; src: string; alt: string; title: string; text: string; link?: LinkItem; detail?: string }[];
   square?: boolean;
+  linkPhotos?: boolean;
 }) {
   return (
     <section className={`container finish-gallery ${hub.handover}`} id={id} data-pilot-sequence>
       <SectionHead title={title} circleMotion />
       <div className={`finish-pair ${styles.pair}`}>
-        {items.map(item => (
-          <figure key={item.title}>
-            <div className={`finish-mask ${styles.mask}`} data-pilot-enter data-pilot-mask>
-              <img src={item.src} className={item.detail} width={1280} height={square ? 1280 : 853} loading="lazy" alt={item.alt} />
-            </div>
-            <figcaption data-pilot-enter>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-              {item.link && <Link className="arrow-link" href={item.link.href}><LinkLabel>{item.link.label}</LinkLabel></Link>}
-            </figcaption>
-          </figure>
-        ))}
+        {items.map(item => {
+          const photo = <img src={item.src} className={item.detail} width={1280} height={square ? 1280 : 853} loading="lazy" alt={item.alt} />;
+          const mask = `finish-mask ${styles.mask}`;
+          return (
+            <figure id={item.id} key={item.title}>
+              {linkPhotos && item.link ? (
+                <Link className={mask} href={item.link.href} aria-label={item.link.label} data-pilot-enter data-pilot-mask>
+                  {photo}
+                </Link>
+              ) : (
+                <div className={mask} data-pilot-enter data-pilot-mask>{photo}</div>
+              )}
+              <figcaption data-pilot-enter>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+                {item.link && <Link className="arrow-link" href={item.link.href}><LinkLabel>{item.link.label}</LinkLabel></Link>}
+              </figcaption>
+            </figure>
+          );
+        })}
       </div>
     </section>
   );

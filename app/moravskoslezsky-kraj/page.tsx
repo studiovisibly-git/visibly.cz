@@ -115,6 +115,10 @@ export default function MoravskoslezskyKrajPage() {
             si vyberete papír a porovnáte formáty. Přidáme i <Link href="/tisk/letaky" className="arrow-link"><LinkLabel>letáky s programem</LinkLabel></Link>{" "}
             a pro každé město zabalíme správný počet kusů.
           </p>
+          <p>
+            Objednáváte <Link href="/tisk/tiskoviny" className="arrow-link"><LinkLabel>vizitky pro celý tým</LinkLabel></Link>?
+            {" "}Spočítejte si náklad podle počtu jmen. Hotové sady rozdělíme po pobočkách.
+          </p>
         </div>
         <Directory
           cols={2}

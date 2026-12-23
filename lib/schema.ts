@@ -65,6 +65,7 @@ const knowsAbout = [
   "roll-upy",
   "plakáty",
   "tisk letáků",
+  "tisk vizitek",
   "tiskoviny",
   "POS materiály",
   "tisk fotoobrazů",

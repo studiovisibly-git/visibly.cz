@@ -86,10 +86,11 @@ const products = [
   {
     title: "Tiskoviny",
     slug: "tiskoviny",
-    text: "Vizitky, poukazy a brožury v barvách vaší značky. U brožury nám napište počet stran a jakou chcete vazbu.",
+    text: "Vizitky pro celý tým, brožury i dárkové poukazy. Podívejte se, jak na stejném návrhu vypadá běžný tisk, laminace a parciální lak.",
     label: "Nacenit tiskoviny",
-    src: "/images/realizace-reformlab-poukazy-optimized.jpg",
-    alt: "Dárkové poukazy pro studio ReformLab",
+    src: "/images/tiskoviny/vizitky.webp",
+    alt: "Tmavě zelené vizitky s lesklým detailem",
+    more: { label: "Porovnat povrchy vizitek", href: "/tisk/tiskoviny#vizitky" },
   },
   {
     title: "Tisk tapet",

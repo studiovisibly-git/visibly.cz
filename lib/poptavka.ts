@@ -186,8 +186,8 @@ const STRANKY: Record<string, Stranka> = {
     photo: "/images/letaky/serie.webp",
   },
   "/tisk/tiskoviny": {
-    label: "Poptat tiskoviny", hint: "Jaký náklad plánujete?",
-    photo: "/images/realizace-witwit-letaky-optimized.jpg",
+    label: "Nacenit tiskoviny", hint: "Co a kolik kusů vytiskneme?",
+    photo: "/images/tiskoviny/vizitky.webp",
   },
   "/tisk/pos-materialy": {
     label: "Poptat POS materiály", hint: "Co v prodejně zvýrazníme?",
@@ -393,6 +393,9 @@ export function temaListy(pathname: string, selection: string | null) {
       selection?.startsWith(`/kontakt?sluzba=${topic.slug}&`)) {
     const hint = selection.includes("&sirka=") ? "Výběr přeneseme do zadání." : "Papír přeneseme do zadání.";
     return { ...topic, href: selection, hint };
+  }
+  if (pathname === "/tisk/tiskoviny" && selection?.startsWith("/kontakt?sluzba=tiskoviny&tiskovina=")) {
+    return { ...topic, href: selection, hint: "Výběr přeneseme do zadání." };
   }
   if (pathname === "/tisk/bannery-a-plachty" && selection?.startsWith("/kontakt?sluzba=bannery-a-plachty&")) {
     return { ...topic, href: selection, hint: "Rozměr a počet máte vyplněné." };
