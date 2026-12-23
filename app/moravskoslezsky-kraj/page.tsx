@@ -106,6 +106,10 @@ export default function MoravskoslezskyKrajPage() {
             i <Link href="/polepy/polepy-dodavek" className="arrow-link"><LinkLabel>polepy dodávek</LinkLabel></Link>{" "}
             děláme v Opavě. U každé varianty uvádíme, kolik přibližně stojí a jak dlouho vůz zůstane v dílně.
           </p>
+          <p>
+            Na <Link href="/polepy/polepy-vyloh" className="arrow-link"><LinkLabel>polepy výloh</LinkLabel></Link>{" "}
+            přijedeme k vám. Před zaměřením si můžete porovnat čtyři fólie a spočítat plochu skel.
+          </p>
         </div>
         <Directory
           cols={2}

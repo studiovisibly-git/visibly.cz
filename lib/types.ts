@@ -107,7 +107,14 @@ export type VehicleDetailPage = DetailPageBase & {
   heroMedia: MediaSpec & { src: string; alt: string };
 };
 
-export type ServicePage = StandardServicePage | PrintDetailPage | VehicleDetailPage;
+export type StorefrontDetailPage = DetailPageBase & {
+  hub: "polepy";
+  slug: "polepy-vyloh";
+  storefrontProject: string;
+  heroMedia: MediaSpec & { src: string; alt: string };
+};
+
+export type ServicePage = StandardServicePage | PrintDetailPage | VehicleDetailPage | StorefrontDetailPage;
 
 export type GuideBlock =
   | { h2: string }

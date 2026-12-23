@@ -1,0 +1,131 @@
+.comparison, .calculator {
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
+  gap: var(--page-grid-gap);
+  align-items: center;
+}
+.comparison { scroll-margin-block-start: 6rem; }
+.options button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border-top: 1px solid var(--line);
+  padding-block: clamp(.85rem, 1.3vw, 1.4rem);
+  scroll-margin-block: 7rem;
+}
+.name, .choice, .edit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.name, .calculator h3 {
+  font-size: clamp(1.35rem, 1.85vw, 1.7rem);
+  line-height: 1.12;
+  letter-spacing: -.025em;
+}
+.name span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: clamp(1.65rem, 2.15vw, 2rem);
+  aspect-ratio: 1;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.name span::after {
+  content: "";
+  width: 52%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+  transform: scale(0);
+  transition: transform .3s var(--ease-out);
+}
+.options [aria-pressed=true] .name span::after { transform: scale(1); }
+@media (hover: hover) {
+  .options button[aria-pressed=false]:hover .name span::after { transform: scale(.6); }
+}
+.description, .calculator p {
+  display: block;
+  margin-top: .5rem;
+  font-weight: 500;
+  line-height: 1.45;
+  text-wrap: pretty;
+  max-width: 46ch;
+}
+.choice {
+  border-block: 1px solid var(--line);
+  padding-block: 1rem;
+  margin-top: 1.75rem;
+  flex-wrap: wrap;
+  gap: .3rem 1rem;
+}
+.choice a { display: flex; align-items: center; min-height: 44px; }
+.choice > div { display: flex; align-items: center; gap: .75rem 1.75rem; }
+.choice button, .edit button {
+  min-height: 44px;
+  font-size: var(--fs-small);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.calculator {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  max-width: 68rem;
+  margin-inline: auto;
+}
+.calculator p { margin-top: 1rem; }
+.calculator .fields {
+  grid-template-columns: 1fr 1fr .75fr;
+  border: none;
+  padding: 0;
+  margin-inline: 0;
+  min-inline-size: 0;
+}
+.fields:has(.remove) { grid-template-columns: 1fr 1fr .75fr auto; }
+.fields input { font-size: clamp(1.375rem, 2.3vw, 2rem); scroll-margin-block: 8rem; }
+.fields input::placeholder { color: var(--muted); opacity: .8; }
+.fields[aria-describedby] input { border-bottom-style: dashed; }
+.remove { min-height: 44px; width: 44px; font-size: 1.6rem; }
+.edit { margin-top: .6rem; flex-wrap: wrap; }
+.result { margin-top: 1.5rem; }
+.result p { margin-top: .4rem; }
+.result a { margin-top: 1.2rem; }
+@media (max-width: 1010px) {
+  .comparison { grid-template-columns: 1.2fr 1fr; }
+  .description { font-size: 1rem; }
+}
+@media (max-width: 800px) {
+  .comparison, .calculator { grid-template-columns: 1fr; max-width: 36rem; margin-inline: auto; }
+  .comparison { gap: .8rem; }
+  .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.2rem; }
+  .name { font-size: 1.18rem; gap: .25rem; }
+  .name span { width: 1.5rem; }
+  .options button { display: flex; flex-direction: column; padding-block: .9rem; }
+  .options .name { width: 100%; }
+  .description { font-size: .9375rem; line-height: 1.35; }
+  .choice { max-width: 36rem; margin-inline: auto; margin-top: .75rem; }
+  .calculator { row-gap: 2rem; }
+  .calculator p { max-width: none; }
+  .calculator .fields { gap: .85rem; }
+}
+@media (max-width: 540px) {
+  .name { font-size: clamp(1rem, 4.2vw, 1.125rem); }
+  .name span { width: 1.25rem; }
+  .options { column-gap: .9rem; }
+  .description { font-size: .9rem; }
+  .choice { font-size: .95rem; }
+  .choice > div { width: 100%; gap: .5rem; justify-content: space-between; margin-top: .5rem; }
+  .choice a { font-size: .9rem; }
+  .choice :global(.btn) { padding-inline: .85rem; }
+  .choice button { display: block; }
+  .calculator .fields { column-gap: .7rem; }
+  .fields label { font-size: .83rem; }
+  .result a { width: 100%; }
+}
+@media (max-width: 390px) {
+  .fields input { font-size: 1.18rem; }
+  .calculator .fields { column-gap: .45rem; }
+  .remove { width: 36px; }
+}

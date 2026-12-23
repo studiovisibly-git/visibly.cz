@@ -198,7 +198,7 @@ export const guidesPolepyReklama: Guide[] = [
       },
       { h2: "Světlo a soukromí" },
       {
-        p: "Potřebujete-li clonit (ordinace, kancelář, služby), sáhněte po mléčné fólii — propustí světlo, zastaví pohledy a působí čistě. Perforovaná fólie zase umožní potisknout celé sklo a zevnitř vidět ven.",
+        p: "V ordinaci nebo salonu mléčná fólie rozostří pohled z ulice a propustí denní světlo. Přes perforovanou fólii s potiskem uvidíte ve dne ven. Večer se ale může po rozsvícení ukázat i interiér.",
       },
       {
         tip: {

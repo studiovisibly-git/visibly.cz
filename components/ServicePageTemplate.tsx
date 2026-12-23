@@ -4,6 +4,7 @@ import { StickerSheet } from "./StickerSheet";
 import { ServiceDetail } from "./ServiceDetail";
 import { BannerSections } from "@/app/tisk/bannery-a-plachty/BannerSections";
 import { VehicleDetail } from "@/app/polepy/VehicleDetail";
+import { StorefrontDetail } from "@/app/polepy/StorefrontDetail";
 import { LargeFormatSections, ObjectPrintSections } from "./PrintDetailSections";
 import { Accordion } from "./Accordion";
 import { Breadcrumbs } from "./Breadcrumbs";
@@ -46,6 +47,7 @@ export function ServicePageTemplate({ page }: { page: ServicePage }) {
     : [{ label: page.navLabel, href: path }];
 
   if ("vehicleProject" in page) return <VehicleDetail page={page} crumbs={crumbs} />;
+  if ("storefrontProject" in page) return <StorefrontDetail page={page} crumbs={crumbs} />;
 
   if ("printLayout" in page) {
     const quote = { label: page.finalCta, href: poptavkaUrl(page.slug) };

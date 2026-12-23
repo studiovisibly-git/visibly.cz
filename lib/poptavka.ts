@@ -376,6 +376,9 @@ export function temaListy(pathname: string, selection: string | null) {
       selection?.startsWith(`/kontakt?sluzba=${topic.slug}&rozsah=`)) {
     return { ...topic, href: selection, hint: "Rozsah přeneseme do zadání." };
   }
+  if (pathname === "/polepy/polepy-vyloh" && selection?.startsWith("/kontakt?sluzba=polepy-vyloh&")) {
+    return { ...topic, href: selection, hint: "Výběr přeneseme do zadání." };
+  }
   if (pathname === "/tisk/potisk-predmetu" && selection?.startsWith("/kontakt?sluzba=potisk-predmetu&predmety=")) {
     return { ...topic, href: selection, hint: "Výběr přeneseme do zadání." };
   }

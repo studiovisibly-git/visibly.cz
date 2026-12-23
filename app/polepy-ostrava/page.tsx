@@ -76,7 +76,7 @@ export default function PolepyOstravaPage() {
           items={[
             { title: "Polepy aut", text: "Od loga na dveřích přes grafiku na boku až po celopolep osobního vozu.", href: "/polepy/polepy-aut#varianty", cta: "Ceny a doba polepu auta" },
             { title: "Polepy dodávek", text: "U jedné dodávky naplánujte odstávku, u flotily postupné předání vozů.", href: "/polepy/polepy-dodavek#varianty", cta: "Ceny a doba polepu dodávky" },
-            { title: "Polepy výloh", text: "Řezaná grafika, tisk i mléčné fólie — aplikace v Ostravě.", href: "/polepy/polepy-vyloh", cta: "Polepy výloh" },
+            { title: "Polepy výloh", text: "Skla výlohy a vstupních dveří zaměříme i polepíme přímo u vás v Ostravě.", href: "/polepy/polepy-vyloh#varianty", cta: "Porovnat fólie na výlohu" },
             { title: "Interiérové polepy", text: "Stěny, sklo a navigace v kancelářích a provozovnách.", href: "/polepy/interierove-polepy", cta: "Interiéry" },
           ]}
         />
