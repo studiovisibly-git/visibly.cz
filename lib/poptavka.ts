@@ -178,8 +178,8 @@ const STRANKY: Record<string, Stranka> = {
     photo: "/images/technologie/solvent-pohled-ze-stroje.webp",
   },
   "/tisk/plakaty": {
-    label: "Poptat plakáty", hint: "Jaký formát a kolik kusů?",
-    photo: "/images/visibly-service-fotoobrazy-optimized.jpg",
+    label: "Nacenit plakáty", hint: "Jaký formát a kolik kusů?",
+    photo: "/images/plakaty/serie.webp",
   },
   "/tisk/tiskoviny": {
     label: "Poptat tiskoviny", hint: "Jaký náklad plánujete?",
@@ -384,6 +384,10 @@ export function temaListy(pathname: string, selection: string | null) {
   }
   if (pathname === "/tisk/samolepky-a-folie" && selection?.startsWith("/kontakt?sluzba=samolepky-a-folie&")) {
     return { ...topic, href: selection, hint: "Tvar, rozměr i počet přeneseme do zadání." };
+  }
+  if (pathname === "/tisk/plakaty" && selection?.startsWith("/kontakt?sluzba=plakaty&")) {
+    const hint = selection.includes("&sirka=") ? "Výběr přeneseme do zadání." : "Papír přeneseme do zadání.";
+    return { ...topic, href: selection, hint };
   }
   if (pathname === "/tisk/bannery-a-plachty" && selection?.startsWith("/kontakt?sluzba=bannery-a-plachty&")) {
     return { ...topic, href: selection, hint: "Rozměr a počet máte vyplněné." };

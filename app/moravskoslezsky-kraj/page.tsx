@@ -110,6 +110,10 @@ export default function MoravskoslezskyKrajPage() {
             Na <Link href="/polepy/polepy-vyloh" className="arrow-link"><LinkLabel>polepy výloh</LinkLabel></Link>{" "}
             přijedeme k vám. Před zaměřením si můžete porovnat čtyři fólie a spočítat plochu skel.
           </p>
+          <p>
+            Chystáte akci ve více městech? U <Link href="/tisk/plakaty" className="arrow-link"><LinkLabel>tisku plakátů</LinkLabel></Link>{" "}
+            si vyberete papír a porovnáte formáty. Pro každé město můžeme vytisknout jiný termín i počet kusů.
+          </p>
         </div>
         <Directory
           cols={2}

@@ -17,7 +17,7 @@ const products = [
   { label: "Fólie", note: "Na sklo výlohy i na auto", href: "/tisk/samolepky-a-folie",
     src: "/images/realizace-reformlab-polep-optimized.jpg", alt: "Tištěná fotografie na výloze studia ReformLab" },
   { label: "Plakáty", note: "Do rámu i na výlep", href: "/tisk/plakaty",
-    src: "/images/visibly-service-fotoobrazy-optimized.jpg", alt: "Ukázka grafiky zarámované na stěně" },
+    src: "/images/plakaty/ram.webp", alt: "Zarámovaný jazzový plakát s kontrabasistou" },
   { label: "Cedule", note: "Na zeď nebo ke vchodu", href: "/reklama/reklamni-cedule",
     src: "/images/realizace-ribenhouse-cedulky-optimized.jpg", alt: "Čísla apartmánů vytištěná přímo na dibondu" },
 ];

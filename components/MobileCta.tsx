@@ -35,7 +35,7 @@ export function MobileCta({ guideServices, workPhotos }: {
     const intro = introActions?.querySelector(".btn") ?? introActions;
     const closing = content?.querySelector(".final, .textile-catalog__help") ?? document.querySelector("footer");
     const form = pathname === "/kontakt" ? content?.querySelector("#poptavka") : null;
-    const calculation = content?.querySelector("[data-inquiry-clearance]");
+    const clearances = Array.from(content?.querySelectorAll("[data-inquiry-clearance]") ?? []);
     let frame = 0;
 
     function update() {
@@ -49,8 +49,10 @@ export function MobileCta({ guideServices, workPhotos }: {
       const atClosing = closing && closing.getBoundingClientRect().top <= height;
       const bounds = form?.getBoundingClientRect();
       const formVisible = bounds && bounds.top <= height && bounds.bottom > 0;
-      const result = calculation?.getBoundingClientRect();
-      const nearResult = result && result.top < height && result.bottom > (header?.getBoundingClientRect().bottom ?? 0);
+      const nearResult = clearances.some(element => {
+        const bounds = element.getBoundingClientRect();
+        return bounds.top < height && bounds.bottom > (header?.getBoundingClientRect().bottom ?? 0);
+      });
       const hidden = !passedIntro || Boolean(atClosing || formVisible || nearResult);
       if (hidden !== bar.inert) bar.inert = hidden;
     }

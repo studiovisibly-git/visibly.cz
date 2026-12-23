@@ -68,11 +68,11 @@ const products = [
   {
     title: "Plakáty",
     slug: "plakaty",
-    text: "Jeden plakát do výlohy nebo celá série na výlep? Tiskneme od A3 po B0 i na míru do vašeho rámu.",
+    text: "Jeden plakát na fotopapíře nebo tisíc na výlep? Porovnejte si velikosti od A4 po B0 nebo zadejte vlastní rozměr.",
     label: "Nacenit plakáty",
-    src: "/images/visibly-service-fotoobrazy-optimized.jpg",
-    alt: "Barevná karikatura v černém rámu na stěně",
-    crop: "translate(20%, 15%) scale(1.42)",
+    src: "/images/plakaty/serie.webp",
+    alt: "Dvě série jazzových plakátů pro Opavu a Ostravu",
+    more: { label: "Porovnat formáty plakátů", href: "/tisk/plakaty#formaty" },
   },
   {
     title: "Tiskoviny",
