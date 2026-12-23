@@ -15,6 +15,48 @@ const cuts = [
   { id: "obrys", label: "Vlastní obrys" },
 ] as const;
 
+function HoneyBee() {
+  return (
+    <g transform="translate(200 200) rotate(26)" stroke="#2b1b10" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round">
+      <defs>
+        <linearGradient id="med-jantar">
+          <stop stopColor="#9b4916" />
+          <stop offset=".38" stopColor="#ffbd37" />
+          <stop offset=".75" stopColor="#e9941b" />
+          <stop offset="1" stopColor="#763610" />
+        </linearGradient>
+        <radialGradient id="med-hrud" cx=".4" cy=".35" r=".65">
+          <stop stopColor="#57321b" />
+          <stop offset=".64" stopColor="#301c0e" />
+          <stop offset="1" stopColor="#db8e26" />
+        </radialGradient>
+      </defs>
+      <path fill="url(#med-jantar)" d="M0 5C-42 5-38 73 0 98C38 73 42 5 0 5Z" />
+      <path stroke="none" d="M-26 27Q0 16 26 27L29 37Q0 27-29 37ZM-29 47Q0 37 29 47L26 58Q0 48-26 58ZM-23 67Q0 59 23 67L17 78Q0 71-17 78ZM-12 84Q0 80 12 84L0 99Z" />
+      <ellipse cy="-55" rx="22" ry="19" />
+      <ellipse cy="-15" rx="29" ry="32" fill="url(#med-hrud)" />
+      {[-1, 1].map(side => (
+        <g key={side} transform={`scale(${side} 1)`}>
+          <path fill="none" d="M6-70L14-85L30-92" />
+          <ellipse cx="17" cy="-57" rx="7" ry="14" transform="rotate(-16 17 -57)" />
+          <path stroke="#f8d88c" strokeWidth="2" d="M17-66L19-61" />
+          <g fill="none" strokeWidth="4">
+            <path d="M19-31L39-42L38-63L48-76" />
+            <path d="M25-17L47-29L66-27L80-35" />
+            <path d="M19 3L38 19L44 55L39 76" />
+          </g>
+          <path fill="#704122" d="M37 20Q51 26 47 53L40 55Z" />
+          <g fill="#fffdf3" fillOpacity=".87" strokeWidth="2.6">
+            <path d="M23-10Q98 22 71 50C51 68 32 19 23-10Z" />
+            <path d="M20-18C51-17 111-8 103 20C94 47 54 28 20-18Z" />
+          </g>
+          <path fill="none" stroke="#805525" strokeWidth="1.6" d="M23-16L58-4L80-4L101 10M58-4L65 11L87 15L99 6M65 11L44 3M80-4L87 15L83 30M44 11L57 34L75 43M57 34L53 45" />
+        </g>
+      ))}
+    </g>
+  );
+}
+
 // Vnější obrys se přizpůsobí rozměrům, ilustrace i písmo drží svůj poměr stran.
 function HoneyLabel({ shape }: { shape: StickerShape }) {
   return (
@@ -39,16 +81,7 @@ function HoneyLabel({ shape }: { shape: StickerShape }) {
           <text><textPath href="#med-horni" startOffset="50%">KVĚTOVÝ MED</textPath></text>
           <text><textPath href="#med-dolni" startOffset="50%">Z OPAVSKA</textPath></text>
         </g>
-        <g stroke="#18140d" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" transform="rotate(-16 200 200)">
-          <path fill="#fff" d="M196 201C89 167 144 81 173 121Q196 149 196 201ZM196 201C230 70 308 140 244 177Q226 188 196 201Z" />
-          <path d="M253 221l37 8-36 8Z" />
-          <path fill="#fa642d" d="M167 186C303 158 294 289 169 257Z" />
-          <path fill="none" strokeWidth="18" d="M205 189Q224 226 198 258M238 196Q252 221 231 253" />
-          <path d="M156 186Q154 165 136 162M146 190Q127 174 115 182" fill="none"/>
-          <circle cx="160" cy="221" r="40" />
-          <ellipse cx="145" cy="211" rx="4" ry="8" fill="#fff" stroke="none"/>
-          <path d="M133 228q7 13 19 3" fill="none" stroke="#fff" strokeWidth="4" />
-        </g>
+        <HoneyBee />
         <path d="M49 176Q52 199 72 201Q52 202 49 226Q46 202 26 201Q46 199 49 176M351 176Q354 199 374 201Q354 202 351 226Q348 202 328 201Q348 199 351 176" />
       </svg>
     </div>
