@@ -16,8 +16,10 @@ import type { LinkItem, PrintDetailPage } from "@/lib/types";
 import hub from "./ServiceHub.module.css";
 import styles from "./ServiceDetail.module.css";
 
+export type TextileDetailPage = Omit<PrintDetailPage, "printLayout"> & { printLayout: "textile" };
+
 type DetailProps = {
-  page: PrintDetailPage;
+  page: PrintDetailPage | TextileDetailPage;
   crumbs: LinkItem[];
   quote: LinkItem;
   aside?: ReactNode;
@@ -41,7 +43,9 @@ export function ServiceDetail({ page, crumbs, quote, aside, children }: DetailPr
             <p className="hero__sub" data-pilot-enter>{page.intro}</p>
             <div className="hero__actions" data-pilot-enter>
               <InquiryButton {...quote} />
-              <ScrollCta href={page.scroll.href}>{page.scroll.label}</ScrollCta>
+              {page.scroll.href.startsWith("#")
+                ? <ScrollCta href={page.scroll.href}>{page.scroll.label}</ScrollCta>
+                : <Link className="arrow-link" href={page.scroll.href}><LinkLabel>{page.scroll.label}</LinkLabel></Link>}
             </div>
             {page.hint && <p className={styles.hint} data-pilot-enter>{page.hint}</p>}
           </div>

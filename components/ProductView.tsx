@@ -2,10 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useMalfiniPrices } from "@/lib/malfini-prices";
+import { TEXTILE_SELECTION_HREF, useTextileSelection, sameVariant } from "@/lib/textile-selection";
+import { VariantToggle } from "./TextileSelection";
+import { formatPrice } from "./TextileCard";
 import { replaceUrl } from "@/lib/katalog-url";
 import { registerProductInquiry } from "@/lib/product-inquiry";
 import {
+  CATALOG_PATH,
   PRIMARY_VIEW,
+  lowestPrice,
   fileUrl,
   inquiryHref,
   productImage,
@@ -30,6 +36,7 @@ export function ProductView({
   brand,
   initialColor,
   initialDetail,
+  onContinue,
   /* V modálu je nadpisem stránky pořád katalog, na vlastní stránce produkt. */
   heading: Title = "h2",
 }: {
@@ -39,6 +46,7 @@ export function ProductView({
   brand?: string;
   initialColor: string;
   initialDetail?: MalfiniDetail | null;
+  onContinue?: () => void;
   heading?: "h1" | "h2";
 }) {
   const [color, setColor] = useState(initialColor);
@@ -97,7 +105,11 @@ export function ProductView({
   }, [product.code, color]);
 
   const colorName = colors[color]?.name ?? "";
-  const inquiry = inquiryHref(product, colorName, color);
+  const prices = useMalfiniPrices(product.code, color);
+  const from = prices === undefined ? undefined : lowestPrice(prices);
+  const items = useTextileSelection();
+  const selected = items.some(item => sameVariant(item, { code: product.code, color }));
+  const inquiry = selected ? TEXTILE_SELECTION_HREF : inquiryHref(product, colorName, color);
   useEffect(() => registerProductInquiry(inquiry), [inquiry]);
 
   const copyLink = async () => {
@@ -152,6 +164,14 @@ export function ProductView({
           {colorName && <> · barva {colorName}</>}
         </p>
 
+        <div className="prod__price" aria-live="polite">
+          {from === undefined ? "Načítám cenu…" : from ? (
+            <><strong>od {formatPrice(from.value)}</strong> bez DPH / ks
+              <span className="prod__price-note">od {formatPrice(from.valueWithVat)} s DPH · bez potisku</span>
+            </>
+          ) : "Cenu této barvy ověříme na dotaz."}
+        </div>
+
         <div className="prod__colors">
           <span className="prod__label">Barvy ({product.colors.length})</span>
           <div className="prod__swatches">
@@ -178,16 +198,36 @@ export function ProductView({
           <p className="prod__selected-color" aria-live="polite">Vybraná barva {colorName || color} · {color}</p>
         </div>
 
-        <p className="prod__inquiry-note">Model a barva se přenesou do poptávky. Velikosti, počty kusů a umístění potisku doplníte v dalším kroku.</p>
+        {prices && prices.length > 0 && (
+          <details className="prod__sizes" key={color}>
+            <summary>Ceny podle velikosti ({prices.length})</summary>
+            <div className="prod__table-wrap">
+              <table className="prod__table">
+                <caption className="sr-only">Cena jednoho kusu bez potisku, barva {colorName || color}</caption>
+                <thead><tr><th>Velikost</th><th>Bez DPH</th><th>S DPH</th></tr></thead>
+                <tbody>{prices.map(row => (
+                  <tr key={row.size}>
+                    <th scope="row">{row.size}{row.availability <= 0 && <small> · na dotaz</small>}</th>
+                    <td>{formatPrice(row.value)}</td><td>{formatPrice(row.valueWithVat)}</td>
+                  </tr>
+                ))}</tbody>
+              </table>
+            </div>
+          </details>
+        )}
+        <p className="prod__inquiry-note">Cenu s potiskem spočítáme podle počtu kusů, velikosti loga a umístění.</p>
         <div className="prod__cta">
-          <Link href={inquiry} data-product-inquiry className="btn btn--solid">
-            Nacenit tento model s potiskem <span aria-hidden="true">↗</span>
+          <VariantToggle product={product} color={color} colorName={colorName} />
+          <Link href={inquiry} prefetch={false} data-product-inquiry className="btn btn--solid">
+            {selected ? `Poptat výběr (${items.length})` : items.length ? "Poptat jen tento model" : "Nacenit tento model s potiskem"} <span aria-hidden="true">↗</span>
           </Link>
+          {selected && (onContinue
+            ? <button className="prod__share" type="button" onClick={onContinue}>Vybrat další model</button>
+            : <Link className="prod__share" href={CATALOG_PATH}>Vybrat další model</Link>)}
           <button className="prod__share" onClick={copyLink}>
             {copied ? "Odkaz zkopírován" : "Zkopírovat odkaz na model"}
           </button>
         </div>
-        <p className="prod__price-note">Cenu hotového textilu připravíme podle oděvu a rozsahu potisku.</p>
 
         {failed && <p className="prod__note">Podrobnosti se teď nepodařilo načíst — kód produktu ale platí.</p>}
 

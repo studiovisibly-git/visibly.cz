@@ -5,11 +5,10 @@ import { ProductView } from "@/components/ProductView";
 import {
   CATALOG_PATH,
   PRIMARY_VIEW,
-  getProductPage,
   productImage,
   productPath,
-  type ProductPage,
 } from "@/lib/malfini";
+import { getProductPage, type ProductPage } from "@/lib/malfini-product";
 import { buildMetadata } from "@/lib/seo";
 
 /**

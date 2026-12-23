@@ -358,6 +358,10 @@ export function temaListy(pathname: string, selection: string | null) {
   if (pathname === "/tisk/velkoformatovy-tisk" && selection?.startsWith("/kontakt?sluzba=velkoformatovy-tisk&")) {
     return { ...topic, href: selection, hint: "Rozměr přeneseme do zadání." };
   }
+  if (selection === "/kontakt?sluzba=reklamni-textil&vyber=1#poptavka" &&
+      (pathname === TEXTILE || pathname === CATALOG || pathname.startsWith(CATALOG + "/"))) {
+    return { ...topic, href: selection, label: "Poptat výběr", hint: "Doplňte počty a velikosti." };
+  }
   if (selection && (pathname === CATALOG || pathname.startsWith(CATALOG + "/"))) {
     return { ...topic, href: selection, label: "Nacenit tento model", hint: "Výběr přeneseme do zadání." };
   }

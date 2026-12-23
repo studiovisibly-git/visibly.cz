@@ -48,7 +48,7 @@ export function ProductModal({ product, colors, brand, color, detail }: {
       }}>
       <div className="catalog-dialog__top"><span>Vybraný model</span><button ref={closeRef} type="button" onClick={close} aria-label="Zavřít detail modelu">Zavřít <span aria-hidden="true">×</span></button></div>
       <div className="catalog-dialog__body prod">
-        <ProductView key={product.code} product={product} colors={colors} brand={brand} initialColor={color} initialDetail={detail} />
+        <ProductView key={product.code} product={product} colors={colors} brand={brand} initialColor={color} initialDetail={detail} onContinue={close} />
       </div>
     </dialog>
   );

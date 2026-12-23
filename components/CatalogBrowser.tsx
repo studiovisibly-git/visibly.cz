@@ -1,400 +1,176 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import {
-  CATALOG_PATH,
-  PRIMARY_VIEW,
-  productImage,
-  productPath,
-  type MalfiniCatalog,
-  type BrandIndex,
-  type MalfiniProduct,
-} from "@/lib/malfini";
-import {
-  catalogCodebooks,
-  readFilters,
-  replaceUrl,
-  writeFilters,
-  type CatalogFilters,
-} from "@/lib/katalog-url";
+import { preconnect } from "react-dom";
+import { displayColor, featuredTextiles, textileCategories } from "@/lib/textile-range";
+import { CATALOG_PATH, type MalfiniCatalog } from "@/lib/malfini";
+import { filterCatalog, type CatalogIndex } from "@/lib/malfini-filter";
+import { catalogCodebooks, readFilters, replaceUrl, writeFilters, EMPTY_FILTERS, type CatalogFilters } from "@/lib/katalog-url";
+import { TextileCard } from "./TextileCard";
 
-/** Kolik produktů ukázat, než si uživatel řekne o víc. */
-const PAGE = 24;
+const PAGE = 12;
+const priority = new Map<string, number>(featuredTextiles.map(([code], index) => [code, index]));
+const normalize = (text: string) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const shortcuts = [
+  ["", "Vše"], ...textileCategories, ["terry", "Froté"],
+];
 
-/**
- * Barva, kterou karta ukazuje. Když je zvolený filtr barvy a produkt ji má,
- * ukážeme rovnou tu — jinak by karta lákala na bílé tričko, které jste si
- * nevybrali. Stejná barva pak vede i v odkazu, ať otevřený produkt vypadá
- * jako to, na co člověk klikl.
- */
-const cardColor = (product: MalfiniProduct, preferColor?: string) =>
-  preferColor && product.colors.includes(preferColor) ? preferColor : (product.colors[0] ?? "00");
+function useFilteredCatalog(initial: MalfiniCatalog, index: CatalogIndex, { category, trademark, color }: CatalogFilters) {
+  const local = useMemo(() => filterCatalog(initial, index, { category, trademark, color }),
+    [initial, index, category, trademark, color]);
+  const [remote, setRemote] = useState<{ key: string; catalog: MalfiniCatalog | null }>();
+  const params = new URLSearchParams();
+  if (category) params.set("category", category);
+  if (trademark) params.set("trademark", trademark);
+  if (color) params.set("color", color);
+  const key = params.toString();
 
-/** Fotka produktu. U obuvi je „a" podrážka, proto primárně „c". */
-function CardImage({ product, color }: { product: MalfiniProduct; color: string }) {
-  const [view, setView] = useState(PRIMARY_VIEW);
-  return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      key={color}
-      src={productImage(product.code, color, view, 480)}
-      alt={`${product.subName} ${product.name}`}
-      loading="lazy"
-      width={480}
-      height={480}
-      onError={() => view === PRIMARY_VIEW && setView("a")}
-    />
-  );
+  // Pouze při neúplném přiřazení nových modelů k typům nebo značkám.
+  useEffect(() => {
+    if (local) return;
+    const controller = new AbortController();
+    fetch(`/api/katalog/produkty?${key}`, { signal: controller.signal })
+      .then(r => r.ok ? r.json() : null)
+      .catch(() => null)
+      .then(catalog => {
+        if (!controller.signal.aborted) setRemote({ key, catalog });
+      });
+    return () => controller.abort();
+  }, [local, key]);
+
+  return local ?? (remote?.key === key ? remote.catalog : undefined);
 }
 
-export function CatalogBrowser({
-  catalog: initial,
-  brandIndex = {},
-}: {
-  catalog: MalfiniCatalog;
-  brandIndex?: BrandIndex;
-}) {
-  const [catalog, setCatalog] = useState(initial);
-  const [category, setCategory] = useState("");
-  const [trademark, setTrademark] = useState("");
-  const [color, setColor] = useState("");
-  // Zobrazené modely smějí patřit jen k právě zvoleným filtrům dodavatele.
-  const filterKey = JSON.stringify([category, trademark, color]);
-  const [loadedKey, setLoadedKey] = useState(filterKey);
-  const [failed, setFailed] = useState(false);
-
-  const defaultGroup = initial.groups[0]?.name ?? "";
-  const [group, setGroup] = useState(defaultGroup);
-  const [query, setQuery] = useState("");
+export function CatalogBrowser({ catalog: initial, index }: { catalog: MalfiniCatalog; index: CatalogIndex }) {
+  preconnect("https://onlinecatalog.malfini.com");
+  const books = useMemo(() => catalogCodebooks(initial), [initial]);
+  const [filters, setFilters] = useState(EMPTY_FILTERS);
   const [limit, setLimit] = useState(PAGE);
   const [copied, setCopied] = useState(false);
-  const currentFilters = useRef({ group, query, category, trademark, color });
-  currentFilters.current = { group, query, category, trademark, color };
-
-  /* Slovníky pro adresu se staví z nefiltrovaného katalogu — po zafiltrování
-     API vrací jen volby, které něčemu odpovídají. */
-  const books = useMemo(() => catalogCodebooks(initial), [initial]);
-
-  /**
-   * Dokud se adresa nepřečte, nemá se do ní co zapisovat.
-   *
-   * Musí to být stav, ne ref: efekty jednoho vykreslení proběhnou všechny
-   * dřív, než se stav z toho prvního projeví. Zápisový efekt by tedy stihl
-   * doběhnout ještě s prázdnými filtry a adresu, se kterou návštěvník přišel,
-   * by přepsal na holý katalog.
-   */
+  const [expanded, setExpanded] = useState(false);
   const [urlRead, setUrlRead] = useState(false);
-  const loading = loadedKey !== filterKey;
+  const { group, query, category, trademark, color } = filters;
+  const catalog = useFilteredCatalog(initial, index, filters);
+  const filterCount = [group, category, trademark, color].filter(Boolean).length;
+  const active = Boolean(query || filterCount);
 
-  const applyFilters = (f: CatalogFilters) => {
-    setCategory(f.category);
-    setTrademark(f.trademark);
-    setColor(f.color);
-    setQuery(f.query);
-    setGroup(f.group || defaultGroup);
-    setLimit(PAGE);
-  };
-
-  /**
-   * Filtry se čtou z adresy až po připojení, ne na serveru: stránka se díky
-   * tomu dál předgeneruje a načítá rychle i při prvním příchodu.
-   * Do načtení výběru drží mřížka místo pro výsledky.
-   *
-   * `popstate` je tu kvůli návratu z produktu — prohlížeč obnoví adresu
-   * i s filtry a mřížka se podle ní musí srovnat.
-   */
+  // V předgenerované stránce nevyžadujeme fotografie ani ceníky před přečtením adresy.
   useEffect(() => {
-    const fromUrl = () => {
+    const read = () => {
       if (window.location.pathname !== CATALOG_PATH) return;
-      const f = readFilters(window.location.search, books);
-      const current = currentFilters.current;
-      const same = f.query === current.query && f.category === current.category
-        && f.trademark === current.trademark && f.color === current.color
-        && (Boolean(f.query) || (f.group || defaultGroup) === current.group);
-      // Návrat ze stejného produktu nesmí zkrátit už rozbalený výpis.
-      if (!same) applyFilters(f);
+      const next = readFilters(window.location.search, books);
+      setFilters(current => writeFilters(current, books, "") === writeFilters(next, books, "") ? current : next);
       setUrlRead(true);
-      /* Rovnou uklidíme, co v adrese nedávalo smysl — ať se dál posílá
-         jen to, co se opravdu vyfiltrovalo. */
-      const qs = writeFilters({ ...f, band: "" }, books, defaultGroup);
-      if (window.location.search !== qs) replaceUrl(`${CATALOG_PATH}${qs}`);
     };
-    fromUrl();
-    window.addEventListener("popstate", fromUrl);
-    return () => window.removeEventListener("popstate", fromUrl);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [books, defaultGroup]);
+    read();
+    window.addEventListener("popstate", read);
+    return () => window.removeEventListener("popstate", read);
+  }, [books]);
 
-  /**
-   * Zpátky do adresy. `replaceState` schválně: filtr je pohled na katalog,
-   * ne krok v prohlížení — jinak by cesta zpátky znamenala odklikat každé
-   * písmeno v hledání. Adresu píšeme jen tehdy, když je vidět katalog;
-   * nad otevřeným produktem patří do řádku produkt.
-   */
   useEffect(() => {
-    if (!urlRead) return;
-    if (window.location.pathname !== CATALOG_PATH) return;
-    const qs = writeFilters({ group, query, category, trademark, color, band: "" }, books, defaultGroup);
-    if (window.location.search !== qs) replaceUrl(`${CATALOG_PATH}${qs}`);
+    if (!urlRead || window.location.pathname !== CATALOG_PATH) return;
+    const qs = writeFilters(filters, books, "");
+    if (window.location.search !== qs) replaceUrl(CATALOG_PATH + qs);
     setCopied(false);
-  }, [urlRead, group, query, category, trademark, color, books, defaultGroup]);
+  }, [urlRead, filters, books]);
 
-  /* Kategorii, značku i barvu umí odfiltrovat jen API — seznam produktů tyhle
-     údaje neobsahuje. Při změně proto natáhneme nová data. */
-  useEffect(() => {
-    if (!category && !trademark && !color) {
-      setCatalog(initial);
-      setFailed(false);
-      setLoadedKey(filterKey);
-      setGroup((g) => (initial.groups.some((x) => x.name === g) ? g : (initial.groups[0]?.name ?? "")));
-      return;
-    }
-    let alive = true;
-    setFailed(false);
-    const qs = new URLSearchParams();
-    if (category) qs.set("category", category);
-    if (trademark) qs.set("trademark", trademark);
-    if (color) qs.set("color", color);
-
-    const controller = new AbortController();
-    fetch(`/api/katalog/produkty?${qs}`, { signal: controller.signal })
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((c: MalfiniCatalog) => {
-        if (!alive) return;
-        setCatalog(c);
-        setGroup((g) => (c.groups.some((x) => x.name === g) ? g : (c.groups[0]?.name ?? "")));
-        setLimit(PAGE);
-      })
-      .catch(() => {
-        if (alive) { setFailed(true); setCatalog({ ...initial, groups: [] }); }
-      })
-      .finally(() => alive && setLoadedKey(filterKey));
-
-    return () => {
-      alive = false;
-      controller.abort();
-    };
-  }, [category, trademark, color, initial, filterKey]);
-
-  const facet = (code: string) =>
-    catalog.facets.find((f) => f.code === code) ?? initial.facets.find((f) => f.code === code);
-  const categories = facet("category")?.options ?? [];
-  const brands = facet("trademark")?.options ?? [];
-  const colorOptions = facet("color")?.options ?? [];
+  function change(patch: Partial<CatalogFilters>) {
+    setFilters(current => ({ ...current, ...patch }));
+    setLimit(PAGE);
+  }
 
   const products = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    let base = q
-      ? catalog.groups.flatMap((g) => g.products)
-      : (catalog.groups.find((g) => g.name === group)?.products ?? []);
+    if (!catalog) return [];
+    const terms = normalize(query).trim().split(/\s+/);
+    const all = catalog.groups.filter(g => !group || g.name === group).flatMap(g => g.products);
+    return [...new Map(all.map(p => [p.code, p])).values()].filter(p => {
+      const text = normalize([p.name, p.subName, p.code, index.brands[p.code]].join(" "));
+      return terms.every(t => text.includes(t));
+    }).sort((a, b) => (priority.get(a.code) ?? Infinity) - (priority.get(b.code) ?? Infinity));
+  }, [catalog, index, group, query]);
 
-    if (q) {
-      base = base.filter(
-        (p) =>
-          p.name.toLowerCase().includes(q) ||
-          p.subName.toLowerCase().includes(q) ||
-          p.code.toLowerCase().includes(q),
-      );
-    }
-
-    // Některé modely patří do více skupin. Hledání je ukáže jen jednou.
-    return [...new Map(base.map((p) => [p.code, p])).values()];
-  }, [catalog, group, query]);
-
-  const shown = products.slice(0, limit);
-  const active = Boolean(category || trademark || color || query);
-
-  const reset = () => {
-    setCategory("");
-    setTrademark("");
-    setColor("");
-    setQuery("");
-    setLimit(PAGE);
-  };
-
-  /* Adresa v řádku prohlížeče výběr nese sama, tlačítko ji jen zkrátí cestu
-     do schránky — „pošli mi červená trička" má být jedno kliknutí. */
+  const facet = (code: string) => (catalog ?? initial).facets.find(f => f.code === code)?.options ?? [];
+  const count = products.length;
+  const busy = !urlRead || catalog === undefined;
+  const reset = () => change(EMPTY_FILTERS);
   const copyLink = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
       setCopied(true);
-    } catch {
-      /* Bez schránky (starší prohlížeč, http) zbývá adresní řádek — ten je správně. */
-    }
+    } catch { window.prompt("Zkopírujte adresu výběru", window.location.href); }
   };
+  const labels = { category: "Druh textilu", trademark: "Značka", color: "Barva" } as const;
 
   return (
-    <div className="cat">
-      {/* Filtry vlevo, při scrollu se přilepí — mřížka je vedle. */}
-      <aside className="cat__side">
-        <div className="cat__side-inner">
-          <div className="cat__side-head">
-            <span className="cat__side-title">Filtry</span>
-            {active && (
-              <button className="cat__reset" onClick={reset}>
-                Zrušit
-              </button>
-            )}
-          </div>
-
-          {active && (
-            <p className="cat__share">
-              <button onClick={copyLink}>
-                {copied ? "Odkaz na výpis zkopírován" : "Zkopírovat odkaz na tento výpis"}
-              </button>
-            </p>
-          )}
-
-          {catalog.groups.length > 1 && (
-            <div className="cat__field cat__field--wide">
-              <span>Komu</span>
-              <div className="cat__tabs" role="group" aria-label="Skupiny produktů">
-                {catalog.groups.map((g) => (
-                  <button
-                    key={g.name}
-                    aria-pressed={!query && g.name === group}
-                    className={`cat__tab${!query && g.name === group ? " is-on" : ""}`}
-                    onClick={() => {
-                      setGroup(g.name);
-                      setQuery("");
-                      setLimit(PAGE);
-                    }}
-                  >
-                    {g.name}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-
-          <label className="cat__field cat__field--wide">
-            <span>Hledat</span>
-            <input
-              type="search"
-              placeholder="Název nebo kód"
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setLimit(PAGE);
-              }}
-            />
-          </label>
-
-          <label className="cat__field">
-            <span>Typ oblečení</span>
-            <select
-              value={category}
-              onChange={(e) => {
-                setCategory(e.target.value);
-                setQuery("");
-                setLimit(PAGE);
-              }}
-            >
-              <option value="">Vše</option>
-              {categories.map((o) => (
-                <option key={o.code} value={o.code}>
-                  {o.name}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <label className="cat__field">
-            <span>Značka</span>
-            <select
-              value={trademark}
-              onChange={(e) => {
-                setTrademark(e.target.value);
-                setQuery("");
-                setLimit(PAGE);
-              }}
-            >
-              <option value="">Všechny</option>
-              {brands.map((o) => (
-                <option key={o.code} value={o.code}>
-                  {o.name}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <label className="cat__field">
-            <span>Barva</span>
-            <select
-              value={color}
-              onChange={(e) => {
-                setColor(e.target.value);
-                setQuery("");
-                setLimit(PAGE);
-              }}
-            >
-              <option value="">Všechny</option>
-              {colorOptions.map((o) => (
-                <option key={o.code} value={o.code}>
-                  {o.name}
-                </option>
-              ))}
-            </select>
-          </label>
-
-        </div>
-      </aside>
-
-      <div className="cat__main">
-        {failed && <p className="textile-catalog__filter-error" role="alert">Výběr se teď nepodařilo načíst. <button type="button" onClick={reset}>Zrušit filtry a zobrazit katalog</button> nebo <Link href="/kontakt?sluzba=reklamni-textil#poptavka">popsat textil v poptávce</Link>.</p>}
-        <p className="cat__count" aria-live="polite">
-          {loading
-            ? "Načítám…"
-            : products.length === 0
-              ? "Nic neodpovídá. Zkuste jiný filtr nebo název."
-              : `${products.length} ${products.length === 1 ? "produkt" : products.length < 5 ? "produkty" : "produktů"}`}
-        </p>
-
-        <div className="cat__grid" aria-busy={!urlRead || loading}>
-          {shown.map((p) => (
-            /* Karta je odkaz na vlastní adresu produktu — jde zkopírovat,
-               otevřít na nové kartě i poslat dál. Z mřížky se přesto otevře
-               v modálu: tu adresu zachytává souběžná trasa vedle.
-               Bez prefetch — na obrazovce jich je pořád 24 a každá by jinak
-               při načtení sáhla na detail dodavatele. */
-            <Link
-              className="cat-card"
-              key={p.code}
-              href={productPath(p.code, cardColor(p, color))}
-              prefetch={false}
-              /* Modál je fixní přes celou obrazovku, takže skok na začátek
-                 stránky není vidět — zato po zavření by člověk skončil na
-                 začátku mřížky místo u karty, ze které vyšel. */
-              scroll={false}
-            >
-              <span className="cat-card__img">
-                <CardImage product={p} color={cardColor(p, color)} />
-              </span>
-              <span className="cat-card__body">
-                <span className="cat-card__sub">{p.subName}</span>
-                <span className="cat-card__name">{p.name}</span>
-                {/* Značka vede řádek s kódem — přibyde údaj, ne další řádek.
-                    Rozlišuje kvalitativní řady, takže patří k rozhodování. */}
-                <span className="cat-card__meta">
-                  {brandIndex[p.code] && <>{brandIndex[p.code]} · </>}
-                  kód {p.code} · {p.colors.length}&nbsp;
-                  {p.colors.length === 1 ? "barva" : p.colors.length < 5 ? "barvy" : "barev"}
-                </span>
-                <span className="cat-card__choose">Vybrat barvu <span aria-hidden="true">↗</span></span>
-              </span>
-            </Link>
+    <>
+      <div className="catalog-tools">
+        <div className="catalog-shortcuts" role="group" aria-label="Rychlý výběr">
+          {shortcuts.map(([code, label]) => (
+            <button type="button" key={code} aria-pressed={code ? category === code : !active}
+              onClick={() => code ? change({ category: code, query: "" }) : reset()}>
+              {label}
+            </button>
           ))}
         </div>
-
-        {!loading && limit < products.length && (
-          <div className="cat__more">
-            <button className="btn" onClick={() => setLimit((l) => l + PAGE * 2)}>
-              Zobrazit další produkty
-            </button>
+        <div className="catalog-inputs">
+          <label className="cat__field catalog-search">
+            <span className="sr-only">Hledat název nebo kód</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <circle cx="10" cy="10" r="7" /><path d="M15 15l6 6" />
+            </svg>
+            <input type="search" placeholder="Název nebo kód" value={query} onChange={e => change({ query: e.target.value })} />
+          </label>
+          <button type="button" className="catalog-toggle" aria-expanded={expanded} aria-controls="catalog-filtry" onClick={() => setExpanded(!expanded)}>
+            Filtry {filterCount > 0 && `(${filterCount}) `}{expanded ? "−" : "+"}
+          </button>
+          <div className="catalog-filters" id="catalog-filtry" data-open={expanded}>
+            <label className="cat__field">
+              <span className="sr-only">Pro koho</span>
+              <select value={group} onChange={e => change({ group: e.target.value })}>
+                <option value="">Pro koho</option>
+                {initial.groups.map(g => <option key={g.name} value={g.name}>{g.name.charAt(0) + g.name.slice(1).toLowerCase()}</option>)}
+              </select>
+            </label>
+            {(["category", "trademark", "color"] as const).map(field => (
+              <label className="cat__field" key={field}>
+                <span className="sr-only">{labels[field]}</span>
+                <select value={filters[field]} onChange={e => change({ [field]: e.target.value })}>
+                  <option value="">{labels[field]}</option>
+                  {facet(field).map(o => <option key={o.code} value={o.code}>{o.name}</option>)}
+                </select>
+              </label>
+            ))}
           </div>
-        )}
+        </div>
+        <div className="catalog-status">
+          <span className="cat__count" aria-live="polite">
+            {busy ? "Načítám…" : !catalog ? "Filtr není dostupný" : `${count} ${count === 1 ? "model" : count > 1 && count < 5 ? "modely" : "modelů"}`}
+          </span>
+          {active && <>
+            <button type="button" className="cat__reset" onClick={reset}>Zrušit filtry</button>
+            <button type="button" className="cat__reset" onClick={copyLink}>{copied ? "Zkopírováno" : "Sdílet výpis"}</button>
+          </>}
+          <span>Cena za kus ve vyobrazené barvě, bez potisku a DPH.</span>
+        </div>
       </div>
-    </div>
+      {!busy && !count && <div className="textile-catalog__unavailable" role="status">
+        <p>{catalog ? "Pro tuto kombinaci jsme nenašli žádný model." : "Výběr se teď nepodařilo načíst."}</p>
+        <button className="btn btn--solid" type="button" onClick={reset}>Zobrazit vše</button>
+        <Link className="arrow-link" href="/kontakt?sluzba=reklamni-textil#poptavka">Pomoci s výběrem ↗</Link>
+      </div>}
+      <div className="cat__grid" aria-busy={busy}>
+        {!busy && products.slice(0, limit).map(product => {
+          const selected = color || displayColor(product);
+          return <TextileCard key={product.code + ":" + selected} product={product} color={selected}
+            colorName={initial.colors[selected]?.name ?? selected} brand={index.brands[product.code]} />;
+        })}
+      </div>
+      {!busy && limit < count && (
+        <div className="cat__more">
+          <button className="btn" onClick={() => setLimit(l => l + PAGE)}>Další modely ({count - limit})</button>
+        </div>
+      )}
+    </>
   );
 }

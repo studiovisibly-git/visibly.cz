@@ -5,7 +5,7 @@ import { getPrices } from "@/lib/malfini";
  * Barva je povinná: ceník se po barvách liší (i o deset korun na kuse),
  * takže bez ní by tabulka ukazovala jiné číslo, než jaké patří k fotce.
  */
-export const revalidate = 43200;
+export const revalidate = 3600;
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
@@ -23,6 +23,6 @@ export async function GET(req: Request) {
   if (!prices) return Response.json({ error: "unavailable" }, { status: 502 });
 
   return Response.json(prices, {
-    headers: { "cache-control": "public, s-maxage=43200, stale-while-revalidate=86400" },
+    headers: { "cache-control": "public, max-age=300, s-maxage=300, stale-while-revalidate=300" },
   });
 }

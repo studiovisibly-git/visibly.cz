@@ -46,9 +46,6 @@ export type MalfiniCatalog = {
 /** Filtry, které nabízíme v UI. Víc jich API umí, tyhle dávají smysl zákazníkovi. */
 export type CatalogFilters = { category?: string; trademark?: string; color?: string };
 
-/** Nejnižší cena produktu (bez DPH) podle kódu — pro filtr a štítek na kartě. */
-export type PriceIndex = Record<string, number>;
-
 /** Značka produktu podle kódu, např. „MALFINI®" nebo „RIMECK®". */
 export type BrandIndex = Record<string, string>;
 
@@ -86,18 +83,6 @@ const cs = (v: Localized | string | undefined | null): string =>
 const apiCode = (code: string): string => code.toLowerCase();
 
 /**
- * Spustí úkoly s omezenou souběžností. `Promise.all` po dávkách čeká vždy na
- * nejpomalejší kus dávky — u tří tisíc požadavků na ceník je to znát.
- */
-async function pool<T>(items: readonly T[], limit: number, run: (item: T) => Promise<void>) {
-  let next = 0;
-  const worker = async () => {
-    while (next < items.length) await run(items[next++]);
-  };
-  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
-}
-
-/**
  * Hlavní pohled na produkt. API vrací pohledy v pořadí a „c" je konzistentně
  * první — u obuvi je to bota z boku, kdežto „a" je podrážka.
  */
@@ -128,8 +113,8 @@ const isHiddenGroup = (name: string) => HIDDEN_GROUPS.includes(name.trim().toUpp
 
 /**
  * Katalog — skupiny, produkty, barvy a nabídka filtrů.
- * Filtrování probíhá na straně API: seznam produktů sám o sobě neobsahuje
- * kategorii ani značku, takže po nich filtrovat lokálně nejde.
+ * Seznam produktů doplňujeme o index značek a kategorií. Při obnově indexu
+ * nebo neúplných datech umí dodavatel filtrovat i na své straně.
  */
 export async function getCatalog(filters: CatalogFilters = {}): Promise<MalfiniCatalog | null> {
   try {
@@ -193,69 +178,6 @@ export async function getCatalog(filters: CatalogFilters = {}): Promise<MalfiniC
 }
 
 /**
- * Nejnižší cena každého produktu — tedy nejlevnější velikost té nejlevnější
- * barvy. Ceník je po barvách a rozdíly nejsou drobné (u trika Basic stojí
- * bordó 85,80 Kč, bílá 87,28 Kč a zbytek 95,34 Kč), takže „od" nejde spočítat
- * z jedné barvy — musí se projít všechny.
- *
- * API filtr podle ceny nemá — nemá ho ani původní katalog dodavatele — takže
- * podle tohohle indexu filtrujeme na klientovi. Přes tři tisíce kombinací
- * produkt+barva se souběžností 24 stáhne za ~50 s a drží se v cache stejně
- * dlouho jako katalog, takže návštěvník na to nikdy nečeká.
- */
-export async function getPriceIndex(catalog: MalfiniCatalog): Promise<PriceIndex> {
-  const seen = new Set<string>();
-  const pairs: { code: string; color: string }[] = [];
-  for (const g of catalog.groups) {
-    for (const p of g.products) {
-      for (const color of p.colors) {
-        const key = `${p.code}|${color}`;
-        if (seen.has(key)) continue;
-        seen.add(key);
-        pairs.push({ code: p.code, color });
-      }
-    }
-  }
-
-  const index: PriceIndex = {};
-  await pool(pairs, 24, async ({ code, color }) => {
-    const prices = await getPrices(code, color);
-    if (!prices || prices.length === 0) return;
-    const min = Math.min(...prices.map((p) => p.value));
-    if (index[code] == null || min < index[code]) index[code] = min;
-  });
-
-  return index;
-}
-
-/**
- * Značka každého produktu podle kódu. V seznamu produktů ji API nevrací —
- * ani v detailu — zná ji jen jako filtr. Projdeme tedy katalog jednou za
- * každou značku a poskládáme index sami. Značek je jednotky, takže je to
- * pár požadavků navíc; drží se v cache stejně dlouho jako katalog.
- */
-export async function getBrandIndex(catalog: MalfiniCatalog): Promise<BrandIndex> {
-  const znacky = catalog.facets.find((f) => f.code === "trademark")?.options ?? [];
-  const index: BrandIndex = {};
-
-  const casti = await Promise.all(
-    znacky.map(async (z) => {
-      const c = await getCatalog({ trademark: z.code });
-      if (!c) return null;
-      return [z.name, c.groups.flatMap((g) => g.products.map((p) => p.code))] as const;
-    }),
-  );
-
-  for (const cast of casti) {
-    if (!cast) continue;
-    const [nazev, kody] = cast;
-    for (const kod of kody) index[kod] = nazev;
-  }
-
-  return index;
-}
-
-/**
  * Ceny a dostupnost po velikostech pro jednu barvu. Bez nich zákazník netuší,
  * na čem je. Barva je povinná schválně: ceník je po barvách a bez ní vrátí
  * API ceny první barvy v řadě — tedy skoro vždy něčeho jiného, než co má
@@ -265,9 +187,7 @@ export async function getPrices(code: string, colorCode: string): Promise<Malfin
   try {
     const res = await fetch(
       `${API}/product/${encodeURIComponent(apiCode(code))}/price/CZK?colorCode=${encodeURIComponent(apiCode(colorCode))}`,
-      {
-        next: { revalidate: CATALOG_REVALIDATE },
-      },
+      { next: { revalidate: 3600 }, signal: AbortSignal.timeout(5_000) },
     );
     if (!res.ok) return null;
     const raw = await res.json();
@@ -275,19 +195,27 @@ export async function getPrices(code: string, colorCode: string): Promise<Malfin
 
     return raw
       .map((r: Record<string, unknown>) => {
-        /* `prices` je ceník podle odebraného množství — bereme první stupeň. */
-        const p = ((r.prices as Record<string, unknown>[]) ?? [])[0] ?? {};
+        // Množstevní slevu nikdy nezobrazujeme jako cenu jednoho kusu.
+        const p = (r.prices as Record<string, unknown>[] | undefined)?.find((tier) => Number(tier.limit) === 1);
         return {
           size: cs(r.size as Localized),
-          value: Number(p.value ?? 0),
-          valueWithVat: Number(p.valueWithVat ?? 0),
-          availability: Number(r.availability ?? 0),
+          value: Number(p?.value),
+          valueWithVat: Number(p?.valueWithVat),
+          availability: Math.max(0, Number(r.availability) || 0),
         };
       })
-      .filter((p: MalfiniPrice) => p.size && p.value > 0);
+      .filter((p: MalfiniPrice) => p.size && Number.isFinite(p.value) && p.value > 0 &&
+        Number.isFinite(p.valueWithVat) && p.valueWithVat >= p.value);
   } catch {
     return null;
   }
+}
+
+/** Začínáme cenou dostupné velikosti. U dočasně vyprodané barvy použijeme ceník. */
+export function lowestPrice(prices: MalfiniPrice[] | null): MalfiniPrice | null {
+  if (!prices?.length) return null;
+  const available = prices.filter((p) => p.availability > 0);
+  return (available.length ? available : prices).reduce((min, p) => p.value < min.value ? p : min);
 }
 
 /** Detail jednoho produktu v konkrétní barvě. Volá se až při otevření karty. */
@@ -353,42 +281,4 @@ export const CATALOG_PATH = "/reklama/reklamni-textil/katalog-malfini";
 export function productPath(code: string, colorCode?: string): string {
   const base = `${CATALOG_PATH}/${apiCode(code)}`;
   return colorCode ? `${base}/${apiCode(colorCode)}` : base;
-}
-
-/** Vše, co potřebuje stránka i modál produktu — poskládané na serveru. */
-export type ProductPage = {
-  product: MalfiniProduct;
-  colors: Record<string, MalfiniColor>;
-  brand?: string;
-  /** Barva, kterou stránka opravdu ukazuje — z adresy, nebo první v řadě. */
-  color: string;
-  detail: MalfiniDetail | null;
-};
-
-/**
- * Produkt podle kódu z adresy. Katalog, značky i detaily jsou v cache, takže je
- * to prakticky zdarma — a data jdou rovnou do HTML, ne až po doběhnutí JS.
- * Vrací null, když kód nesedí; stránka na to odpoví 404.
- */
-export async function getProductPage(code: string, colorCode?: string): Promise<ProductPage | null> {
-  const catalog = await getCatalog();
-  if (!catalog) return null;
-
-  const wanted = apiCode(code);
-  const product = catalog.groups
-    .flatMap((g) => g.products)
-    .find((p) => apiCode(p.code) === wanted);
-  if (!product) return null;
-
-  /* Barvu z adresy bereme jen tehdy, když ji produkt opravdu má — jinak by
-     ceník i fotka byly prázdné. */
-  const asked = colorCode ? apiCode(colorCode) : "";
-  const color = asked && product.colors.includes(asked) ? asked : (product.colors[0] ?? "");
-
-  const [brands, detail] = await Promise.all([
-    getBrandIndex(catalog),
-    getProductDetail(product.code, color),
-  ]);
-
-  return { product, colors: catalog.colors, brand: brands[product.code], color, detail };
 }

@@ -1,61 +1,55 @@
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CatalogBrowser } from "@/components/CatalogBrowser";
-import { ParallaxHeading } from "@/components/ParallaxHeading";
-import { getBrandIndex, getCatalog } from "@/lib/malfini";
+import { TextileSelection } from "@/components/TextileSelection";
+import { CircleMotion } from "@/components/CircleMotion";
+import { FinalCta } from "@/components/FinalCta";
+import { LinkLabel } from "@/components/LinkLabel";
+import { CATALOG_PATH, getCatalog } from "@/lib/malfini";
+import { getCatalogIndex } from "@/lib/malfini-index";
 import { poptavkaUrl } from "@/lib/poptavka";
 import { buildMetadata } from "@/lib/seo";
 
-const CATALOG_DIRECT = "https://onlinecatalog.malfini.com/visibly.cz/cs/catalog";
-const inquiry = poptavkaUrl("reklamni-textil");
+const supplier = "https://onlinecatalog.malfini.com/visibly.cz/cs/catalog";
+const service = { label: "Potisk textilu", href: "/reklama/reklamni-textil" };
+const inquiry = { label: "Poptat textil s potiskem", href: poptavkaUrl("reklamni-textil") };
 export const revalidate = 43200;
 
 export const metadata = buildMetadata({
-  title: "Katalog MALFINI — textil k potisku | Visibly Opava",
-  description: "Vyberte tričko, polokošili, mikinu nebo pracovní oděv MALFINI. Model a barvu přenesete do poptávky. Visibly v Opavě připraví cenu textilu s potiskem.",
-  path: "/reklama/reklamni-textil/katalog-malfini",
+  title: "Katalog MALFINI | Trička, tašky a čepice k potisku | Visibly",
+  description: "Porovnejte ceny textilu podle barvy a velikosti. Vyberte více modelů MALFINI do jedné poptávky. Potisk pro Opavu, Ostravu a okolí naceníme podle vašeho motivu.",
+  path: CATALOG_PATH,
 });
 
 export default async function KatalogMalfiniPage() {
   const catalog = await getCatalog();
-  const brandIndex = catalog ? await getBrandIndex(catalog) : {};
+  const index = catalog && await getCatalogIndex(catalog);
   return (
     <>
-      <section className="textile-catalog__frame textile-catalog__opening">
-        <Breadcrumbs items={[
-          { label: "Potisk textilu", href: "/reklama/reklamni-textil" },
-          { label: "Katalog MALFINI", href: "/reklama/reklamni-textil/katalog-malfini" },
-        ]} />
-        <ParallaxHeading text="Vyberte model. A jeho barvu." lines={["Vyberte model.", "A jeho barvu."]} fromTop className="textile-catalog__title" />
-        <div className="textile-catalog__opening-foot">
-          <p className="hero__sub">Trička, polokošile, mikiny a pracovní oděvy. U modelu vyberte barvu a přejděte k nacenění s potiskem.</p>
-          <div className="textile-catalog__actions">
-            <a className="btn btn--solid" href="#katalog">Vybrat model a barvu <span aria-hidden="true">↓</span></a>
-            <Link className="arrow-link" href={inquiry}>Pomoci s výběrem textilu <span aria-hidden="true">↗</span></Link>
-          </div>
+      <Breadcrumbs items={[service, { label: "Katalog MALFINI", href: CATALOG_PATH }]} />
+      <CircleMotion className="container textile-catalog__opening" sequence="reading">
+        <h1 className="display-xl" data-pilot-drift="hero"><span data-pilot-line>Katalog MALFINI</span></h1>
+        <div className="textile-catalog__actions" data-pilot-enter>
+          <TextileSelection>
+            <p>Trička, tašky i čepice v jedné poptávce. Tlačítkem plus přidáte každý model ve vybrané barvě.</p>
+            <Link className="arrow-link" href={inquiry.href}><LinkLabel>Nechat si poradit</LinkLabel></Link>
+          </TextileSelection>
         </div>
-      </section>
-      <section className="textile-catalog__frame textile-catalog__models" id="katalog" aria-labelledby="models-title">
-        <h2 id="models-title" className="h2" data-reveal>Textil pro vaše logo.</h2>
-        <p className="textile-catalog__intro">Prohledejte katalog podle názvu či kódu nebo vyberte typ oblečení, značku a barvu.</p>
-        {catalog ? <CatalogBrowser catalog={catalog} brandIndex={brandIndex} /> : (
+      </CircleMotion>
+      <section className="textile-catalog__frame textile-catalog__models" id="katalog" aria-label="Výběr textilu">
+        {catalog && index ? <CatalogBrowser catalog={catalog} index={index} /> : (
           <div className="textile-catalog__unavailable" role="status">
-            <p>Katalog se teď nepodařilo načíst. Popište nám oděv, barvu a počet kusů, s výběrem vám pomůžeme.</p>
-            <Link className="btn btn--solid" href={inquiry}>Pomoci s výběrem textilu <span aria-hidden="true">↗</span></Link>
-            <a className="arrow-link" href={CATALOG_DIRECT} target="_blank" rel="noopener">Otevřít katalog dodavatele <span aria-hidden="true">↗</span></a>
+            <p>Katalog se teď nepodařilo načíst. Napište nám, jaký textil a kolik kusů potřebujete.</p>
+            <Link className="btn btn--solid" href={inquiry.href}>Pomoci s výběrem textilu</Link>
+            <a className="arrow-link" href={supplier} target="_blank" rel="noopener"><LinkLabel>Katalog dodavatele</LinkLabel></a>
           </div>
         )}
-        <noscript><p>Pro filtrování na této stránce zapněte JavaScript nebo <a href={CATALOG_DIRECT}>otevřete celý katalog dodavatele</a>.</p></noscript>
-        <p className="catalog__source">Produktová data a fotografie: <strong>MALFINI®.</strong> <a href={CATALOG_DIRECT} target="_blank" rel="noopener">Prohlédnout katalog dodavatele ↗</a></p>
+        <noscript><p>Pro filtrování a ceny zapněte JavaScript nebo <a href={supplier}>otevřete katalog dodavatele</a>.</p></noscript>
+        <p className="catalog__source">Fotografie a údaje o textilu dodává <a href={supplier} target="_blank" rel="noopener">MALFINI® ↗</a>. Dostupnost ověříme před potvrzením zakázky.</p>
       </section>
-      <section className="textile-catalog__frame textile-catalog__help">
-        <h2 className="h2" data-reveal>S výběrem<br /> vám pomůžeme.</h2>
-        <div>
-          <p>Napište, kdo bude oblečení nosit, při jaké práci a kolik kusů potřebujete.</p>
-          <Link className="btn btn--solid" href={inquiry}>Pomoci s výběrem textilu <span aria-hidden="true">↗</span></Link>
-          <Link className="arrow-link textile-catalog__back" href="/reklama/reklamni-textil">Zpět na potisk textilu <span aria-hidden="true">↗</span></Link>
-        </div>
-      </section>
+      <CircleMotion className="textile-catalog__help">
+        <FinalCta circleMotion title="Jaký textil vybrat?" text="Napište, pro koho textil chystáte, při jaké příležitosti a kolik kusů potřebujete. Doporučíme model i potisk." cta={inquiry} secondary={service} />
+      </CircleMotion>
     </>
   );
 }

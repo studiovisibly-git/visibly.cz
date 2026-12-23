@@ -55,7 +55,7 @@ export function Header() {
   const poptat = pathname === "/tisk/velkoformatovy-tisk" || pathname === "/tisk/bannery-a-plachty" || pathname === "/tisk/potisk-predmetu"
     ? temaListy(pathname, productInquiry).href
     : pathname === "/kontakt" ? "#poptavka"
-    : (pathname === "/realizace" || pathname.startsWith("/reklama/reklamni-textil/katalog-malfini")) && productInquiry
+    : (pathname === "/realizace" || pathname.startsWith("/reklama/reklamni-textil")) && productInquiry
     ? productInquiry : projectFromPath(pathname)?.href ?? poptavkaUrl(tematStranky(pathname).slug);
   const headerRef = useRef<HTMLElement>(null);
 

@@ -149,8 +149,8 @@ export function readFilters(search: string, books: CatalogCodebooks): CatalogFil
  * ať se dá výsledek poslat i vyslovit.
  *
  * Skupina se do adresy dostane jen tehdy, když se v ní opravdu vybírá:
- * s hledáním se prohledává celý katalog napříč skupinami, takže `komu`
- * by v takovém odkazu bylo matoucí. Výchozí skupina se vynechá taky —
+ * hledání i skupina se při společném výběru zachovají.
+ * Výchozí skupina se vynechá taky —
  * je to stav, do kterého se stránka postaví sama.
  */
 export function writeFilters(
@@ -164,7 +164,7 @@ export function writeFilters(
   };
 
   if (f.query) p.set(KEYS.query, f.query);
-  else if (f.group && f.group !== defaultGroup) put(KEYS.group, f.group, books.group);
+  if (f.group && f.group !== defaultGroup) put(KEYS.group, f.group, books.group);
 
   put(KEYS.category, f.category, books.category);
   put(KEYS.trademark, f.trademark, books.trademark);

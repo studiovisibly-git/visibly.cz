@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { projectForForm } from "@/lib/workInquiries";
 import { useSearchParams } from "next/navigation";
 import { trackAcceptedLead, trackLeadStep } from "@/lib/contact-analytics";
@@ -23,7 +23,7 @@ const guidance: Record<string, { label: string; hint: string }> = {
   [OBLASTI.tisk]: { label: "Tisk", hint: "Co tiskneme a kam tisk přijde? Pokud víte rozměr, počet kusů a termín, doplňte je níže." },
   [OBLASTI.polep]: { label: "Polep", hint: "U auta napište značku a model, u výlohy počet a velikost skel. Pomůže i odkaz na fotku celé plochy." },
   [OBLASTI.reklama]: { label: "Reklama", hint: "U cedule nebo loga popište místo montáže, povrch a zda potřebujete zaměření." },
-  [OBLASTI.textil]: { label: "Reklamní textil", hint: "Napište druh oblečení, počty kusů podle velikostí a kam chcete umístit logo." },
+  [OBLASTI.textil]: { label: "Reklamní textil", hint: "Napište druh textilu, počet kusů a kam chcete umístit logo." },
   [OBLASTI.studio]: { label: "Logo, identita nebo web", hint: "Popište, co děláte, koho chcete oslovit a kde budete nový návrh používat." },
   [MULTIPLE]: { label: MULTIPLE, hint: "Třeba polep výlohy, 200 letáků a 10 triček s logem. Pokud znáte rozměry a počty, napište je ke každé položce." },
   [OBLASTI.poradit]: { label: "Potřebuji poradit", hint: "Stačí popsat situaci. Třeba otevíráte kavárnu a chcete, aby lidé z ulice našli vchod." },
@@ -100,13 +100,14 @@ async function attemptKey(body: string, previous: Attempt | null) {
  * `sluzby` staví kontaktní stránka na serveru z dat služeb — do klienta se
  * tak dostane jen mapa slug → oblast, ne celý obsah pětadvaceti stránek.
  */
-export function LeadForm({ sluzby = {}, textile = false }: {
+export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   sluzby?: Record<string, PoptavkaSluzba>;
   textile?: boolean;
+  textileSelection?: { models: string; editor: ReactNode; onAccepted: () => void };
 }) {
   const [step, setStep] = useState<1 | 2>(1);
   const [sending, setSending] = useState(false);
-  const [receipt, setReceipt] = useState<string | null>(null);
+  const [receipt, setReceipt] = useState<{ reference: string; description: string } | null>(null);
   const [error, setError] = useState<FormError | null>(null);
   const inFlight = useRef(false);
   const attempt = useRef<Attempt | null>(null);
@@ -174,7 +175,7 @@ export function LeadForm({ sluzby = {}, textile = false }: {
 
   /* Vybraný kus z katalogu textilu: /kontakt?produkt=…#poptavka.
      Zákazník tak nemusí kód produktu nikam opisovat. */
-  const produkt = normalizeTextileProduct(params.get("produkt"));
+  const produkt = textileSelection?.models ?? normalizeTextileProduct(params.get("produkt"));
 
   /* Stránka, ze které člověk přišel: /kontakt?sluzba=polepy-aut#poptavka.
      Kdo na podstránce klikne na „Poptat polep auta", nemá co vybírat —
@@ -205,7 +206,9 @@ export function LeadForm({ sluzby = {}, textile = false }: {
   const serviceList = isCombined
     ? `Více služeb najednou: ${selectedServices.map(value => guidance[value].label).join(" + ")}\n\n`
     : "";
-  const description = isTextile ? textileInquiryDescription({ produkt, umisteni, velikosti, popis }) : serviceList + popis.trim();
+  const description = isTextile
+    ? textileInquiryDescription({ produkt, umisteni, velikosti: textileSelection ? "" : velikosti, popis })
+    : serviceList + popis.trim();
   const formClass = `form-card ${styles.card}`;
 
   const zdroj = project ? `Realizace ${project.name} · ${sluzba?.label}` : predvyplneno.zdroj;
@@ -239,7 +242,7 @@ export function LeadForm({ sluzby = {}, textile = false }: {
     }
     if (isTextile && description.length > LIMITS.popis) {
       setStep(1);
-      setError({ message: "Zkraťte prosím zadání. Spolu s modelem, umístěním a velikostmi může mít nejvýše 4 000 znaků.", field: "popis" });
+      setError({ message: `Zkraťte prosím zadání. Včetně výběru, umístění a velikostí má ${description.length.toLocaleString("cs-CZ")} znaků, limit je 4 000.`, field: "popis" });
       return false;
     }
     return form.reportValidity();
@@ -312,7 +315,8 @@ export function LeadForm({ sluzby = {}, textile = false }: {
 
     if (response.ok && typeof result?.reference === "string" && result.reference.trim()) {
       focusHeading.current = true;
-      setReceipt(result.reference);
+      setReceipt({ reference: result.reference, description });
+      textileSelection?.onAccepted();
       const claim = result.analyticsClaim;
       if (typeof claim === "string" && claim) {
         void Promise.resolve().then(() => trackAcceptedLead(claim)).catch(() => {});
@@ -374,9 +378,9 @@ export function LeadForm({ sluzby = {}, textile = false }: {
         <p>{process.env.NEXT_PUBLIC_VISIBLY_PREVIEW === "1"
           ? "Testovací poptávka je uložená v oddělené databázi."
           : "Číslo poptávky vám pošleme i e-mailem. V odpovědi můžete přiložit fotky nebo grafiku. Zadání projdeme a ozveme se vám s návrhem dalšího postupu."}</p>
-        <p className="form-reference">Číslo poptávky <strong>{receipt}</strong></p>
+        <p className="form-reference">Číslo poptávky <strong>{receipt.reference}</strong></p>
         {isTextile && <dl className={styles.summary}>
-          <dt>Přijaté zadání</dt><dd>{description}</dd>
+          <dt>Přijaté zadání</dt><dd>{receipt.description}</dd>
           {data.pocet && <><dt>Počet kusů</dt><dd>{data.pocet}</dd></>}
           {data.rozmer && <><dt>Velikost potisku</dt><dd>{data.rozmer}</dd></>}
         </dl>}
@@ -385,6 +389,10 @@ export function LeadForm({ sluzby = {}, textile = false }: {
         </div>
       </section>
     );
+  }
+
+  if (textileSelection && !textileSelection.models) {
+    return <div className={formClass}>{textileSelection.editor}</div>;
   }
 
   return (
@@ -422,7 +430,7 @@ export function LeadForm({ sluzby = {}, textile = false }: {
             <Heading data-pilot-enter="heading" className={textile ? undefined : "h2"} id="poptavka-nadpis" ref={heading} tabIndex={-1}>{isTextile ? "Co potřebujete potisknout?" : "Nezávazná poptávka"}</Heading>
 
             <div data-pilot-enter>
-              {textile ? <p className={styles.area}>Oblast poptávky <strong>Reklamní textil</strong></p> : <label className="field">
+              {textileSelection ? textileSelection.editor : textile ? <p className={styles.area}>Oblast poptávky <strong>Reklamní textil</strong></p> : <label className="field">
                 <span>Co řešíte? *</span>
                 <select
                   name="oblast"
@@ -471,14 +479,16 @@ export function LeadForm({ sluzby = {}, textile = false }: {
 
             <label data-pilot-enter className="field">
               <span>
-                {isTextile ? "Jaké oblečení a potisk potřebujete? *" :
+                {textileSelection ? "Co máme na textil vytisknout? *" :
+                  isTextile ? "Jaký textil a potisk potřebujete? *" :
                   isBanner ? "Kam banner pověsíte? *" :
                   isSticker ? "Na co samolepky nalepíte? *" :
                   isObjectPrint ? "Co chcete potisknout? *" :
                   isCombined ? "Co všechno potřebujete? *" : "Co potřebujete vyrobit? *"}
               </span>
               <small className={styles.hint} aria-live="polite">
-                {produkt ? "Popište motiv a kam ho na vybraný oděv umístíme." :
+                {textileSelection ? "Popište logo nebo nápis. Pokud se potisk u jednotlivých modelů liší, uveďte u něj kód modelu a barvu." :
+                  produkt ? "Popište motiv a kam ho na vybraný textil umístíme." :
                   project && oblast === predvyplneno.oblast ? project.hint :
                   isBanner ? "Popište místo a způsob uchycení. Připište, jestli si plachtu vyzvednete v Opavě, nebo potřebujete dopravu či montáž." :
                   isSticker ? "Popište povrch a použití. Třeba sklenice do lednice nebo venkovní cedule na slunci. Připište, jestli se budou samolepky často otírat." :
@@ -509,14 +519,14 @@ export function LeadForm({ sluzby = {}, textile = false }: {
                 </span>
                 <input {...inputProps("rozmer")} placeholder={isTextile ? "Např. logo na hrudi 8 cm" : isSticker ? "Např. kruh, Ø 40 mm" : isObjectPrint ? "Např. štítek 8 × 3 cm" : "např. 3 × 1 m"} />
               </label>
-              <label data-pilot-enter className="field">
+              {!textileSelection && <label data-pilot-enter className="field">
                 <span>
                   {isSticker ? "Počet kusů a motivů" :
                     isTextile || isObjectPrint || isBanner ? "Počet kusů" : <>Počet <small>— kusy, plocha, rozsah</small></>}
                 </span>
                 <input {...inputProps("pocet")} placeholder={isTextile ? "Např. 12 ks" : isSticker ? "Např. 3 motivy po 100 ks" : "např. 2 ks"} />
-              </label>
-              {isTextile && <label data-pilot-enter={textile || undefined} className="field">
+              </label>}
+              {isTextile && !textileSelection && <label data-pilot-enter={textile || undefined} className="field">
                 <span>Velikosti a počty</span>
                 <input name="velikosti" maxLength={TEXTILE_FIELD_LIMITS.velikosti} value={velikosti} onChange={(e) => setVelikosti(e.currentTarget.value)} placeholder="S 2×, M 4×, L 4×, XL 2×" />
               </label>}
@@ -569,6 +579,12 @@ export function LeadForm({ sluzby = {}, textile = false }: {
               </label>
             </div>
 
+            {textileSelection && (
+              <dl className={styles.summary}>
+                <dt>Vaše zadání</dt><dd>{description}</dd>
+                {data.rozmer && <><dt>Velikost potisku</dt><dd>{data.rozmer}</dd></>}
+              </dl>
+            )}
             <div data-pilot-enter className="form-actions">
               <button type="submit" className="btn btn--solid">
                 {sending ? "Odesíláme…" : "Odeslat nezávaznou poptávku"}

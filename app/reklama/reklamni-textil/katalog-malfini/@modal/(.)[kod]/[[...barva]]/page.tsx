@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { ProductModal } from "@/components/ProductModal";
-import { getProductPage } from "@/lib/malfini";
+import { getProductPage } from "@/lib/malfini-product";
 
 /**
  * Tentýž produkt, ale otevřený z mřížky — zachycená (intercepted) trasa.

@@ -1,176 +1,148 @@
 import Link from "next/link";
-import { Accordion } from "@/components/Accordion";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FinalCta } from "@/components/FinalCta";
-import { JsonLd } from "@/components/JsonLd";
+import { InquiryButton } from "@/components/FinalCta";
 import { LinkLabel } from "@/components/LinkLabel";
 import { Media } from "@/components/Media";
-import { ParallaxHeading } from "@/components/ParallaxHeading";
-import { WorkCard } from "@/components/Sections";
-import { getCatalog } from "@/lib/malfini";
+import { PrintPair, ProductIndex, ServiceDetail, type TextileDetailPage } from "@/components/ServiceDetail";
+import { SectionHead } from "@/components/Sections";
+import { TextileCard } from "@/components/TextileCard";
+import { TextileSelection } from "@/components/TextileSelection";
+import { CATALOG_PATH, getCatalog } from "@/lib/malfini";
+import { displayColor, featuredTextiles, textileCategories } from "@/lib/textile-range";
+import { getCatalogIndex } from "@/lib/malfini-index";
+import { catalogCodebooks } from "@/lib/katalog-url";
 import { poptavkaUrl } from "@/lib/poptavka";
-import { serviceSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
-import { SITE_URL } from "@/lib/site";
-import styles from "./textile-service.module.css";
+import hub from "@/components/ServiceHub.module.css";
+import detail from "@/components/ServiceDetail.module.css";
+import s from "./textile-service.module.css";
 
 const path = "/reklama/reklamni-textil";
-const catalogPath = `${path}/katalog-malfini`;
-const categories = [
-  { name: "Trička", slug: "tricka", image: "katalog-tricko", style: styles.shirt, sizes: "(max-width: 700px) 25vw, 330px" },
-  { name: "Polokošile", slug: "polokosile", image: "katalog-polokosile", style: styles.polo, sizes: "(max-width: 700px) 25vw, 166px" },
-  { name: "Mikiny", slug: "mikiny", image: "katalog-mikina", style: styles.hoodie, sizes: "(max-width: 700px) 25vw, 166px" },
-];
-const quote = { label: "Nacenit textil s potiskem", href: poptavkaUrl("reklamni-textil") };
-const description = "Trička, mikiny a pracovní oblečení s vaším logem. Vyberte textil MALFINI nebo nám popište zadání. V Opavě připravíme potisk a cenu celé zakázky.";
-
+const page: TextileDetailPage = {
+  slug: "reklamni-textil",
+  hub: "reklama",
+  printLayout: "textile",
+  navLabel: "Potisk textilu",
+  metaTitle: "Potisk textilu Opava a Ostrava | Trička, tašky a čepice | Visibly",
+  metaDescription: "V Opavě potiskneme trička, tašky, čepice i pracovní oděvy vaším logem. Vyberte si v katalogu MALFINI. Dodání do Ostravy i po Moravskoslezském kraji.",
+  eyebrow: "Reklamní textil",
+  h1: "Potisk textilu\nv Opavě.",
+  intro: "Trička a mikiny pro tým, čepice na závody nebo plátěné tašky na veletrh. Vyberte si textil, my na něj přeneseme vaše logo.",
+  hint: "Vyzvednutí v Opavě. Dodání do Ostravy i po kraji.",
+  scroll: { label: "Katalog MALFINI", href: CATALOG_PATH },
+  heroMedia: {
+    variant: "square", label: "Firemní textil z Opavy",
+    src: "/images/visibly-service-textil-optimized.jpg",
+    alt: "Modrá mikina a potištěná trička PS GREEN a BBQ ART na pracovním stole v Opavě",
+  },
+  faqTitle: "Než zadáte potisk",
+  faq: [
+    { q: "Můžu k tričkům přidat i tašky a čepice?",
+      a: "Ano. V katalogu přidejte každou variantu tlačítkem plus. Pak zvolte „Poptat výběr“. U tašek stačí počet kusů, u triček můžete rozepsat i velikosti." },
+    { q: "Co když ještě nevím, který model vybrat?",
+      a: "Napište, kdo bude oblečení nosit, při jaké práci a jak často se bude prát. Podle toho doporučíme materiál, střih i způsob potisku." },
+    { q: "Můžete potisknout naše vlastní oblečení?",
+      a: "Pošlete fotku místa pro potisk a štítku se složením látky. Nejdřív ověříme, jestli materiál a švy dovolí požadovaný potisk." },
+    { q: "V jakém formátu poslat logo?",
+      a: "Ideální je logo v křivkách v PDF. Máte jen obrázek? Pošlete ho v největším rozlišení, které máte. Zkontrolujeme, jak velký potisk z něj půjde připravit." },
+    { q: "Jak dostaneme oblečení do Ostravy?",
+      a: "K poptávce připište město a termín, kdy má mít tým oblečení k dispozici. Dodání do Ostravy i dalších měst Moravskoslezského kraje domluvíme spolu s cenou. Hotovou zakázku si můžete vyzvednout také v Opavě na Komárovské." },
+  ],
+  guides: [
+    { label: "Jak vybrat potisk textilu", href: "/pruvodce/jak-vybrat-potisk-textilu-pro-firmu" },
+    { label: "Dodání do Ostravy", href: "/tiskarna-ostrava" },
+    { label: "Kde nás v Opavě najdete", href: "/kontakt#studio" },
+  ],
+  finalTitle: "Co ponese vaše logo?",
+  finalText: "Třeba „Pro kavárnu v Ostravě potřebujeme 12 černých triček a 50 plátěných tašek. Na trička malé logo na hrudi, na tašky velké přes celou šířku.“",
+  finalCta: "Nacenit potisk",
+};
+const quote = { label: page.finalCta, href: poptavkaUrl(page.slug) };
 export const metadata = buildMetadata({
-  title: "Potisk textilu Opava – trička a firemní oblečení | Visibly",
-  description,
-  path,
-  image: "/images/realizace-bbqart-textil-optimized.jpg",
+  title: page.metaTitle, description: page.metaDescription, path, image: page.heroMedia.src,
 });
 
-const questions = [
+const examples = [
   {
-    q: "Co poslat pro nacenění?",
-    a: "Napište druh oblečení, počet kusů a místo potisku. Přidejte termín a odkaz na logo, pokud ho máte. Model a barvu můžete přenést přímo z katalogu.",
+    title: "Stříbrný potisk pro BBQ ART",
+    src: "/images/realizace-bbqart-textil-optimized.jpg",
+    alt: "Černé tričko obsluhy se stříbrným logem BBQ ART na hrudi",
+    text: "Stříbrný burger na černém tričku ladí se zrcadlovým food truckem. Motiv jsme vyřezali z nažehlovací fólie. Když do týmu přibude někdo nový, sáhneme po uloženém návrhu.",
+    link: { label: "Od trička po food truck", href: "/realizace/bbq-art" },
   },
   {
-    q: "Co když ještě nemám vybraný model?",
-    a: "Popište, kdo bude oblečení nosit, při jaké práci a jak často se bude prát. Podle toho vám pomůžeme s výběrem.",
+    title: "Dvě barvy triček pro PS GREEN",
+    src: "/images/realizace-ps-green-textil-tiskoviny-optimized.jpg",
+    alt: "Zelené a bílé tričko PS GREEN s kontrastním logem vedle firemních tiskovin",
+    text: "Na zeleném tričku je nápis bílý, na bílém tmavý. Červený strom zůstává stejný. Obě verze loga jsme v Opavě přenesli na trička a mikiny termolisem.",
+    link: { label: "Celá zakázka pro PS GREEN", href: "/realizace/ps-green" },
   },
-  {
-    q: "Jak zadat více velikostí?",
-    a: "Do poptávky přidejte rozpis. Třeba 12 triček, z toho S 2×, M 4×, L 4× a XL 2×. Případné různé střihy nebo barvy napište k jednotlivým kusům.",
-  },
 ];
-
-const priceParts = [
-  ["Oděv a počet kusů", "Model, barva a velikosti pro celý tým."],
-  ["Motiv a příprava", "Logo nebo grafika, se kterou přicházíte."],
-  ["Potisk a umístění", "Velikost motivu a počet míst na oděvu."],
-  ["Předání zakázky", "Vyzvednutí v Opavě nebo domluvené dodání."],
-];
-
-const steps = [
-  ["Pošlete zadání.", "Druh oblečení, počet kusů, logo a místo potisku. Vybraný model přenesete z katalogu."],
-  ["Doladíme provedení a cenu.", "Upřesníme oděv, barvu, velikosti i potisk a potvrdíme termín zakázky."],
-  ["Potiskneme a předáme.", "Domluvíme vyzvednutí v Opavě nebo způsob dodání a doporučíme péči o konkrétní potisk."],
-];
-
-function QuoteLink() {
-  return <Link className="btn btn--solid" href={quote.href}>{quote.label}<span aria-hidden="true">↗</span></Link>;
-}
 
 export default async function TextileServicePage() {
   const catalog = await getCatalog();
-  const modelCodes = catalog?.groups.flatMap((group) => group.products.map((product) => product.code.toLowerCase())) ?? [];
-  const modelCount = new Set(modelCodes.filter(Boolean)).size;
-  const categoryCount = catalog?.facets.find((facet) => facet.code === "category")?.options.length ?? 0;
-  const brandCount = catalog?.facets.find((facet) => facet.code === "trademark")?.options.length ?? 0;
+  const categories = catalog && catalogCodebooks(catalog).category;
+  const index = catalog && await getCatalogIndex(catalog);
+  const models = new Map(catalog?.groups.flatMap(g => g.products.map(p => [p.code, p] as const)));
+  const samples = featuredTextiles.flatMap(([code]) => models.get(code) ?? []).slice(0, 3);
 
   return (
-    <div className={styles.page}>
-      <section className={styles.frame}>
-        <div className={styles.breadcrumbs}>
-          <Breadcrumbs variant="technology" items={[{ label: "Reklama", href: "/reklama" }, { label: "Potisk textilu", href: path }]} />
-        </div>
-        <div className={styles.opening}>
-          <div className={styles.openingCopy}>
-            <ParallaxHeading text="Potisk textilu v Opavě." lines={["Potisk textilu", "v Opavě."]} className={styles.title} fromTop />
-            <p className={`hero__sub ${styles.intro}`}>Trička pro obsluhu, mikiny pro tým nebo pracovní oblečení s vaším logem.</p>
-            <p className={styles.help}>Pomůžeme vybrat oděv i potisk. Pro první nabídku stačí počet kusů a představa, co budete nosit.</p>
-            <div className={styles.actions} data-inquiry-intro="">
-              <QuoteLink />
-              <a className={styles.link} href="#katalog">Prohlédnout nabídku MALFINI <span aria-hidden="true">↓</span></a>
-            </div>
-          </div>
-          <figure className={styles.openingPhoto} data-reveal>
-            <Media media={{ src: "/images/textil/tricko-vzorek-ai.webp", alt: "Černé tričko s jednoduchým stříbrným potiskem na hrudi", label: "Ilustrační vzorek potisku", variant: "square" }} sizes="(max-width: 700px) 90vw, 42vw" priority parallax={false} />
-            <figcaption>Stříbrný potisk na hrudi</figcaption>
-          </figure>
-        </div>
-        <nav className={styles.index} aria-label="Na této stránce">
-          <a href="#katalog">Výběr textilu</a><a href="#pouziti">Pro koho</a><a href="#cena">Co tvoří cenu</a><a href="#realizace">Opavské realizace</a>
-        </nav>
-      </section>
-
-      <section className={`${styles.frame} ${styles.catalogue}`} id="katalog" aria-labelledby="katalog-title">
-        <div className={styles.catalogueHeading}>
-          <span className="eyebrow">Katalog MALFINI</span>
-          <h2 className="h2" id="katalog-title">Vyberte model.<br />Pak svou barvu.</h2>
-        </div>
-        <ul className={styles.catalogueCategories}>
-          {categories.map(({ name, slug, image, style, sizes }) => (
-            <li className={style} key={slug}>
-              <Link className={styles.catalogueCategory} href={`${catalogPath}?typ=${slug}#katalog`} prefetch={false}>
-                <Media
-                  media={{ src: `/images/textil/${image}.webp`, alt: "", label: name, variant: "circle", blend: true }}
-                  className={styles.cataloguePhoto}
-                  sizes={sizes}
-                />
-                <span className={styles.categoryLabel}><LinkLabel>{name}</LinkLabel></span>
+    <ServiceDetail page={page} quote={quote}
+      crumbs={[{ label: "Reklama", href: "/reklama" }, { label: page.navLabel, href: path }]}
+      aside={
+        <figure className={detail.installation} data-pilot-enter>
+          <Link href={CATALOG_PATH} aria-label="Vybrat oblečení v katalogu MALFINI">
+            <Media media={page.heroMedia} priority parallax={false} sizes="(max-width: 800px) 92vw, 44vw" />
+          </Link>
+          <figcaption className={s.categories}>
+            {textileCategories.map(([code, label]) => (
+              <Link key={code} className="arrow-link" href={`${CATALOG_PATH}?typ=${categories?.toSlug.get(code) ?? code}#katalog`} prefetch={false}>
+                <LinkLabel>{label}</LinkLabel>
               </Link>
-            </li>
-          ))}
-        </ul>
-        <div className={styles.catalogueCopy}>
-          <p>Vybraný model i barvu přeneseme do poptávky. Doplníte počty, velikosti a umístění potisku.</p>
-          <ul className="feature__points" aria-label="Nabídka katalogu" role="list">
-            <li>{modelCount > 0 && categoryCount > 0 ? <><strong>{modelCount} modelů</strong> ve {categoryCount} kategoriích</> : "Od triček po pracovní oděvy"}</li>
-            <li>{brandCount > 0 ? <><strong>{brandCount} značek</strong> · filtr podle typu a barvy</> : "Filtry podle typu, značky a barvy"}</li>
-            <li>Fotky, barevné varianty a složení materiálu</li>
-          </ul>
-          <div className={styles.actions} data-inline-inquiry="">
-            <Link className="btn btn--invert" href={catalogPath} prefetch={false}>Otevřít katalog MALFINI <span aria-hidden="true">↗</span></Link>
-            <Link className="arrow-link" href={quote.href}><LinkLabel>Pomoci s výběrem textilu</LinkLabel></Link>
+            ))}
+          </figcaption>
+        </figure>
+      }>
+      <ProductIndex items={[
+        { label: "Modely", href: "#katalog" }, { label: "Cena", href: "#cena" },
+        { label: "Realizace", href: "#realizace" }, { label: "Otázky", href: "#otazky" },
+      ]} />
+
+      <section id="katalog" className={`container ${hub.handover}`}>
+        <SectionHead title="Na co dáme vaše logo?" circleMotion
+          text="Barvu vyberete v detailu. Tlačítkem plus přidáte model rovnou do poptávky. Ceny jsou za kus bez potisku a DPH." />
+        {catalog && index && samples.length > 0 && (
+          <div className={s.samples} data-pilot-sequence>
+            {samples.map(product => {
+              const color = displayColor(product);
+              return <div key={product.code} data-pilot-enter>
+                <TextileCard product={product} color={color} colorName={catalog.colors[color]?.name ?? color}
+                  brand={index.brands[product.code]} preview />
+              </div>;
+            })}
+          </div>
+        )}
+        <div data-inquiry-clearance="">
+          <TextileSelection />
+          <div className={s.catalogLink} data-pilot-enter>
+            {models.size > 0 && <p>V katalogu najdete {models.size} modelů od batohů po pracovní bundy.</p>}
+            <Link className="btn btn--solid" href={CATALOG_PATH}><LinkLabel>Celý katalog MALFINI</LinkLabel></Link>
           </div>
         </div>
       </section>
 
-      <section className={`${styles.frame} ${styles.section}`} id="pouziti">
-        <ParallaxHeading as="h2" text="Co bude váš tým nosit?" lines={["Co bude váš", "tým nosit?"]} className={`h2 ${styles.indent}`} />
-        <div className={styles.useGrid}>
-          <article data-reveal><h3>Pro obsluhu<br /> a gastro</h3><p>Trička a polokošile s logem provozovny. Při výběru zohledníme střih, materiál a to, jak často se oblečení pere.</p></article>
-          <article data-reveal><h3>Pro práci<br /> v terénu</h3><p>Trička, mikiny a pracovní oděvy s označením firmy. Napište, při jaké práci je budete nosit a kam má přijít logo.</p></article>
-          <article data-reveal><h3>Pro tým<br /> a akce</h3><p>Oblečení pro zaměstnance, pořadatele nebo spolek. Pošlete počet lidí, požadované barvy a datum, kdy textil potřebujete.</p></article>
+      <section className={`container ${hub.handover} ${s.price}`} id="cena" data-pilot-sequence="reading">
+        <div>
+          <h2 className="h2" data-pilot-enter="heading">Kolik stojí tričko s potiskem?</h2>
+          <p className="hero__sub" data-pilot-enter>V katalogu vidíte cenu samotného textilu. K ní připočteme přípravu motivu a potisk.</p>
+          <div data-pilot-enter><InquiryButton {...quote} /></div>
         </div>
+        <dl>
+          <div data-pilot-enter><dt>Kolik kusů a velikostí?</dt><dd>U každé barvy rozepište počty. Třeba 12 černých triček, z toho 2× S, 6× M a 4× L.</dd></div>
+          <div data-pilot-enter><dt>Kam přijde logo?</dt><dd>Na levé prso, rukáv nebo přes celá záda? Uveďte přibližnou šířku motivu a všechna místa potisku.</dd></div>
+          <div data-pilot-enter><dt>Kde a kdy budete textil potřebovat?</dt><dd>Pokud chystáte akci, napište její datum a místo. Domluvíme předání v Opavě nebo dodání k vám.</dd></div>
+        </dl>
       </section>
-
-      <section className={`${styles.frame} ${styles.section} ${styles.price}`} id="cena">
-        <div><h2 className="h2">Kolik stojí textil<br /> s potiskem?</h2><p className={styles.priceIntro}>Cenu celé zakázky sestavíme podle konkrétního oděvu a vašeho motivu.</p><QuoteLink /></div>
-        <dl className={styles.priceParts}>{priceParts.map(([title, text]) => <div key={title} data-reveal><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
-      </section>
-
-      <section className={`${styles.frame} ${styles.section}`} id="realizace">
-        <h2 className="h2">Textil pro firmy<br /> z Opavy.</h2>
-        <div className={styles.workGrid}>
-          <WorkCard href="/realizace/bbq-art" media={{ src: "/images/realizace-bbqart-textil-optimized.jpg", alt: "Černé triko BBQ ART se stříbrným logem pro obsluhu", label: "Tričko BBQ ART", variant: "square" }} eyebrow="BBQ ART · Opava" title="Trička pro obsluhu." text="Stříbrný potisk na černých tricích navazuje na vzhled food trucku." />
-          <WorkCard href="/realizace/ps-green" media={{ src: "/images/realizace-ps-green-textil-tiskoviny-optimized.jpg", alt: "Zelené a bílé tričko PS GREEN s firemními tiskovinami", label: "Textil PS GREEN", variant: "square" }} eyebrow="PS GREEN · Opava" title="Oblečení pro firemní tým." text="Trička a mikiny se stejným logem a barvami jako na autě a tiskovinách firmy." />
-        </div>
-      </section>
-
-      <section className={`${styles.frame} ${styles.section}`}>
-        <ParallaxHeading as="h2" text="Od loga k hotovému oblečení." lines={["Od loga", "k hotovému oblečení."]} className={`h2 ${styles.indent}`} />
-        <div className={styles.process}>
-          <figure data-reveal>
-            <Media media={{ src: "/images/textil/detail-potisku-ai.webp", alt: "Detail tenkého stříbrného potisku a struktury černé látky", label: "Ilustrační detail potisku", variant: "wide" }} className={styles.processPhoto} parallax={false} />
-            <figcaption>Detail potisku na černé látce</figcaption>
-          </figure>
-          <ol className={styles.steps}>{steps.map(([title, text]) => <li key={title} data-reveal><h3>{title}</h3><p>{text}</p></li>)}</ol>
-        </div>
-        <p className={styles.processNote}>Způsob potisku vybereme podle oděvu, motivu a používání. <Link className={styles.link} href="/pruvodce/jak-vybrat-potisk-textilu-pro-firmu">Jak vybrat potisk <span aria-hidden="true">↗</span></Link></p>
-      </section>
-
-      <section className={`${styles.frame} ${styles.section} ${styles.faq}`} id="otazky">
-        <h2 className="h2">Než zadáte<br /> potisk.</h2>
-        <Accordion items={questions} />
-      </section>
-
-      <FinalCta title="Co oblékneme do vašeho loga?" text="Stačí druh oblečení, počet kusů a místo potisku. Pomůžeme doplnit zbytek zadání." cta={quote} />
-      <JsonLd data={serviceSchema({ name: "Potisk textilu v Opavě", description, url: `${SITE_URL}${path}` })} />
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: questions.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }} />
-    </div>
+      <PrintPair id="realizace" title="Koho oblékáme v Opavě?" items={examples} square />
+    </ServiceDetail>
   );
 }
