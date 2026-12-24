@@ -2,6 +2,7 @@ import Link from "next/link";
 import { StickerSections } from "./StickerSections";
 import { PosterSections } from "./PosterSections";
 import { FlyerSections } from "./FlyerSections";
+import { PosSections } from "./PosSections";
 import { StationerySections } from "./StationerySections";
 import { StickerSheet } from "./StickerSheet";
 import { ServiceDetail } from "./ServiceDetail";
@@ -61,6 +62,7 @@ export function ServicePageTemplate({ page }: { page: ServicePage }) {
       posters: PosterSections,
       flyers: FlyerSections,
       stationery: StationerySections,
+      pos: PosSections,
       stickers: StickerSections,
     }[page.printLayout];
     return (

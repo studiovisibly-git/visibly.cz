@@ -91,7 +91,7 @@ export default function ProAgenturyPage() {
           <article className="dir-card" data-reveal>
             <span className="num">03</span>
             <h3>Tiskoviny a POS</h3>
-            <p>Vizitky, letáky, brožury, stojky a kompletace kampaní po pobočkách.</p>
+            <p>Vizitky, letáky, brožury a <Link href="/tisk/pos-materialy" className="arrow-link"><LinkLabel>POS materiály</LinkLabel></Link> v sadách po pobočkách.</p>
             <Link href="/tisk/tiskoviny" className="dir-card__link dir-card--link">
               <LinkLabel>Projít tiskoviny</LinkLabel>
             </Link>

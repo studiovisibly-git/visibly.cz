@@ -190,8 +190,8 @@ const STRANKY: Record<string, Stranka> = {
     photo: "/images/tiskoviny/vizitky.webp",
   },
   "/tisk/pos-materialy": {
-    label: "Poptat POS materiály", hint: "Co v prodejně zvýrazníme?",
-    photo: "/images/visibly-service-tisk-optimized.jpg",
+    label: "Nacenit POS materiály", hint: "Kolik prodejen vybavíme?",
+    photo: "/images/pos/regal.webp",
   },
   "/tisk/tisk-fotoobrazu": {
     label: "Poptat fotoobraz", hint: "Jak velký má být obraz?",
@@ -396,6 +396,9 @@ export function temaListy(pathname: string, selection: string | null) {
   }
   if (pathname === "/tisk/tiskoviny" && selection?.startsWith("/kontakt?sluzba=tiskoviny&tiskovina=")) {
     return { ...topic, href: selection, hint: "Výběr přeneseme do zadání." };
+  }
+  if (pathname === "/tisk/pos-materialy" && selection?.startsWith("/kontakt?sluzba=pos-materialy&pobocky=")) {
+    return { ...topic, href: selection, hint: "Rozpis přeneseme do zadání." };
   }
   if (pathname === "/tisk/bannery-a-plachty" && selection?.startsWith("/kontakt?sluzba=bannery-a-plachty&")) {
     return { ...topic, href: selection, hint: "Rozměr a počet máte vyplněné." };

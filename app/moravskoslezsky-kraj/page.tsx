@@ -117,7 +117,7 @@ export default function MoravskoslezskyKrajPage() {
           </p>
           <p>
             Objednáváte <Link href="/tisk/tiskoviny" className="arrow-link"><LinkLabel>vizitky pro celý tým</LinkLabel></Link>?
-            {" "}Spočítejte si náklad podle počtu jmen. Hotové sady rozdělíme po pobočkách.
+            {" "}Spočítejte si náklad podle počtu jmen. Stejně vám rozdělíme i <Link href="/tisk/pos-materialy" className="arrow-link"><LinkLabel>stojánky a wobblery pro prodejny</LinkLabel></Link>.
           </p>
         </div>
         <Directory

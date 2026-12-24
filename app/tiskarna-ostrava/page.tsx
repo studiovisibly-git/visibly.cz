@@ -66,6 +66,7 @@ const otherProducts = [
   { label: "Roll-upy", href: "/tisk/roll-upy" },
   { label: "Billboardy a citylighty", href: "/tisk/billboardy-a-citylighty" },
   { label: "Vizitky a firemní tiskoviny", href: "/tisk/tiskoviny" },
+  { label: "POS materiály do prodejen", href: "/tisk/pos-materialy" },
   { label: "Potisk textilu", href: "/reklama/reklamni-textil" },
 ];
 

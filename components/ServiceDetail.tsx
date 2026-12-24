@@ -65,7 +65,7 @@ export function ServiceDetail({ page, crumbs, quote, aside, children }: DetailPr
           <div data-product={page.slug} className={`${styles.film} ${collection ? styles.collection : ""}`} data-pilot-enter>
             {film.src?.endsWith(".mp4")
               ? <LazyVideo src={film.src} webm={film.webm} poster={film.poster} label={film.alt} toggle />
-              : <Media media={film} priority parallax={!collection} sizes="(max-width: 1440px) 94vw, 1344px" />}
+              : <Media media={film} priority parallax={!collection && page.slug !== "pos-materialy"} sizes="(max-width: 1440px) 94vw, 1344px" />}
           </div>
         )}
       </section>

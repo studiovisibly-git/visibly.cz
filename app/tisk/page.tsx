@@ -119,10 +119,11 @@ const products = [
   {
     title: "POS materiály",
     slug: "pos-materialy",
-    text: "Vyrábíme stojánky na pult, regálové lišty i cenovky. Pro více prodejen vám vše zabalíme po jednotlivých pobočkách.",
+    text: "Pultový displej na zboží, wobbler k cenovce nebo stojka ke vchodu. Sestavte si sadu a spočítejte náklad pro všechny prodejny.",
     label: "Nacenit POS materiály",
-    src: "/images/technologie/vzorek-sendvicove-desky.webp",
-    alt: "Detail hrany a zeleného potisku na sendvičové desce",
+    src: "/images/pos/regal.webp",
+    alt: "Kulatý žlutý wobbler na hraně regálu s limonádami",
+    more: { label: "Sestavit sadu pro pobočky", href: "/tisk/pos-materialy#sada" },
   },
   {
     title: "Tisk fotoobrazů",
