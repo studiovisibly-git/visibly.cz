@@ -12,14 +12,14 @@ import { ScrollCta } from "./ScrollCta";
 import { FinalCta, SectionHead } from "./Sections";
 import { serviceSchema } from "@/lib/schema";
 import { EMAIL, EMAIL_HREF, SITE_URL } from "@/lib/site";
-import type { IdentityDetailPage, LinkItem, PrintDetailPage, StorefrontDetailPage, VehicleDetailPage } from "@/lib/types";
+import type { IdentityDetailPage, LightDetailPage, LinkItem, PrintDetailPage, StorefrontDetailPage, VehicleDetailPage } from "@/lib/types";
 import hub from "./ServiceHub.module.css";
 import styles from "./ServiceDetail.module.css";
 
 export type TextileDetailPage = Omit<PrintDetailPage, "printLayout"> & { printLayout: "textile" };
 
 type DetailProps = {
-  page: IdentityDetailPage | PrintDetailPage | VehicleDetailPage | StorefrontDetailPage | TextileDetailPage;
+  page: IdentityDetailPage | LightDetailPage | PrintDetailPage | VehicleDetailPage | StorefrontDetailPage | TextileDetailPage;
   crumbs: LinkItem[];
   quote: LinkItem;
   aside?: ReactNode;

@@ -241,7 +241,7 @@ const STRANKY: Record<string, Stranka> = {
   },
   "/reklama/svetelna-reklama": {
     label: "Poptat světelnou reklamu", hint: "Odkud má být vidět?",
-    photo: "/images/visibly-service-reklama-optimized.jpg",
+    photo: "/images/svetlo/pismeno.webp",
   },
   "/reklama/3d-loga": {
     label: "Poptat 3D logo", hint: "Kam ho připevníme?",
@@ -376,6 +376,9 @@ export function temaListy(pathname: string, selection: string | null) {
     if (service) return { ...pageTopic(service), href: selection };
   }
   const topic = pageTopic(pathname);
+  if (pathname === "/reklama/svetelna-reklama" && selection?.startsWith(`/kontakt?sluzba=${topic.slug}&svetlo=`)) {
+    return { ...topic, href: selection, hint: "Provedení přeneseme do zadání." };
+  }
   if (pathname === "/navrh-loga-a-vizualni-identity" && selection?.startsWith(`/kontakt?sluzba=${topic.slug}&`)) {
     return { ...topic, href: selection, hint: "Výběr přeneseme do zadání." };
   }

@@ -121,7 +121,14 @@ export type IdentityDetailPage = DetailPageBase & {
   heroMedia: MediaSpec & { src: string; alt: string };
 };
 
-export type ServicePage = StandardServicePage | IdentityDetailPage | PrintDetailPage | VehicleDetailPage | StorefrontDetailPage;
+export type LightDetailPage = DetailPageBase & {
+  hub: "reklama";
+  slug: "svetelna-reklama";
+  lightProject: string;
+  heroMedia: MediaSpec & { src: string; alt: string };
+};
+
+export type ServicePage = StandardServicePage | LightDetailPage | IdentityDetailPage | PrintDetailPage | VehicleDetailPage | StorefrontDetailPage;
 
 export type GuideBlock =
   | { h2: string }
