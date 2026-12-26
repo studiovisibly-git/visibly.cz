@@ -7,6 +7,7 @@ import { StationerySections } from "./StationerySections";
 import { StickerSheet } from "./StickerSheet";
 import { ServiceDetail } from "./ServiceDetail";
 import { BannerSections } from "@/app/tisk/bannery-a-plachty/BannerSections";
+import { IdentityDetail } from "@/app/navrh-loga-a-vizualni-identity/IdentityDetail";
 import { VehicleDetail } from "@/app/polepy/VehicleDetail";
 import { StorefrontDetail } from "@/app/polepy/StorefrontDetail";
 import { LargeFormatSections, ObjectPrintSections } from "./PrintDetailSections";
@@ -50,6 +51,7 @@ export function ServicePageTemplate({ page }: { page: ServicePage }) {
       ]
     : [{ label: page.navLabel, href: path }];
 
+  if ("identityProject" in page) return <IdentityDetail page={page} crumbs={crumbs} />;
   if ("vehicleProject" in page) return <VehicleDetail page={page} crumbs={crumbs} />;
   if ("storefrontProject" in page) return <StorefrontDetail page={page} crumbs={crumbs} />;
 

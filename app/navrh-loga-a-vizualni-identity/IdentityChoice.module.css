@@ -1,0 +1,86 @@
+.options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--page-grid-gap);
+}
+.option { position: relative; }
+@media (min-width: 761px) {
+  .option, .option dl { display: grid; grid-template-rows: subgrid; }
+  .option { grid-row: span 6; }
+  .option dl { grid-row: span 4; }
+}
+.sketch { display: block; width: min(60%, 220px); margin: 0 auto clamp(1.5rem, 3vw, 2.75rem); }
+.option h3, .uses h3 {
+  font-size: clamp(1.375rem, 2.15vw, 2rem);
+  letter-spacing: -.025em;
+  line-height: 1.12;
+}
+.option button { font: inherit; letter-spacing: inherit; cursor: pointer; scroll-margin-block: 9rem; }
+.option button::after { content: ""; position: absolute; inset: 0; }
+.option:has(:focus-visible) { outline: 2px solid currentColor; outline-offset: 6px; }
+.option button:focus-visible { outline: 0; }
+.option button[aria-pressed=true] span { background: var(--ink); color: var(--paper); }
+.option button[aria-pressed=true] span::after { display: none; }
+.option button[aria-pressed=true] span::before {
+  height: 23%;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  background: transparent;
+  transform: translateY(-13%) rotate(-45deg);
+}
+.option dl { margin: 1.2rem 0 0; }
+.option dt, .submit p span { font-size: var(--fs-small); color: var(--muted); font-weight: 500; }
+.option dd { margin: .25rem 0 0; line-height: 1.45; text-wrap: pretty; max-width: 32ch; }
+.option dd + dt { margin-top: 1rem; }
+.uses { margin-top: clamp(2.5rem, 5vw, 5rem); }
+.uses > div { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.25rem; }
+.uses button {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .6em 1.15em;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.uses button span { width: 1em; }
+.uses button:hover { border-color: var(--ink); }
+.uses button[aria-pressed=true] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.submit { margin-top: 2rem; }
+.submit p { flex: 1; }
+.submit p span { display: block; }
+.paper { transform: rotate(-15deg); }
+.card { transform: rotate(12deg); }
+
+@media (max-width: 760px) {
+  .options { grid-template-columns: 1fr; gap: 2rem; }
+  .option { display: grid; grid-template-columns: minmax(4.5rem, 24%) 1fr; align-items: center; gap: 1rem; }
+  .sketch { width: 100%; margin: 0; }
+  .option button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: .35rem; text-align: left; }
+  .option button span { position: static; flex-shrink: 0; }
+  .option dl { grid-column: 1 / -1; margin: 0; }
+  .option dd { max-width: none; }
+  .option + .option { padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .uses > div { gap: .45rem; }
+  .uses button { padding: .5em .8em; font-size: var(--fs-small); gap: .25rem; }
+  .submit { gap: .75rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .option:global(.pilot-entering) .symbol { animation: unfold 1.32s var(--ease-out) var(--pilot-entry-delay, 0s) backwards; }
+  .option:global(.pilot-entering) .bezier { animation: draw .95s var(--ease-out) calc(.2s + var(--pilot-entry-delay, 0s)) backwards; }
+  .option:global(.pilot-entering) .paper, .option:global(.pilot-entering) .card {
+    animation: fan .9s var(--ease-out) calc(.2s + var(--pilot-entry-delay, 0s)) backwards;
+  }
+  .sketch g, .option button span { transition: scale .55s var(--ease-out), rotate .72s var(--ease-out); }
+  .option:is(:hover, :focus-within, :has([aria-pressed=true])) .symbol { rotate: 90deg; }
+  .option:is(:hover, :focus-within, :has([aria-pressed=true])) .handles { scale: 1.12; }
+  .option:is(:hover, :focus-within, :has([aria-pressed=true])) .card { rotate: 9deg; }
+  .option:is(:hover, :focus-within, :has([aria-pressed=true])) .paper { rotate: -9deg; }
+  .option:is(:hover, :focus-within) button span { scale: 1.1; }
+  .uses button { transition: background .2s, color .2s, border-color .2s; }
+}
+@keyframes unfold { from { transform: rotate(-160deg) scale(.24); } }
+@keyframes draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes fan { from { transform: rotate(0); } }

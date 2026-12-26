@@ -114,7 +114,14 @@ export type StorefrontDetailPage = DetailPageBase & {
   heroMedia: MediaSpec & { src: string; alt: string };
 };
 
-export type ServicePage = StandardServicePage | PrintDetailPage | VehicleDetailPage | StorefrontDetailPage;
+export type IdentityDetailPage = DetailPageBase & {
+  hub: null;
+  slug: "navrh-loga-a-vizualni-identity";
+  identityProject: string;
+  heroMedia: MediaSpec & { src: string; alt: string };
+};
+
+export type ServicePage = StandardServicePage | IdentityDetailPage | PrintDetailPage | VehicleDetailPage | StorefrontDetailPage;
 
 export type GuideBlock =
   | { h2: string }

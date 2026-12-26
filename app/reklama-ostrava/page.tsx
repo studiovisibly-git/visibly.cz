@@ -99,6 +99,7 @@ export default function ReklamaOstrava() {
             <h3>Odkud je vstup vidět</h3>
             <p>U obchodu v Porubě může nápis zakrýt řada zaparkovaných aut. V areálu ve Vítkovicích se zase řidič musí rozhodnout už u brány. Na místě vybereme výšku písmen a ověříme, kde pomůže směrovka.</p>
             <Link href="/pruvodce/jak-oznacit-provozovnu" className="arrow-link"><LinkLabel>Jak označit provozovnu</LinkLabel></Link>
+            <Link href="/navrh-loga-a-vizualni-identity" className="arrow-link"><LinkLabel>Tvorba loga pro firmy z Ostravy</LinkLabel></Link>
             <Link href="/polepy-ostrava" className="arrow-link"><LinkLabel>Polepy výloh v Ostravě</LinkLabel></Link>
           </div>
           <div data-pilot-enter>

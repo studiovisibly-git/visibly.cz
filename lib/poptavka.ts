@@ -281,8 +281,8 @@ const STRANKY: Record<string, Stranka> = {
   },
 
   "/navrh-loga-a-vizualni-identity": {
-    label: "Probrat značku", hint: "Kde budete logo používat?",
-    photo: "/images/realizace-linealux-hero-optimized.jpg",
+    label: "Probrat logo a identitu", hint: "Kde budete logo používat?",
+    photo: "/images/realizace-rezani-betonu-brand-optimized.jpg",
   },
   "/webdesign": {
     label: "Poptat web", hint: "Co má web umět?",
@@ -376,6 +376,9 @@ export function temaListy(pathname: string, selection: string | null) {
     if (service) return { ...pageTopic(service), href: selection };
   }
   const topic = pageTopic(pathname);
+  if (pathname === "/navrh-loga-a-vizualni-identity" && selection?.startsWith(`/kontakt?sluzba=${topic.slug}&`)) {
+    return { ...topic, href: selection, hint: "Výběr přeneseme do zadání." };
+  }
   if (pathname === "/moravskoslezsky-kraj" && selection?.startsWith("/kontakt?misto=")) {
     return { ...topic, href: selection, hint: "Místo už máte vyplněné." };
   }

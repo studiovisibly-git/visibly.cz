@@ -7,6 +7,7 @@ const page = getStudioService("navrh-loga-a-vizualni-identity")!;
 export const metadata = buildMetadata({
   title: page.metaTitle,
   description: page.metaDescription,
+  image: page.heroMedia.src,
   path: `/${page.slug}`,
 });
 
