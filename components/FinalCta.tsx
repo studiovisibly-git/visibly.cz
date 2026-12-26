@@ -52,7 +52,8 @@ export function FinalCta({
 /** Změnit lze jen odkaz na právě upravovanou službu. */
 export function InquiryButton({ href, label }: LinkItem) {
   const selected = useProductInquiry();
-  const target = href.startsWith("/kontakt?sluzba=") && selected?.startsWith(href.split("#")[0] + "&")
-    ? selected : href;
+  const sameService = href.startsWith("/kontakt?sluzba=") && selected?.startsWith(href.split("#")[0] + "&");
+  const sameRegion = href === "/kontakt#poptavka" && selected?.startsWith("/kontakt?misto=");
+  const target = selected && (sameService || sameRegion) ? selected : href;
   return <Link href={target} className="btn btn--solid btn--lg">{label}</Link>;
 }

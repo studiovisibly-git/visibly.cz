@@ -1,0 +1,84 @@
+.preview {
+  container-type: inline-size;
+  min-width: 0;
+  margin: 0;
+}
+.scene {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1200 / 560;
+  background: var(--surface);
+}
+.controls {
+  display: flex;
+  gap: 0 2rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: .5rem;
+}
+.controls fieldset {
+  display: flex;
+  gap: clamp(.85rem, 4.5cqw, 2rem);
+  min-inline-size: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+}
+.controls svg { width: 1.15rem; margin-right: .42rem; }
+.details {
+  display: grid;
+  margin-top: clamp(.75rem, 2cqw, 1.625rem);
+}
+.details > div {
+  grid-area: 1 / 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+}
+.details p { max-width: 56ch; text-wrap: pretty; }
+.details a { flex-shrink: 0; }
+
+/* Alternativy leží ve stejné stopě, aby ovládání ani další obsah neposkakovaly. */
+.board, .box, .letters { visibility: hidden; opacity: 0; }
+.preview:has(input[value="board"]:checked) .board,
+.preview:has(input[value="box"]:checked) .box,
+.preview:has(input[value="letters"]:checked) .letters {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.preview:has(input[value="0"]:checked) .evening,
+.preview:has(input[value="1"]:checked) .sun { opacity: 0; }
+
+@container (max-width: 47rem) {
+  .scene { aspect-ratio: 1.5; }
+  .details > div { flex-direction: column; gap: .75rem; }
+  .details a { min-height: 44px; }
+}
+@container (max-width: 32rem) {
+  .scene { aspect-ratio: 1.2; }
+  .controls fieldset:first-child { width: 100%; justify-content: space-between; }
+  .controls fieldset:last-child { margin-left: auto; }
+}
+@container (max-width: 21rem) {
+  .controls label { font-size: .875rem; }
+  .controls fieldset { gap: .5rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .preview:global(.pilot-entering) .letters .evening {
+    animation: powerOn .56s ease-out calc(var(--pilot-delay, 0s) + .21s) backwards;
+  }
+  .evening, .sun { transition: opacity var(--dur-slow) ease-in-out; }
+  .scene .board, .scene .box, .scene .letters {
+    transition: opacity var(--dur-medium) ease, visibility 0s var(--dur-medium);
+  }
+  .details > div { transition: opacity var(--dur-medium) ease; }
+}
+@keyframes powerOn {
+  from { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .controls label, .controls label span::after { transition: none; }
+}

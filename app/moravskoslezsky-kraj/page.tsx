@@ -1,177 +1,152 @@
-import { LinkLabel } from "@/components/LinkLabel";
 import Link from "next/link";
-import { Hero } from "@/components/Hero";
-import { Accordion } from "@/components/Accordion";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { JsonLd } from "@/components/JsonLd";
-import { Band, Directory, FinalCta, ProofStrip, SectionHead } from "@/components/Sections";
-import { serviceSchema } from "@/lib/schema";
+import { CircleMotion } from "@/components/CircleMotion";
+import { KrajDelivery } from "@/components/KrajDelivery";
+import { LinkLabel } from "@/components/LinkLabel";
+import { PhotoViews } from "@/components/PhotoViews";
+import { LocalOpening, RegionalQuestions } from "@/components/RegionalPage";
+import { FinalCta, SectionHead } from "@/components/Sections";
+import { ServicePreviewList } from "@/components/ServicePreviewList";
+import hub from "@/components/ServiceHub.module.css";
 import { buildMetadata } from "@/lib/seo";
-import { INQUIRY_URL, SITE_URL } from "@/lib/site";
+import { ADDRESS_FULL, INQUIRY_URL, MAPS_URL } from "@/lib/site";
+
+const path = "/moravskoslezsky-kraj";
+const description = "Tisk, polepy a reklamní výroba pro celý Moravskoslezský kraj. Osobní odběr v Opavě, rozvoz tiskovin na pobočky, polepy výloh a montáž cedulí u vás.";
+const inquiry = { label: "Poptat zakázku v kraji", href: INQUIRY_URL };
+const image = "/images/realizace-ps-green-optimized.jpg";
 
 export const metadata = buildMetadata({
-  title: "Tisk a reklama pro Moravskoslezský kraj | Visibly",
-  description:
-    "Tisk a reklama pro Moravskoslezský kraj. Auta a dodávky polepíme v Opavě. Na polepy výloh a interiérů i montáž cedulí přijedeme k vám.",
-  path: "/moravskoslezsky-kraj",
+  title: "Tisk, polepy a reklama pro Moravskoslezský kraj | Visibly",
+  description, path, image,
 });
 
-const krajFaq = [
+const ostrava = [
   {
-    q: "Účtujete dopravu po kraji?",
-    a: "Dopravu vidíte v nabídce předem — u větších zakázek a montáží bývá v ceně. Výjezdy spojujeme s dalšími zakázkami v okolí, což drží cenu dole.",
+    title: "Tiskárna pro Ostravu",
+    text: "Plakáty na akci, letáky do schránek i banner na plot. Rozdělíme náklad podle adres a na každý balík napíšeme, komu patří.",
+    href: "/tiskarna-ostrava",
+    detailLabel: "Domluvit tisk pro Ostravu",
+    src: "/images/realizace-witwit-letaky-optimized.jpg",
+    alt: "Tištěné letáky pro pražskou prádelnu WIT WIT",
   },
   {
-    q: "Jak probíhá zakázka na dálku?",
-    a: "Podklady nám pošlete online. Po schválení náhledu domluvíme dodání tiskovin, montáž u vás nebo termín, kdy vůz přistavíte do dílny v Opavě.",
+    title: "Polepy aut a výloh",
+    text: "K výloze přijedeme s fólií nařezanou podle jednotlivých skel. U firemních aut si porovnejte, jak dlouho bude každé z nich v opavské dílně.",
+    href: "/polepy-ostrava",
+    detailLabel: "Domluvit polep v Ostravě",
+    src: "/images/realizace-reformlab-polep-optimized.jpg",
+    alt: "Polep proskleného vstupu do studia ReformLab v Brně",
   },
   {
-    q: "Montujete i mimo Opavu a Ostravu?",
-    a: "Ano — cedule, polepy výloh i světelnou reklamu montujeme po celém kraji, od Krnova po Třinec. Termín výjezdu domluvíme v nabídce.",
-  },
-  {
-    q: "Můžu si zakázku vyzvednout osobně?",
-    a: "Samozřejmě. Výroba je v Opavě na Komárovské 2662/2 — vyzvednutí domluvíme na čas, který vám sedí.",
-  },
-  {
-    q: "Jezdíte i za hranice kraje?",
-    a: "Po domluvě ano. Tiskoviny a menší zakázky posíláme přepravcem po celé ČR, montáže mimo kraj řešíme individuálně.",
+    title: "Reklamní výroba",
+    text: "Ukažte nám, odkud k vám lidé přicházejí. Porovnejte ceduli, světelný box a 3D písmena na stejné fasádě za světla i po setmění.",
+    href: "/reklama-ostrava",
+    detailLabel: "Řešit označení provozovny v Ostravě",
+    src: "/images/realizace-ribenhouse-montaz-optimized.jpg",
+    alt: "Montáž prostorových písmen v pražském Riben House",
   },
 ];
 
-const regiony = [
-  { title: "Ostravsko", text: "Ostrava, Hlučín, Bohumín, Orlová — nejčastější směr našich výjezdů." },
-  { title: "Opavsko", text: "Opava, Kravaře, Vítkov, Fulnek — domácí region, kde sídlí výroba." },
-  { title: "Karvinsko", text: "Karviná, Havířov, Český Těšín — dodání i montáž na místě." },
-  { title: "Frýdecko-Místecko", text: "Frýdek-Místek, Třinec, Frýdlant nad Ostravicí." },
-  { title: "Novojičínsko", text: "Nový Jičín, Kopřivnice, Bílovec, Studénka, Odry." },
-  { title: "Krnovsko a Bruntálsko", text: "Krnov, Bruntál, Rýmařov — kousek za kopcem." },
+const offers = [
+  { label: "Tisk", href: "/tisk" },
+  { label: "Polepy", href: "/polepy" },
+  { label: "Reklamní výroba", href: "/reklama" },
+  { label: "Potisk textilu", href: "/reklama/reklamni-textil" },
 ];
 
-export default function MoravskoslezskyKrajPage() {
+const views = [
+  { id: "vuz", label: "Přívěs", src: "/images/realizace-bbqart-hero-optimized.jpg", alt: "Zrcadlový přívěs BBQ ART s černým logem mezi stromy v Opavě" },
+  { id: "folie", label: "Detail fólie", src: "/images/realizace-bbqart-polep-optimized.jpg", alt: "Bílá linka kolem burgeru na stříbrné fólii" },
+  { id: "sada", label: "Pro obsluhu", src: "/images/realizace-bbqart-sada-optimized.jpg", alt: "Šedé tričko s metalickým potiskem a věrnostní kartička bistra BBQ ART" },
+];
+
+const faq = [
+  {
+    q: "Jezdíte i do menších obcí?",
+    a: "Ano, po celém Moravskoslezském kraji. Když svou obec v seznamu nenajdete, napište ji do zadání spolu s PSČ. U montáže přidejte fotku místa a kontakt na člověka, který nám otevře.",
+  },
+  {
+    q: "Kolik zaplatím za dopravu nebo výjezd?",
+    a: "U zásilky záleží na rozměru balíku, hmotnosti a počtu adres. U montáže počítáme i s velikostí dílů a potřebnou technikou. Cenu dostanete předem v nabídce. Pro srovnání můžeme uvést i variantu s vyzvednutím v Opavě.",
+  },
+  {
+    q: "Stačí pro několik poboček jedna objednávka?",
+    a: "Stačí. Pošlete seznam adres a ke každé množství, jméno pro předání a termín. Pokud se na plakátech mění třeba telefon nebo otevírací doba, připravíme ke kontrole náhled pro každou pobočku.",
+  },
+  {
+    q: "Kdy si můžu zakázku vyzvednout v Opavě?",
+    a: `Jakmile domluvíme výrobu, potvrdíme vám i čas předání. Vyzvednutí je přímo ve studiu na adrese ${ADDRESS_FULL}. U velké cedule vám před cestou řekneme rozměry zabaleného výrobku, ať víte, zda se vejde do auta.`,
+  },
+  {
+    q: "Mám jednu pobočku mimo kraj. Dostanete tisk i tam?",
+    a: "Tiskoviny a menší zakázky posíláme přepravcem po celé republice. Montáž mimo kraj domluvíme podle konkrétní adresy a rozsahu práce.",
+  },
+];
+
+export default function MoravskoslezskyKraj() {
   return (
-    <>
-      <Breadcrumbs items={[{ label: "Moravskoslezský kraj", href: "/moravskoslezsky-kraj" }]} />
+    <CircleMotion className={hub.page}>
+      <LocalOpening path={path} crumb="Moravskoslezský kraj" project="ps-green" image={image}
+        alt="Polepený pick-up, vizitky a firemní oblečení opavské firmy PS GREEN"
+        eyebrow="Moravskoslezský kraj" lines={["Tisk a reklama ", "pro celý kraj"]}
+        lead="Jedna akce, tři pobočky. Do Krnova pošleme plakáty, v Ostravě polepíme výlohu a ve Frýdku-Místku namontujeme ceduli. Vše vyrobíme u nás v Opavě."
+        inquiry={inquiry} scrollLabel="Vybrat službu"
+        hint={<>Osobní odběr po domluvě · <a className="arrow-link" href={MAPS_URL}><LinkLabel>{ADDRESS_FULL}</LinkLabel></a></>} />
 
-      <Hero
-        variant="media"
-        eyebrow="Působnost · MS kraj"
-        title="Tisk a reklama pro celý Moravskoslezský kraj."
-        sub="Tiskoviny dovezeme po celém kraji. Výlohy a interiéry polepíme u vás, auta a dodávky v naší dílně v Opavě."
-        primary={{ label: "Poslat poptávku", href: INQUIRY_URL }}
-        scroll={{ label: "Kam jezdíme", href: "#regiony" }}
-        media={{
-          label: "Barvy z výroby Visibly",
-          variant: "circle",
-          src: "/images/visibly-home-hero-colors.jpg",
-          alt: "Tisk a reklamní výroba Visibly pro Moravskoslezský kraj",
-        }}
-      />
+      <section id="rozcestnik" data-inquiry-clearance="" className={`container ${hub.guide}`}>
+        <h2 className="h2" data-pilot-enter="heading">Co chystáte v Ostravě?</h2>
+        <ServicePreviewList items={ostrava} />
+        <nav className={hub.shortcuts} aria-label="Všechny obory" data-pilot-enter>
+          {offers.map(({ label, href }) => <Link key={href} href={href} className="arrow-link"><LinkLabel>{label}</LinkLabel></Link>)}
+        </nav>
+      </section>
 
-      <ProofStrip
-        items={[
-          { title: "Jedna výroba v Opavě", text: "Tisk, řez, laminace i kompletace pod jednou střechou." },
-          { title: "Dodání po celém kraji", text: "Termín i dopravu potvrzujeme předem v nabídce." },
-          { title: "Montáž u vás", text: "Polepíme výlohy a interiéry, namontujeme cedule i světelnou reklamu." },
-        ]}
-      />
+      <section className={`container ${hub.handover}`} id="regiony">
+        <SectionHead circleMotion title="Kam máme přijet?" />
+        <KrajDelivery />
+      </section>
 
-      <section className="section container" id="regiony">
-        <SectionHead
-          title="Kraj známe. Většinu z něj máme do hodiny."
-          text="Výjezdy plánujeme po regionech — proto je doprava rychlá a levná."
-          indent={1}
-        />
-        <div className="directory directory--3">
-          {regiony.map((r, i) => (
-            <article className="dir-card" key={r.title} data-reveal>
-              <span className="num">{String(i + 1).padStart(2, "0")}</span>
-              <h3>{r.title}</h3>
-              <p>{r.text}</p>
-              {r.title === "Ostravsko" && (
-                <Link href="/tiskarna-ostrava" className="dir-card__link dir-card--link">
-                  <LinkLabel>Tiskárna pro Ostravu</LinkLabel>
-                </Link>
-              )}
-            </article>
-          ))}
+      <section className={`container ${hub.handover}`}>
+        <SectionHead circleMotion title="Co pošleme a co namontujeme?" />
+        <div className={hub.places} data-pilot-sequence="reading">
+          <div data-pilot-enter>
+            <h3>Každé pobočce vlastní sadu</h3>
+            <p>Máte 2 000 letáků pro tři prodejny? Zabalíme třeba 1 000 kusů pro Ostravu, 600 pro Opavu a 400 pro Havířov. Do každé sady přidáme plakát do výlohy, stojánek na pult i vizitky místního týmu.</p>
+            <Link href="/tisk/letaky" className="arrow-link"><LinkLabel>Tisk a skládání letáků</LinkLabel></Link>
+            <Link href="/tisk/plakaty" className="arrow-link"><LinkLabel>Formáty a papíry na plakáty</LinkLabel></Link>
+            <Link href="/tisk/pos-materialy" className="arrow-link"><LinkLabel>Počet stojánků pro pobočky</LinkLabel></Link>
+            <Link href="/tisk/tiskoviny" className="arrow-link"><LinkLabel>Vizitky pro více jmen</LinkLabel></Link>
+          </div>
+          <div data-pilot-enter>
+            <h3>Montáž podle místa</h3>
+            <p>U výloh na každé adrese ověříme rozměry skel. U cedule nad vchodem nás zajímá také výška a povrch fasády. Auta a dodávky převezmeme v Opavě, kde můžeme lepit i za deště.</p>
+            <Link href="/polepy/polepy-vyloh" className="arrow-link"><LinkLabel>Polepy výloh na místě</LinkLabel></Link>
+            <Link href="/reklama/reklamni-cedule" className="arrow-link"><LinkLabel>Cedule včetně montáže</LinkLabel></Link>
+            <Link href="/polepy/polepy-aut" className="arrow-link"><LinkLabel>Polepy osobních aut</LinkLabel></Link>
+            <Link href="/polepy/polepy-dodavek" className="arrow-link"><LinkLabel>Polepy dodávek</LinkLabel></Link>
+          </div>
         </div>
       </section>
 
-      <section className="section section--rule container">
-        <div className="section-head" data-reveal>
-          <h2 className="h2">Co zařídíme u vás a co v Opavě?</h2>
-          <p>
-            <Link href="/polepy/polepy-aut" className="arrow-link"><LinkLabel>Polepy aut</LinkLabel></Link>{" "}
-            i <Link href="/polepy/polepy-dodavek" className="arrow-link"><LinkLabel>polepy dodávek</LinkLabel></Link>{" "}
-            děláme v Opavě. U každé varianty uvádíme, kolik přibližně stojí a jak dlouho vůz zůstane v dílně.
-          </p>
-          <p>
-            Na <Link href="/polepy/polepy-vyloh" className="arrow-link"><LinkLabel>polepy výloh</LinkLabel></Link>{" "}
-            přijedeme k vám. Před zaměřením si můžete porovnat čtyři fólie a spočítat plochu skel.
-          </p>
-          <p>
-            Chystáte akci ve více městech? U <Link href="/tisk/plakaty" className="arrow-link"><LinkLabel>tisku plakátů</LinkLabel></Link>{" "}
-            si vyberete papír a porovnáte formáty. Přidáme i <Link href="/tisk/letaky" className="arrow-link"><LinkLabel>letáky s programem</LinkLabel></Link>{" "}
-            a pro každé město zabalíme správný počet kusů.
-          </p>
-          <p>
-            Objednáváte <Link href="/tisk/tiskoviny" className="arrow-link"><LinkLabel>vizitky pro celý tým</LinkLabel></Link>?
-            {" "}Spočítejte si náklad podle počtu jmen. Stejně vám rozdělíme i <Link href="/tisk/pos-materialy" className="arrow-link"><LinkLabel>stojánky a wobblery pro prodejny</LinkLabel></Link>.
-          </p>
+      <section className={hub.caseStudy} id="realizace" data-inquiry-clearance="">
+        <div className={`container ${hub.caseGrid}`}>
+          <h2 className="h2" data-pilot-enter="heading">Bistro, které poznáte i na cestách</h2>
+          <PhotoViews name="bistro" legend="Zakázka pro BBQ ART v Opavě" views={views} initial="vuz"
+            project={{ label: "BBQ ART · Opava", href: "/realizace/bbq-art" }} />
+          <div className={hub.caseText} data-pilot-sequence="reading">
+            <p data-pilot-enter>V plechu opavského bistra BBQ ART se na každé zastávce zrcadlí jiná ulice. Černý znak jsme na stříbrné fólii obtáhli bílou linkou, aby nezmizel v tmavém odrazu.</p>
+            <p data-pilot-enter>Stejný burger pak hosté potkají na tričku obsluhy a odnesou si ho domů na věrnostní kartičce.</p>
+            <div className={hub.actions} data-pilot-enter>
+              <Link className="arrow-link" href="/reklama/reklamni-textil"><LinkLabel>Potisk firemního oblečení</LinkLabel></Link>
+            </div>
+          </div>
         </div>
-        <Directory
-          cols={2}
-          items={[
-            { title: "Tisk", text: "Bannery, samolepky, plakáty, roll-upy i firemní tiskoviny.", href: "/tisk", cta: "Prohlédnout tisk" },
-            { title: "Polepy", text: "Auta a dodávky u nás, výlohy a interiéry u vás.", href: "/polepy", cta: "Prohlédnout polepy" },
-            { title: "Reklama", text: "Cedule, světelná reklama a 3D loga včetně montáže.", href: "/reklama", cta: "Prohlédnout reklamu" },
-            { title: "Potisk textilu", text: "Firemní trička, mikiny a tašky s logem dodáme po celém kraji. Náhled schválíte online.", href: "/reklama/reklamni-textil", cta: "Vybrat textil k potisku" },
-          ]}
-        />
       </section>
 
-      <section className="section--tight container">
-        <Band
-          eyebrow="Nejčastější směr"
-          title="Nejčastěji jezdíme do Ostravy."
-          text="Návrh schválíte na dálku. Tiskoviny vám dovezeme a na montáž reklamy domluvíme termín."
-          cta={{ label: "Tiskárna pro Ostravu", href: "/tiskarna-ostrava" }}
-        />
-      </section>
-
-      <section className="section section--rule container">
-        <SectionHead eyebrow="Časté dotazy" title="Než pošlete poptávku z kraje" />
-        <Accordion items={krajFaq} />
-      </section>
-
-      <FinalCta
-        title="Vyrábíme v Opavě. Fungujeme po celém kraji."
-        text="Napište, co potřebujete a odkud jste — vrátíme nabídku s termínem i dopravou."
-        cta={{ label: "Poslat poptávku", href: INQUIRY_URL }}
-        secondary={{ label: "Prohlédnout realizace", href: "/realizace" }}
-      />
-
-      {/* Structured data: Service (celý kraj) + FAQ */}
-      <JsonLd
-        data={serviceSchema({
-          name: "Tisk, polepy a reklama — Moravskoslezský kraj",
-          description:
-            "Tisk a reklamní výroba pro firmy z Moravskoslezského kraje. Auta a dodávky polepíme v Opavě, výlohy a interiéry přímo u vás.",
-          url: `${SITE_URL}/moravskoslezsky-kraj`,
-        })}
-      />
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: krajFaq.map((f) => ({
-            "@type": "Question",
-            name: f.q,
-            acceptedAnswer: { "@type": "Answer", text: f.a },
-          })),
-        }}
-      />
-    </>
+      <RegionalQuestions {...{ path, description, offers, faq }} name="Tisk, polepy a reklama pro Moravskoslezský kraj" title="Předání a doprava po kraji" />
+      <FinalCta circleMotion title="Jedna adresa, nebo dvacet?"
+        text="Napište nám, co potřebujete vyrobit, kam to má dorazit a do kdy. U více poboček stačí připojit odkaz na seznam adres s počty kusů."
+        cta={inquiry} secondary={{ label: "Prohlédnout realizace", href: "/realizace" }} />
+    </CircleMotion>
   );
 }

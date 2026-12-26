@@ -227,8 +227,8 @@ const STRANKY: Record<string, Stranka> = {
     photo: "/images/technologie/polep-na-stribrne-folii.webp",
   },
   "/polepy-ostrava": {
-    label: "Poptat polep", hint: "Co v Ostravě polepíme?",
-    photo: "/images/visibly-service-polepy-optimized.jpg",
+    label: "Nacenit polep pro Ostravu", hint: "Co chcete polepit?",
+    photo: "/images/realizace-witwit-hero-optimized.jpg",
   },
   "/polepy": {
     label: "Poptat polep", hint: "Pomůže nám fotka plochy.",
@@ -272,8 +272,8 @@ const STRANKY: Record<string, Stranka> = {
     photo: "/images/realizace-rezani-betonu-hero-optimized.jpg",
   },
   "/reklama-ostrava": {
-    label: "Poptat reklamu", hint: "Kam v Ostravě přijedeme?",
-    photo: "/images/visibly-service-reklama-optimized.jpg",
+    label: "Poptat označení provozovny v Ostravě", hint: "Pomůže fotka místa.",
+    photo: "/images/realizace-rezani-betonu-hero-optimized.jpg",
   },
   "/reklama": {
     label: "Poptat výrobu reklamy", hint: "Kde vás mají zákazníci najít?",
@@ -316,8 +316,8 @@ const STRANKY: Record<string, Stranka> = {
   },
 
   "/moravskoslezsky-kraj": {
-    label: "Poslat poptávku", slug: null, hint: "Kam v kraji zakázku doručíme?",
-    photo: "/images/visibly-service-polepy-optimized.jpg",
+    label: "Poptat zakázku v kraji", slug: null, hint: "Do které obce přijedeme?",
+    photo: "/images/realizace-ps-green-optimized.jpg",
   },
   "/realizace": {
     label: "Poptat podobnou zakázku", slug: null, hint: "Který detail vás zaujal?",
@@ -376,6 +376,12 @@ export function temaListy(pathname: string, selection: string | null) {
     if (service) return { ...pageTopic(service), href: selection };
   }
   const topic = pageTopic(pathname);
+  if (pathname === "/moravskoslezsky-kraj" && selection?.startsWith("/kontakt?misto=")) {
+    return { ...topic, href: selection, hint: "Místo už máte vyplněné." };
+  }
+  if (pathname === "/polepy-ostrava" && selection?.startsWith("/kontakt?sluzba=polepy-ostrava&polep=")) {
+    return { ...topic, href: selection, hint: "Výběr přeneseme do zadání." };
+  }
   if ((pathname === "/polepy/polepy-aut" || pathname === "/polepy/polepy-dodavek") &&
       selection?.startsWith(`/kontakt?sluzba=${topic.slug}&rozsah=`)) {
     return { ...topic, href: selection, hint: "Rozsah přeneseme do zadání." };

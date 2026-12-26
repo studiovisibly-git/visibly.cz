@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import type { LinkItem } from "@/lib/types";
 import { LinkLabel } from "./LinkLabel";
+import { InquiryButton } from "./FinalCta";
 import { ParallaxHeading } from "./ParallaxHeading";
 import { ScrollCta } from "./ScrollCta";
 import { ServicePreviewList } from "./ServicePreviewList";
@@ -26,7 +27,7 @@ export function ServiceOpening({ eyebrow, lines, lead, inquiry, scrollLabel, hin
         <ParallaxHeading text={lines.join("")} lines={lines} className="display-xl" fromTop stagger />
         <p className={`hero__sub ${styles.lead}`}>{lead}</p>
         <div className="hero__actions">
-          <Link className="btn btn--solid btn--lg" href={inquiry.href}>{inquiry.label}</Link>
+          <InquiryButton {...inquiry} />
           <ScrollCta href="#rozcestnik">{scrollLabel}</ScrollCta>
         </div>
         <p className={`hero__hint ${styles.hint}`}>{hint}</p>

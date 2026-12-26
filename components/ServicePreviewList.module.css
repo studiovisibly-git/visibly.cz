@@ -71,6 +71,8 @@
   text-wrap: pretty;
 }
 .detail :global(.btn) { grid-column: 1; min-height: 2.875rem; pointer-events: none; }
+.content[data-single] { grid-template-columns: minmax(0, 1fr); }
+.content[data-single] .detail :global(.btn) { justify-self: start; text-align: left; }
 .inquiry, .extra {
   z-index: 1;
   justify-self: start;

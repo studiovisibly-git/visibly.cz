@@ -9,6 +9,7 @@ import { posFields } from "@/lib/pos-order";
 import { posterFields } from "@/lib/poster-order";
 import { objectDescription } from "@/lib/print-objects";
 import { bannerSize, printSize } from "@/lib/print-size";
+import { regionFields } from "@/lib/region-order";
 import { stationeryFields } from "@/lib/stationery-order";
 import { stickerFields } from "@/lib/sticker-order";
 import { storefrontFields } from "@/lib/storefront";
@@ -153,6 +154,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const flyer = textile || textileSelection ? null : flyerFields(params);
   const stationery = textile || textileSelection ? null : stationeryFields(params);
   const pos = textile || textileSelection ? null : posFields(params);
+  const region = textile || textileSelection ? null : regionFields(params);
   const [data, setData] = useState(() => {
     if (params.has("produkt")) return EMPTY_FIELDS;
     const initial = storefront ?? poster ?? flyer ?? stationery ?? pos;
@@ -217,12 +219,16 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const isPos = pos !== null && oblast === OBLASTI.tisk;
   const isPaperPrint = isPoster || isFlyer || isStationery;
   const printItem = isStationery ? params.get("tiskovina") : null;
+  const localSign = slug === "reklama-ostrava" && oblast === OBLASTI.reklama;
+  const localWrap = slug === "polepy-ostrava" && oblast === OBLASTI.polep;
+  const vehicleSlug = region?.kind === "auto" ? "polepy-aut" : region?.kind === "dodavka" ? "polepy-dodavek" : slug;
   const vehicle = !project && !produkt && !isTextile && oblast === OBLASTI.polep
-    ? vehicleFields(slug, params.get("rozsah")) : null;
-  const isStorefront = storefront !== null && oblast === OBLASTI.polep;
+    ? vehicleFields(vehicleSlug, params.get("rozsah")) : null;
+  const isStorefront = (storefront !== null || region?.kind === "vyloha") && oblast === OBLASTI.polep;
   const objects = isObjectPrint ? objectDescription(params.get("predmety")) : "";
   const selection = oblast === OBLASTI.tisk ? poster ?? flyer ?? stationery ?? pos : isStorefront ? storefront : null;
-  const popis = popisRucne ?? (objects || vehicle?.description || selection?.description || predvyplneno.popis);
+  const localBrief = region && (localWrap || region.kind === "misto") ? region.description : "";
+  const popis = popisRucne ?? (localBrief + (objects || vehicle?.description || selection?.description || predvyplneno.popis));
   const isCombined = oblast === MULTIPLE;
   // Příjem eviduje jedinou oblast. První výběr určí zařazení, celý seznam patří do zadání.
   const serviceList = isCombined
@@ -233,7 +239,8 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
     : serviceList + popis.trim();
   const formClass = `form-card ${styles.card}`;
 
-  const zdroj = project ? `Realizace ${project.name} · ${sluzba?.label}` : predvyplneno.zdroj;
+  const zdroj = project ? `Realizace ${project.name} · ${sluzba?.label}`
+    : region?.kind === "misto" ? "Moravskoslezský kraj" : predvyplneno.zdroj;
 
   function startForm() {
     if (started.current) return;
@@ -244,7 +251,10 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   function validateStep(form: HTMLFormElement) {
     const requiredText = form.elements.namedItem(step === 1 ? "popis" : "jmeno");
     if (requiredText instanceof HTMLInputElement || requiredText instanceof HTMLTextAreaElement) {
-      requiredText.setCustomValidity(requiredText.value.trim() ? "" : "Vyplňte prosím toto pole.");
+      const value = requiredText.value.trim();
+      const onlyPlace = step === 1 && region?.kind === "misto" && value === region.description.trim();
+      requiredText.setCustomValidity(onlyPlace ? "K místu připište, co pro vás máme vyrobit."
+        : value ? "" : "Vyplňte prosím toto pole.");
     }
     if (isCombined && step === 1) {
       const first = form.querySelector<HTMLInputElement>('input[name="sluzby"]');
@@ -492,7 +502,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
               {project && (
                 <p className="form-prefill">Podle realizace <strong>{project.name}</strong>{oblast === predvyplneno.oblast && !textile ? ` · ${sluzba?.label}` : ""}</p>
               )}
-              {!project && zdroj && !textile && oblast === predvyplneno.oblast && (
+              {!project && zdroj && !textile && oblast && oblast === predvyplneno.oblast && (
                 <p className="form-prefill">
                   Výběr ze stránky „<strong>{zdroj}</strong>“. Oblast můžete změnit.
                 </p>
@@ -512,12 +522,18 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
                   isObjectPrint ? "Co chcete potisknout? *" :
                   isStorefront ? "Kde je výloha a co na ní chcete mít? *" :
                   vehicle ? `${vehicle.question} *` :
+                  localWrap && region?.kind === "interier" ? "Co v interiéru polepíme? *" :
+                  localWrap ? "Co chcete polepit? *" :
+                  localSign ? "Jak chcete označit provozovnu v Ostravě? *" :
                   isCombined ? "Co všechno potřebujete? *" : "Co potřebujete vyrobit? *"}
               </span>
               <small className={styles.hint} aria-live="polite">
                 {textileSelection ? "Popište logo nebo nápis. Pokud se potisk u jednotlivých modelů liší, uveďte u něj kód modelu a barvu." :
                   produkt ? "Popište motiv a kam ho na vybraný textil umístíme." :
                   project && oblast === predvyplneno.oblast ? project.hint :
+                  localSign ? "Napište městskou část, výšku umístění a zda máme zajistit montáž. U světelné reklamy pomůže i informace o přívodu elektřiny." :
+                  localWrap && isStorefront ? "Napište adresu v Ostravě, počet skel a jejich šířku a výšku. Máme výlohu zaměřit nebo sundat starý polep?" :
+                  localWrap && region?.kind === "interier" ? "Napište adresu a přibližné rozměry plochy. Půjde o sklo, stěnu, nebo nábytek?" :
                   isStorefront ? "Napište město a co má být vidět z ulice. Připište, jestli máme skla zaměřit nebo sundat starý polep." :
                   vehicle ? vehicle.hint :
                   isBanner ? "Popište místo a způsob uchycení. Připište, jestli si plachtu vyzvednete v Opavě, nebo potřebujete dopravu či montáž." :
@@ -587,7 +603,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
               </label>
               <label data-pilot-enter className="field">
                 <span>
-                  {isPaperPrint ? "Odkaz na podklady k tisku" : isStorefront ? "Odkaz na fotku výlohy" : vehicle ? "Odkaz na fotky vozu" : isTextile ? "Odkaz na logo" : isBanner || isPos ? "Odkaz na fotku místa nebo grafiku" : isSticker ? "Odkaz na motiv nebo fotku" : isObjectPrint ? "Odkaz na fotku nebo logo" : "Odkaz na data"} <small>— volitelné</small>
+                  {isPaperPrint ? "Odkaz na podklady k tisku" : isStorefront ? "Odkaz na fotku výlohy" : vehicle ? "Odkaz na fotky vozu" : isTextile ? "Odkaz na logo" : isBanner || isPos || localSign || localWrap ? "Odkaz na fotku místa nebo grafiku" : isSticker ? "Odkaz na motiv nebo fotku" : isObjectPrint ? "Odkaz na fotku nebo logo" : "Odkaz na data"} <small>— volitelné</small>
                 </span>
                 <input {...inputProps("odkaz")} type="url" placeholder="https://…" />
               </label>
@@ -596,6 +612,8 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
             <p data-pilot-enter className={styles.files}>
               {isStorefront
                 ? "Vyfoťte z ulice celou výlohu včetně rámů a dveří. Fotku můžete přiložit i k odpovědi na potvrzovací e-mail."
+                : localSign
+                ? "Vyfoťte provozovnu s odstupem, ať vidíme i přístup k místu montáže. Fotku můžete přiložit i k odpovědi na potvrzovací e-mail."
                 : isPos
                 ? "Vyfoťte celý pult, regál nebo plochu, kde bude stojka. Fotku můžete přiložit i k odpovědi na potvrzovací e-mail."
                 : isPaperPrint

@@ -1,145 +1,111 @@
-import { Hero } from "@/components/Hero";
-import { Accordion } from "@/components/Accordion";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { JsonLd } from "@/components/JsonLd";
-import { Band, Directory, FinalCta, Process, ProofStrip, SectionHead } from "@/components/Sections";
-import { ostravaAreaServed, serviceSchema } from "@/lib/schema";
-import { buildMetadata } from "@/lib/seo";
-import { SITE_URL } from "@/lib/site";
+import Link from "next/link";
+import { CircleMotion } from "@/components/CircleMotion";
+import { InquiryButton } from "@/components/FinalCta";
+import { LinkLabel } from "@/components/LinkLabel";
+import { LocalOpening, RegionalQuestions } from "@/components/RegionalPage";
+import { FinalCta, SectionHead } from "@/components/Sections";
+import hub from "@/components/ServiceHub.module.css";
 import { poptavkaUrl } from "@/lib/poptavka";
+import { buildMetadata } from "@/lib/seo";
+import { ADDRESS_FULL, MAPS_URL } from "@/lib/site";
+import { VehicleViews } from "../polepy/VehicleViews";
+import { WrapChoice } from "./WrapChoice";
+
+const path = "/polepy-ostrava";
+const description = "Polepy aut pro Ostravu od 3 000 Kč za logo a kontakt. Porovnejte cenu a čas v dílně u auta i dodávky. Výlohy a interiéry polepíme přímo v Ostravě.";
+const image = "/images/realizace-bbqart-polep-optimized.jpg";
+const inquiry = { label: "Nacenit polep pro Ostravu", href: poptavkaUrl("polepy-ostrava") };
+const offers = [
+  { label: "Polepy aut", href: "/polepy/polepy-aut#varianty" },
+  { label: "Polepy dodávek", href: "/polepy/polepy-dodavek#varianty" },
+  { label: "Polepy výloh", href: "/polepy/polepy-vyloh#varianty" },
+  { label: "Interiérové polepy", href: "/polepy/interierove-polepy" },
+];
 
 export const metadata = buildMetadata({
-  title: "Polepy Ostrava — auta, dodávky, výlohy | Visibly",
-  description:
-    "Auta a dodávky pro firmy z Ostravy polepíme v dílně v Opavě. Porovnejte ceny a dobu polepu. Na výlohy a interiéry přijedeme přímo do Ostravy.",
-  path: "/polepy-ostrava",
+  title: "Polepy Ostrava – auta, dodávky a výlohy | Visibly",
+  description, path, image,
 });
 
-const polepyFaq = [
+const faq = [
   {
-    q: "Kde probíhá polep auta?",
-    a: "V kryté dílně v Opavě. Na logo a kontakt obvykle stačí několik hodin, na částečný polep jeden den. U celopolepu dodávky počítejte se dvěma až třemi dny.",
+    q: "Kolik stojí polep auta pro firmu z Ostravy?",
+    a: "Logo a kontakt na jeden vůz vyjdou od 3 000 Kč včetně nalepení. Na částečný polep osobního auta počítejte orientačně s 10 000 až 25 000 Kč. U dodávky cenu ovlivní i délka a výška nákladového prostoru. Pro přesnou nabídku pošlete model a fotky vozu.",
   },
   {
-    q: "Musím kvůli návrhu jezdit z Ostravy do Opavy?",
-    a: "Návrh připravíme na fotkách vašeho auta. Pošlete oba boky a záď, připište model a rok výroby. Náhled schválíte na dálku a předem si domluvíme přistavení i vyzvednutí vozu.",
+    q: "Musím kvůli návrhu přijet do Opavy?",
+    a: "Návrh uvidíte přímo na fotkách svého auta. Zkontrolujete třeba, jestli do telefonu nezasahuje klika a zda je adresa webu čitelná i zezadu. Do dílny přijedete až na domluvenou aplikaci.",
   },
   {
-    q: "Polepíte výlohu přímo v Ostravě?",
-    a: "Ano. Přijedeme na zaměření, grafiku navrhneme a vyrobíme u nás a vrátíme se s hotovou fólií. Aplikace proběhne na místě, obvykle během pár hodin.",
+    q: "Máme šest dodávek. Musíme je přistavit najednou?",
+    a: "Vozy můžete předávat postupně. Napište, které modely máte a kolik aut může současně chybět na trase. Podle toho s vámi sestavíme pořadí a termíny. U každého modelu upravíme grafiku podle oken, lišt a posuvných dveří.",
   },
   {
-    q: "Zvládnete jednotný polep pro celou flotilu?",
-    a: "Ano. U každého modelu upravíme velikost a polohu grafiky podle dveří, oken a lišt. Podle vašich tras domluvíme, které vozy přistavíte do Opavy jako první.",
+    q: "Jak změřit výlohu pro první nabídku?",
+    a: "Změřte viditelnou šířku a výšku skla mezi rámy. Každou tabuli a dveře uveďte zvlášť. Na fotce si je klidně očíslujte zleva doprava. Přesné rozměry pro výrobu můžeme ověřit při zaměření v Ostravě.",
   },
   {
-    q: "Kolik polep auta stojí?",
-    a: "Od nižších tisíců za řezané logo na dveře po desítky tisíc za celopolep. Cenu ovlivňuje rozsah, typ fólie a tvar karoserie — pošlete fotku auta a vrátíme konkrétní nabídku.",
+    q: "Co se starou fólií na skle nebo na autě?",
+    a: "Přidejte detail okraje fólie a napište, jak dlouho na ploše drží. Sundání starého polepu a očištění podkladu zahrneme do nabídky zvlášť, ať víte, kolik času i peněz si na výměnu nechat.",
   },
 ];
 
-export default function PolepyOstravaPage() {
+export default function PolepyOstrava() {
   return (
-    <>
-      <Breadcrumbs items={[{ label: "Polepy Ostrava", href: "/polepy-ostrava" }]} />
+    <CircleMotion className={hub.page}>
+      <LocalOpening path={path} crumb="Polepy Ostrava" project="bbq-art" image={image}
+        alt="Černé logo opavského bistra BBQ ART s bílou linkou na zrcadlovém přívěsu"
+        lines={["Polepy ", "pro Ostravu"]}
+        lead="Na boku dodávky ukážeme, co děláte. Telefon dáme na záď, ať si ho lidé na červené stihnou přečíst. Auta polepíme v dílně v Opavě, k výloze nebo do kanceláře přijedeme za vámi do Ostravy."
+        inquiry={inquiry} scrollLabel="Porovnat polepy"
+        hint="Pro první cenu stačí fotka a model vozu nebo rozměry skel." />
 
-      <Hero
-        variant="media"
-        eyebrow="Polepy · Ostrava"
-        title="Polepy pro Ostravu. Od jednoho auta po flotilu."
-        sub="Auta a dodávky polepíme v naší dílně v Opavě. U flotily rozložíme termíny podle vašeho provozu. Na výlohy a interiéry přijedeme za vámi do Ostravy."
-        primary={{ label: "Poptat polep", href: poptavkaUrl("polepy-ostrava") }}
-        scroll={{ label: "Vybrat polep", href: "#sluzby" }}
-        media={{
-          label: "Polep firemního vozu",
-          variant: "circle",
-          src: "/images/realizace-ps-green-polep-optimized.jpg",
-          alt: "Bílý pick-up PS GREEN s logem na dveřích a zeleným lesem na boku",
-        }}
-      />
+      <div id="sluzby">
+        <section className={`container ${hub.guide}`} id="rozcestnik">
+          <h2 className="h2" data-pilot-enter="heading">Co chcete polepit?</h2>
+          <WrapChoice />
+          <nav className={hub.shortcuts} aria-label="Podrobně o jednotlivých polepech" data-pilot-enter>
+            {offers.map(({ label, href }) => <Link key={href} href={href} className="arrow-link"><LinkLabel>{label}</LinkLabel></Link>)}
+          </nav>
+        </section>
+      </div>
 
-      <ProofStrip
-        items={[
-          { title: "Aplikace u vás nebo u nás", text: "Auta v krytém zázemí, výlohy a interiéry na místě v Ostravě." },
-          { title: "Vlastní tisk a ploter", text: "Fólie tiskneme a řežeme u sebe — kvalitu neměníme podle subdodávek." },
-          { title: "Flotily a série", text: "Jednotný styl pro všechna auta, termíny podle vašeho provozu." },
-        ]}
-      />
-
-      <section className="section container" id="sluzby">
-        <SectionHead
-          title="Co pro Ostravu polepujeme"
-          text="U aut a dodávek si podle rozsahu polepu porovnejte orientační ceny a čas v dílně."
-          indent={1}
-        />
-        <Directory
-          items={[
-            { title: "Polepy aut", text: "Od loga na dveřích přes grafiku na boku až po celopolep osobního vozu.", href: "/polepy/polepy-aut#varianty", cta: "Ceny a doba polepu auta" },
-            { title: "Polepy dodávek", text: "U jedné dodávky naplánujte odstávku, u flotily postupné předání vozů.", href: "/polepy/polepy-dodavek#varianty", cta: "Ceny a doba polepu dodávky" },
-            { title: "Polepy výloh", text: "Skla výlohy a vstupních dveří zaměříme i polepíme přímo u vás v Ostravě.", href: "/polepy/polepy-vyloh#varianty", cta: "Porovnat fólie na výlohu" },
-            { title: "Interiérové polepy", text: "Stěny, sklo a navigace v kancelářích a provozovnách.", href: "/polepy/interierove-polepy", cta: "Interiéry" },
-          ]}
-        />
+      <section className={hub.caseStudy} id="realizace" data-inquiry-clearance="">
+        <div className={`container ${hub.caseGrid}`}>
+          <h2 className="h2" data-pilot-enter="heading">Poznáte stejnou dodávku?</h2>
+          <VehicleViews />
+          <div className={hub.caseText} data-pilot-sequence="reading">
+            <p data-pilot-enter>Pražská prádelna WIT WIT nám do Opavy přivezla modrou dodávku s výstražnými pruhy. Odjela v matné černé.</p>
+            <p data-pilot-enter>Všimněte si hran dveří. Aby při pohledu z boku nevykoukla modrá, přetáhli jsme fólii i přes prahy a sloupky. Bílé logo na skle jsme vyřízli zvlášť.</p>
+            <div className={hub.actions} data-pilot-enter data-inline-inquiry="">
+              <InquiryButton {...inquiry} />
+              <Link className="arrow-link" href="/pruvodce/kolik-stoji-polep-auta"><LinkLabel>Co ovlivňuje cenu</LinkLabel></Link>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <section className="section section--rule container">
-        <SectionHead
-          title="Jak probíhá polep, když jste z Ostravy"
-          text="Zadání i náhled vyřešíme na dálku. Výlohu u vás před výrobou zaměříme."
-          indent={1}
-        />
-        <Process
-          steps={[
-            { title: "Fotka a zadání", text: "Pošlete fotku auta nebo výlohy a představu, co má polep říct." },
-            { title: "Návrh na míru", text: "V náhledu uvidíte, kde budou kliky, spáry dveří nebo rámy skel." },
-            { title: "Výroba fólií", text: "Tisk, laminace a řez ve vlastní dílně v Opavě." },
-            { title: "Aplikace", text: "Vůz přistavíte do Opavy, výlohy a interiéry polepíme u vás v Ostravě." },
-          ]}
-        />
+      <section className={`container ${hub.handover}`}>
+        <SectionHead circleMotion title="Kde se potkáme?" />
+        <div className={hub.places} data-pilot-sequence="reading">
+          <div data-pilot-enter>
+            <h3>S autem v Opavě</h3>
+            <p>Než vyjedete z Ostravy, budete znát čas předání i vyzvednutí. V kryté dílně máme po celou dobu lepení pod kontrolou teplotu i čistotu podkladu.</p>
+            <a className="arrow-link" href={MAPS_URL}><LinkLabel>{ADDRESS_FULL}</LinkLabel></a>
+            <Link className="arrow-link" href="/pruvodce/jak-pripravit-auto-pred-polepem"><LinkLabel>Jak připravit auto</LinkLabel></Link>
+          </div>
+          <div data-pilot-enter>
+            <h3>U výlohy v Ostravě</h3>
+            <p>Nejdřív projdeme cestu od chodníku ke vchodu. Podle ní rozdělíme grafiku mezi skla. V brněnském ReformLabu tak z dálky uvidíte motiv pilates a u dveří si přečtete jemné nápisy.</p>
+            <Link className="arrow-link" href="/realizace/reformlab"><LinkLabel>Výloha ReformLab · Brno</LinkLabel></Link>
+            <Link className="arrow-link" href="/reklama-ostrava"><LinkLabel>Označení nad vstupem v Ostravě</LinkLabel></Link>
+          </div>
+        </div>
       </section>
-
-      <section className="section--tight container">
-        <Band
-          eyebrow="Flotily"
-          title="Kolik dodávek můžete uvolnit najednou?"
-          text="Pošlete seznam modelů, počet vozů od každého a termíny, kdy se bez nich obejdete. Navrhneme pořadí a čas předání v Opavě."
-          cta={{ label: "Probrat polep flotily", href: poptavkaUrl("polepy-dodavek") }}
-        />
-      </section>
-
-      <section className="section section--rule container">
-        <SectionHead eyebrow="Časté dotazy" title="Než objednáte polep v Ostravě" />
-        <Accordion items={polepyFaq} />
-      </section>
-
-      <FinalCta
-        title="Co pro vás polepíme?"
-        text="Pošlete fotku auta nebo výlohy — vrátíme návrh řešení s cenou."
-        cta={{ label: "Poslat poptávku", href: poptavkaUrl("polepy-ostrava") }}
-        secondary={{ label: "Tiskárna pro Ostravu", href: "/tiskarna-ostrava" }}
-      />
-
-      {/* Structured data: Service (Ostrava) + FAQ */}
-      <JsonLd
-        data={serviceSchema({
-          name: "Polepy Ostrava — auta, dodávky a výlohy",
-          description:
-            "Polepy aut a dodávek pro firmy z Ostravy v naší opavské dílně. Výlohy a interiéry polepíme přímo v Ostravě.",
-          url: `${SITE_URL}/polepy-ostrava`,
-          area: ostravaAreaServed,
-        })}
-      />
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: polepyFaq.map((f) => ({
-            "@type": "Question",
-            name: f.q,
-            acceptedAnswer: { "@type": "Answer", text: f.a },
-          })),
-        }}
-      />
-    </>
+      <RegionalQuestions {...{ path, description, offers, faq }} name="Polepy aut, dodávek, výloh a interiérů pro Ostravu" title="Na co se ptáte před polepem" />
+      <FinalCta circleMotion title="Ukážete nám plochu?"
+        text="U auta pošlete model a fotky obou boků i zádi. U výlohy přidejte k fotce rozměry skel a adresu v Ostravě. Odkaz na snímky vložíte přímo do poptávky."
+        cta={inquiry} secondary={{ label: "Tiskárna pro Ostravu", href: "/tiskarna-ostrava" }} />
+    </CircleMotion>
   );
 }

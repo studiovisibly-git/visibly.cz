@@ -1,147 +1,119 @@
-import { Hero } from "@/components/Hero";
-import { Accordion } from "@/components/Accordion";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { JsonLd } from "@/components/JsonLd";
-import { Band, Directory, FinalCta, Process, ProofStrip, SectionHead } from "@/components/Sections";
-import { ostravaAreaServed, serviceSchema } from "@/lib/schema";
-import { buildMetadata } from "@/lib/seo";
-import { SITE_URL } from "@/lib/site";
+import Link from "next/link";
+import { CircleMotion } from "@/components/CircleMotion";
+import { LinkLabel } from "@/components/LinkLabel";
+import { OstravaFacade } from "@/components/OstravaFacade";
+import { PhotoViews } from "@/components/PhotoViews";
+import { LocalOpening, RegionalQuestions } from "@/components/RegionalPage";
+import { FinalCta, SectionHead } from "@/components/Sections";
+import hub from "@/components/ServiceHub.module.css";
 import { poptavkaUrl } from "@/lib/poptavka";
+import { buildMetadata } from "@/lib/seo";
+
+const path = "/reklama-ostrava";
+const description = "Reklamní cedule, světelná reklama a 3D loga pro Ostravu. Porovnejte tři nápisy na stejné fasádě ve dne i večer. Zaměření a montáž přímo u vás.";
+const inquiry = { label: "Poptat označení provozovny v Ostravě", href: poptavkaUrl("reklama-ostrava") };
+const image = "/images/realizace-rezani-betonu-hero-optimized.jpg";
 
 export const metadata = buildMetadata({
-  title: "Reklama Ostrava — cedule, světelná reklama, 3D loga | Visibly",
-  description:
-    "Výroba reklamy pro Ostravu: reklamní cedule, světelná reklama, 3D loga a orientační systémy. Obhlídka a montáž u vás v Ostravě, výroba na vlastních strojích.",
-  path: "/reklama-ostrava",
+  title: "Reklama Ostrava – cedule, světelná reklama a 3D loga | Visibly",
+  description, path, image,
 });
 
-const reklamaFaq = [
+const offers = [
+  { label: "Reklamní cedule", href: "/reklama/reklamni-cedule" },
+  { label: "Světelná reklama", href: "/reklama/svetelna-reklama" },
+  { label: "3D loga", href: "/reklama/3d-loga" },
+  { label: "Venkovní reklama", href: "/reklama/venkovni-reklama" },
+  { label: "Interiérová reklama", href: "/reklama/interierova-reklama" },
+  { label: "Orientační systémy", href: "/reklama/orientacni-systemy" },
+];
+
+const views = [
+  { id: "ulice", label: "Z ulice", src: "/images/realizace-andante-hero-optimized.jpg", alt: "Jedenáctimetrový svislý nápis Hotel Andante vyložený nad chodník v Praze" },
+  { id: "drzak", label: "Kotvení", src: "/images/realizace-andante-drzak-optimized.jpg", alt: "Ocelový držák pro banner ukotvený nad vchodem" },
+  { id: "montaz", label: "Montáž", src: "/images/realizace-andante-montaz-optimized.jpg", alt: "Lešení u vstupu do hotelu při montáži na fasádu" },
+];
+
+const faq = [
   {
-    q: "Přijedete na obhlídku do Ostravy?",
-    a: "Ano, zaměření a obhlídka místa jsou běžnou součástí zakázky. Návrh pak sedí na skutečnou fasádu a světelné podmínky — ne na fotku z mapy.",
+    q: "Kolik stojí výroba a montáž reklamy v Ostravě?",
+    a: "Menší cedule s tiskem vychází na několik tisíc korun. U světelného boxu začíná výroba ve vyšších jednotkách tisíc, u prosvětlených 3D písmen v desítkách tisíc korun. Dopravu a montáž spočítáme podle adresy, výšky a přístupu k fasádě.",
   },
   {
-    q: "Zajistíte montáž v Ostravě?",
-    a: "Ano, montujeme vlastní partou po celé Ostravě a okolí — fasády, ploty, výlohy i interiéry. Neposíláme subdodávku: montuje parta, která reklamu vyrobila.",
+    q: "Vyplatí se světelná reklama, když zavíráme v pět?",
+    a: "Podívejte se v zimě na vchod hodinu před zavřením. Pokud se tmavý nápis ztrácí, můžeme porovnat nasvícení vaší cedule se světelným boxem. Pošlete nám fotku ze stejného místa za světla i za tmy.",
   },
   {
-    q: "Potřebuji povolení na reklamu na fasádě?",
-    a: "U vlastní provozovny většinou stačí souhlas majitele objektu. U památkových zón, velkých formátů a světelné reklamy pomůžeme ověřit, co místo dovolí, ještě před výrobou.",
+    q: "Co když u nápisu není elektřina?",
+    a: "Na fotce označte nejbližší místo, kde víte o přívodu. Při zaměření prověříme možnou trasu kabelu a přístup ke zdroji pro servis. Elektroinstalaci řešíme s kvalifikovaným elektrikářem a její rozsah dohodneme před výrobou.",
   },
   {
-    q: "Kolik stojí světelná reklama?",
-    a: "Podle velikosti a technologie — prosvětlený box vyjde jinak než 3D písmena s podsvitem. Po obhlídce dostanete cenu na konkrétní řešení, ne odhad od stolu.",
+    q: "Lze využít držák po předchozím nájemci?",
+    a: "Pošlete detail uchycení a rozměry starého označení. Na místě zkontrolujeme stav držáku a porovnáme ho s velikostí a hmotností nové reklamy. Potom řekneme, jestli stačí vyměnit samotný nápis.",
   },
   {
-    q: "Jak dlouho trvá výroba a montáž?",
-    a: "Cedule v řádu dní, světelná reklama a 3D loga podle složitosti výroby. Termín potvrdíme v nabídce — a držíme ho, protože výrobu ani montáž nepřeprodáváme.",
+    q: "Zvládnete zároveň polep výlohy a značení uvnitř?",
+    a: "Ano. Při jedné návštěvě můžeme zaměřit fasádu, skla i stěnu za recepcí. Do návrhu zakreslíme také otevírací dobu a směrovky, aby člověk po příchodu věděl, kterými dveřmi pokračovat.",
   },
 ];
 
-export default function ReklamaOstravaPage() {
+export default function ReklamaOstrava() {
   return (
-    <>
-      <Breadcrumbs items={[{ label: "Reklama Ostrava", href: "/reklama-ostrava" }]} />
+    <CircleMotion className={hub.page}>
+      <LocalOpening path={path} crumb="Reklama Ostrava" project="rezani-betonu" image={image}
+        alt="Černá reklamní cedule Řezání betonu na distančních úchytech v Opavě"
+        lines={["Reklama ", "pro Ostravu"]}
+        lead="Najdou vás zákazníci už z protější zastávky? A až se setmí? V Ostravě zaměříme vchod, v Opavě vyrobíme ceduli, světelný box nebo 3D logo a přijedeme ho namontovat."
+        inquiry={inquiry} scrollLabel="Porovnat nápisy"
+        hint="Pošlete fotku z odstupu, městskou část a připište, jestli chcete i montáž." />
 
-      <Hero
-        variant="media"
-        eyebrow="Reklamní výroba · Ostrava"
-        title="Reklama pro Ostravu. Včetně montáže u vás."
-        sub="Cedule, světelná loga i navigace v budovách. Přijedeme na obhlídku, navrhneme podle místa, vyrobíme na vlastních strojích a namontujeme vlastní partou."
-        primary={{ label: "Poptat reklamu", href: poptavkaUrl("reklama-ostrava") }}
-        scroll={{ label: "Co pro Ostravu vyrábíme", href: "#sluzby" }}
-        media={{
-          label: "Označení provozovny",
-          variant: "circle",
-          src: "/images/realizace-rezani-betonu-hero-optimized.jpg",
-          alt: "Označení provozovny z výroby Visibly",
-        }}
-      />
+      <div id="sluzby">
+        <section className={`container ${hub.guide}`} id="rozcestnik">
+          <h2 className="h2" data-pilot-enter="heading">Tři nápisy na stejné fasádě</h2>
+          <OstravaFacade />
+          <nav className={hub.shortcuts} aria-label="Reklamní výroba pro Ostravu" data-pilot-enter>
+            {offers.map(({ label, href }) => <Link key={href} className="arrow-link" href={href}><LinkLabel>{label}</LinkLabel></Link>)}
+          </nav>
+        </section>
+      </div>
 
-      <ProofStrip
-        items={[
-          { title: "Obhlídka v Ostravě", text: "Návrh stavíme podle skutečného místa, ne fotky z mapy." },
-          { title: "Vlastní výroba", text: "Tisk, řez i kompletace pod jednou střechou v Opavě." },
-          { title: "Montáž vlastní partou", text: "Montuje parta, která reklamu vyrobila — žádná subdodávka." },
-        ]}
-      />
-
-      <section className="section container" id="sluzby">
-        <SectionHead
-          title="Co pro Ostravu vyrábíme"
-          text="Každá služba má vlastní stránku s materiály, postupem a cenami."
-        />
-        <Directory
-          cols={3}
-          items={[
-            { title: "Reklamní cedule", text: "Dibond, PVC i plexi — čitelné z místa, odkud se skutečně dívá.", href: "/reklama/reklamni-cedule", cta: "Cedule" },
-            { title: "Světelná reklama", text: "Prosvětlená loga, boxy a LED nápisy s úsporným provozem.", href: "/reklama/svetelna-reklama", cta: "Světelná reklama" },
-            { title: "3D loga", text: "Plastická písmena na fasády i recepce, s podsvitem i bez.", href: "/reklama/3d-loga", cta: "3D loga" },
-            { title: "Venkovní reklama", text: "Od cedule po označení celé provozovny.", href: "/reklama/venkovni-reklama", cta: "Venkovní reklama" },
-            { title: "Interiérová reklama", text: "Loga na recepce, grafika na stěny, značení prodejen.", href: "/reklama/interierova-reklama", cta: "Interiéry" },
-            { title: "Orientační systémy", text: "Navigace v budovách a areálech, se kterou se nikdo neztratí.", href: "/reklama/orientacni-systemy", cta: "Navigace" },
-          ]}
-        />
+      <section className={hub.caseStudy} id="realizace" data-inquiry-clearance="">
+        <div className={`container ${hub.caseGrid}`}>
+          <h2 className="h2" data-pilot-enter="heading">Když lidé přicházejí z boku</h2>
+          <PhotoViews name="andante" legend="Montáž označení hotelu Andante v Praze" views={views} initial="ulice"
+            project={{ label: "Andante · Praha", href: "/realizace/hotel-andante" }} />
+          <div className={hub.caseText} data-pilot-sequence="reading">
+            <p data-pilot-enter>Host s kufrem jde podél domů. Nápisu naplocho nad dveřmi by si všiml až u vchodu. Pro pražský hotel Andante jsme proto navrhli držák, který otočil jedenáctimetrový banner kolmo do ulice.</p>
+            <p data-pilot-enter>V galerii si prohlédněte kotvení i lešení. Po celou dobu montáže zůstal hotel v provozu.</p>
+            <div className={hub.actions} data-pilot-enter data-inline-inquiry="">
+              <Link className="btn btn--solid" href={inquiry.href}>{inquiry.label}</Link>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <section className="section section--rule container">
-        <SectionHead
-          title="Od obhlídky po rozsvícení"
-          text="Celou cestu držíme u sebe — proto víme, že výsledek bude sedět."
-          indent={1}
-        />
-        <Process
-          steps={[
-            { title: "Obhlídka a zaměření", text: "Přijedeme na místo v Ostravě, změříme a nafotíme." },
-            { title: "Návrh v kontextu", text: "Vizualizace na skutečné fasádě — vidíte výsledek předem." },
-            { title: "Výroba v Opavě", text: "Tisk, řez, kompletace i elektro na jednom místě." },
-            { title: "Montáž a předání", text: "Namontujeme, zapojíme a předáme hotové." },
-          ]}
-        />
+      <section className={`container ${hub.handover}`}>
+        <SectionHead circleMotion title="Co zjistíme při zaměření v Ostravě?" />
+        <div className={hub.places} data-pilot-sequence="reading">
+          <div data-pilot-enter>
+            <h3>Odkud je vstup vidět</h3>
+            <p>U obchodu v Porubě může nápis zakrýt řada zaparkovaných aut. V areálu ve Vítkovicích se zase řidič musí rozhodnout už u brány. Na místě vybereme výšku písmen a ověříme, kde pomůže směrovka.</p>
+            <Link href="/pruvodce/jak-oznacit-provozovnu" className="arrow-link"><LinkLabel>Jak označit provozovnu</LinkLabel></Link>
+            <Link href="/polepy-ostrava" className="arrow-link"><LinkLabel>Polepy výloh v Ostravě</LinkLabel></Link>
+          </div>
+          <div data-pilot-enter>
+            <h3>Jak nápis upevníme</h3>
+            <p>Změříme místo, zjistíme skladbu stěny a ověříme přístup pro montážní plošinu. U světelné reklamy vyřešíme i vedení kabelu. V nabídce uvidíte zvlášť výrobu, dopravu a montáž včetně potřebné techniky.</p>
+            <Link href="/realizace/ribenhouse" className="arrow-link"><LinkLabel>Montáž 3D loga · Riben House, Praha</LinkLabel></Link>
+            <Link href="/pruvodce/svetelna-reklama-nebo-cedule" className="arrow-link"><LinkLabel>Světelná reklama, nebo cedule?</LinkLabel></Link>
+          </div>
+        </div>
       </section>
 
-      <section className="section--tight container">
-        <Band
-          eyebrow="Nevíte, kde začít?"
-          title="Co na provozovnu patří nejdřív?"
-          text="Sepsali jsme, v jakém pořadí investovat do označení provozovny."
-          cta={{ label: "Jak označit provozovnu", href: "/pruvodce/jak-oznacit-provozovnu" }}
-        />
-      </section>
-
-      <section className="section section--rule container">
-        <SectionHead eyebrow="Časté dotazy" title="Než objednáte reklamu v Ostravě" />
-        <Accordion items={reklamaFaq} />
-      </section>
-
-      <FinalCta
-        title="Chcete být v Ostravě vidět?"
-        text="Pošlete fotku místa — vrátíme návrh řešení s cenou a termínem."
-        cta={{ label: "Poslat poptávku", href: poptavkaUrl("reklama-ostrava") }}
-        secondary={{ label: "Prohlédnout realizace", href: "/realizace" }}
-      />
-
-      {/* Structured data: Service (Ostrava) + FAQ */}
-      <JsonLd
-        data={serviceSchema({
-          name: "Výroba reklamy Ostrava — cedule, světelná reklama, 3D loga",
-          description:
-            "Reklamní výroba pro firmy z Ostravy: cedule, světelná reklama, 3D loga a orientační systémy s obhlídkou a montáží v Ostravě.",
-          url: `${SITE_URL}/reklama-ostrava`,
-          area: ostravaAreaServed,
-        })}
-      />
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: reklamaFaq.map((f) => ({
-            "@type": "Question",
-            name: f.q,
-            acceptedAnswer: { "@type": "Answer", text: f.a },
-          })),
-        }}
-      />
-    </>
+      <RegionalQuestions {...{ path, description, offers, faq }} name="Výroba a montáž reklamy pro Ostravu" title="Cena, světlo a montáž" />
+      <FinalCta circleMotion title="Kde vás mají najít?"
+        text="Vyfoťte vchod ze směru, odkud chodí zákazníci. Přidejte odkaz na fotku, adresu v Ostravě, přibližný rozměr a termín otevření. Napište, jestli chcete i montáž."
+        cta={inquiry} secondary={{ label: "Prohlédnout realizace", href: "/realizace" }} />
+    </CircleMotion>
   );
 }

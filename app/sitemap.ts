@@ -5,6 +5,30 @@ import { SITE_URL } from "@/lib/site";
 import { technologie } from "@/lib/technologie";
 import { works } from "@/lib/works";
 
+// Datum poslední obsahové úpravy podle historie vydání. Při větší změně
+// stránky ho upravíme se změnou obsahu. Neznámé datum v XML vynecháme.
+const contentChanges: Record<string, string> = {
+  "": "2026-12-17",
+  "/tisk": "2026-12-24",
+  "/polepy": "2026-12-15",
+  "/reklama": "2026-12-17",
+  "/tiskarna-ostrava": "2026-12-24",
+  "/polepy-ostrava": "2026-12-26",
+  "/reklama-ostrava": "2026-12-26",
+  "/moravskoslezsky-kraj": "2026-12-26",
+  "/polepy/polepy-aut": "2026-12-23",
+  "/polepy/polepy-dodavek": "2026-12-23",
+  "/polepy/polepy-vyloh": "2026-12-23",
+  "/tisk/potisk-predmetu": "2026-12-17",
+  "/tisk/samolepky-a-folie": "2026-12-23",
+  "/tisk/plakaty": "2026-12-23",
+  "/tisk/letaky": "2026-12-23",
+  "/tisk/tiskoviny": "2026-12-23",
+  "/tisk/pos-materialy": "2026-12-24",
+  "/reklama/reklamni-textil": "2026-12-23",
+  "/reklama/reklamni-textil/katalog-malfini": "2026-12-23",
+};
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPaths = [
     "",
@@ -32,10 +56,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const workPaths = works.map((w) => `/realizace/${w.slug}`);
   const guidePaths = allGuides.map((g) => `/pruvodce/${g.slug}`);
 
-  const now = new Date();
   return [...staticPaths, ...techPaths, ...servicePaths, ...workPaths, ...guidePaths].map((path) => ({
     url: `${SITE_URL}${path}`,
-    lastModified: now,
+    lastModified: contentChanges[path],
     changeFrequency: path === "" ? "weekly" : "monthly",
     priority: path === "" ? 1 : path.split("/").length <= 2 ? 0.8 : 0.6,
   }));
