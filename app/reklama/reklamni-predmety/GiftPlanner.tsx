@@ -74,10 +74,10 @@ export function GiftPlanner() {
   const clean = (value: string) => value.replace(/\s/g, "");
 
   return (
-    <section className={`container ${hub.handover}`} id="vyber" data-pilot-controls="" data-inquiry-clearance="">
+    <section className={`container ${hub.handover}`} id="vyber" data-pilot-sequence="reading" data-pilot-controls="" data-inquiry-clearance="">
       <SectionHead title="Co dáte klientům a co vlastnímu týmu?" circleMotion />
       <div className={s.planner}>
-        <div className={s.start}>
+        <div className={s.start} data-pilot-enter>
           <fieldset>
             <legend>Komu uděláte radost?</legend>
             <div className={s.options}>
@@ -117,7 +117,7 @@ export function GiftPlanner() {
           </p>
         </div>
 
-        <figure className={s.preview}>
+        <figure className={s.preview} data-pilot-enter>
           <div className={s.frame}>
             <Image key={current} src={gift.src} alt={gift.alt} width={920} height={920}
               sizes="(max-width: 800px) 90vw, (max-width: 1360px) 43vw, 560px" />
@@ -128,7 +128,7 @@ export function GiftPlanner() {
           </figcaption>
         </figure>
 
-        <div className={s.finish}>
+        <div className={s.finish} data-pilot-enter>
           <fieldset>
             <legend>Co chcete nacenit?</legend>
             <div className={s.options}>
@@ -167,7 +167,7 @@ export function GiftPlanner() {
           </div>
         </div>
       </div>
-      <Link href="/tisk/potisk-predmetu" className={`arrow-link ${s.own}`}>
+      <Link href="/tisk/potisk-predmetu" className={`arrow-link ${s.own}`} data-pilot-enter>
         <LinkLabel>Už máte vlastní předměty? Přejít na potisk</LinkLabel>
       </Link>
     </section>

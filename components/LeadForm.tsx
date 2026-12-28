@@ -486,7 +486,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
           <input id="poptavka-website" type="text" name="website" tabIndex={-1} autoComplete="off" />
         </div>
         {step === 1 ? (
-          <CircleMotion key={step} className={styles.step} sequence="reading">
+          <CircleMotion dynamic key={step} className={styles.step} sequence="reading">
             <p data-pilot-enter className="form-step-note">Krok 1 ze 2 · Zakázka a podklady</p>
             <Heading data-pilot-enter="heading" className={textile ? undefined : "h2"} id="poptavka-nadpis" ref={heading} tabIndex={-1}>{isTextile ? "Co potřebujete potisknout?" : "Nezávazná poptávka"}</Heading>
 
@@ -593,7 +593,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
             </label>
 
             <div className="form-grid-2">
-              {isTextile && <label data-pilot-enter={textile || undefined} className="field">
+              {isTextile && <label data-pilot-enter className="field">
                 <span>Umístění potisku</span>
                 <input name="umisteni" maxLength={TEXTILE_FIELD_LIMITS.umisteni} value={umisteni} onChange={(e) => setUmisteni(e.currentTarget.value)} placeholder="Např. levá hruď a záda" />
               </label>}
@@ -633,7 +633,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
                 </span>
                 <input {...inputProps("pocet")} placeholder={wallpaper ? "Např. 1" : light ? "Např. 2 vchody" : isPoster ? "Např. porovnat 50 a 100 ks" : isFlyer ? "Např. porovnat 500 a 1 000 ks" : isStationery ? "Např. 300 ks" : isStorefront ? "Např. 3 skla" : vehicle ? "Např. 2 vozy" : isTextile ? "Např. 12 ks" : isSticker ? "Např. 3 motivy po 100 ks" : "např. 2 ks"} />
               </label>}
-              {isTextile && !textileSelection && <label data-pilot-enter={textile || undefined} className="field">
+              {isTextile && !textileSelection && <label data-pilot-enter className="field">
                 <span>Velikosti a počty</span>
                 <input name="velikosti" maxLength={TEXTILE_FIELD_LIMITS.velikosti} value={velikosti} onChange={(e) => setVelikosti(e.currentTarget.value)} placeholder="S 2×, M 4×, L 4×, XL 2×" />
               </label>}
@@ -698,7 +698,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
             </div>
 
             {textileSelection && (
-              <dl className={styles.summary}>
+              <dl className={styles.summary} data-pilot-enter>
                 <dt>Vaše zadání</dt><dd>{description}</dd>
                 {data.rozmer && <><dt>Velikost potisku</dt><dd>{data.rozmer}</dd></>}
               </dl>

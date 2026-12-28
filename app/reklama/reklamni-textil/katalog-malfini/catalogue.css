@@ -150,11 +150,6 @@
     --pilot-in-y: 1.25rem;
     --pilot-time: .5s;
   }
-  .catalog-tools .pilot-entering[data-pilot-enter="heading"] { --pilot-in-x: -2.5rem; --pilot-in-y: 0px; }
-  .catalog-arrived {
-    animation: catalog-card-in .5s cubic-bezier(.22,1,.36,1) var(--card-delay,0ms) backwards;
-  }
-  .catalog-arrived:focus-within { animation-duration: 0s; animation-delay: 0s; }
   .catalog-dialog[open] { animation: catalog-open .28s cubic-bezier(.22,1,.36,1) backwards; }
   .catalog-dialog[open]::backdrop { animation: catalog-light-in .2s ease-out backwards; }
   .prod__amount { animation: catalog-light-in .2s ease-out; }
@@ -167,10 +162,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .catalog-shortcuts button::after { transition: none; }
-}
-@keyframes catalog-card-in {
-  from { opacity: .35; translate: 0 24px; }
-  to { opacity: 1; translate: 0 0; }
 }
 @keyframes catalog-open {
   from { opacity: 0; translate: 0 12px; }

@@ -113,9 +113,9 @@ export function StickerStudy({ label }: { label: string }) {
   }
 
   return (
-    <section className={`container ${styles.section} ${s.series}`} id="serie" aria-labelledby="serie-title">
+    <section className={`container ${styles.section} ${s.series}`} id="serie" aria-labelledby="serie-title" data-pilot-sequence="reading">
       <h2 className="h2" id="serie-title" data-pilot-enter="heading">Jak bude vypadat vaše série?</h2>
-      <div className={styles.layout}>
+      <div className={styles.layout} data-pilot-controls="">
         <figure className={`${styles.diagram} ${s.preview}`} data-pilot-enter>
           {w && h ? <PrintProof w={w} h={h} unit="mm"><HoneyLabel shape={shape} /></PrintProof> :
             <div className={s.empty}>Doplňte rozměr etikety.</div>}
@@ -154,7 +154,7 @@ export function StickerStudy({ label }: { label: string }) {
           {order && <Link className="btn btn--solid" prefetch={false} href={order.href}>{label}</Link>}
         </div>
       </div>
-      <div className={styles.methods} data-pilot-sequence>
+      <div className={styles.methods} data-pilot-sequence="reading">
         <div data-pilot-enter>
           <Link className="arrow-link" href="/pruvodce/matna-nebo-leskla-laminace"><LinkLabel>Kdy přidat laminaci?</LinkLabel></Link>
           <p>Na krabičku, kterou zákazník jednou otevře, obvykle stačí samotný tisk. Na lahev, kterou bere denně do ruky, doporučíme průhlednou ochrannou vrstvu proti oděru.</p>

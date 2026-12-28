@@ -56,7 +56,7 @@ export function StorefrontPreview({ film, bare, onCompare }: {
   const [night, setNight] = useState(false);
   const sample = bare ? "Bez polepu" : film ? filmLabels[film] : "Řezané logo a mléčný pruh";
   return (
-    <figure className={styles.preview}>
+    <figure className={styles.preview} data-pilot-enter>
       <div className={styles.scene} data-night={night || undefined} aria-hidden="true">
         <div className={styles.shop}>
           <div className={styles.room}>

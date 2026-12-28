@@ -6,7 +6,7 @@ import { themeBootScript } from "@/lib/theme";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MobileCta } from "@/components/MobileCta";
-import { RevealInit } from "@/components/RevealInit";
+import { LoopVisibility } from "@/components/LoopVisibility";
 import { CursorDot } from "@/components/CursorDot";
 import { allGuides } from "@/lib/guides";
 import { SITE_URL } from "@/lib/site";
@@ -118,10 +118,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>
       <body>
-        {/* Bez JS by prvky čekající na reveal zůstaly neviditelné. */}
-        <noscript>
-          <style>{`[data-reveal]:not(.is-in){opacity:1;translate:none}`}</style>
-        </noscript>
         <a className="skip-link" href="#obsah">
           Přeskočit na obsah
         </a>
@@ -129,7 +125,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="obsah">{children}</main>
         <Footer />
         <MobileCta guideServices={guideServices} workPhotos={workPhotos} />
-        <RevealInit />
+        <LoopVisibility />
         <CursorDot />
         <CookieBar />
         {/* Skript se načte až po souhlasu v liště — viz Analytics. */}

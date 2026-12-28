@@ -124,7 +124,7 @@ export function GiftBox({ media }: { media: GiftDetailPage["heroMedia"] }) {
   const label = running ? "Zastavit" : status === "open" ? (reduce ? "Zavřít dárek" : "Rozbalit znovu")
     : reduce || time.current === 0 ? "Rozbalit dárek" : "Pokračovat";
   return (
-    <figure className={`${detail.installation} ${s.wrap}`} data-pilot-controls="">
+    <figure className={`${detail.installation} ${s.wrap}`} data-pilot-controls="" data-pilot-enter>
       <div ref={frame} className={s.stage}>
         <div className={s.tray}>
           <div className={s.insert}>

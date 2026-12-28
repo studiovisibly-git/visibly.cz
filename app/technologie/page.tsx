@@ -136,7 +136,7 @@ function MachineRow({ choice, initial }: { choice: MachineChoice; initial: boole
 export default function TechnologiePage() {
   return (
     <CircleMotion className="tech-pilot tech-overview">
-      <section className="tech-frame overview-opening" data-pilot-sequence="reading" aria-labelledby="vyroba-title">
+      <section className="tech-frame overview-opening" data-pilot-opening="" data-pilot-sequence="reading" aria-labelledby="vyroba-title">
         <TechnologyBreadcrumbs />
         <div className="overview-opening__spread">
           <h1 id="vyroba-title" data-pilot-drift="hero">

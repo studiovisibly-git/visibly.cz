@@ -40,7 +40,7 @@ export function StickerSections({ quote }: { quote: LinkItem }) {
       <StickerStudy label={quote.label} />
 
       <section className={hub.caseStudy} id="realizace" aria-labelledby="body-title">
-        <div className={`container ${hub.caseGrid}`}>
+        <div className={`container ${hub.caseGrid}`} data-pilot-sequence="reading">
           <h2 className="h2" id="body-title" data-pilot-enter="heading">Burger za pět koleček</h2>
           <PhotoViews name="bbq" legend="Věrnostní program BBQ Art v Opavě" initial="karta"
             views={[
@@ -51,7 +51,7 @@ export function StickerSections({ quote }: { quote: LinkItem }) {
             ]}
             project={{ href: "/realizace/bbq-art", label: "Celá realizace" }}
           />
-          <div className={hub.caseText} data-pilot-sequence="reading">
+          <div className={hub.caseText}>
             <p data-pilot-enter>V opavském bistru BBQ Art sbírají hosté místo razítek samolepky. Když zaplní všech pět políček na kartičce, mají burger zdarma.</p>
             <p data-pilot-enter>Navrhli jsme kartičku i barevné varianty bodů. Každé kolečko jsme vyřízli přesně na velikost políčka. Podklad zůstal vcelku, takže obsluha může body z archu odlepovat po jednom.</p>
             <div className={hub.actions} data-pilot-enter>

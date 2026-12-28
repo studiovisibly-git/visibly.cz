@@ -41,7 +41,7 @@ export function ServicePreviewList({ items, detailLabel: defaultLabel = "Detail 
           {/* Fotografie a text mají stejný cíl. Klávesnicí stačí jeden krok. */}
           <Link className={styles.preview} data-preview="" href={href} tabIndex={-1}
             aria-label={`${detailLabel} – ${title}`} prefetch={false}>
-            <div className={styles.disc} data-pilot-enter={index === 0 ? "circle" : undefined}>
+            <div className={styles.disc} data-pilot-enter="circle">
               <div className={styles.photo} style={{ "--crop": crop } as CSSProperties}>
                 <Media
                   media={{ label: title, variant: "circle", src, alt }}

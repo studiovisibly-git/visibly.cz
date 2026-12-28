@@ -27,10 +27,10 @@ export function LightUsage() {
   const usage = kWh === null ? "–" : number.format(kWh);
 
   return (
-    <section id="spotreba" className={`container ${hub.handover}`} data-pilot-controls="" data-inquiry-clearance="">
+    <section id="spotreba" className={`container ${hub.handover}`} data-pilot-controls="" data-inquiry-clearance="" data-pilot-sequence="reading">
       <SectionHead title="Kolik elektřiny spotřebuje nápis?" circleMotion
         text="Upravte modelový příklad podle své provozovny. Počítejte s příkonem celé sestavy včetně napájecího zdroje." />
-      <div className={`${hub.places} ${styles.grid}`} data-pilot-sequence="reading">
+      <div className={`${hub.places} ${styles.grid}`}>
         <div data-pilot-enter>
           <div className={`${shared.pair} ${styles.inputs}`}>
             <label>Příkon sestavy (W)

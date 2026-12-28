@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Accordion } from "./Accordion";
+import { CircleFaq } from "./CircleFaq";
+import { CircleMotion } from "./CircleMotion";
 import { Breadcrumbs } from "./Breadcrumbs";
 import { JsonLd } from "./JsonLd";
 import { Media } from "./Media";
@@ -70,7 +71,7 @@ export function HubPageTemplate({
   const sKontextem = (href: string) => (href.startsWith("/kontakt#") ? poptat : href);
 
   return (
-    <>
+    <CircleMotion className="content-page">
       <Breadcrumbs items={[{ label: hub.label, href: hub.path }]} />
 
       {/* Hero */}
@@ -120,9 +121,9 @@ export function HubPageTemplate({
       {/* Realizace */}
       <section className="section section--rule container">
         <SectionHead eyebrow="Realizace" title={hub.worksTitle} indent={0} />
-        <div className="stagger-gallery">
+        <div className="stagger-gallery" data-pilot-sequence="">
           {works.map((work) => (
-            <Link href={`/realizace/${work.slug}`} className="work-card" key={work.slug} data-reveal>
+            <Link href={`/realizace/${work.slug}`} className="work-card" key={work.slug} data-pilot-enter>
               <Media media={work.hero} />
               <div className="work-card__meta">
                 <span className="eyebrow">
@@ -134,7 +135,7 @@ export function HubPageTemplate({
             </Link>
           ))}
         </div>
-        <p style={{ marginTop: "2rem" }}>
+        <p data-pilot-enter style={{ marginTop: "2rem" }}>
           <Link href="/realizace" className="arrow-link">
             Další realizace <span className="arr" aria-hidden="true">↗</span>
           </Link>
@@ -161,9 +162,9 @@ export function HubPageTemplate({
       </section>
 
       {/* FAQ */}
-      <section className="section section--rule container">
+      <section className="section section--rule container" data-pilot-sequence="reading">
         <SectionHead eyebrow="Časté dotazy" title={hub.faqTitle} />
-        <Accordion items={hub.faq} />
+        <CircleFaq inSequence name="hub-faq" items={hub.faq} />
       </section>
 
       {/* Průvodce */}
@@ -198,6 +199,6 @@ export function HubPageTemplate({
           })),
         }}
       />
-    </>
+    </CircleMotion>
   );
 }

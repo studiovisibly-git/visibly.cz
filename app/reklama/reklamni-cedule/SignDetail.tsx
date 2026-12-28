@@ -25,9 +25,9 @@ export function SignDetail({ page, crumbs }: { page: SignDetailPage; crumbs: Lin
       ]} />
 
       <SignPlanner street={<Street />}>
-        <section className={`container ${hub.handover}`} id="materialy">
+        <section className={`container ${hub.handover}`} id="materialy" data-pilot-sequence="reading">
           <SectionHead title="Co vydrží venku a co patří ke dveřím?" circleMotion />
-          <div className={s.boards} data-pilot-sequence="reading">
+          <div className={s.boards}>
             <article data-pilot-enter>
               <Material kind="dibond" />
               <h3>Dibond na fasádu</h3>
@@ -53,7 +53,7 @@ export function SignDetail({ page, crumbs }: { page: SignDetailPage; crumbs: Lin
           </div>
         </section>
 
-        <section className={hub.caseStudy} id="realizace" data-inquiry-clearance="">
+        <section className={hub.caseStudy} id="realizace" data-inquiry-clearance="" data-pilot-sequence="reading">
           <div className={`container ${hub.caseGrid}`}>
             <h2 className="h2" data-pilot-enter="heading">Na rozcestí stačí dvě čísla.</h2>
             <figure className={hub.gallery} data-pilot-enter>
@@ -66,7 +66,7 @@ export function SignDetail({ page, crumbs }: { page: SignDetailPage; crumbs: Lin
                 <Link className="arrow-link" href="/realizace/ribenhouse"><LinkLabel>RIBEN HOUSE · Praha</LinkLabel></Link>
               </figcaption>
             </figure>
-            <div className={hub.caseText} data-pilot-sequence="reading">
+            <div className={hub.caseText}>
               <p data-pilot-enter>Host s kufrem hledá apartmán 102. Na chodbě pražského RIBEN HOUSE ho šipka pošle doprava. K apartmánu 103 se jde rovně.</p>
               <p data-pilot-enter>Značce jsme nechali jen malou část plochy. Směrovky jsme vyfrézovali ze stříbrného Dibondu, zaoblili rohy a čísla se šipkami vytiskli přímo na desku UV tiskem.</p>
               <Link href="/reklama/orientacni-systemy" className="arrow-link" data-pilot-enter><LinkLabel>Orientační systémy do budov</LinkLabel></Link>
@@ -75,9 +75,9 @@ export function SignDetail({ page, crumbs }: { page: SignDetailPage; crumbs: Lin
         </section>
       </SignPlanner>
 
-      <section className={`container ${hub.handover}`} id="montaz">
+      <section className={`container ${hub.handover}`} id="montaz" data-pilot-sequence="reading">
         <SectionHead title="Od fotky ulice po montáž" circleMotion />
-        <div className={hub.places} data-pilot-sequence="reading">
+        <div className={hub.places}>
           <div data-pilot-enter>
             <h3>Návrh a výroba v Opavě</h3>
             <p>Vyfoťte vchod z místa, odkud vás zákazník poprvé hledá. Druhý snímek udělejte zblízka, ať vidíme povrch i původní otvory. Připište šířku jednoho prvku na fotce, třeba dveří. Podle ní zasadíme návrh do snímku.</p>

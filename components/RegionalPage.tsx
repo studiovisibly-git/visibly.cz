@@ -35,7 +35,7 @@ export function LocalOpening({ path, crumb, project, image, alt, ...opening }: O
     <>
       <Breadcrumbs items={[{ label: crumb, href: path }]} />
       <ServiceOpening {...opening}>
-        <Link className={`hero__example ${hub.example}`} href={`/realizace/${project}`}>
+        <Link data-pilot-enter className={`hero__example ${hub.example}`} href={`/realizace/${project}`}>
           <div className={hub.sticker}>
             <Media media={{ label: client, variant: "circle", src: image, alt }}
               sizes="(max-width: 720px) 84vw, (max-width: 1440px) 42vw, 600px" priority />

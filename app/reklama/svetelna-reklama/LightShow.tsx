@@ -83,7 +83,7 @@ export function LightShow({ quote }: { quote: LinkItem }) {
           </button>}
         </figcaption>
       </figure>
-      <div className={s.answer} data-inline-inquiry="">
+      <div className={s.answer} data-pilot-enter data-inline-inquiry="">
         <div aria-live="polite" aria-atomic="true">
           <h3>{lightKinds[current]}</h3>
           <p>{off ? "Výloha svítí dál. Přečtete nad ní i název kavárny? Rozsviťte nápis a porovnejte rozdíl." : options[current][time]}</p>

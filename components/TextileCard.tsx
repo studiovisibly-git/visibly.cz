@@ -19,7 +19,7 @@ export function TextileCard({ product, color, colorName, brand, preview }: {
   const count = product.colors.length;
 
   return (
-    <article className={s.item}>
+    <article className={s.item} data-pilot-enter={preview ? undefined : "card"}>
       <Link ref={ref} className={`cat-card ${s.card}`} prefetch={false} scroll={preview ? undefined : false}
         href={productPath(product.code, color)}>
         <span className={`cat-card__img ${s.image}`}>

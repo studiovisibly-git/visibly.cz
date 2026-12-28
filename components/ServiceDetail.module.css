@@ -204,7 +204,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .installation:global(.pilot-entering) .measure::before {
     transform-origin: top;
-    animation: markLine .65s .34s var(--ease-out) backwards;
+    animation: markLine .65s calc(var(--pilot-delay) + .13s) var(--ease-out) backwards;
   }
 }
 @keyframes markLine { from { transform: scaleY(0); } to { transform: scaleY(1); } }

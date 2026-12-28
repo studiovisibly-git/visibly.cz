@@ -23,7 +23,7 @@ export function ProjectCover({ cover, detail, crop, label }: {
         <Media priority media={{ ...detail, variant: "circle" }}
           sizes={crop ? "(max-width: 760px) 90vw, 46vw" : "(max-width: 760px) 26vw, 14vw"} />
       </a>}
-      <a className="arrow-link" data-picture="" href={cover.src} aria-haspopup="dialog">
+      <a className="arrow-link" data-picture="" href={cover.src} aria-haspopup="dialog" data-pilot-enter>
         <LinkLabel>{label}</LinkLabel>
       </a>
     </div>

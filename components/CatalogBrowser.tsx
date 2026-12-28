@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { preconnect } from "react-dom";
 import { displayColor, featuredTextiles, textileCategories } from "@/lib/textile-range";
@@ -94,25 +94,6 @@ export function CatalogBrowser({ catalog: initial, index }: { catalog: MalfiniCa
   const facet = (code: string) => (catalog ?? initial).facets.find(f => f.code === code)?.options ?? [];
   const count = products.length;
   const busy = !urlRead || catalog === undefined;
-  const grid = useRef<HTMLDivElement>(null);
-
-  // Po změně filtrů se karty připojují průběžně. Pohyb nesmí být podmínkou jejich zobrazení.
-  useEffect(() => {
-    if (busy || !grid.current || !("IntersectionObserver" in window) ||
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const observer = new IntersectionObserver(entries => {
-      let delay = 0;
-      for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting || !(target instanceof HTMLElement)) continue;
-        observer.unobserve(target);
-        target.style.setProperty("--card-delay", Math.min(120, delay) + "ms");
-        target.classList.add("catalog-arrived");
-        delay += 40;
-      }
-    }, { rootMargin: "0px 0px 24px" });
-    grid.current.querySelectorAll("article:not(.catalog-arrived)").forEach(card => observer.observe(card));
-    return () => observer.disconnect();
-  }, [busy, products, limit, color]);
 
   const reset = () => change(EMPTY_FILTERS);
   const copyLink = async () => {
@@ -125,8 +106,8 @@ export function CatalogBrowser({ catalog: initial, index }: { catalog: MalfiniCa
 
   return (
     <>
-      <CircleMotion persist className="catalog-tools" fullViewport>
-        <div className="catalog-shortcuts" data-pilot-enter="heading" role="group" aria-label="Rychlý výběr">
+      <CircleMotion persist className="catalog-tools" fullViewport sequence="reading">
+        <div className="catalog-shortcuts" data-pilot-enter role="group" aria-label="Rychlý výběr">
           {shortcuts.map(([code, label]) => (
             <button type="button" key={code} aria-pressed={code ? category === code : !active}
               onClick={() => code ? change({ category: code, query: "" }) : reset()}>
@@ -180,13 +161,13 @@ export function CatalogBrowser({ catalog: initial, index }: { catalog: MalfiniCa
         <button className="btn btn--solid" type="button" onClick={reset}>Zobrazit vše</button>
         <Link className="arrow-link" href="/kontakt?sluzba=reklamni-textil#poptavka">Pomoci s výběrem ↗</Link>
       </div>}
-      <div className="cat__grid" ref={grid} aria-busy={busy}>
+      <CircleMotion className="cat__grid" dynamic persist sequence="" aria-busy={busy}>
         {!busy && products.slice(0, limit).map(product => {
           const selected = color || displayColor(product);
           return <TextileCard key={product.code + ":" + selected} product={product} color={selected}
             colorName={initial.colors[selected]?.name ?? selected} brand={index.brands[product.code]} />;
         })}
-      </div>
+      </CircleMotion>
       {!busy && limit < count && (
         <div className="cat__more">
           <button className="btn" onClick={() => setLimit(l => l + PAGE)}>Další modely ({count - limit})</button>

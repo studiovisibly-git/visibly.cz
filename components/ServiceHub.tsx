@@ -21,16 +21,16 @@ type OpeningProps = {
 /** Stejná typografie a pořadí akcí na hlavních stránkách služeb. */
 export function ServiceOpening({ eyebrow, lines, lead, inquiry, scrollLabel, hint, children }: OpeningProps) {
   return (
-    <section className={`container hero hero--service ${styles.opening}`} data-lines={lines.length}>
-      <div className="hero__copy">
+    <section className={`container hero hero--service ${styles.opening}`} data-lines={lines.length} data-pilot-opening="">
+      <div className="hero__copy" data-pilot-sequence="reading">
         {eyebrow && <span className="eyebrow">{eyebrow}</span>}
         <ParallaxHeading text={lines.join("")} lines={lines} className="display-xl" fromTop stagger />
-        <p className={`hero__sub ${styles.lead}`}>{lead}</p>
-        <div className="hero__actions">
+        <p className={`hero__sub ${styles.lead}`} data-pilot-enter>{lead}</p>
+        <div className="hero__actions" data-pilot-enter>
           <InquiryButton {...inquiry} />
           <ScrollCta href="#rozcestnik">{scrollLabel}</ScrollCta>
         </div>
-        <p className={`hero__hint ${styles.hint}`}>{hint}</p>
+        <p className={`hero__hint ${styles.hint}`} data-pilot-enter>{hint}</p>
       </div>
       {children}
     </section>

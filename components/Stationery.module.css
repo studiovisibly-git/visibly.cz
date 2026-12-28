@@ -43,7 +43,6 @@
 .sides label { display: flex; gap: .45rem; align-items: center; cursor: pointer; min-height: 44px; }
 .sides input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--ink); }
 @media (prefers-reduced-motion: no-preference) {
-  .stationery section :global(.pilot-entering[data-pilot-enter="heading"]) { --pilot-in-x: -100px; --pilot-in-y: 0px; }
   .finishes span::after { transition: scale .35s var(--ease-out); }
 }
 @media (max-width: 800px) {

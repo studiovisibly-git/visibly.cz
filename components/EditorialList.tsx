@@ -23,11 +23,10 @@ export function EditorialList({ items, variant = "text" }: {
     ? "(max-width: 610px) 92vw, (max-width: 1440px) 46vw, 660px"
     : "(max-width: 610px) 92vw, (max-width: 990px) 45vw, (max-width: 1440px) 30vw, 430px";
   return (
-    <div data-count={count} className={`editorial ${variant === "text" ? "" : styles[variant]}`}>
+    <div data-pilot-sequence={variant === "text" || undefined} data-count={count} className={`editorial ${variant === "text" ? "" : styles[variant]}`}>
       {items.map(item => (
         <article className="edit-card" hidden={item.hidden} key={item.href + item.title}
-          data-pilot-enter={variant === "photos" ? "card" : compact || undefined} data-pilot-mask={variant === "photos" || undefined}
-          data-reveal={variant === "text" || undefined}>
+          data-pilot-enter={compact ? true : "card"} data-pilot-mask={variant === "photos" || undefined}>
           {item.cover && (
             <Media media={{ ...item.cover, label: item.title, variant: compact ? "circle" : "wide" }}
               parallax={false} priority={compact}

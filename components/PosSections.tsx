@@ -42,7 +42,7 @@ export function PosSections({ quote }: { quote: LinkItem }) {
 
       <PosKit />
 
-      <section className={`container ${hub.handover}`} id="realizace">
+      <section className={`container ${hub.handover}`} id="realizace" data-pilot-sequence="reading">
         <SectionHead title="U pokladny a na cestě k cíli" circleMotion />
         <div className="stagger-gallery">
           <WorkCard circleMotion href="/realizace/bbq-art" eyebrow="BBQ ART BISTRO · Opava"

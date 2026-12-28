@@ -957,7 +957,6 @@ main {
 /* Spodní blok — jeden celek: doplňkový text, tlačítka, poznámka */
 .hero__foot {
   margin-top: clamp(2.5rem, 6vw, 4.5rem);
-  animation: rise 0.9s 0.2s var(--ease-out) both;
 }
 
 /* Doplňkový text hero — 1:1 originál .subhead: 21/25.2, Bold */
@@ -973,28 +972,8 @@ main {
 @media (min-width: 1081px) {
   .hero--home .display-xl { font-size: min(var(--fs-display-xl), clamp(4.5rem, 15svh - 1.8rem, 11.6svh)); }
 }
-.hero--home .hero__foot { animation: none; }
-@media (prefers-reduced-motion: no-preference) {
-  :is(.hero--home, .hero--service) .eyebrow,
-  :is(.hero--home, .hero--service) .tline,
-  :is(.hero--home, .hero--service) .hero__sub,
-  :is(.hero--home, .hero--service) .hero__actions,
-  .hero--service .hero__hint,
-  .hero--service .hero__example,
-  .hero--home .hero__media {
-    animation: rise 1s cubic-bezier(.165,.84,.44,1) backwards;
-  }
-  :is(.hero--home, .hero--service) .tline:nth-child(1) { animation-delay: .08s; }
-  :is(.hero--home, .hero--service) .tline:nth-child(2) { animation-delay: .20s; }
-  :is(.hero--home, .hero--service) .tline:nth-child(3) { animation-delay: .32s; }
-  :is(.hero--home, .hero--service) .tline:nth-child(4) { animation-delay: .44s; }
-  .hero--service .hero__hint { animation-delay: .76s; }
-  .hero--service .hero__example, .hero--home .hero__media { animation-delay: .28s; }
-  :is(.hero--home, .hero--service) .hero__sub { animation-delay: .52s; }
-  :is(.hero--home, .hero--service) .hero__actions { animation-delay: .64s; }
-  .hero--home .hero__foot:focus-within > *,
-  .hero--service .hero__actions:focus-within,
-  .hero--service .hero__example:focus-within { animation: none; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .hero__copy > .eyebrow { animation: pilot-title-in 1s cubic-bezier(.165,.84,.44,1) backwards; }
 }
 
 .hero--home .hero__sub { text-wrap: balance; }
@@ -1054,10 +1033,6 @@ main {
   color: var(--muted);
   font-weight: 700;
   line-height: 1.4;
-}
-
-.hero__media {
-  animation: fade-in 1.1s 0.3s var(--ease-out) both;
 }
 
 /* Scroll-linked zvětšení kruhu — originál roste scale(1) → scale(1.2) */
@@ -1528,12 +1503,6 @@ main {
   gap: clamp(1rem, 2vw, 1.75rem);
 }
 
-/* Karty jsou viditelné bez jakékoli vstupní animace — schválně.
-   Mřížka se překresluje při každém filtrování i donačtení a cokoli, co
-   startuje na opacity: 0, znamená prázdnou stránku pokaždé, když se
-   animace nespustí. Přesně tím trpěl sdílený data-reveal systém: dává
-   .is-in jen prvkům přítomným při načtení, takže dorenderované karty
-   zůstaly navždy neviditelné. Pohyb tu má jen hover. */
 .cat-card {
   display: flex;
   flex-direction: column;
@@ -3341,21 +3310,10 @@ a.circle-chip:hover small {
   --amp: clamp(1.75rem, 8vw, 7.5rem);
   transform: translate3d(calc(var(--p, 0) * var(--f, 0) * var(--amp)), 0, 0);
   will-change: transform;
-  animation: rise 0.9s var(--ease-out) both;
 }
 
-
-.tline:nth-child(2) {
-  animation-delay: 0.08s;
-}
-
-.tline:nth-child(3) {
-  animation-delay: 0.16s;
-}
-
-.tline:nth-child(4) {
-  animation-delay: 0.24s;
-}
+/* Vnější řádek řídí parallax, nástup patří vnitřnímu textu. */
+.tline > [data-pilot-enter] { display: block; }
 
 /* Statické cik-cak odsazení řádků u hero nadpisů (u vycentrovaných CTA vypnuto). */
 .tlines--stagger .tline:nth-child(2) {
@@ -4143,37 +4101,6 @@ body:has([role="dialog"][aria-modal="true"], dialog[open], :fullscreen) .mobile-
 @media (max-width: 720px) {
   .showcase { grid-template-columns: 1fr; row-gap: clamp(3.75rem, 12vw, 5rem); --step: 0px; }
   .showcase__title { margin-top: 1rem; font-size: clamp(2.25rem, 11vw, 4rem); }
-}
-
-/* ---------- Kaskádový nástup mřížek při scrollu ---------- */
-
-.proof__grid > *:nth-child(2),
-.process > *:nth-child(2),
-.editorial > *:nth-child(2),
-.directory > *:nth-child(2),
-.circle-row > *:nth-child(2) {
-  transition-delay: 0.12s;
-}
-
-.proof__grid > *:nth-child(3),
-.process > *:nth-child(3),
-.editorial > *:nth-child(3),
-.directory > *:nth-child(3),
-.circle-row > *:nth-child(3) {
-  transition-delay: 0.24s;
-}
-
-.proof__grid > *:nth-child(4),
-.process > *:nth-child(4),
-.editorial > *:nth-child(4),
-.directory > *:nth-child(4),
-.circle-row > *:nth-child(4) {
-  transition-delay: 0.36s;
-}
-
-.proof__grid > *:nth-child(5),
-.process > *:nth-child(5) {
-  transition-delay: 0.48s;
 }
 
 /* ---------- Tabulky ---------- */

@@ -51,6 +51,7 @@ export function ParallaxHeading({
   stagger = false,
   fromTop = false,
   revealLines = false,
+  enterHeading = false,
 }: {
   as?: "h1" | "h2";
   text: string;
@@ -67,6 +68,7 @@ export function ParallaxHeading({
    */
   fromTop?: boolean;
   revealLines?: boolean;
+  enterHeading?: boolean;
 }) {
   const ref = useRef<HTMLHeadingElement>(null);
   const lines = linesProp ?? splitLines(text);
@@ -139,7 +141,7 @@ export function ParallaxHeading({
   }, [text, lines.length, fromTop]);
 
   return (
-    <Tag className={`tlines${stagger ? " tlines--stagger" : ""}${className ? ` ${className}` : ""}`} ref={ref}>
+    <Tag className={`tlines${stagger ? " tlines--stagger" : ""}${className ? ` ${className}` : ""}`} ref={ref} data-pilot-enter={enterHeading ? "heading" : undefined}>
       {lines.map((line, i) => (
         <span
           className="tline"

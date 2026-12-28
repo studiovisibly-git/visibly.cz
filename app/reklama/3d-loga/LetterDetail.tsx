@@ -34,7 +34,7 @@ export function LetterDetail({ page, crumbs }: { page: LetterDetailPage; crumbs:
 
       <LetterPlanner />
 
-      <section id="andante" className={hub.caseStudy} data-inquiry-clearance="">
+      <section id="andante" className={hub.caseStudy} data-inquiry-clearance="" data-pilot-sequence="reading">
         <div className={`container ${hub.caseGrid}`}>
           <h2 className="h2" data-pilot-enter="heading">Jeden podpis. Dvě různé stěny.</h2>
           <PhotoViews name="andante" legend="Dvě prostorová loga hotelu Andante v Praze"
@@ -43,7 +43,7 @@ export function LetterDetail({ page, crumbs }: { page: LetterDetailPage; crumbs:
               { id: "stena", label: "V hale", src: "/images/realizace-andante-logo-optimized.jpg", alt: "Zlatavý podpis hotelu Andante s hvězdami na hladké světlé stěně v hale" },
               { id: "lamely", label: "V kavárně", src: "/images/realizace-andante-kavarna-optimized.jpg", alt: "Prostorové logo Andante na svislých dřevěných lamelách nad stolky v kavárně" },
             ]} />
-          <div className={hub.caseText} data-pilot-sequence="reading">
+          <div className={hub.caseText}>
             <p data-pilot-enter>V hale pražského hotelu Andante se i nejtenčí tah podpisu dobře čte na hladké stěně. O pár kroků dál v kavárně za ním běží jedna tmavá spára za druhou.</p>
             <p data-pilot-enter>Pro druhý nápis jsme proto změnili odstín i hloubku písmen. Podívejte se, jak se na lamelách oddělí jemná linka pod podpisem.</p>
             <Link href="/reklama/interierova-reklama" className="arrow-link" data-pilot-enter><LinkLabel>Další možnosti v interiéru</LinkLabel></Link>
@@ -51,9 +51,9 @@ export function LetterDetail({ page, crumbs }: { page: LetterDetailPage; crumbs:
         </div>
       </section>
 
-      <section className={`container ${hub.handover}`} id="provedeni">
+      <section className={`container ${hub.handover}`} id="provedeni" data-pilot-sequence="reading">
         <SectionHead title="Co uvidíte z chodníku a co od pultu?" circleMotion />
-        <div className={hub.places} data-pilot-sequence="reading">
+        <div className={hub.places}>
           <div data-pilot-enter>
             <h3>3D logo na recepci</h3>
             <p>Za pultem bývá logo ve výšce očí. Zblízka tak vidíte i každou hranu. U matného nápisu z PVC zůstane v popředí barva značky. Na lesklém plexiskle se při chůzi po hale posouvá odraz oken.</p>
@@ -69,7 +69,7 @@ export function LetterDetail({ page, crumbs }: { page: LetterDetailPage; crumbs:
         </div>
       </section>
 
-      <section id="montaz" className={hub.caseStudy} data-inquiry-clearance="">
+      <section id="montaz" className={hub.caseStudy} data-inquiry-clearance="" data-pilot-sequence="reading">
         <div className={`container ${hub.caseGrid} ${s.mount}`}>
           <h2 className="h2" data-pilot-enter="heading">Jak srovnat deset písmen pod jeden znak?</h2>
           <figure data-pilot-enter>
@@ -80,7 +80,7 @@ export function LetterDetail({ page, crumbs }: { page: LetterDetailPage; crumbs:
               <Link href={project} className="arrow-link"><LinkLabel>Montáž RIBEN HOUSE · Praha</LinkLabel></Link>
             </figcaption>
           </figure>
-          <div className={hub.caseText} data-pilot-sequence="reading">
+          <div className={hub.caseText}>
             <p data-pilot-enter>V hale RIBEN HOUSE jsme pod kulatý monogram osazovali každé písmeno zvlášť. Vodováhou jsme vyznačili vodicí linku a podle ní srovnali oba řádky.</p>
             <p data-pilot-enter>U vašeho loga připravíme podle podkladu šablonu pro lepení nebo vrtání. Pokud mají písmena svítit, ještě před montáží určíme, kudy vést kabely a kde zůstane přístup ke zdroji.</p>
             <div className={hub.actions} data-pilot-enter data-inline-inquiry=""><InquiryButton {...quote} /></div>
@@ -88,9 +88,9 @@ export function LetterDetail({ page, crumbs }: { page: LetterDetailPage; crumbs:
         </div>
       </section>
 
-      <section id="cena" className={`container ${hub.handover}`}>
+      <section id="cena" className={`container ${hub.handover}`} data-pilot-sequence="reading">
         <SectionHead title="Kolik stojí výroba 3D loga?" circleMotion />
-        <div className={hub.places} data-pilot-sequence="reading">
+        <div className={hub.places}>
           <div data-pilot-enter>
             <h3>Výroba v Opavě</h3>
             <p>U menšího interiérového loga začíná cena v jednotkách tisíc korun bez DPH. U prosvětlených písmen na fasádu počítejte orientačně s desítkami tisíc korun bez DPH.</p>

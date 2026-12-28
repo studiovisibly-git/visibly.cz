@@ -35,7 +35,7 @@ function StorefrontProjects({ page }: { page: StorefrontDetailPage }) {
     .filter(work => work.slug !== page.storefrontProject);
   const featured = getWork(page.storefrontProject);
   return (
-    <section className={`container ${hub.handover}`} id="realizace">
+    <section className={`container ${hub.handover}`} id="realizace" data-pilot-sequence="reading">
       <SectionHead circleMotion title="Od nápisu na dveřích po celou výlohu" />
       <div className={`stagger-gallery ${wrap.projects}`}>
         {works.map(work => {
@@ -59,9 +59,9 @@ function StorefrontProjects({ page }: { page: StorefrontDetailPage }) {
 
 function Installation() {
   return (
-    <section className={`container ${hub.handover}`} id="montaz">
+    <section className={`container ${hub.handover}`} id="montaz" data-pilot-sequence="reading">
       <SectionHead circleMotion title="Jak probíhá montáž u vás?" />
-      <div className={hub.places} data-pilot-sequence="reading">
+      <div className={hub.places}>
         <div data-pilot-enter>
           <h3>Zaměření v provozovně</h3>
           <p>V Opavě, Ostravě i po celém Moravskoslezském kraji zaměříme každé sklo zvlášť. Na fotce z chodníku ukážeme, kam vyjde nápis a co zakryje rám nebo klika. Po schválení návrhu fólie vytiskneme a vyřežeme v Opavě.</p>

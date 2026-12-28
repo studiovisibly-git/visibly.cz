@@ -12,7 +12,7 @@ export function SectionHead({
   title,
   text,
   indent,
-  circleMotion = false,
+  circleMotion = true,
   className,
 }: {
   eyebrow?: string;
@@ -23,11 +23,11 @@ export function SectionHead({
   circleMotion?: boolean | "reading";
   className?: string;
 }) {
-  const reading = circleMotion === "reading";
+  const reading = circleMotion === "reading" || Boolean(circleMotion && text);
   const indentCls = indent === 1 ? " indent-1" : indent === 2 ? " indent-2" : "";
   return (
     <div className={`section-head${indentCls}${className ? ` ${className}` : ""}`}
-      data-reveal={circleMotion ? undefined : true} data-pilot-enter={circleMotion === true ? "heading" : undefined}
+      data-pilot-enter={circleMotion && !reading ? "heading" : undefined}
       data-pilot-sequence={reading ? "reading" : undefined}>
       {eyebrow && <span className="eyebrow" data-pilot-enter={reading || undefined}>{eyebrow}</span>}
       <h2 className="h2" data-pilot-enter={reading ? "heading" : undefined}>{title}</h2>
@@ -46,10 +46,10 @@ export function ProofStrip({
   equalHeight?: boolean;
 }) {
   return (
-    <section className="proof" aria-label="Proč Visibly">
+    <section data-pilot-sequence="" className="proof" aria-label="Proč Visibly">
       <div className={`container proof__grid${equalHeight ? " proof__grid--equal" : ""}`}>
         {items.map((item, i) => (
-          <div className="proof__item" key={item.title} data-reveal>
+          <div className="proof__item" key={item.title} data-pilot-enter>
             <span className="proof__num" aria-hidden="true">
               {i + 1}
             </span>
@@ -68,9 +68,9 @@ export function ProofStrip({
 
 export function Directory({ items, cols = 2 }: { items: DirItem[]; cols?: 2 | 3 }) {
   return (
-    <div className={`directory${cols === 3 ? " directory--3" : ""}`}>
+    <div data-pilot-sequence="" className={`directory${cols === 3 ? " directory--3" : ""}`}>
       {items.map((item, i) => (
-        <article className="dir-card" key={item.title} data-reveal>
+        <article className="dir-card" key={item.title} data-pilot-enter>
           <span className="num">{item.num ?? String(i + 1).padStart(2, "0")}</span>
           <h3>{item.title}</h3>
           {item.text && <p>{item.text}</p>}
@@ -116,26 +116,26 @@ export function SpinBadge({ label, href, action }: { label: string; href: string
 
 export function Feature({ block }: { block: FeatureBlock }) {
   return (
-    <section className="feature" id={block.id} data-reveal>
-      <div className="feature__media">
+    <section className="feature" id={block.id} data-pilot-sequence="reading">
+      <div className="feature__media" data-pilot-enter="circle">
         <Media media={block.media} sizes="(max-width: 860px) 60vw, 22rem" />
         {block.badge && <SpinBadge label={block.badge} href={block.cta.href} />}
       </div>
 
       <div className="feature__copy">
-        <span className="eyebrow">{block.eyebrow}</span>
-        <ParallaxHeading as="h2" text={block.title} className="feature__title" stagger />
-        <p className="feature__text">{block.text}</p>
+        <span className="eyebrow" data-pilot-enter>{block.eyebrow}</span>
+        <ParallaxHeading as="h2" text={block.title} className="feature__title" enterHeading stagger />
+        <p className="feature__text" data-pilot-enter>{block.text}</p>
 
         {block.points.length > 0 && (
-          <ul className="feature__points">
+          <ul className="feature__points" data-pilot-enter>
             {block.points.map((point) => (
               <li key={point}>{point}</li>
             ))}
           </ul>
         )}
 
-        <div className="feature__actions">
+        <div className="feature__actions" data-pilot-enter>
           <Link href={block.cta.href} className="btn btn--invert">
             {block.cta.label}
           </Link>
@@ -149,7 +149,7 @@ export function Feature({ block }: { block: FeatureBlock }) {
           )}
         </div>
 
-        {block.note && <p className="feature__note">{block.note}</p>}
+        {block.note && <p className="feature__note" data-pilot-enter>{block.note}</p>}
       </div>
     </section>
   );
@@ -177,19 +177,19 @@ export function Split({
   flip?: boolean;
 }) {
   const mediaEl = (
-    <div className="split__media" data-reveal>
+    <div className="split__media" data-pilot-enter="circle">
       <Media media={media} />
       {badge && <SpinBadge label={badge.label} href={badge.href} />}
     </div>
   );
   const copyEl = (
-    <div className="split__copy" data-reveal>
-      {eyebrow && <span className="eyebrow">{eyebrow}</span>}
-      <ParallaxHeading as="h2" text={title} className="split__title" stagger />
-      <p>{text}</p>
-      {sub && <p className="split__sub">{sub}</p>}
+    <div className="split__copy" data-pilot-sequence="reading">
+      {eyebrow && <span className="eyebrow" data-pilot-enter>{eyebrow}</span>}
+      <ParallaxHeading as="h2" text={title} className="split__title" enterHeading stagger />
+      <p data-pilot-enter>{text}</p>
+      {sub && <p className="split__sub" data-pilot-enter>{sub}</p>}
       {cta && (
-        <p>
+        <p data-pilot-enter>
           <Link href={cta.href} className="btn btn--solid">
             {cta.label}
           </Link>
@@ -250,11 +250,11 @@ export function Band({
   cta: LinkItem;
 }) {
   return (
-    <div className="cta-block" data-reveal>
-      {eyebrow && <span className="eyebrow">{eyebrow}</span>}
-      <ParallaxHeading as="h2" text={title} lines={twoLines(title)} className="cta-block__title" />
-      {text && <p className="cta-block__text">{text}</p>}
-      <Link href={cta.href} className="btn btn--solid">
+    <div className="cta-block" data-pilot-sequence="reading">
+      {eyebrow && <span className="eyebrow" data-pilot-enter>{eyebrow}</span>}
+      <ParallaxHeading as="h2" text={title} lines={twoLines(title)} className="cta-block__title" revealLines />
+      {text && <p className="cta-block__text" data-pilot-enter>{text}</p>}
+      <Link href={cta.href} className="btn btn--solid" data-pilot-enter>
         {cta.label}
       </Link>
     </div>
@@ -265,9 +265,9 @@ export function Band({
 
 export function Process({ steps }: { steps: ProcessStep[] }) {
   return (
-    <ol className="process" style={{ listStyle: "none", padding: 0, margin: 0 }}>
+    <ol data-pilot-sequence="" className="process" style={{ listStyle: "none", padding: 0, margin: 0 }}>
       {steps.map((step, i) => (
-        <li className="process__item" key={step.title} data-reveal>
+        <li className="process__item" key={step.title} data-pilot-enter>
           <span className="num">{String(i + 1).padStart(2, "0")}</span>
           <h3>{step.title}</h3>
           {step.text && <p>{step.text}</p>}
@@ -348,14 +348,14 @@ export function ServiceShowcase({
 
 export function CircleRow({
   items,
-  circleMotion = false,
+  circleMotion = true,
 }: {
   items: { title: string; note?: string; href?: string }[];
   circleMotion?: boolean;
 }) {
   const enter = circleMotion ? "circle" : undefined;
   return (
-    <div className="circle-row" data-reveal={circleMotion ? undefined : true} data-pilot-sequence={circleMotion || undefined}>
+    <div className="circle-row" data-pilot-sequence={circleMotion || undefined}>
       {items.map((item) =>
         item.href ? (
           <Link href={item.href} className="circle-chip" key={item.title} data-pilot-enter={enter}>
@@ -403,7 +403,7 @@ export function WorkCard({
   eyebrow,
   title,
   text,
-  circleMotion = false,
+  circleMotion = true,
   portfolio,
 }: {
   href: string;
@@ -437,10 +437,9 @@ export function WorkCard({
     );
   }
   return (
-    <Link href={href} className="work-card"
-      data-reveal={circleMotion ? undefined : true} data-pilot-enter={circleMotion || undefined}>
-      <Media media={media} />
-      <div className="work-card__meta">
+    <Link href={href} className="work-card">
+      <div data-pilot-enter={circleMotion || undefined}><Media media={media} /></div>
+      <div className="work-card__meta" data-pilot-enter={circleMotion || undefined}>
         <span className="eyebrow">{eyebrow}</span>
         <h3><span className="link-label">{title}</span></h3>
         {text && <p>{text}</p>}

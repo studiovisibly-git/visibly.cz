@@ -39,14 +39,14 @@ function FilmSelection({ film, onChange, href }: {
     }
   }
   return (
-    <section className={`container ${hub.handover}`} id="varianty" data-pilot-sequence="">
+    <section className={`container ${hub.handover}`} id="varianty" data-pilot-sequence="reading">
       <SectionHead circleMotion title="Jak bude výloha vypadat z ulice?"
         text="Na výloze kavárny si vyzkoušejte čtyři fólie ve dne i po setmění." />
-      <div ref={comparison} className={styles.comparison} data-pilot-enter>
+      <div ref={comparison} className={styles.comparison} data-pilot-controls="">
         <StorefrontPreview film={film} bare={bare} onCompare={() => setBare(!bare)} />
         <div className={styles.options} role="group" aria-label="Fólie pro náhled a poptávku">
           {films.map(({ id, text }) => (
-            <button type="button" key={id} aria-pressed={film === id} onClick={() => choose(film === id && !bare ? null : id)}>
+            <button type="button" key={id} data-pilot-enter aria-pressed={film === id} onClick={() => choose(film === id && !bare ? null : id)}>
               <span className={styles.name}>{filmLabels[id]}<span aria-hidden="true" /></span>
               <span className={styles.description}>{text}</span>
             </button>
@@ -93,9 +93,9 @@ export function StorefrontPlanner({ quote }: { quote: LinkItem }) {
   return (
     <div data-inquiry-clearance="">
       <FilmSelection film={film} onChange={setFilm} href={order.href} />
-      <section className={`container ${hub.handover}`} id="cena">
+      <section className={`container ${hub.handover}`} id="cena" data-pilot-sequence="reading">
         <SectionHead circleMotion title="Kolik stojí polep výlohy?" />
-        <div className={styles.calculator} data-pilot-sequence="">
+        <div className={styles.calculator}>
           <div data-pilot-enter>
             <h3>Co se počítá do ceny</h3>
             <p>Dvě skla o rozměrech 120 × 200 cm mají dohromady 4,8 m². Když na obě nalepíme jen 60 cm vysoký pruh, pokryjeme 1,44 m².</p>

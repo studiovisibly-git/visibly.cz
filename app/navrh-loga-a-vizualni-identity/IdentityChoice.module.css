@@ -68,10 +68,10 @@
   .submit { gap: .75rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .option:global(.pilot-entering) .symbol { animation: unfold 1.32s var(--ease-out) var(--pilot-entry-delay, 0s) backwards; }
-  .option:global(.pilot-entering) .bezier { animation: draw .95s var(--ease-out) calc(.2s + var(--pilot-entry-delay, 0s)) backwards; }
+  .option:global(.pilot-entering) .symbol { animation: unfold var(--pilot-time) var(--ease-out) var(--pilot-delay) backwards; }
+  .option:global(.pilot-entering) .bezier { animation: draw .62s var(--ease-out) calc(.15s + var(--pilot-delay)) backwards; }
   .option:global(.pilot-entering) .paper, .option:global(.pilot-entering) .card {
-    animation: fan .9s var(--ease-out) calc(.2s + var(--pilot-entry-delay, 0s)) backwards;
+    animation: fan .6s var(--ease-out) calc(.18s + var(--pilot-delay)) backwards;
   }
   .sketch g, .option button span { transition: scale .55s var(--ease-out), rotate .72s var(--ease-out); }
   .option:is(:hover, :focus-within, :has([aria-pressed=true])) .symbol { rotate: 90deg; }

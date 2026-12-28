@@ -34,6 +34,29 @@ namísto prostého statického exportu.
 - `public/` — obrázky (`/images`), loga klientů (`/logos`), video (`/video`), logo `visibly-logo.svg`
 - `app/fonts/` — Satoshi (Medium 500, Bold 700)
 
+## Nástupy obsahu
+
+Stránku obal jednou komponentou `CircleMotion`. Jednotné načasování řídí
+[`CircleMotion.tsx`](components/CircleMotion.tsx) a [`circle-motion.css`](styles/circle-motion.css).
+
+- Úvod označ `data-pilot-opening`. Hlavní nadpis používá `ParallaxHeading` nebo
+  řádky `data-pilot-line` uvnitř `data-pilot-drift="hero"`.
+- Na související sekci dej `data-pilot-sequence="reading"`. Obsahové nadpisy
+  `data-pilot-enter="heading"` připlouvají zleva. Odstavce, fotky a skupiny
+  ovládacích prvků s `data-pilot-enter` následují zdola. Pro kruhové vzorky
+  použij hodnotu `circle`, pro mřížku karet `card`.
+- Označ vždy jen jednu úroveň obsahu. Sdílené komponenty jako `SectionHead`,
+  `WorkCard` a `FinalCta` mají nástupy vlastní. Pro otázky uvnitř stejné
+  sekvence použij `CircleFaq inSequence`.
+- U souvisejících ovladačů použij `data-pilot-controls`. Když se během práce
+  přidávají nová pole nebo karty, zapni na jejich `CircleMotion` volbu `dynamic`.
+
+Na telefonu i počítači ověř první průchod, skok na kotvu, návrat k přečtené
+části a ovládání během nástupu. Při omezení pohybu je obsah vidět ihned.
+Automatickou kontrolu všech adres z mapy webu spustíš nad běžícím lokálním
+sestavením přes `python3 scripts/check-motion.py http://localhost:3000`.
+Vyžaduje Python s balíčkem Playwright a jeho Chromium.
+
 ## Poptávkový formulář
 
 Formulář volá `POST /api/poptavka`. Web předává požadavek vyhrazenému

@@ -130,13 +130,13 @@ export function TechStrip({
     <Link
       href={href}
       className={sDukazem ? "tech-strip tech-strip--dukaz" : "tech-strip"}
-      data-reveal
+      data-pilot-sequence="reading"
     >
       <div className="tech-strip__copy">
-        <span className="eyebrow">{eyebrow}</span>
-        <h2 className="tech-strip__title">{title}</h2>
-        <p className="tech-strip__text">{text}</p>
-        <span className="arrow-link tech-strip__cta">
+        <span className="eyebrow" data-pilot-enter>{eyebrow}</span>
+        <h2 className="tech-strip__title" data-pilot-enter="heading">{title}</h2>
+        <p className="tech-strip__text" data-pilot-enter>{text}</p>
+        <span className="arrow-link tech-strip__cta" data-pilot-enter>
           {cta}{" "}
           <span className="arr" aria-hidden="true">
             ↗
@@ -144,9 +144,9 @@ export function TechStrip({
         </span>
       </div>
 
-      <ul className="tech-strip__items">
+      <ul className="tech-strip__items" data-pilot-sequence="">
         {items.map((t) => (
-          <li className="tech-strip__item" key={t.name}>
+          <li className="tech-strip__item" key={t.name} data-pilot-enter="circle">
             <span className="tech-strip__disc">
               <BrandMark item={t} />
             </span>

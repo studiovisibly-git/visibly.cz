@@ -41,7 +41,7 @@ export function MaterialStudy() {
   }
 
   return (
-    <section className={`material-study container ${hub.handover}`} id="material" data-pilot-sequence>
+    <section className={`material-study container ${hub.handover}`} id="material" data-pilot-sequence="reading">
       <SectionHead circleMotion title="Plná plachta, nebo síťovina?" />
       <div className="material-spread" id="varianty">
         <figure className="sample-figure" data-pilot-enter>
@@ -56,10 +56,10 @@ export function MaterialStudy() {
         </figure>
 
         <div className="sample-notes">
-          {interactive && <p className="sample-prompt">Přiblížit povrch</p>}
+          <p className="sample-prompt" hidden={!interactive} data-pilot-enter>Přiblížit povrch</p>
           {surfaces.map(({ id, title, text }) => (
             <div className="sample-option" data-sample={id} key={id} data-pilot-controls>
-              <h3>{interactive ? (
+              <h3 data-pilot-enter>{interactive ? (
                 <button type="button" aria-label={`Přiblížit povrch – ${title}`} aria-controls="povrch" aria-pressed={surface === id} onClick={() => toggleSurface(id)}>
                   {title}<span className="lens-control" aria-hidden="true">{surface === id ? "−" : "+"}</span>
                 </button>
@@ -67,8 +67,8 @@ export function MaterialStudy() {
               <p data-pilot-enter>{text}</p>
             </div>
           ))}
-          <Link className="arrow-link text-action" href="/pruvodce/jak-vybrat-reklamni-banner"><LinkLabel>Jak vybrat banner</LinkLabel></Link>
-          <Link className="arrow-link text-action" href="/technologie/rolovy-uv-tisk"><LinkLabel>Rolový UV tisk do 3,2 m</LinkLabel></Link>
+          <Link className="arrow-link text-action" href="/pruvodce/jak-vybrat-reklamni-banner" data-pilot-enter><LinkLabel>Jak vybrat banner</LinkLabel></Link>
+          <Link className="arrow-link text-action" href="/technologie/rolovy-uv-tisk" data-pilot-enter><LinkLabel>Rolový UV tisk do 3,2 m</LinkLabel></Link>
         </div>
       </div>
     </section>

@@ -149,7 +149,7 @@ export function LetterView({ text, finish, toggle }: Props) {
   }
 
   return (
-    <figure className={s.viewer}>
+    <figure className={s.viewer} data-pilot-enter>
       <div className={s.stage}>
         {!ready && <span className={s.fallback}>{text || "FORMA"}</span>}
         <canvas data-model="" ref={canvas} tabIndex={0} role="slider" aria-label="Natočení 3D nápisu"

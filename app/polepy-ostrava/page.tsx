@@ -61,7 +61,7 @@ export default function PolepyOstrava() {
         hint="Pro první cenu stačí fotka a model vozu nebo rozměry skel." />
 
       <div id="sluzby">
-        <section className={`container ${hub.guide}`} id="rozcestnik">
+        <section className={`container ${hub.guide}`} id="rozcestnik" data-pilot-sequence="reading">
           <h2 className="h2" data-pilot-enter="heading">Co chcete polepit?</h2>
           <WrapChoice />
           <nav className={hub.shortcuts} aria-label="Podrobně o jednotlivých polepech" data-pilot-enter>
@@ -71,10 +71,10 @@ export default function PolepyOstrava() {
       </div>
 
       <section className={hub.caseStudy} id="realizace" data-inquiry-clearance="">
-        <div className={`container ${hub.caseGrid}`}>
+        <div className={`container ${hub.caseGrid}`} data-pilot-sequence="reading">
           <h2 className="h2" data-pilot-enter="heading">Poznáte stejnou dodávku?</h2>
           <VehicleViews />
-          <div className={hub.caseText} data-pilot-sequence="reading">
+          <div className={hub.caseText}>
             <p data-pilot-enter>Pražská prádelna WIT WIT nám do Opavy přivezla modrou dodávku s výstražnými pruhy. Odjela v matné černé.</p>
             <p data-pilot-enter>Všimněte si hran dveří. Aby při pohledu z boku nevykoukla modrá, přetáhli jsme fólii i přes prahy a sloupky. Bílé logo na skle jsme vyřízli zvlášť.</p>
             <div className={hub.actions} data-pilot-enter data-inline-inquiry="">
@@ -85,9 +85,9 @@ export default function PolepyOstrava() {
         </div>
       </section>
 
-      <section className={`container ${hub.handover}`}>
+      <section className={`container ${hub.handover}`} data-pilot-sequence="reading">
         <SectionHead circleMotion title="Kde se potkáme?" />
-        <div className={hub.places} data-pilot-sequence="reading">
+        <div className={hub.places}>
           <div data-pilot-enter>
             <h3>S autem v Opavě</h3>
             <p>Než vyjedete z Ostravy, budete znát čas předání i vyzvednutí. V kryté dílně máme po celou dobu lepení pod kontrolou teplotu i čistotu podkladu.</p>

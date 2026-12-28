@@ -1,9 +1,9 @@
 import { LinkLabel } from "@/components/LinkLabel";
 import Link from "next/link";
 import { Hero } from "@/components/Hero";
-import { Accordion } from "@/components/Accordion";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { Media } from "@/components/Media";
+import { CircleFaq } from "@/components/CircleFaq";
+import { CircleMotion } from "@/components/CircleMotion";
 import { Band, FinalCta, Process, ProofStrip, SectionHead } from "@/components/Sections";
 import { TechStrip, VYROBCI } from "@/components/TechStrip";
 import { buildMetadata } from "@/lib/seo";
@@ -42,7 +42,7 @@ const b2bFaq = [
 
 export default function ProAgenturyPage() {
   return (
-    <>
+    <CircleMotion className="content-page">
       <Breadcrumbs items={[{ label: "Pro agentury", href: "/pro-agentury" }]} />
 
       <Hero
@@ -67,12 +67,13 @@ export default function ProAgenturyPage() {
 
       <section className="section container" id="co-vyrobite">
         <SectionHead
+          circleMotion="reading"
           eyebrow="Co u nás vyrobíte"
           title="Jedna výroba pro celé vaše portfolio."
           indent={1}
         />
-        <div className="directory">
-          <article className="dir-card" data-reveal>
+        <div className="directory" data-pilot-sequence>
+          <article className="dir-card" data-pilot-enter="card">
             <span className="num">01</span>
             <h3>Velkoformátový tisk</h3>
             <p>Bannery, fólie, samolepky, plakáty, backlit. Solventní tisk na Epson SureColor.</p>
@@ -80,7 +81,7 @@ export default function ProAgenturyPage() {
               <LinkLabel>Specifikace tisku</LinkLabel>
             </Link>
           </article>
-          <article className="dir-card" data-reveal>
+          <article className="dir-card" data-pilot-enter="card">
             <span className="num">02</span>
             <h3>Řezaná grafika a polepy</h3>
             <p>Ploter Roland, laminace, aplikační fólie. Včetně aplikace u klienta.</p>
@@ -88,7 +89,7 @@ export default function ProAgenturyPage() {
               <LinkLabel>Specifikace řezu</LinkLabel>
             </Link>
           </article>
-          <article className="dir-card" data-reveal>
+          <article className="dir-card" data-pilot-enter="card">
             <span className="num">03</span>
             <h3>Tiskoviny a POS</h3>
             <p>Vizitky, letáky, brožury a <Link href="/tisk/pos-materialy" className="arrow-link"><LinkLabel>POS materiály</LinkLabel></Link> v sadách po pobočkách.</p>
@@ -96,7 +97,7 @@ export default function ProAgenturyPage() {
               <LinkLabel>Projít tiskoviny</LinkLabel>
             </Link>
           </article>
-          <article className="dir-card" data-reveal>
+          <article className="dir-card" data-pilot-enter="card">
             <span className="num">04</span>
             <h3>Textil termolisem</h3>
             <p>Malé série bez minimálních nákladů — vzorky před výrobou samozřejmost.</p>
@@ -105,7 +106,7 @@ export default function ProAgenturyPage() {
             </Link>
           </article>
         </div>
-        <p style={{ marginTop: "2rem" }}>
+        <p data-pilot-enter style={{ marginTop: "2rem" }}>
           <Link className="arrow-link" href="/tisk/potisk-predmetu">
             <LinkLabel>Potisk předmětů dodaných klientem</LinkLabel>
           </Link>
@@ -131,7 +132,7 @@ export default function ProAgenturyPage() {
       </section>
 
       <section className="section section--rule container">
-        <SectionHead title="Jak spolupráce probíhá." indent={1} />
+        <SectionHead circleMotion title="Jak spolupráce probíhá." indent={1} />
         <Process
           steps={[
             { title: "Data a specifikace", text: "Pošlete data, nebo jen popis — technické řešení doladíme." },
@@ -151,17 +152,18 @@ export default function ProAgenturyPage() {
         />
       </section>
 
-      <section className="section section--rule container">
-        <SectionHead eyebrow="Časté dotazy" title="Na co se agentury ptají nejčastěji" />
-        <Accordion items={b2bFaq} />
+      <section className="section section--rule container" data-pilot-sequence="reading">
+        <SectionHead circleMotion eyebrow="Časté dotazy" title="Na co se agentury ptají nejčastěji" />
+        <CircleFaq inSequence name="agentury-otazky" items={b2bFaq} />
       </section>
 
       <FinalCta
+        circleMotion
         title="Pojďme tisknout pro vaše klienty."
         text="Napište pár řádků o studiu a objemech — vrátíme ceník a podmínky."
         cta={{ label: "Chci partnerský ceník", href: poptavkaUrl("pro-agentury") }}
         secondary={{ label: "Průvodce partnerským tiskem", href: "/pruvodce/partnersky-tisk-pro-agentury" }}
       />
-    </>
+    </CircleMotion>
   );
 }

@@ -84,10 +84,10 @@ export function RollupPlanner() {
   const panels = count && sides ? count * (sides === "obe" ? 2 : 1) : null;
 
   return (
-    <section id="vyber" className={`container ${hub.handover}`} data-pilot-controls="" data-inquiry-clearance="">
+    <section id="vyber" className={`container ${hub.handover}`} data-pilot-sequence="reading" data-pilot-controls="" data-inquiry-clearance="">
       <SectionHead title="Celý roll-up, nebo jen nový tisk?" circleMotion />
       <div className={s.planner}>
-        <div className={s.start}>
+        <div className={s.start} data-pilot-enter>
           {options("variant", "varianta", "Co potřebujete?", { nova: "Novou sestavu", vymena: "Vyměnit grafiku" })}
           <p className={s.note} aria-live="polite">
             {replacement ? "Do poptávky přidejte odkaz na fotky kazety a horní lišty. Ověříme, jestli do nich půjde osadit nový pás."
@@ -96,7 +96,7 @@ export function RollupPlanner() {
           </p>
           {options("width", "sirka", "Šířka tisku v cm", { "85": "85", "100": "100", "120": "120", "150": "150", jina: "Jiná", nevim: "Nevím" })}
         </div>
-        <figure className={s.preview}>
+        <figure className={s.preview} data-pilot-enter>
           <SizedPreview key={sides} width={Number(size ?? 85)} twoSided={sides === "obe"} />
           <figcaption aria-live="polite">
             <h3>{!size || replacement ? "Ukázka " : ""}{size ?? 85} × 200 cm</h3>
@@ -105,7 +105,7 @@ export function RollupPlanner() {
                : size ? tips[size] : "Běžný rozměr vedle recepce. Nevíte, jestli se vejde? Pošlete fotku místa a doporučíme šířku."}</p>
           </figcaption>
         </figure>
-        <div className={s.finish}>
+        <div className={s.finish} data-pilot-enter>
           {options("sides", "strany", "Odkud lidé přicházejí?", { jedna: "Z jedné strany", obe: "Z obou stran" })}
           <p className={s.note} aria-live="polite">{!rollupSidesAllowed(variant, width, "obe")
             ? "V této šířce nabízíme jednu stranu. Pro oboustrannou sestavu zvolte 85 nebo 100 cm."

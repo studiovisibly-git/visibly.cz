@@ -255,26 +255,26 @@ const homeFaq = [
 export default function HomePage() {
   return (
     <>
-      <Hero
-        variant="home"
-        displayClass="display-xl"
-        eyebrow="Tiskárna a reklamní studio · Opava"
-        title="Tiskneme a vyrábíme reklamu, která je vidět v Opavě i dál."
-        titleLines={["Tiskneme ", "a vyrábíme reklamu, ", "která je vidět ", "v Opavě i dál."]}
-        sub={<>
-          <Link href="/tisk/velkoformatovy-tisk">Velkoformátový tisk</Link>, <Link href="/tisk/tiskoviny">tiskoviny</Link> a <Link href="/polepy">polepy</Link>. Potiskneme <Link href="/reklama/reklamni-textil">textil</Link> pro celý tým i <Link href="/tisk/potisk-predmetu">reklamní předměty</Link> od jednoho kusu.
-        </>}
-        primary={{ label: "Poptat výrobu", href: INQUIRY_URL }}
-        scroll={{ label: "Naše služby", href: "#rozcestnik" }}
-        media={{
-          label: "Barevné tiskové materiály",
-          variant: "circle",
-          src: "/images/visibly-home-hero-colors.jpg",
-          alt: "Barevné tiskové materiály z výroby Visibly",
-        }}
-      />
-
       <CircleMotion className={styles.homeBody}>
+        <Hero
+          variant="home"
+          displayClass="display-xl"
+          eyebrow="Tiskárna a reklamní studio · Opava"
+          title="Tiskneme a vyrábíme reklamu, která je vidět v Opavě i dál."
+          titleLines={["Tiskneme ", "a vyrábíme reklamu, ", "která je vidět ", "v Opavě i dál."]}
+          sub={<>
+            <Link href="/tisk/velkoformatovy-tisk">Velkoformátový tisk</Link>, <Link href="/tisk/tiskoviny">tiskoviny</Link> a <Link href="/polepy">polepy</Link>. Potiskneme <Link href="/reklama/reklamni-textil">textil</Link> pro celý tým i <Link href="/tisk/potisk-predmetu">reklamní předměty</Link> od jednoho kusu.
+          </>}
+          primary={{ label: "Poptat výrobu", href: INQUIRY_URL }}
+          scroll={{ label: "Naše služby", href: "#rozcestnik" }}
+          media={{
+            label: "Barevné tiskové materiály",
+            variant: "circle",
+            src: "/images/visibly-home-hero-colors.jpg",
+            alt: "Barevné tiskové materiály z výroby Visibly",
+          }}
+        />
+
         <section id="rozcestnik" aria-labelledby="sluzby-title" className={`container ${styles.services}`}>
           <h2 className="h2" id="sluzby-title" data-pilot-enter="heading">Od vizitky po fasádu</h2>
           <ServiceShowcase items={services} />
@@ -333,9 +333,9 @@ export default function HomePage() {
           ]} />
         </section>
 
-        <section id="otazky" className={`container ${styles.block} ${styles.questions}`} aria-labelledby="faq-title">
+        <section id="otazky" className={`container ${styles.block} ${styles.questions}`} aria-labelledby="faq-title" data-pilot-sequence="reading">
           <h2 className="h2" id="faq-title" data-pilot-enter="heading">Než se ozvete</h2>
-          <div data-pilot-sequence="reading">
+          <div>
             <CircleFaq inSequence name="homepage" items={homeFaq} />
             <Link data-pilot-enter className={`arrow-link ${styles.more}`} href="/pruvodce"><LinkLabel>Průvodce tiskem a reklamou</LinkLabel></Link>
           </div>

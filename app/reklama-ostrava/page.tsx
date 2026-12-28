@@ -69,7 +69,7 @@ export default function ReklamaOstrava() {
         hint="Pošlete fotku z odstupu, městskou část a připište, jestli chcete i montáž." />
 
       <div id="sluzby">
-        <section className={`container ${hub.guide}`} id="rozcestnik">
+        <section className={`container ${hub.guide}`} id="rozcestnik" data-pilot-sequence="reading">
           <h2 className="h2" data-pilot-enter="heading">Tři nápisy na stejné fasádě</h2>
           <OstravaFacade />
           <nav className={hub.shortcuts} aria-label="Reklamní výroba pro Ostravu" data-pilot-enter>
@@ -79,11 +79,11 @@ export default function ReklamaOstrava() {
       </div>
 
       <section className={hub.caseStudy} id="realizace" data-inquiry-clearance="">
-        <div className={`container ${hub.caseGrid}`}>
+        <div className={`container ${hub.caseGrid}`} data-pilot-sequence="reading">
           <h2 className="h2" data-pilot-enter="heading">Když lidé přicházejí z boku</h2>
           <PhotoViews name="andante" legend="Montáž označení hotelu Andante v Praze" views={views} initial="ulice"
             project={{ label: "Andante · Praha", href: "/realizace/hotel-andante" }} />
-          <div className={hub.caseText} data-pilot-sequence="reading">
+          <div className={hub.caseText}>
             <p data-pilot-enter>Host s kufrem jde podél domů. Nápisu naplocho nad dveřmi by si všiml až u vchodu. Pro pražský hotel Andante jsme proto navrhli držák, který otočil jedenáctimetrový banner kolmo do ulice.</p>
             <p data-pilot-enter>V galerii si prohlédněte kotvení i lešení. Po celou dobu montáže zůstal hotel v provozu.</p>
             <div className={hub.actions} data-pilot-enter data-inline-inquiry="">
@@ -93,9 +93,9 @@ export default function ReklamaOstrava() {
         </div>
       </section>
 
-      <section className={`container ${hub.handover}`}>
+      <section className={`container ${hub.handover}`} data-pilot-sequence="reading">
         <SectionHead circleMotion title="Co zjistíme při zaměření v Ostravě?" />
-        <div className={hub.places} data-pilot-sequence="reading">
+        <div className={hub.places}>
           <div data-pilot-enter>
             <h3>Odkud je vstup vidět</h3>
             <p>U obchodu v Porubě může nápis zakrýt řada zaparkovaných aut. V areálu ve Vítkovicích se zase řidič musí rozhodnout už u brány. Na místě vybereme výšku písmen a ověříme, kde pomůže směrovka.</p>

@@ -121,7 +121,7 @@ export function IdentityChoice({ quote }: { quote: LinkItem }) {
           ))}
         </div>
       </div>
-      <div className={`${detail.selection} ${styles.submit}`} data-inline-inquiry="">
+      <div className={`${detail.selection} ${styles.submit}`} data-inline-inquiry="" data-pilot-enter>
         <p aria-live="polite" aria-atomic="true">
           {href ? <><span>Do poptávky přeneseme</span>{summary}</>
             : "Nevíte, co vybrat? Klidně výběr přeskočte. Poradíme vám."}

@@ -42,7 +42,7 @@ function VehicleGallery({ page }: { page: VehicleDetailPage }) {
 function Comparison({ page, quote }: { page: VehicleDetailPage; quote: LinkItem }) {
   const van = page.slug === "polepy-dodavek";
   return (
-    <section className={`container ${hub.handover}`} id="varianty">
+    <section className={`container ${hub.handover}`} id="varianty" data-pilot-sequence="reading">
       <SectionHead circleMotion title={van ? "Kolik stojí polep dodávky?" : "Kolik stojí polep auta?"}
         text={`Porovnejte tři návrhy polepu na voze ${van ? "Ford Transit" : "Škoda Octavia Combi"}. Ceny jsou orientační, bez DPH a zahrnují nalepení na jeden vůz.`} />
       <VehicleSelector key={page.slug} slug={page.slug} options={wrapOptions(van)} quote={quote} />
@@ -81,9 +81,9 @@ function VehicleWork({ page }: { page: VehicleDetailPage }) {
   const works = realizaceProSluzbu(page.slug, van ? ["rezani-betonu"] : [])
     .sort((a, b) => Number(b.slug === page.vehicleProject) - Number(a.slug === page.vehicleProject));
   return (
-    <section className={`container ${hub.handover}`} id="realizace">
+    <section className={`container ${hub.handover}`} id="realizace" data-pilot-sequence="reading">
       <SectionHead circleMotion title={van ? "Jak využít bok dodávky?" : "Jak vynikne logo na různých površích?"} />
-      <div className={`stagger-gallery ${styles.projects}`} data-pilot-sequence="">
+      <div className={`stagger-gallery ${styles.projects}`}>
         {works.map(work => {
           const chapter = work.sections.find(s => s.link === page.slug);
           const example = examples[work.slug];
@@ -104,9 +104,9 @@ function VehicleWork({ page }: { page: VehicleDetailPage }) {
 
 function Handover({ van }: { van: boolean }) {
   return (
-    <section className={`container ${hub.handover}`} id="predani">
+    <section className={`container ${hub.handover}`} id="predani" data-pilot-sequence="reading">
       <SectionHead circleMotion title={van ? "Jak naplánovat odstávku?" : "Kdy přijet do dílny v Opavě?"} />
-      <div className={hub.places} data-pilot-sequence="reading">
+      <div className={hub.places}>
         <div data-pilot-enter>
           <h3>{van ? "Jeden vůz" : "Nejdřív návrh na dálku"}</h3>
           <p>{van

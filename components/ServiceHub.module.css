@@ -219,20 +219,8 @@
 .questions details[open] :global(.faq__icon) { transform: rotate(45deg); }
 .questions :global(.faq__a-inner) { max-width: min(52ch, 92%); font-weight: 500; text-wrap: pretty; }
 .page :global(.final__title) { font-size: var(--fs-display-xl); line-height: 1; letter-spacing: -.035em; }
-.page :global(.final__title .tline) { --amp: min(3vw, 3rem); animation: none; }
-.page :global(.final__title .tline) > span { display: block; }
-@media screen and (prefers-reduced-motion: no-preference) {
-  .page { --pilot-circle-rise: 36px; }
-  .page :global(.pilot-entering[data-pilot-enter="heading"]) {
-    --pilot-in-x: 0px;
-    --pilot-in-y: clamp(40px, 5vw, 72px);
-  }
-  .page :global(.final__title .pilot-entering) {
-    --pilot-time: 1s;
-    --pilot-in-y: .75em;
-    --pilot-easing: cubic-bezier(.165,.84,.44,1);
-  }
-}
+.page :global(.final__title .tline) { --amp: min(3vw, 3rem); }
+.page { --pilot-circle-rise: 36px; }
 
 /* Delší otázka na dvou řádcích se musí vejít i vedle kruhu. */
 @media (min-width: 721px) {

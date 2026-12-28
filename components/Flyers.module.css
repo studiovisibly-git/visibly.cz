@@ -43,7 +43,6 @@
 .sides input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--ink); }
 .sides + label { margin-top: .5rem; }
 @media (prefers-reduced-motion: no-preference) {
-  .flyers section :global(.pilot-entering[data-pilot-enter="heading"]) { --pilot-in-x: -100px; --pilot-in-y: 0px; }
   .folds span::after { transition: scale .35s var(--ease-out); }
   .folds svg { transition: translate .35s var(--ease-out); }
   .folds label:hover svg, .folds :checked + span svg { translate: 0 -4px; }

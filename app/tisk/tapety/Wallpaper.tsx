@@ -240,7 +240,7 @@ export function WallpaperPlanner() {
   }, [href, changed]);
 
   return (
-    <div className={s.planner} inert={!ready} data-pilot-sequence="reading" data-pilot-controls="" data-inquiry-clearance="">
+    <div className={s.planner} inert={!ready} data-pilot-controls="" data-inquiry-clearance="">
       <div className={s.inputs} data-pilot-enter>
         <div className={s.pair}>
           {dimensions.map(([key, id, label, max]) =>

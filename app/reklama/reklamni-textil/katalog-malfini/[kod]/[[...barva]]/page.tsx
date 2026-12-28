@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CircleMotion } from "@/components/CircleMotion";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ProductView } from "@/components/ProductView";
 import {
@@ -75,7 +76,7 @@ export default async function ProduktPage({ params }: { params: Promise<Params> 
           ← Zpět do katalogu
         </Link>
 
-        <div className="prod prod--page">
+        <CircleMotion persist className="prod prod--page" sequence="reading">
           <ProductView
             key={`${product.code}:${color}`}
             product={product}
@@ -85,13 +86,15 @@ export default async function ProduktPage({ params }: { params: Promise<Params> 
             initialDetail={detail}
             heading="h1"
           />
-        </div>
+        </CircleMotion>
 
-        <p className="catalog__source">
-          Produktová data a fotografie: <strong>MALFINI®</strong>, značka a dodavatel textilu,
-          se kterým dlouhodobě pracujeme. Sortiment a dostupnost se řídí jeho katalogem.
-          Potisk, kalkulaci a předání zajišťuje Visibly.
-        </p>
+        <CircleMotion persist className="catalog__source">
+          <p data-pilot-enter>
+            Produktová data a fotografie: <strong>MALFINI®</strong>, značka a dodavatel textilu,
+            se kterým dlouhodobě pracujeme. Sortiment a dostupnost se řídí jeho katalogem.
+            Potisk, kalkulaci a předání zajišťuje Visibly.
+          </p>
+        </CircleMotion>
       </section>
 
     </>

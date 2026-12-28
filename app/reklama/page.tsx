@@ -99,11 +99,11 @@ const faq = [
 function Installation() {
   return (
     <section className={styles.caseStudy} aria-labelledby="riben">
-      <div className={`container ${styles.caseGrid}`}>
+      <div className={`container ${styles.caseGrid}`} data-pilot-sequence="reading">
         <h2 className="h2" data-pilot-enter="heading" id="riben">Jak host pozná, že je správně?</h2>
         <PhotoViews name="dum" legend="Cesta do apartmánového domu Riben House v Praze" views={views} initial="ulice"
           project={{ label: "Riben House · Praha", href: "/realizace/ribenhouse" }} />
-        <div className={styles.caseText} data-pilot-sequence="reading">
+        <div className={styles.caseText}>
           <p data-pilot-enter>V pražské ulici plné podobných vchodů jsme pro Riben House spojili tři druhy označení.</p>
           <dl>
             <div data-pilot-enter><dt>Z ulice</dt><dd>Banner jsme zavěsili kolmo k fasádě. Host ví, ke kterému vchodu zamířit.</dd></div>
@@ -128,7 +128,7 @@ export default function ReklamaPage() {
         lead="Navrhneme a vyrobíme cedule, světelné nápisy i 3D loga. Montujeme v Ostravě a po celém Moravskoslezském kraji."
         inquiry={inquiry} scrollLabel="Vybrat službu"
         hint={<a className={local.jump} href="#potisk">Hledáte potisk textilu nebo předmětů? ↓</a>}>
-        <Link className={`hero__example ${styles.example}`} href="/realizace/ribenhouse">
+        <Link data-pilot-enter className={`hero__example ${styles.example}`} href="/realizace/ribenhouse">
           <div className={styles.sticker}>
             <Media media={{ label: "Montáž Riben House", variant: "circle", src: installation, alt: "Montér s vodováhou usazuje zelená písmena Riben House" }}
               sizes="(max-width: 720px) 84vw, (max-width: 1440px) 42vw, 600px" priority />
@@ -140,9 +140,9 @@ export default function ReklamaPage() {
         advice="Nevíte, co se na fasádu hodí? Pošlete nám odkaz na fotku vchodu, přibližnou šířku a adresu. Navrhneme označení a spočítáme cenu včetně montáže."
         secondary={{ label: "Příklad z praxe", href: "/realizace/ribenhouse" }} />
       <Installation />
-      <section className={`container ${styles.handover}`}>
+      <section className={`container ${styles.handover}`} data-pilot-sequence="reading">
         <SectionHead circleMotion title="Kde reklamu namontujeme?" />
-        <div className={styles.places} data-pilot-sequence="reading">
+        <div className={styles.places}>
           <div data-pilot-enter>
             <h3>Opava a okolí</h3>
             <p>V dílně v Komárovské ulici s vámi vybereme materiál a povrch. Ceduli si můžete vyzvednout, nebo přijedeme zaměřit místo a hotovou ceduli připevníme.</p>

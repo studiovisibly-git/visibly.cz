@@ -82,7 +82,7 @@ export function RollupHero() {
 
   const running = status === "running", open = status === "open";
   return (
-    <figure className={detail.installation} data-pilot-controls="">
+    <figure className={detail.installation} data-pilot-controls="" data-pilot-enter>
       <div className={s.hall} ref={box} role="img" aria-label="Ukázkový roll-up 85 × 200 cm s motivem hor a pozvánkou na filmový festival">
         <GalleryStand rail={rail} />
       </div>

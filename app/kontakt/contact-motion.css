@@ -11,7 +11,7 @@
   }
 
   /* Po změně oblasti a odeslání vznikají nové prvky mimo úvodní sekvenci polí. */
-  #poptavka :is(.form-grid-2 > .field:not([data-pilot-enter]), .form-reference, .form-receipt dl) {
+  #poptavka :is(.form-reference, .form-receipt dl) {
     --pilot-in-x: 0px;
     --pilot-in-y: 22px;
     animation: pilot-copy-in .65s cubic-bezier(.22,1,.36,1) backwards;

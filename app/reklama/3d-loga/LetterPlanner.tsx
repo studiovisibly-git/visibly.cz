@@ -48,12 +48,12 @@ export function LetterPlanner() {
 
   return (
     <>
-      <section id="model" className={`container ${hub.handover}`} data-pilot-controls="" data-inquiry-clearance="">
+      <section id="model" className={`container ${hub.handover}`} data-pilot-sequence="reading" data-pilot-controls="" data-inquiry-clearance="">
         <SectionHead title="Jak vystoupí váš nápis ze zdi?" circleMotion />
         <div className={s.planner}>
           <LetterView text={text} finish={finish}
             toggle={() => edit({ light: finish.light === "ano" ? "ne" : "ano" })} />
-          <div className={s.controls}>
+          <div className={s.controls} data-pilot-enter>
             <label htmlFor="napis">Vlastní nápis <span>Jen pro náhled</span></label>
             <input id="napis" type="text" maxLength={12} value={text} placeholder="FORMA" autoComplete="off"
               spellCheck={false} onChange={event => setText(event.target.value)} />
@@ -92,16 +92,16 @@ export function LetterPlanner() {
             }}><LinkLabel arrow="↓">Použít toto provedení</LinkLabel></button>
           </div>
         </div>
-        <p className={s.explain}>Model ukazuje hloubku samotných písmen. U podsvícení necháváme za nápisem ještě mezeru pro světlo. Materiál, konstrukci a rozměry ověříme podle vašeho loga.</p>
+        <p className={s.explain} data-pilot-enter>Model ukazuje hloubku samotných písmen. U podsvícení necháváme za nápisem ještě mezeru pro světlo. Materiál, konstrukci a rozměry ověříme podle vašeho loga.</p>
       </section>
 
       <section id="zadani" ref={brief} tabIndex={-1} aria-labelledby="titulek-rozmeru"
-        className={`container ${hub.handover} ${s.brief}`} data-inquiry-clearance="" data-pilot-controls="">
-        <div data-pilot-sequence="reading">
+        className={`container ${hub.handover} ${s.brief}`} data-inquiry-clearance="" data-pilot-controls="" data-pilot-sequence="reading">
+        <div>
           <h2 className="h2" id="titulek-rozmeru" data-pilot-enter="heading">Kolik místa máte na logo?</h2>
           <p data-pilot-enter>Stačí odhad šířky celého nápisu. Výšku odvodíme z poměru stran vašeho loga. Když rozměr neznáte, pomůže i fotka s jednou známou mírou, třeba šířkou dveří.</p>
-          <p className={s.choice} aria-live="polite">{picked || "Provedení vám můžeme doporučit podle místa."}</p>
-          <a className="arrow-link" href="#model"><LinkLabel arrow="↑">{picked ? "Upravit provedení" : "Vyzkoušet 3D model"}</LinkLabel></a>
+          <p className={s.choice} aria-live="polite" data-pilot-enter>{picked || "Provedení vám můžeme doporučit podle místa."}</p>
+          <a className="arrow-link" href="#model" data-pilot-enter><LinkLabel arrow="↑">{picked ? "Upravit provedení" : "Vyzkoušet 3D model"}</LinkLabel></a>
         </div>
         <div className={s.controls} data-pilot-enter>
           <fieldset>

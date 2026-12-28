@@ -41,7 +41,7 @@
 .zoom:hover { text-decoration: underline; text-underline-offset: .25em; }
 @media (prefers-reduced-motion: no-preference) {
   .lens { transition: scale .55s var(--ease-out), opacity .35s ease; }
-  .arch:global(.pilot-entering) .lens { animation: magnify .8s .38s var(--ease-out) backwards; }
+  .arch:global(.pilot-entering) .lens { animation: magnify .58s calc(var(--pilot-delay) + .2s) var(--ease-out) backwards; }
 }
 @keyframes magnify { from { scale: .62; opacity: 0; } }
 

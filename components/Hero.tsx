@@ -40,13 +40,13 @@ export function Hero({
   variant?: HeroVariant;
 }) {
   return (
-    <section className={`container hero hero--${variant}`}>
+    <section className={`container hero hero--${variant}`} data-pilot-opening="">
       <div className="hero__copy">
         <span className="eyebrow">{eyebrow}</span>
         <ParallaxHeading text={title} lines={titleLines} className={displayClass} stagger fromTop />
-        <div className="hero__foot">
-          <p className="hero__sub">{sub}</p>
-          <div className="hero__actions">
+        <div className="hero__foot" data-pilot-sequence="reading">
+          <p className="hero__sub" data-pilot-enter>{sub}</p>
+          <div className="hero__actions" data-pilot-enter>
             <Link href={primary.href} className="btn">
               {primary.label}
             </Link>
@@ -60,12 +60,12 @@ export function Hero({
               </Link>
             )}
           </div>
-          {note && <p className="hero__note">{note}</p>}
+          {note && <p className="hero__note" data-pilot-enter>{note}</p>}
         </div>
       </div>
 
       {media && (
-        <ScrollScale className="hero__media">
+        <ScrollScale className="hero__media" enter>
           <Media
             media={media}
             sizes={variant === "home" ? "(max-width: 1080px) 62vw, 28rem" : "(max-width: 860px) 70vw, 26rem"}

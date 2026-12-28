@@ -89,9 +89,9 @@ export function SignStudy({ children, selected, choose }: {
   }
 
   return (
-    <section id="citelnost" className={`container ${hub.handover}`} data-pilot-controls="" data-inquiry-clearance="">
+    <section id="citelnost" className={`container ${hub.handover}`} data-pilot-sequence="reading" data-pilot-controls="" data-inquiry-clearance="">
       <SectionHead title="Co přečtete přes ulici?" circleMotion />
-      <div className={s.study} data-pilot-sequence="reading">
+      <div className={s.study}>
         <figure className={s.example} data-pilot-enter>
           <div className={s.scene} data-short={brief} ref={view} role="img"
             aria-label={`Model květinářství ze vzdálenosti ${meters} metrů. ${brief ? "Velký nápis Květiny a symbol květu." : "Menší nápis Květiny, svatební vazby, rozvoz a otevírací doba."}`}>
@@ -141,7 +141,7 @@ export function SignStudy({ children, selected, choose }: {
           <a className="arrow-link" href="#zadani"><LinkLabel arrow="↓">{selected === null ? "Nacenit vlastní ceduli" : `Chci ceduli čitelnou z ${selected} m`}</LinkLabel></a>
         </div>
       </div>
-      <p className={s.caveat}>Velikost na displeji je orientační. U vás ověříme i úhel pohledu, světlo a to, jestli ceduli z ulice něco nezakrývá.</p>
+      <p className={s.caveat} data-pilot-enter>Velikost na displeji je orientační. U vás ověříme i úhel pohledu, světlo a to, jestli ceduli z ulice něco nezakrývá.</p>
     </section>
   );
 }

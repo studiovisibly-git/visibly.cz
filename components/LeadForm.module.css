@@ -20,14 +20,10 @@
 }
 
 /* Kratší dráha a rozestupy mezi poli, aby se při psaní nehýbala. */
-.step :global(.pilot-entering) {
+.step :global(.pilot-entering:not([data-pilot-enter="heading"])) {
   --pilot-in-y: 22px;
   --pilot-time: .65s;
   --pilot-delay: min(calc(var(--pilot-entry-delay, 0ms) * .5), 500ms);
-}
-.step :global(.pilot-entering)[data-pilot-enter="heading"] {
-  --pilot-in-x: -36px;
-  --pilot-in-y: 0px;
 }
 
 .services { border: 0; min-width: 0; padding: 0; margin: 0 0 1.25rem; }

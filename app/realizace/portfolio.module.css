@@ -3,8 +3,6 @@
   --archive-top: 6.125rem;
 }
 .portfolio [hidden] { display: none; }
-.portfolio :global(.final__title .tline) { animation: none; }
-.portfolio :global(.final__title .tline) > span { display: block; }
 .portfolio :global(.final p) { max-width: 29rem; text-wrap: balance; }
 .opening, .bar, .title, .switch, .tabs, .toggle, .end {
   display: flex;
@@ -321,8 +319,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .portfolio :global(.pilot-entering[data-pilot-enter="heading"]) { --pilot-in-x: 0px; --pilot-in-y: clamp(40px, 5vw, 72px); }
-  .portfolio :global(.final__title .pilot-entering), .storyCopy h2 :global(.pilot-entering) {
+  .storyCopy h2 :global(.pilot-entering) {
     --pilot-in-y: .75em; --pilot-time: 1s; --pilot-easing: cubic-bezier(.165,.84,.44,1);
   }
   .gallery [data-photo], .story figure {
@@ -331,7 +328,7 @@
     --pilot-easing: cubic-bezier(.165,.84,.44,1);
   }
   .gallery [data-photo]:global(.pilot-entering) img, .story figure:global(.pilot-entering) img {
-    animation: settle 1.18s var(--ease-out) backwards;
+    animation: settle var(--pilot-time) var(--ease-out) var(--pilot-delay) backwards;
   }
   .gallery :global(.work-card__meta .pilot-entering) { --pilot-in-y: 2.4rem; --pilot-time: .9s; }
   .portfolio :global(.breadcrumbs nav), .selection > :not([hidden]) { animation: riseIn .68s var(--ease-out) backwards; }

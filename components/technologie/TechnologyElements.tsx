@@ -55,8 +55,9 @@ export function TechnologyClose({ firstLine, secondLine, text, href, label, id =
   return (
     <section className="tech-close final" data-pilot-sequence="reading" id={id} aria-labelledby={`${id}-title`}>
       <div className="tech-frame">
-        <h2 className="final__title" id={`${id}-title`} data-pilot-drift data-pilot-enter="heading">
-          <span data-pilot-line>{firstLine}</span><br />{" "}<span data-pilot-line>{secondLine}</span>
+        <h2 className="final__title" id={`${id}-title`} data-pilot-drift>
+          <span data-pilot-line><span data-pilot-enter>{firstLine}</span></span><br />{" "}
+          <span data-pilot-line><span data-pilot-enter>{secondLine}</span></span>
         </h2>
         <p data-pilot-enter>{text}</p>
         <div className="final__actions" data-pilot-enter><TechnologyCta href={href}>{label}</TechnologyCta></div>

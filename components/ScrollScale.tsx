@@ -16,11 +16,13 @@ import { LERP, documentTop, onLayoutChange, onScrollFrame, prefersReducedMotion 
 export function ScrollScale({
   children,
   className,
+  enter = false,
   from = 1,
   to = 1.2,
 }: {
   children: React.ReactNode;
   className?: string;
+  enter?: boolean;
   from?: number;
   to?: number;
 }) {
@@ -84,7 +86,7 @@ export function ScrollScale({
   }, [from, to]);
 
   return (
-    <div ref={ref} className={className}>
+    <div ref={ref} className={className} data-pilot-enter={enter || undefined}>
       {children}
     </div>
   );

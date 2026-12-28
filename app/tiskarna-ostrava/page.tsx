@@ -123,7 +123,7 @@ export default function TiskarnaOstravaPage() {
         scrollLabel="Vybrat výrobek"
         hint="Pro odhad ceny stačí rozměr, počet kusů a místo dodání."
       >
-        <div className={`hero__example ${styles.example}`}>
+        <div data-pilot-enter className={`hero__example ${styles.example}`}>
           <div className={styles.sticker}>
             <div className="media media--circle">
               <LazyVideo
@@ -152,9 +152,9 @@ export default function TiskarnaOstravaPage() {
 
       <WorkStrip items={references} />
 
-      <section id="jak-to-funguje" className={`container ${styles.handover}`}>
+      <section id="jak-to-funguje" className={`container ${styles.handover}`} data-pilot-sequence="reading">
         <SectionHead circleMotion title="Doprava a montáž v Ostravě" />
-        <div className={styles.places} data-pilot-sequence="reading">
+        <div className={styles.places}>
           <div data-pilot-enter>
             <h3>Doručení na adresu</h3>
             <p>Pošlete nám adresu a termín předání. Pokud tisk míří do obchodního centra, přidejte vjezd pro zásobování a čas příjmu zboží. Doručení domluvíme po celém Moravskoslezském kraji.</p>

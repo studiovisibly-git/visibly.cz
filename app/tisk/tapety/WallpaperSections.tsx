@@ -53,11 +53,11 @@ export function WallpaperSections({ quote }: { quote: LinkItem }) {
         { label: "Časté dotazy", href: "#otazky" },
       ]} />
 
-      <section id="zamereni" className={hub.caseStudy}>
+      <section id="zamereni" className={hub.caseStudy} data-pilot-sequence="reading">
         <div className={`container ${hub.caseGrid}`}>
           <h2 className="h2" data-pilot-enter="heading">Jak změřit stěnu na tapetu?</h2>
           <MeasuringWall />
-          <div className={hub.caseText} data-pilot-sequence="reading">
+          <div className={hub.caseText}>
             <p data-pilot-enter>Změřte šířku nahoře, uprostřed i u podlahy. Výšku vezměte vlevo, uprostřed a vpravo. Do náhledu zadejte vždy největší rozměr v centimetrech.</p>
             <p data-pilot-enter>Vyfoťte celou stěnu zpředu. Do fotky připište rozměry dveří a oken i to, jak daleko jsou od kraje a podlahy. Stejně vyznačte zásuvky a vypínače. Otvory z plochy neodečítejte.</p>
             <div data-pilot-enter><InquiryButton href={quote.href} label="Nacenit tapetu na mou stěnu" /></div>
@@ -65,12 +65,12 @@ export function WallpaperSections({ quote }: { quote: LinkItem }) {
         </div>
       </section>
 
-      <section id="navrh" className={`container ${hub.handover}`} aria-labelledby="vyrez">
+      <section id="navrh" className={`container ${hub.handover}`} aria-labelledby="vyrez" data-pilot-sequence="reading">
         <h2 id="vyrez" className={`h2 ${s.title}`} data-pilot-enter="heading">Jak motiv sedne na vaši stěnu?</h2>
         <WallpaperPlanner />
       </section>
 
-      <section id="lepeni-tapety" className={hub.caseStudy}>
+      <section id="lepeni-tapety" className={hub.caseStudy} data-pilot-sequence="reading">
         <div className={`container ${hub.caseGrid} ${s.material}`}>
           <h2 className="h2" data-pilot-enter="heading">Vliesová, nebo samolepicí?</h2>
           <figure className={s.photo} data-pilot-enter>
@@ -78,7 +78,7 @@ export function WallpaperSections({ quote }: { quote: LinkItem }) {
               alt="Světlé květy na tmavě zelené tapetě, u okraje je vidět rub pruhu" />
             <figcaption>Návrh květinové tapety · detail tisku</figcaption>
           </figure>
-          <div className={hub.caseText} data-pilot-sequence="reading">
+          <div className={hub.caseText}>
             <p data-pilot-enter>Na malovanou zeď v pokoji nebo v zasedačce obvykle doporučíme vliesovou tapetu. Drobné nerovnosti schová. Na hladké, pevné ploše za recepcí můžeme vyzkoušet i samolepicí variantu.</p>
             <p data-pilot-enter>Přejeďte po zdi dlaní. Zůstal na ní prach nebo barva? Před lepením bude potřeba podklad zpevnit. Na hrubou omítku se hodí nejdřív zkouška na malém místě. Stěna musí být suchá, čistá a bez mastnoty.</p>
             <p data-pilot-enter>Před tiskem ukážeme, kde se pruhy potkají. Při lepení si srovnáme první pruh do svislice a na dalších hlídáme návaznost kresby. Otvory dořízneme na místě.</p>
@@ -87,9 +87,9 @@ export function WallpaperSections({ quote }: { quote: LinkItem }) {
         </div>
       </section>
 
-      <section id="cena" className={`container ${hub.handover}`}>
+      <section id="cena" className={`container ${hub.handover}`} data-pilot-sequence="reading">
         <SectionHead title="Co rozhoduje o ceně tapety?" circleMotion />
-        <div className={hub.places} data-pilot-sequence="reading">
+        <div className={hub.places}>
           <div data-pilot-enter>
             <h3>400 × 260 cm je 10,4 m²</h3>
             <p>Na takové stěně mohou vedle sebe ležet čtyři metrové pruhy. I nad dveřmi potřebujeme navázat stejnou část obrazu. Proto počítáme celou plochu, materiál a rezervu na ořez.</p>

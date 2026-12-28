@@ -33,9 +33,9 @@ export function ServiceDetail({ page, crumbs, quote, aside, children }: DetailPr
   const collection = "printLayout" in page && page.printLayout === "objects";
   const lines = page.h1.split("\n");
   return (
-    <CircleMotion className={`${hub.page} ${styles.detail}`} fullViewport>
+    <CircleMotion className={`${hub.page} ${styles.detail}`}>
       <Breadcrumbs items={crumbs} />
-      <section className={`container product-opening ${styles.opening} ${mark || aside ? styles.measured : ""}${aside ? " " + styles.withAside : ""}`} id="uvod" aria-labelledby="nazev">
+      <section className={`container product-opening ${styles.opening} ${mark || aside ? styles.measured : ""}${aside ? " " + styles.withAside : ""}`} id="uvod" aria-labelledby="nazev" data-pilot-opening="">
         <div className={styles.spread}>
           <h1 className="display-xl" id="nazev" data-pilot-drift="hero">
             {lines.map((line, i) => <span data-pilot-line key={line}>{i ? " " : ""}{line}</span>)}
@@ -129,9 +129,9 @@ export function ProductChoices(props: ProductChoiceProps) {
 
 export function ProductIndex({ items }: { items: LinkItem[] }) {
   return (
-    <nav className={`container product-index ${styles.index}`} aria-label="Na této stránce">
+    <nav className={`container product-index ${styles.index}`} aria-label="Na této stránce" data-pilot-edge="" data-pilot-sequence="" data-pilot-controls="">
       {items.map(item => (
-        <Link key={item.href} className="arrow-link" href={item.href}><LinkLabel arrow="↓">{item.label}</LinkLabel></Link>
+        <Link key={item.href} className="arrow-link" href={item.href} data-pilot-enter><LinkLabel arrow="↓">{item.label}</LinkLabel></Link>
       ))}
     </nav>
   );

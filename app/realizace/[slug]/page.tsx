@@ -60,7 +60,7 @@ function Story({ work, section, order }: { work: Work; section: Chapter; order: 
       {primary && (
         <div className={styles.inline} data-inline-inquiry="">
           <p data-pilot-enter>{primary.hint}</p>
-          <div className={styles.actions}>
+          <div className={styles.actions} data-pilot-enter>
             <Link href={primary.href} className="btn">{primary.label}</Link>
             {extra && <Link className="arrow-link" href={extra.href}><LinkLabel>{extra.label}</LinkLabel></Link>}
           </div>
@@ -114,13 +114,13 @@ export default async function WorkDetailPage({ params }: { params: Promise<{ slu
       ]} />
       <ProjectGallery key={slug} pictures={pictures}>
         <article className="container">
-          <div className={styles.opening}>
-            <div className={styles.intro}>
+          <div className={styles.opening} data-pilot-opening="">
+            <div className={styles.intro} data-pilot-sequence="reading">
               <h1 className="display-l" data-pilot-drift="hero" aria-label={h1}>
                 {work.headline.map(line => <span data-pilot-line key={line}>{line}{" "}</span>)}
               </h1>
               <p className="hero__sub" data-pilot-enter>{work.intro}</p>
-              <div className={styles.actions} data-inquiry-intro="">
+              <div className={styles.actions} data-inquiry-intro="" data-pilot-enter>
                 <Link className="btn btn--solid btn--lg" href={primary.href}>{primary.label}</Link>
                 <ScrollCta href="#pribeh">Jak to vzniklo</ScrollCta>
               </div>

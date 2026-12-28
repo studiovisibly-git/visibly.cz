@@ -93,7 +93,7 @@ export default function MoravskoslezskyKraj() {
         inquiry={inquiry} scrollLabel="Vybrat službu"
         hint={<>Osobní odběr po domluvě · <a className="arrow-link" href={MAPS_URL}><LinkLabel>{ADDRESS_FULL}</LinkLabel></a></>} />
 
-      <section id="rozcestnik" data-inquiry-clearance="" className={`container ${hub.guide}`}>
+      <section id="rozcestnik" data-inquiry-clearance="" className={`container ${hub.guide}`} data-pilot-sequence="reading">
         <h2 className="h2" data-pilot-enter="heading">Co chystáte v Ostravě?</h2>
         <ServicePreviewList items={ostrava} />
         <nav className={hub.shortcuts} aria-label="Všechny obory" data-pilot-enter>
@@ -101,14 +101,14 @@ export default function MoravskoslezskyKraj() {
         </nav>
       </section>
 
-      <section className={`container ${hub.handover}`} id="regiony">
+      <section className={`container ${hub.handover}`} id="regiony" data-pilot-sequence="reading">
         <SectionHead circleMotion title="Kam máme přijet?" />
         <KrajDelivery />
       </section>
 
-      <section className={`container ${hub.handover}`}>
+      <section className={`container ${hub.handover}`} data-pilot-sequence="reading">
         <SectionHead circleMotion title="Co pošleme a co namontujeme?" />
-        <div className={hub.places} data-pilot-sequence="reading">
+        <div className={hub.places}>
           <div data-pilot-enter>
             <h3>Každé pobočce vlastní sadu</h3>
             <p>Máte 2 000 letáků pro tři prodejny? Zabalíme třeba 1 000 kusů pro Ostravu, 600 pro Opavu a 400 pro Havířov. Do každé sady přidáme plakát do výlohy, stojánek na pult i vizitky místního týmu.</p>
@@ -130,11 +130,11 @@ export default function MoravskoslezskyKraj() {
       </section>
 
       <section className={hub.caseStudy} id="realizace" data-inquiry-clearance="">
-        <div className={`container ${hub.caseGrid}`}>
+        <div className={`container ${hub.caseGrid}`} data-pilot-sequence="reading">
           <h2 className="h2" data-pilot-enter="heading">Bistro, které poznáte i na cestách</h2>
           <PhotoViews name="bistro" legend="Zakázka pro BBQ ART v Opavě" views={views} initial="vuz"
             project={{ label: "BBQ ART · Opava", href: "/realizace/bbq-art" }} />
-          <div className={hub.caseText} data-pilot-sequence="reading">
+          <div className={hub.caseText}>
             <p data-pilot-enter>V plechu opavského bistra BBQ ART se na každé zastávce zrcadlí jiná ulice. Černý znak jsme na stříbrné fólii obtáhli bílou linkou, aby nezmizel v tmavém odrazu.</p>
             <p data-pilot-enter>Stejný burger pak hosté potkají na tričku obsluhy a odnesou si ho domů na stříbrném dárkovém poukazu.</p>
             <div className={hub.actions} data-pilot-enter>

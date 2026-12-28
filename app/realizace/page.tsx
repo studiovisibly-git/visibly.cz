@@ -173,7 +173,7 @@ export default function RealizacePage() {
     <CircleMotion className={styles.portfolio}>
       <Breadcrumbs items={[{ label: "Realizace", href: "/realizace" }]} />
       <Portfolio after={<><LocalStory /><Delivery /></>}>
-        <div className={styles.opening}>
+        <div className={styles.opening} data-pilot-opening="">
           <div className={styles.title} data-pilot-drift="hero">
             <h1 className="display-xl" data-pilot-line>Realizace</h1>
             <div className={styles.samples} data-pilot-line data-pilot-sequence="" aria-hidden="true">

@@ -34,7 +34,7 @@ export function BannerSections({ quote }: { quote: LinkItem }) {
       <BannerPrice label={quote.label} />
 
       <section className={hub.caseStudy} id="realizace" aria-labelledby="montaz-title">
-        <div className={`container ${hub.caseGrid}`}>
+        <div className={`container ${hub.caseGrid}`} data-pilot-sequence="reading">
           <h2 className="h2" id="montaz-title" data-pilot-enter="heading">Jedenáct metrů na nároží</h2>
           <PhotoViews name="andante" legend="Montáž banneru na hotelu Andante v Praze" initial="drzak"
             views={[
@@ -47,7 +47,7 @@ export function BannerSections({ quote }: { quote: LinkItem }) {
             ]}
             project={{ href: "/realizace/hotel-andante", label: "Celá realizace" }}
           />
-          <div className={hub.caseText} data-pilot-sequence="reading">
+          <div className={hub.caseText}>
             <p data-pilot-enter>Na úzké nároží pražského hotelu Andante jsme navrhli svislý banner. Písmena názvu hotelu vedou mezi okny přes několik pater.</p>
             <p data-pilot-enter>Držák jsme vyrobili na míru fasádě a doplnili ho rameny pro osvětlení. Plachtu jsme zavěsili z lešení za provozu hotelu.</p>
             <dl>

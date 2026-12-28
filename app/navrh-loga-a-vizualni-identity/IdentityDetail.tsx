@@ -43,10 +43,10 @@ export function IdentityDetail({ page, crumbs }: { page: IdentityDetailPage; cru
       ]} />
 
       <section className={hub.caseStudy} id="andante" data-inquiry-clearance="">
-        <div className={`container ${hub.caseGrid}`}>
+        <div className={`container ${hub.caseGrid}`} data-pilot-sequence="reading">
           <h2 className="h2" data-pilot-enter="heading">Jak dostat podpis na sklo?</h2>
           <AndanteProof />
-          <div className={hub.caseText} data-pilot-sequence="reading">
+          <div className={hub.caseText}>
             <p data-pilot-enter>U pražského hotelu Andante jsme při redesignu loga zachovali původní rukopis. Upravili jsme tahy písma a rozestupy tří hvězd, aby se dal celý podpis vyřezat do fólie i v malé velikosti.</p>
             <p data-pilot-enter>Na skle vypadá podpis jako pískovaný. Na recepci je bílý na černém pultu. V hale vystupují jednotlivá písmena ze stěny a kreslí na ni stín.</p>
             <Link data-pilot-enter className="arrow-link" href="/realizace/hotel-andante"><LinkLabel>Redesign loga hotelu Andante</LinkLabel></Link>
@@ -55,14 +55,14 @@ export function IdentityDetail({ page, crumbs }: { page: IdentityDetailPage; cru
       </section>
 
       <section className={hub.caseStudy} id="ps-green" data-inquiry-clearance="">
-        <div className={`container ${hub.caseGrid}`}>
+        <div className={`container ${hub.caseGrid}`} data-pilot-sequence="reading">
           <h2 className="h2" data-pilot-enter="heading">Logo už máte. Co dál?</h2>
           <PhotoViews name="ps-green" legend="Použití značky PS GREEN v Opavě" initial="auto" views={[
             { id: "auto", label: "Auto", src: "/images/realizace-ps-green-polep-optimized.jpg", alt: "Bílý pick-up PS GREEN s logem na dveřích a siluetou lesa podél korby" },
             { id: "textil", label: "Trička a vizitky", src: "/images/realizace-ps-green-textil-tiskoviny-optimized.jpg", alt: "Světlý a tmavý potisk triček PS GREEN vedle firemních vizitek" },
             { id: "sada", label: "Celá sada", src: "/images/realizace-ps-green-optimized.jpg", alt: "Oblečení, tiskoviny a náhled webu PS GREEN před polepeným autem" },
           ]} project={{ label: "PS GREEN · Opava", href: "/realizace/ps-green" }} />
-          <div className={hub.caseText} data-pilot-sequence="reading">
+          <div className={hub.caseText}>
             <p data-pilot-enter>Přijede bílé auto, vystoupí z něj člověk v zeleném tričku a podá vám vizitku. Pro opavskou firmu PS GREEN jsme sladili polep pick-upu, pracovní oblečení i tiskoviny.</p>
             <p data-pilot-enter>Na dveřích jsme nechali kolem názvu volné místo. Les začíná až za nimi. Na zeleném tričku jsme barvy obrátili, aby logo vyniklo i na hrudi.</p>
             <div className={hub.actions} data-pilot-enter>
@@ -74,9 +74,9 @@ export function IdentityDetail({ page, crumbs }: { page: IdentityDetailPage; cru
         </div>
       </section>
 
-      <section id="predani" className={`container ${hub.handover}`}>
+      <section id="predani" className={`container ${hub.handover}`} data-pilot-sequence="reading">
         <SectionHead title="Od návrhu k hotovým souborům" circleMotion />
-        <div className={hub.places} data-pilot-sequence="reading">
+        <div className={hub.places}>
           <div data-pilot-enter>
             <h3>Co si odsouhlasíme</h3>
             <p>V nabídce uvidíte, kolik návrhů připravíme, kolik kol úprav je v ceně a co vám předáme. Pošlete třeba fotku výlohy. Návrh vložíme přímo do ní, ať vidíte, jak se název čte z chodníku.</p>
@@ -92,9 +92,9 @@ export function IdentityDetail({ page, crumbs }: { page: IdentityDetailPage; cru
         </div>
       </section>
 
-      <section className={`container ${hub.handover}`}>
+      <section className={`container ${hub.handover}`} data-pilot-sequence="reading">
         <SectionHead title="Grafické studio v Opavě" circleMotion />
-        <div className={hub.places} data-pilot-sequence="reading">
+        <div className={hub.places}>
           <div data-pilot-enter>
             <h3>Vezměte s sebou starou vizitku</h3>
             <p>Chcete zachovat původní barvu? Přineste do studia tiskovinu, jejíž odstín se vám líbí. Vedle ní můžeme porovnat vzorky papírů a fólií. Stejná červená vypadá na každém povrchu trochu jinak.</p>

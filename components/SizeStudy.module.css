@@ -72,7 +72,7 @@
 .sheet span { background: var(--bg); padding-inline: .5rem; position: absolute; }
 .vertical span { transform: rotate(-90deg); }
 @media (prefers-reduced-motion: no-preference) {
-  .diagram:global(.pilot-entering) svg { animation: print-reveal 1s .1s var(--ease-out) backwards; }
+  .diagram:global(.pilot-entering) svg { animation: print-reveal .68s calc(var(--pilot-delay) + .1s) var(--ease-out) backwards; }
 }
 @keyframes print-reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @media (max-width: 800px) {

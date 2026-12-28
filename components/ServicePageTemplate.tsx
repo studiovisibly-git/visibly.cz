@@ -19,15 +19,15 @@ import { IdentityDetail } from "@/app/navrh-loga-a-vizualni-identity/IdentityDet
 import { VehicleDetail } from "@/app/polepy/VehicleDetail";
 import { StorefrontDetail } from "@/app/polepy/StorefrontDetail";
 import { LargeFormatSections, ObjectPrintSections } from "./PrintDetailSections";
-import { Accordion } from "./Accordion";
 import { Breadcrumbs } from "./Breadcrumbs";
+import { CircleFaq } from "./CircleFaq";
+import { CircleMotion } from "./CircleMotion";
 import { JsonLd } from "./JsonLd";
 import { Media } from "./Media";
 import { Hero } from "./Hero";
 import {
   Band,
   Directory,
-  EditorialList,
   Feature,
   FinalCta,
   Process,
@@ -105,7 +105,7 @@ export function ServicePageTemplate({ page }: { page: ServicePage }) {
   const sKontextem = (href: string) => (href.startsWith("/kontakt#") ? poptat : href);
 
   return (
-    <>
+    <CircleMotion className="content-page">
       <Breadcrumbs items={crumbs} />
 
       {/* Hero */}
@@ -159,7 +159,7 @@ export function ServicePageTemplate({ page }: { page: ServicePage }) {
 
       {/* Varianty — interní prolinkování */}
       <section className="section section--rule container" id="varianty">
-        <SectionHead title={page.variantsTitle} text={page.variantsText} indent={1} />
+        <SectionHead circleMotion="reading" title={page.variantsTitle} text={page.variantsText} indent={1} />
         <Directory items={page.variants.map((v) => ({ ...v, href: sKontextem(v.href) }))} />
       </section>
 
@@ -175,10 +175,10 @@ export function ServicePageTemplate({ page }: { page: ServicePage }) {
       {/* Realizace */}
       {works.length > 0 && (
         <section className="section section--rule container">
-          <SectionHead eyebrow="Realizace" title="Vyrobeno pro skutečný provoz." indent={0} />
-          <div className="stagger-gallery">
+          <SectionHead circleMotion="reading" eyebrow="Realizace" title="Vyrobeno pro skutečný provoz." indent={0} />
+          <div className="stagger-gallery" data-pilot-sequence>
             {works.map((work) => (
-              <Link href={`/realizace/${work.slug}`} className="work-card" key={work.slug} data-reveal>
+              <Link href={`/realizace/${work.slug}`} className="work-card" key={work.slug} data-pilot-enter>
                 <Media media={work.hero} />
                 <div className="work-card__meta">
                   <span className="eyebrow">
@@ -190,7 +190,7 @@ export function ServicePageTemplate({ page }: { page: ServicePage }) {
               </Link>
             ))}
           </div>
-          <p style={{ marginTop: "2rem" }}>
+          <p data-pilot-enter style={{ marginTop: "2rem" }}>
             <Link href="/realizace" className="arrow-link">
               Další realizace <span className="arr" aria-hidden="true">↗</span>
             </Link>
@@ -200,20 +200,20 @@ export function ServicePageTemplate({ page }: { page: ServicePage }) {
 
       {/* Proces */}
       <section className="section section--rule container">
-        <SectionHead title={page.process.title} indent={1} />
+        <SectionHead circleMotion title={page.process.title} indent={1} />
         <Process steps={page.process.steps} />
       </section>
 
       {/* FAQ */}
       <section className="section section--rule container">
         <div className="article-layout">
-          <div>
-            <SectionHead eyebrow="Časté dotazy" title={page.faqTitle} />
-            <Accordion items={page.faq} />
+          <div data-pilot-sequence="reading">
+            <SectionHead circleMotion eyebrow="Časté dotazy" title={page.faqTitle} />
+            <CircleFaq inSequence name={`${page.slug}-faq`} items={page.faq} />
           </div>
-          <aside className="article-aside">
+          <aside className="article-aside" data-pilot-sequence="reading">
             {page.guides.length > 0 && (
-              <div className="aside-box">
+              <div className="aside-box" data-pilot-enter>
                 <h3>Průvodce k tématu</h3>
                 <ul>
                   {page.guides.map((g) => (
@@ -224,7 +224,7 @@ export function ServicePageTemplate({ page }: { page: ServicePage }) {
                 </ul>
               </div>
             )}
-            <div className="aside-box">
+            <div className="aside-box" data-pilot-enter>
               <h3>Nenašli jste odpověď?</h3>
               <p>Napište nám, co řešíte. Poradíme s materiálem, daty i rozpočtem.</p>
               <Link href={poptat} className="btn btn--sm">
@@ -237,6 +237,7 @@ export function ServicePageTemplate({ page }: { page: ServicePage }) {
 
       {/* Final CTA */}
       <FinalCta
+        circleMotion
         title={page.finalTitle}
         cta={{ label: page.finalCta, href: poptat }}
         secondary={{ label: "Prohlédnout realizace", href: "/realizace" }}
@@ -261,6 +262,6 @@ export function ServicePageTemplate({ page }: { page: ServicePage }) {
           })),
         }}
       />
-    </>
+    </CircleMotion>
   );
 }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { CircleMotion } from "@/components/CircleMotion";
 import { ParallaxHeading } from "@/components/ParallaxHeading";
 import { allGuides } from "@/lib/guides";
 import { polepyLinks, reklamaLinks, studioLinks, technologieLinks, tiskLinks } from "@/lib/nav";
@@ -34,11 +35,11 @@ const pusobnostPages = [
 
 function LinkList({ title, items }: { title: string; items: { label: string; href: string }[] }) {
   return (
-    <div>
-      <h2 className="h3" style={{ marginBottom: "1rem" }}>
+    <div data-pilot-sequence="reading">
+      <h2 className="h3" data-pilot-enter="heading" style={{ marginBottom: "1rem" }}>
         {title}
       </h2>
-      <ul style={{ listStyle: "none", padding: 0, display: "grid", gap: "0.5rem" }}>
+      <ul data-pilot-enter style={{ listStyle: "none", padding: 0, display: "grid", gap: "0.5rem" }}>
         {items.map((item) => (
           <li key={item.href}>
             <Link href={item.href} className="arrow-link" style={{ borderBottom: "none" }}>
@@ -53,7 +54,7 @@ function LinkList({ title, items }: { title: string; items: { label: string; hre
 
 export default function MapaWebuPage() {
   return (
-    <>
+    <CircleMotion className="content-page">
       <Breadcrumbs items={[{ label: "Mapa webu", href: "/mapa-webu" }]} />
       <section className="section container">
         <ParallaxHeading text="Mapa webu" className="h2" stagger />
@@ -91,6 +92,6 @@ export default function MapaWebuPage() {
           />
         </div>
       </section>
-    </>
+    </CircleMotion>
   );
 }

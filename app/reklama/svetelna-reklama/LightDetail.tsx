@@ -23,9 +23,9 @@ export function LightDetail({ page, crumbs }: { page: LightDetailPage; crumbs: L
 
       <LightShow quote={quote} />
 
-      <section className={`container ${hub.handover}`} id="navrh">
+      <section className={`container ${hub.handover}`} id="navrh" data-pilot-sequence="reading">
         <SectionHead title="Odkud vás lidé hledají?" circleMotion />
-        <div className={hub.places} data-pilot-sequence="reading">
+        <div className={hub.places}>
           <div data-pilot-enter>
             <h3>Z protější zastávky</h3>
             <p>Postavte se tam, kde zákazník poprvé hledá váš vchod. Vyfoťte ho i se sousedními výlohami. Podle vzdálenosti navrhneme výšku písmen. Podle večerní fotky poznáme, s jakým světlem v ulici bude nápis sousedit.</p>
@@ -44,7 +44,7 @@ export function LightDetail({ page, crumbs }: { page: LightDetailPage; crumbs: L
         </div>
       </section>
 
-      <section id="montaz" className={hub.caseStudy} data-inquiry-clearance="">
+      <section id="montaz" className={hub.caseStudy} data-inquiry-clearance="" data-pilot-sequence="reading">
         <div className={`container ${hub.caseGrid}`}>
           <h2 className="h2" data-pilot-enter="heading">Dvě světla nad jedenácti metry plachty.</h2>
           <PhotoViews name="andante" legend="Držák s rameny pro nasvícení banneru hotelu Andante v Praze"
@@ -54,7 +54,7 @@ export function LightDetail({ page, crumbs }: { page: LightDetailPage; crumbs: L
               { id: "montaz", label: "Montáž", src: "/images/realizace-andante-montaz-optimized.jpg", alt: "Lešení na úzkém chodníku před pražským hotelem během montáže" },
               { id: "ulice", label: "Z ulice", src: "/images/realizace-andante-hero-optimized.jpg", alt: "Svislý jedenáctimetrový banner s názvem hotelu Andante na fasádě nad chodníkem" },
             ]} />
-          <div className={hub.caseText} data-pilot-sequence="reading">
+          <div className={hub.caseText}>
             <p data-pilot-enter>Z ulice vidíte jméno hotelu. Z lešení je vidět, co ho po setmění osvětluje. Pro pražský hotel Andante jsme navrhli držák banneru i s rameny pro nasvícení z obou stran.</p>
             <p data-pilot-enter>Polohu určilo místo, kde jsme mohli držák ukotvit do nosné stěny. V úzké ulici jsme zajistili zábor části chodníku a celou sestavu namontovali z lešení za provozu hotelu.</p>
             <Link href="/tisk/bannery-a-plachty" className="arrow-link" data-pilot-enter><LinkLabel>Tisk a uchycení bannerů</LinkLabel></Link>
@@ -64,9 +64,9 @@ export function LightDetail({ page, crumbs }: { page: LightDetailPage; crumbs: L
 
       <LightUsage />
 
-      <section className={`container ${hub.handover}`} id="vyroba">
+      <section className={`container ${hub.handover}`} id="vyroba" data-pilot-sequence="reading">
         <SectionHead title="Od zaměření po rozsvícení" circleMotion />
-        <div className={hub.places} data-pilot-sequence="reading">
+        <div className={hub.places}>
           <div data-pilot-enter>
             <h3>Výroba v Opavě</h3>
             <p>U prosvětlených písmen chceme, abyste i zblízka viděli souvislou plochu světla. V dílně proto ještě před cestou na montáž rozsvítíme LED moduly pod čelem a zkontrolujeme i úzké tahy a rohy písmen.</p>

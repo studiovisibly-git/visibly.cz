@@ -124,7 +124,7 @@ export function ProductView({
 
   return (
     <>
-      <div className="prod__media" aria-busy={!detail && !failed}>
+      <div className="prod__media" data-pilot-enter={Title === "h1" || undefined} aria-busy={!detail && !failed}>
         {/* Fotka potřebuje vlastní světlou plochu, na které splyne její bílé
             pozadí. Nestačí ji dát obrázku — multiply se míchá s tím, co je
             pod ním, ne s jeho vlastním pozadím. */}
@@ -160,7 +160,7 @@ export function ProductView({
         )}
       </div>
 
-      <div className="prod__copy">
+      <div className="prod__copy" data-pilot-enter={Title === "h1" || undefined}>
         <span className="eyebrow">{product.subName}</span>
         <Title className="h2 prod__title">{product.name}</Title>
         <p className="prod__code">

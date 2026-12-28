@@ -176,7 +176,7 @@ const faq = [
 function PrintExample() {
   return (
     <section className={styles.caseStudy} id="bbq-art" aria-labelledby="vyroba">
-      <div className={`container ${styles.caseGrid}`}>
+      <div className={`container ${styles.caseGrid}`} data-pilot-sequence="reading">
         <h2 className="h2" data-pilot-enter="heading" id="vyroba">Od archu k hotové samolepce</h2>
         <PhotoViews
           name="bbq"
@@ -185,7 +185,7 @@ function PrintExample() {
           initial="arch"
           project={{ label: "Projekt BBQ ART", href: "/realizace/bbq-art" }}
         />
-        <div className={styles.caseText} data-pilot-sequence="reading">
+        <div className={styles.caseText}>
           <p data-pilot-enter>Pro opavský food truck BBQ ART jsme vytiskli věrnostní kartičky a samolepky. Hosté sbírají body na burger zdarma. Obsluha potřebuje každý bod rychle sloupnout a nalepit.</p>
           <dl>
             <div data-pilot-enter>
@@ -219,7 +219,7 @@ export default function TiskPage() {
         scrollLabel="Vybrat výrobek"
         hint="Pro cenu stačí rozměr, počet kusů a město."
       >
-        <div className={`hero__example ${styles.example}`}>
+        <div data-pilot-enter className={`hero__example ${styles.example}`}>
           <div className={styles.sticker}>
             <div className="media media--circle">
               <LazyVideo
@@ -254,9 +254,9 @@ export default function TiskPage() {
         <CircleFaq inSequence name="tisk-otazky" items={faq} />
       </section>
 
-      <section id="predani" className={`container ${styles.handover}`}>
+      <section id="predani" className={`container ${styles.handover}`} data-pilot-sequence="reading">
         <SectionHead circleMotion title="Kde chcete tisk převzít?" />
-        <div className={styles.places} data-pilot-sequence="reading">
+        <div className={styles.places}>
           <div data-pilot-enter>
             <h3>Osobně v Opavě</h3>
             <p>Tiskneme v Komárovské ulici. Jakmile bude zakázka připravená, domluvíme se na vyzvednutí. U velkých desek vám předem řekneme rozměry, ať víte, jestli se vejdou do auta.</p>

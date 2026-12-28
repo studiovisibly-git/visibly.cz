@@ -30,7 +30,7 @@ export function LargeFormatSections({ quote }: { quote: LinkItem }) {
 
       <SizeStudy />
 
-      <section className={`container ${hub.handover}`} id="realizace">
+      <section className={`container ${hub.handover}`} id="realizace" data-pilot-sequence="reading">
         <SectionHead circleMotion title="Zblízka i přes ulici" />
         <div className="stagger-gallery">
           <WorkCard circleMotion href="/realizace/rezani-betonu" eyebrow="Řezání betonu · Opava"
@@ -46,9 +46,9 @@ export function LargeFormatSections({ quote }: { quote: LinkItem }) {
         </div>
       </section>
 
-      <section className={`container ${hub.handover}`} id="cena">
+      <section className={`container ${hub.handover}`} id="cena" data-pilot-sequence="reading">
         <SectionHead circleMotion title="Kolik stojí velkoplošný tisk?" />
-        <div className={hub.places} data-pilot-sequence="reading">
+        <div className={hub.places}>
           <div data-pilot-enter>
             <h3>Od plochy k hotovému kusu</h3>
             <p>U plachty 4 × 2 m na plot počítáme 8 m² tisku, 12 metrů zpevněného lemu a kovová oka. U stejného motivu na výloze naceníme fólii, ořez a nalepení.</p>
@@ -93,7 +93,7 @@ export function ObjectPrintSections({ quote }: { quote: LinkItem }) {
       </ProductChoices>
 
       <section id="povrchy" className={hub.caseStudy} aria-labelledby="primy-tisk">
-        <div className={`container ${hub.caseGrid}`}>
+        <div className={`container ${hub.caseGrid}`} data-pilot-sequence="reading">
           <h2 className="h2" id="primy-tisk" data-pilot-enter="heading">Jedno logo, tři způsoby tisku.</h2>
           <PhotoViews
             name="potisk"
@@ -108,7 +108,7 @@ export function ObjectPrintSections({ quote }: { quote: LinkItem }) {
                 alt: "Oranžová barva ve třech pruzích na modrém víku přechází do červené" },
             ]}
           />
-          <div className={hub.caseText} data-pilot-sequence="reading">
+          <div className={hub.caseText}>
             <p data-pilot-enter>Pod obrázkem si porovnejte tři provedení stejného motivu. Na tiskárně Mutoh XpertJet 461UF umíme vrstvy také kombinovat.</p>
             <dl>
               <div data-pilot-enter>
@@ -148,9 +148,9 @@ export function ObjectPrintSections({ quote }: { quote: LinkItem }) {
         },
       ]} />
 
-      <section id="cena" className={`container ${hub.handover}`}>
+      <section id="cena" className={`container ${hub.handover}`} data-pilot-sequence="reading">
         <SectionHead circleMotion title="Kolik stojí potisk reklamních předmětů?" />
-        <div className={hub.places} data-pilot-sequence="reading">
+        <div className={hub.places}>
           <div data-pilot-enter>
             <h3>Potisk vlastních předmětů</h3>
             <p>Potisk propisek a metrů naceníme zvlášť, i když na nich bude stejné logo. Každý tvar vyžaduje jiné upevnění. Cenu ovlivní počet kusů, velikost motivu, počet potištěných stran i vrstvy bílé a laku.</p>

@@ -79,7 +79,7 @@ export function ObjectPicker({ quote }: { quote: LinkItem }) {
           </div>
         ))}
       </fieldset>
-      <div className={styles.selection} data-inquiry-clearance="">
+      <div className={styles.selection} data-pilot-enter data-inquiry-clearance="">
         <div aria-live="polite">
           {selected ? <><p>{picked.map(id => objectNames[id]).join(" · ")}</p>
             <button type="button" onClick={() => setPicked([])}>Zrušit výběr</button></>

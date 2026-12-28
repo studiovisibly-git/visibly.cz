@@ -23,7 +23,7 @@ const KATALOG = "/reklama/reklamni-textil/katalog-malfini";
  */
 export function CatalogStrip() {
   return (
-    <Link href={KATALOG} className="cat-strip" data-reveal>
+    <Link href={KATALOG} className="cat-strip" data-pilot-enter>
       <div className="cat-strip__copy">
         <span className="eyebrow">Online katalog</span>
         <h2 className="h2">Firemní textil si vyberete sami.</h2>

@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { Hero } from "@/components/Hero";
-import { Accordion } from "@/components/Accordion";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { Media } from "@/components/Media";
+import { CircleFaq } from "@/components/CircleFaq";
+import { CircleMotion } from "@/components/CircleMotion";
 import { Band, FinalCta, ProofStrip, SectionHead } from "@/components/Sections";
 import { buildMetadata } from "@/lib/seo";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/site";
@@ -36,7 +36,7 @@ const plochyFaq = [
 
 export default function ReklamniPlochyPage() {
   return (
-    <>
+    <CircleMotion className="content-page">
       <Breadcrumbs items={[{ label: "Reklamní plochy Opava", href: "/reklamni-plochy-opava" }]} />
 
       <Hero
@@ -59,27 +59,28 @@ export default function ReklamniPlochyPage() {
 
       <section className="section container" id="jak-to-funguje">
         <SectionHead
+          circleMotion="reading"
           title="Jedna objednávka. Celá kampaň."
           text="Plochu, tisk i výlep vyřešíte na jednom místě — a kampaň může viset v řádu dnů."
           indent={1}
         />
-        <div className="directory">
-          <article className="dir-card" data-reveal>
+        <div className="directory" data-pilot-sequence>
+          <article className="dir-card" data-pilot-enter="card">
             <span className="num">01</span>
             <h3>Vyberete plochu a termín</h3>
             <p>Pošleme aktuální nabídku volných ploch s fotkami a cenami.</p>
           </article>
-          <article className="dir-card" data-reveal>
+          <article className="dir-card" data-pilot-enter="card">
             <span className="num">02</span>
             <h3>Dodáte podklady — nebo jen zadání</h3>
             <p>Grafiku kampaně navrhneme, nebo zkontrolujeme vaše data.</p>
           </article>
-          <article className="dir-card" data-reveal>
+          <article className="dir-card" data-pilot-enter="card">
             <span className="num">03</span>
             <h3>Vytiskneme a nainstalujeme</h3>
             <p>Tisk z vlastního stroje, instalace naší partou.</p>
           </article>
-          <article className="dir-card" data-reveal>
+          <article className="dir-card" data-pilot-enter="card">
             <span className="num">04</span>
             <h3>Kampaň visí</h3>
             <p>Pošleme fotodokumentaci — vidíte, za co platíte.</p>
@@ -95,16 +96,17 @@ export default function ReklamniPlochyPage() {
         />
       </section>
 
-      <section className="section section--rule container">
-        <SectionHead eyebrow="Časté dotazy" title="Než si pronajmete plochu" />
-        <Accordion items={plochyFaq} />
+      <section className="section section--rule container" data-pilot-sequence="reading">
+        <SectionHead circleMotion eyebrow="Časté dotazy" title="Než si pronajmete plochu" />
+        <CircleFaq inSequence name="plochy-otazky" items={plochyFaq} />
       </section>
 
       <FinalCta
+        circleMotion
         title="Chcete viset v Opavě?"
         text="Napište termín a rozpočet — vrátíme nabídku volných ploch."
         cta={{ label: "Poptat plochu", href: poptavkaUrl("reklamni-plochy-opava") }}
       />
-    </>
+    </CircleMotion>
   );
 }

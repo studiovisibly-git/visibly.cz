@@ -1,14 +1,15 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { documentTop, LERP, onScrollFrame } from "@/lib/motion";
 import { mountCircleRow } from "./circleRowMotion";
 import "@/styles/circle-motion.css";
 
-function animateCircle(root: HTMLElement, fullViewport: boolean) {
+function animateCircle(root: HTMLElement, fullViewport: boolean, dynamic: boolean) {
   const stopRows = Array.from(root.querySelectorAll<HTMLElement>(".circle-row[data-pilot-sequence]"), mountCircleRow);
-  const elements = Array.from(root.querySelectorAll<HTMLElement>("[data-pilot-enter]"));
+  const entries = () => root.querySelectorAll<HTMLElement>("[data-pilot-enter]:not(.pilot-entered)");
+  let elements = entries();
   const headings = Array.from(root.querySelectorAll<HTMLElement>("[data-pilot-drift]"), element => ({
     element,
     hero: element.dataset.pilotDrift === "hero",
@@ -50,28 +51,30 @@ function animateCircle(root: HTMLElement, fullViewport: boolean) {
   function settle(element: HTMLElement) {
     for (const observer of observers) observer.unobserve(element);
     visible.delete(element);
-    element.classList.remove("pilot-entering");
+    element.classList.remove("pilot-entering", "pilot-waiting");
     element.classList.add("pilot-entered");
   }
 
   function interact(event: Event) {
     if (!(event.target instanceof Element)) return;
     // Při stisku se nesmí odkaz nebo tlačítko přesunout pod prstem před událostí click.
-    if (opening && event.type === "focusin" && event.target.matches("a:active, button:active")) return;
+    if (event.type === "focusin" && event.target.matches(":active:not(:focus-visible)")) return;
     const target = event.target.closest<HTMLElement>("[data-pilot-enter]");
     if (target) settle(target);
     const control = event.target.closest("a, button, summary, input, select, textarea, label");
     if (control) {
-      const group = control.closest("[data-pilot-controls]") ?? control;
-      group.querySelectorAll<HTMLElement>("[data-pilot-enter]").forEach(settle);
+      // U odkazu na kartu nebo u summary se animuje obsah uvnitř ovladače.
+      control.querySelectorAll<HTMLElement>(".pilot-waiting, .pilot-entering").forEach(settle);
+      // Kliknutí v prvním kroku nesmí přeskočit nástupy dalších kroků pod obrazovkou.
+      control.closest("[data-pilot-controls]")?.querySelectorAll<HTMLElement>(".pilot-entering").forEach(settle);
     }
   }
 
   function startEntries() {
     frame = 0;
     const now = performance.now();
-    // Po skoku na jinou část průvodce nečekáme na položky z předchozí obrazovky.
-    if (opening && Math.abs(window.scrollY - lastScroll) > observedHeight / 2) {
+    // Po skoku na jinou část stránky nečekáme na položky z předchozí obrazovky.
+    if (Math.abs(window.scrollY - lastScroll) > observedHeight / 2) {
       nextStart = new WeakMap();
     }
     lastScroll = window.scrollY;
@@ -102,9 +105,21 @@ function animateCircle(root: HTMLElement, fullViewport: boolean) {
         element.style.setProperty("--pilot-entry-delay", Math.round(delay) + "ms");
         nextStart.set(group, now + delay + gap);
       }
+      element.classList.remove("pilot-waiting");
       element.classList.add("pilot-entered", "pilot-entering");
     }
     visible.clear();
+  }
+
+  function register() {
+    for (const element of elements) {
+      if (element.classList.contains("pilot-entered")) continue;
+      // Jen úvod a výslovně označené ovládání začínají už u spodní hrany.
+      const edge = element.closest("[data-pilot-opening], [data-pilot-edge]");
+      const index = edge ? 2 : element.closest("summary") ? 1 : 0;
+      (observers[index] ?? observers[0]).observe(element);
+      element.classList.add("pilot-waiting");
+    }
   }
 
   function observe() {
@@ -113,8 +128,7 @@ function animateCircle(root: HTMLElement, fullViewport: boolean) {
     for (const observer of observers) observer.disconnect();
     observers.length = 0;
     const footer = root.classList.contains("footer__grid");
-    const insets = footer ? [.10] : [.15, .20];
-    if (opening) insets.push(0);
+    const insets = fullViewport ? [0] : footer ? [.10] : [.15, .20, 0];
     for (const inset of insets) {
       observers.push(new IntersectionObserver(changes => {
         for (const change of changes) {
@@ -123,15 +137,9 @@ function animateCircle(root: HTMLElement, fullViewport: boolean) {
           else visible.delete(element);
         }
         if (visible.size && !frame) frame = requestAnimationFrame(startEntries);
-      }, { rootMargin: `0px 0px -${Math.round(observedHeight * (fullViewport ? 0 : inset))}px 0px` }));
+      }, { rootMargin: `0px 0px -${Math.round(observedHeight * inset)}px 0px` }));
     }
-    for (const element of elements) {
-      if (element.classList.contains("pilot-entered")) continue;
-      // Úvod a ovládání mohou sahat až k okraji. Články počkají, až budou v záběru.
-      const edge = opening && element.closest("[data-pilot-opening], [data-pilot-edge]");
-      const index = edge ? 2 : element.closest("summary") ? 1 : 0;
-      observers[index].observe(element);
-    }
+    register();
   }
 
   function end(event: AnimationEvent) {
@@ -141,8 +149,8 @@ function animateCircle(root: HTMLElement, fullViewport: boolean) {
   }
 
   // Při pomalém načtení skriptů už CSS ukázalo obsah. Čtenáři ho znovu neschováme.
-  if (opening && getComputedStyle(root).getPropertyValue("--pilot-visible").trim() === "1") {
-    const shown = elements.filter(element => {
+  if (getComputedStyle(root).getPropertyValue("--pilot-visible").trim() === "1") {
+    const shown = Array.from(elements).filter(element => {
       const rect = element.getBoundingClientRect();
       return rect.height && rect.bottom > 0 && rect.top < window.innerHeight;
     });
@@ -162,6 +170,18 @@ function animateCircle(root: HTMLElement, fullViewport: boolean) {
   resize.observe(root);
   root.querySelectorAll("section, [data-pilot-drift]").forEach(node => resize.observe(node));
   observe();
+  // Nová pole poptávky i filtrované karty se mohou objevit až po načtení.
+  // Odpojíme i dosud neviděné položky z předchozího výběru.
+  const additions = dynamic ? new MutationObserver(changes => {
+    const hasEntries = (node: Node) => node instanceof Element
+      && (node.matches("[data-pilot-enter]") || node.querySelector("[data-pilot-enter]"));
+    if (!changes.some(change => [...change.addedNodes, ...change.removedNodes].some(hasEntries))) return;
+    for (const observer of observers) observer.disconnect();
+    visible.clear();
+    elements = entries();
+    register();
+  }) : null;
+  additions?.observe(root, { childList: true, subtree: true });
   root.classList.add("pilot-motion-ready");
   window.addEventListener("resize", observe);
   root.addEventListener("toggle", measure, true);
@@ -173,10 +193,11 @@ function animateCircle(root: HTMLElement, fullViewport: boolean) {
     for (const stopRow of stopRows) stopRow();
     stopScrolling?.();
     resize.disconnect();
+    additions?.disconnect();
     for (const observer of observers) observer.disconnect();
     cancelAnimationFrame(frame);
     root.classList.remove("pilot-motion-ready");
-    root.querySelectorAll(".pilot-entering").forEach(element => element.classList.remove("pilot-entering"));
+    root.querySelectorAll(".pilot-entering, .pilot-waiting").forEach(element => element.classList.remove("pilot-entering", "pilot-waiting"));
     for (const heading of headings) heading.element.style.removeProperty("--pilot-drift");
     window.removeEventListener("resize", observe);
     root.removeEventListener("toggle", measure, true);
@@ -187,26 +208,29 @@ function animateCircle(root: HTMLElement, fullViewport: boolean) {
   };
 }
 
-export function CircleMotion({ children, className, sequence, fullViewport = false, persist = false }: {
+export function CircleMotion({ children, className, sequence, fullViewport = false, persist = false, dynamic = false, ...props }: {
   children: ReactNode;
   className: string;
-  sequence?: "reading";
+  sequence?: "reading" | "";
+  "aria-busy"?: boolean;
   /** V úvodu zobrazit i akce těsně nad spodním okrajem obrazovky. */
   fullViewport?: boolean;
   /** Zachovat průběh při změně adresy v dialogu nad stejným obsahem. */
   persist?: boolean;
+  /** Sledovat i dodatečně vložené položky seznamu. */
+  dynamic?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const motionKey = persist ? null : pathname;
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = ref.current;
     if (!root || !("IntersectionObserver" in window) || !("ResizeObserver" in window)) return;
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let stop: (() => void) | undefined;
     const configure = (reduced: boolean) => {
       stop?.();
-      stop = reduced ? undefined : animateCircle(root, fullViewport);
+      stop = reduced ? undefined : animateCircle(root, fullViewport, dynamic);
     };
     const change = (event: MediaQueryListEvent) => configure(event.matches);
     configure(preference.matches);
@@ -219,6 +243,6 @@ export function CircleMotion({ children, className, sequence, fullViewport = fal
         element.style.removeProperty("--pilot-entry-delay");
       });
     };
-  }, [motionKey, fullViewport]);
-  return <div ref={ref} className={className} data-pilot-sequence={sequence}>{children}</div>;
+  }, [motionKey, fullViewport, dynamic]);
+  return <div ref={ref} {...props} className={className} data-pilot-root="" data-pilot-sequence={sequence}>{children}</div>;
 }

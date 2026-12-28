@@ -62,7 +62,7 @@ function Opening() {
       scrollLabel="Vybrat polep"
       hint="Vložte odkaz na fotky nebo je pošlete e-mailem."
     >
-      <Link className={`hero__example ${styles.example}`} href="/realizace/ps-green">
+      <Link data-pilot-enter className={`hero__example ${styles.example}`} href="/realizace/ps-green">
         <div className={styles.sticker}>
           <Media
             media={{
@@ -84,11 +84,11 @@ function Opening() {
 function VehicleComparison() {
   return (
     <section className={styles.caseStudy} id="auta" aria-labelledby="rozsah">
-      <div className={`container ${styles.caseGrid}`}>
+      <div className={`container ${styles.caseGrid}`} data-pilot-sequence="reading">
         <h2 className="h2" data-pilot-enter="heading" id="rozsah">Na jak dlouho budete bez auta?</h2>
         <VehicleViews />
 
-        <div className={styles.caseText} data-pilot-sequence="reading">
+        <div className={styles.caseText}>
           <dl>
             <div data-pilot-enter>
               <dt>Logo a kontakt</dt>
@@ -119,7 +119,7 @@ function VehicleComparison() {
 
 function ShopWindows() {
   return (
-    <section className={`container ${local.glass}`}>
+    <section className={`container ${local.glass}`} data-pilot-sequence="reading">
       <SectionHead circleMotion title="Kolik má být přes sklo vidět?" indent={1} />
       <div className="stagger-gallery">
         <WorkCard
@@ -169,9 +169,9 @@ export default function PolepyPage() {
       <VehicleComparison />
       <ShopWindows />
 
-      <section className={`container ${styles.handover}`}>
+      <section className={`container ${styles.handover}`} data-pilot-sequence="reading">
         <SectionHead circleMotion title="Kde se potkáme?" />
-        <div className={styles.places} data-pilot-sequence="reading">
+        <div className={styles.places}>
           <div data-pilot-enter>
             <h3>Vůz přivezete do Opavy</h3>
             <p>Po schválení návrhu domluvíme čas přistavení i vyzvednutí. Auto přivezte čisté a bez vosku. Firemní vozy polepíme postupně, aby mohly dál jezdit.</p>

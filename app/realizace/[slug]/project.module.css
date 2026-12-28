@@ -4,8 +4,6 @@
   --half: clamp(32px, 4vw, 60px);
   overflow: clip;
 }
-.project :global(.final__title .tline) { animation: none; }
-.project :global(.final__title .tline) > span { display: block; }
 .project :global(.final p) { max-width: 32rem; text-wrap: balance; }
 .project a:is(:focus-visible), .lightbox button:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 

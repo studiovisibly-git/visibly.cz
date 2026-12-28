@@ -1,15 +1,8 @@
 .homeBody { --home-inset: 150px; }
 /* Text stoupá po skupinách v rytmu pilotu technologií. Vodorovný
    posun řádků a pohyb obrysů kruhů zůstávají na samostatné vrstvě. */
-.homeBody :global(.final__title .tline) { animation: none; }
-.homeBody :global(.final__title .tline) > span { display: block; }
 @media screen and (prefers-reduced-motion: no-preference) {
   .homeBody { --pilot-circle-rise: 36px; }
-  .homeBody :global(.pilot-entering[data-pilot-enter="heading"]) {
-    --pilot-in-x: 0px;
-    --pilot-in-y: clamp(40px, 5vw, 72px);
-  }
-  .homeBody :global(.final__title .pilot-entering),
   .why h2 :global(.pilot-entering) {
     --pilot-time: 1s;
     --pilot-in-y: .75em;

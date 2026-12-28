@@ -46,9 +46,9 @@ export function BannerPrice({ label }: { label: string }) {
   }
 
   return (
-    <section className={`container ${styles.section}`} id="cena" aria-labelledby="cena-title">
+    <section className={`container ${styles.section}`} id="cena" aria-labelledby="cena-title" data-pilot-sequence="reading">
       <h2 className="h2" id="cena-title" data-pilot-enter="heading">Co ovlivňuje cenu banneru?</h2>
-      <div className={styles.layout}>
+      <div className={styles.layout} data-pilot-controls="">
         <div className={styles.fields} data-pilot-enter>
           <p>Zkuste si vlastní rozměr. Lem počítáme po celém obvodu plachty.</p>
           <div className="banner-presets">

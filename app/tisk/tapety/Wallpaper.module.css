@@ -38,8 +38,8 @@
   .material .photo { grid-area: 1 / 2 / 3; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .plan:global(.pilot-entering) .rulers path { animation: measure 1s .2s var(--ease-out) both; stroke-dasharray: 1; }
-  .plan:global(.pilot-entering) .rulers path + path { animation-delay: .35s; }
+  .plan:global(.pilot-entering) .rulers path { animation: measure .6s calc(var(--pilot-delay) + .08s) var(--ease-out) both; stroke-dasharray: 1; }
+  .plan:global(.pilot-entering) .rulers path + path { animation-delay: calc(var(--pilot-delay) + .18s); }
   .replay svg { transition: transform .6s var(--ease-out); }
   .replay:hover svg { transform: rotate(-45deg); }
 }

@@ -13,9 +13,9 @@ export function ReadingTest() {
   const scale = 3 / (2 + distance);
 
   return (
-    <section id="citelnost" className={`container ${s.study}`} data-pilot-controls="" data-inquiry-clearance="">
+    <section id="citelnost" className={`container ${s.study}`} data-pilot-sequence="reading" data-pilot-controls="" data-inquiry-clearance="">
       <h2 className="h2" data-pilot-enter="heading">Co přečtete z druhé strany uličky?</h2>
-      <div className={s.testView}>
+      <div className={s.testView} data-pilot-enter>
         <div className={stand.room} role="img"
           aria-label={`Ukázka roll-upu s ${dense ? "podrobným programem" : "velkým nápisem Filmy z hor"} ze vzdálenosti ${distance} m${counter ? " za pultem" : ""}`}>
           <div className={stand.model} style={{ transform: `translateY(${(1-scale)*29}%) scale(${scale})` }}>
@@ -31,7 +31,7 @@ export function ReadingTest() {
           aria-valuetext={distance + " m"} onChange={event => setDistance(event.currentTarget.valueAsNumber)} />
         <div className={s.scale} aria-hidden="true"><span>1 m</span><span>8 m</span></div>
       </div>
-      <div className={s.testText}>
+      <div className={s.testText} data-pilot-enter>
         <p>Na co vás zveme a kam máte jít? Zkuste poodstoupit na osm metrů. Pak si na stejném stojanu porovnejte dvě pozvánky.</p>
         <fieldset>
           <legend>Co dáme na roll-up?</legend>

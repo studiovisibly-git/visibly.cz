@@ -45,9 +45,9 @@ export function SizeStudy() {
   }, [selected]);
 
   return (
-    <section className={`container ${styles.section}`} id="rozmer" aria-labelledby="format-title">
+    <section className={`container ${styles.section}`} id="rozmer" aria-labelledby="format-title" data-pilot-sequence="reading">
       <h2 className="h2" id="format-title" data-pilot-enter="heading">Půjde to bez spoje?</h2>
-      <div className={styles.layout}>
+      <div className={styles.layout} data-pilot-controls="">
         <div className={styles.diagram} data-invalid={!print || undefined} data-pilot-enter>
           <PrintProof {...(print ?? example)} />
         </div>
@@ -75,7 +75,7 @@ export function SizeStudy() {
           {print && <Link className="btn btn--solid" prefetch={false} href={print.href}>Nacenit {print.size}</Link>}
         </div>
       </div>
-      <div className={styles.methods} data-pilot-sequence>
+      <div className={styles.methods} data-pilot-sequence="reading">
         <div data-pilot-enter>
           <Link className="arrow-link" href="/technologie/rolovy-uv-tisk"><LinkLabel>Rolový UV tisk do 3,2 m</LinkLabel></Link>
           <p>U plachty 4 × 2 m vedou dva metry napříč rolí. Čtyři metry odvineme po délce. Na stroji Agfa tak můžeme potisknout celou plachtu najednou.</p>

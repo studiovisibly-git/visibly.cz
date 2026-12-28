@@ -26,8 +26,8 @@ export function SignPlanner({ street, children }: { street: ReactNode; children:
     <>
       <SignStudy selected={order.distance} choose={distance => update({ distance })}>{street}</SignStudy>
       {children}
-      <section id="zadani" className={`container ${hub.handover} ${s.estimate}`} data-pilot-controls="">
-        <div className={s.bill} data-pilot-sequence="reading">
+      <section id="zadani" className={`container ${hub.handover} ${s.estimate}`} data-pilot-controls="" data-pilot-sequence="reading">
+        <div className={s.bill}>
           <h2 className="h2" data-pilot-enter="heading">Kolik stojí reklamní cedule?</h2>
           <p data-pilot-enter>U menší cedule vyjde výroba s tiskem orientačně na několik tisíc korun bez DPH. Dopravu a montáž počítáme zvlášť.</p>
           <h3 data-pilot-enter>Příklad pro ceduli 100 × 50 cm</h3>
