@@ -128,9 +128,17 @@ export type LightDetailPage = DetailPageBase & {
   heroMedia: MediaSpec & { src: string; alt: string };
 };
 
-export type ServicePage = StandardServicePage | LightDetailPage | IdentityDetailPage | PrintDetailPage | VehicleDetailPage | StorefrontDetailPage;
+export type SignDetailPage = DetailPageBase & {
+  hub: "reklama";
+  slug: "reklamni-cedule";
+  signProject: string;
+  heroMedia: MediaSpec & { src: string; alt: string };
+};
+
+export type ServicePage = StandardServicePage | SignDetailPage | LightDetailPage | IdentityDetailPage | PrintDetailPage | VehicleDetailPage | StorefrontDetailPage;
 
 export type GuideBlock =
+  | { link: LinkItem }
   | { h2: string }
   | { h3: string }
   | { p: string }

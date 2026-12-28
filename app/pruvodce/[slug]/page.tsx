@@ -29,6 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 function Block({ block }: { block: GuideBlock }) {
+  if ("link" in block) return <p><Link className="arrow-link" href={block.link.href}><LinkLabel>{block.link.label}</LinkLabel></Link></p>;
   if ("h2" in block) return <h2>{block.h2}</h2>;
   if ("h3" in block) return <h3>{block.h3}</h3>;
   if ("p" in block) return <p>{block.p}</p>;

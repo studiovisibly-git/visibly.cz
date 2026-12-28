@@ -236,7 +236,7 @@ const STRANKY: Record<string, Stranka> = {
   },
 
   "/reklama/reklamni-cedule": {
-    label: "Poptat ceduli", hint: "Kam ji připevníte?",
+    label: "Nacenit ceduli", hint: "Kam ji připevníte?",
     photo: "/images/realizace-rezani-betonu-hero-optimized.jpg",
   },
   "/reklama/svetelna-reklama": {
@@ -388,7 +388,8 @@ export function temaListy(pathname: string, selection: string | null) {
   if (pathname === "/reklama/svetelna-reklama" && selection?.startsWith(`/kontakt?sluzba=${topic.slug}&svetlo=`)) {
     return { ...topic, href: selection, hint: "Provedení přeneseme do zadání." };
   }
-  if (pathname === "/navrh-loga-a-vizualni-identity" && selection?.startsWith(`/kontakt?sluzba=${topic.slug}&`)) {
+  if ((pathname === "/navrh-loga-a-vizualni-identity" || pathname === "/reklama/reklamni-cedule") &&
+      selection?.startsWith(`/kontakt?sluzba=${topic.slug}&`)) {
     return { ...topic, href: selection, hint: "Výběr přeneseme do zadání." };
   }
   if (pathname === "/moravskoslezsky-kraj" && selection?.startsWith("/kontakt?misto=")) {

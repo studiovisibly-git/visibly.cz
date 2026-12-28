@@ -190,23 +190,25 @@ export const guidesPolepyReklama: Guide[] = [
     featured: true,
     body: [
       {
-        p: "Zákazník, který vás nenajde, je zákazník konkurence. Označení provozovny přitom není o jedné velké ceduli — je to řetěz drobných rozhodnutí podél cesty zákazníka. Projděme ho v pořadí, v jakém se vyplatí investovat.",
+        p: "Nad dveřmi už máte jméno firmy, ale lidé pořád volají z parkoviště. Začněte tam, kde zabloudí poprvé. Někdy pomůže větší nápis na fasádě, jindy jediná šipka u brány.",
       },
-      { h2: "1. Hlavní označení: kdo tu je" },
+      { h2: "1. Co uvidí lidé z ulice?" },
       {
-        p: "Cedule nebo 3D logo na fasádě, čitelné z hlavního směru příchodu — což nemusí být kolmo od vchodu! Postavte se tam, odkud lidé reálně přicházejí, a zkontrolujte, co vidí. Časté překvapení: z boční ulice není vidět nic.",
+        p: "Přijďte ke vchodu ze zastávky nebo od parkoviště. Kde se poprvé musíte rozhodnout, kudy dál? Odtud by měl být vidět název na fasádě. Pokud k vám lidé chodí podél domu, uvidí dřív výstrč kolmo ke zdi.",
       },
-      { h2: "2. Výloha a vchod: co tu najdu" },
+      { link: { label: "Vybrat ceduli pro provozovnu", href: "/reklama/reklamni-cedule" } },
+      { h2: "2. Které dveře jsou vaše?" },
       {
-        p: "Výloha doplní hlavní označení o nabídku a otevírací dobu. Dveře jasně označte — návštěvník nesmí váhat, kudy se vchází. Detailně to rozebíráme v průvodci o výlohách.",
+        p: "Do výlohy dejte jednu hlavní službu nebo výrobek. Název ze štítu zopakujte na dveřích, zvlášť když je vedle sebe několik vchodů. Tady se lidé zastaví a mají čas přečíst si i otevírací dobu.",
       },
-      { h2: "3. Navádění: kudy k vám" },
+      { h2: "3. Kudy do dvora nebo do patra?" },
       {
-        p: "Sídlíte ve dvoře, patře nebo pasáži? Pak je navádění důležitější než hlavní cedule: směrovka u vjezdu, značka na zvoncích, šipka na schodišti. Každý rozhodovací bod cesty potřebuje jednu jasnou informaci.",
+        p: "Zkuste si projít cestu od brány až ke zvonku. U každé odbočky dejte šipku tam, kde ji návštěvník uvidí ještě před zatáčkou. Na schodišti stačí číslo patra, na konci chodby číslo dveří.",
       },
-      { h2: "4. Světlo: večer a zima" },
+      { link: { label: "Vybrat směrovky do budovy", href: "/reklama/orientacni-systemy" } },
+      { h2: "4. Najdou vás i po setmění?" },
       {
-        p: "Od října do března je po zavírací době tma. Světelný prvek — box, prosvětlená písmena nebo aspoň nasvícená cedule — prodlouží viditelnost o půl dne. Kdy se vyplatí, řešíme v samostatném průvodci.",
+        p: "Podívejte se na vchod za tmy z protějšího chodníku. Výloha může svítit naplno, zatímco nápis nad ní zůstane ve stínu. Podle místa pomůže nasvětlení cedule nebo světelný box.",
       },
       { h2: "Nejčastější chyby" },
       {
@@ -219,8 +221,8 @@ export const guidesPolepyReklama: Guide[] = [
       },
       {
         tip: {
-          title: "Obhlídka zdarma v Opavě a okolí",
-          text: "Projdeme cestu vašeho zákazníka od parkoviště ke dveřím a navrhneme označení po krocích — od nejdůležitějšího prvku po detaily.",
+          title: "Dvě fotky pro první návrh",
+          text: "Vyfoťte vchod zblízka a pak z místa, odkud k vám lidé přicházejí. Připište město a přibližnou šířku místa pro ceduli. Podle adresy a rozsahu práce se domluvíme na zaměření.",
         },
       },
     ],
