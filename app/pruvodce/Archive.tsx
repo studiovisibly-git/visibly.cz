@@ -58,7 +58,7 @@ export function Archive({ items }: { items: Entry[] }) {
 
   return (
     <section ref={archive} className={`container ${s.archive}`} id="temata" aria-labelledby="clanky">
-      <div className={s.tools}>
+      <div className={s.tools} data-inquiry-clearance="">
         <h2 className="h2" id="clanky" data-pilot-enter="heading">Články podle tématu</h2>
         <div className={s.search} role="search">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
