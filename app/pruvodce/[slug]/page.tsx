@@ -9,6 +9,7 @@ import { allGuides, getGuide } from "@/lib/guides";
 import { buildMetadata } from "@/lib/seo";
 import { INQUIRY_URL, SITE_URL } from "@/lib/site";
 import type { GuideBlock } from "@/lib/types";
+import { WrapGuide } from "../kolik-stoji-polep-auta/WrapGuide";
 import { ScrollCta } from "@/components/ScrollCta";
 
 export function generateStaticParams() {
@@ -22,6 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return buildMetadata({
     title: guide.metaTitle,
     description: guide.metaDescription,
+    image: guide.layout === "wrap-budget" ? guide.cover.src : undefined,
     path: `/pruvodce/${guide.slug}`,
   });
 }
@@ -83,6 +85,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const { slug } = await params;
   const guide = getGuide(slug);
   if (!guide) notFound();
+  if (guide.layout === "wrap-budget") return <WrapGuide guide={guide} />;
 
   return (
     <>

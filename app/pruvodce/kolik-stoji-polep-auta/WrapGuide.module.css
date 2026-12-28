@@ -1,0 +1,44 @@
+.prices { max-width: 65.25rem; margin-inline: auto; }
+.prices table { width: 100%; border-collapse: collapse; line-height: 1.15; }
+.prices th, .prices td { text-align: left; vertical-align: baseline; border-bottom: 1px solid var(--line); padding: 1.35rem 0; }
+.prices thead th { padding-top: .5rem; }
+.prices th:first-child { width: 34%; }
+.prices td { width: 33%; font-size: clamp(1.25rem, 2.22vw, 2rem); letter-spacing: -.03em; }
+.prices tbody th { font-size: var(--fs-lead); letter-spacing: -.025em; }
+.prices caption, .prices p, .prices td span { font-size: var(--fs-small); color: var(--muted); line-height: 1.45; font-weight: 500; letter-spacing: 0; }
+.prices td span { display: block; margin-top: .38rem; }
+.prices caption { text-align: left; margin-bottom: 1.65rem; }
+.prices p { max-width: 72ch; margin-block: 1.25rem; text-wrap: pretty; }
+.prices a { min-height: 44px; align-items: center; }
+.example {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  align-items: center;
+  column-gap: clamp(2.5rem, 7vw, 7.5rem);
+}
+.reverse { margin-top: clamp(3rem, 6vw, 6rem); }
+.reverse figure { grid-area: 1 / 2; }
+.photo { display: block; }
+.photo :global(.arrow-link) { font-size: var(--fs-small); margin-top: .5rem; min-height: 3rem; align-items: center; }
+.story { max-width: 30em; text-wrap: pretty; }
+.story h3 { font-size: clamp(1.7rem, 2.7vw, 2.4rem); line-height: 1.08; letter-spacing: -.03em; text-wrap: balance; }
+.story p { margin-top: 1.2rem; line-height: 1.5; font-weight: 500; }
+@media (max-width: 760px) {
+  .example { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+  .reverse figure { grid-area: auto; }
+  .prices th, .prices td { padding-block: 1rem; }
+  .prices thead th, .prices caption, .prices td span { font-size: .85rem; }
+  .prices td { font-size: clamp(1rem, 3.35vw, 1.4rem); }
+  .prices tbody th { font-size: 1rem; padding-right: .4rem; }
+}
+@media (max-width: 540px) {
+  .prices table, .prices thead, .prices tbody { display: block; }
+  .prices tr { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; padding-block: 1.2rem; border-bottom: 1px solid var(--line); }
+  .prices tr > * { width: auto !important; border: 0; padding: 0 !important; }
+  .prices thead tr { padding: 0 0 .85rem; }
+  .prices thead th:first-child { position: absolute; clip-path: inset(50%); }
+  .prices thead th { font-size: 1rem; }
+  .prices tbody th { grid-column: span 2; font-weight: 500; font-size: .94rem; }
+  .prices td { font-size: clamp(.98rem, 4.65vw, 1.38rem); }
+  .prices caption { display: block; margin-bottom: 1.35rem; }
+}

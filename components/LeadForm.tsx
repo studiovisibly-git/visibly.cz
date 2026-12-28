@@ -15,6 +15,7 @@ import { regionFields } from "@/lib/region-order";
 import { stationeryFields } from "@/lib/stationery-order";
 import { stickerFields } from "@/lib/sticker-order";
 import { storefrontFields } from "@/lib/storefront";
+import { wrapBudgetFields } from "@/lib/wrap-budget";
 import { EMAIL, EMAIL_HREF } from "@/lib/site";
 import {
   OBLASTI, POPTAVKA_FIELD_LIMITS as LIMITS, TEXTILE_FIELD_LIMITS,
@@ -157,9 +158,10 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const stationery = textile || textileSelection ? null : stationeryFields(params);
   const pos = textile || textileSelection ? null : posFields(params);
   const region = textile || textileSelection ? null : regionFields(params);
+  const budget = textile || textileSelection ? null : wrapBudgetFields(params);
   const [data, setData] = useState(() => {
     if (params.has("produkt")) return EMPTY_FIELDS;
-    const initial = storefront ?? poster ?? flyer ?? stationery ?? pos;
+    const initial = storefront ?? poster ?? flyer ?? stationery ?? pos ?? budget;
     if (initial) return { ...EMPTY_FIELDS, rozmer: initial.rozmer, pocet: initial.pocet };
     if (params.get("sluzba") === "samolepky-a-folie") {
       return { ...EMPTY_FIELDS, ...stickerFields(params) };
@@ -227,7 +229,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const localWrap = slug === "polepy-ostrava" && oblast === OBLASTI.polep;
   const vehicleSlug = region?.kind === "auto" ? "polepy-aut" : region?.kind === "dodavka" ? "polepy-dodavek" : slug;
   const vehicle = !project && !produkt && !isTextile && oblast === OBLASTI.polep
-    ? vehicleFields(vehicleSlug, params.get("rozsah")) : null;
+    ? budget ?? vehicleFields(vehicleSlug, params.has("kalkulacka") ? null : params.get("rozsah")) : null;
   const isStorefront = (storefront !== null || region?.kind === "vyloha") && oblast === OBLASTI.polep;
   const objects = isObjectPrint ? objectDescription(params.get("predmety")) : "";
   const selection = oblast === OBLASTI.tisk ? poster ?? flyer ?? stationery ?? pos : isStorefront ? storefront : null;
@@ -244,7 +246,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const formClass = `form-card ${styles.card}`;
 
   const zdroj = project ? `Realizace ${project.name} · ${sluzba?.label}`
-    : region?.kind === "misto" ? "Moravskoslezský kraj" : predvyplneno.zdroj;
+    : region?.kind === "misto" ? "Moravskoslezský kraj" : budget?.source ?? predvyplneno.zdroj;
 
   function startForm() {
     if (started.current) return;

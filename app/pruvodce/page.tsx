@@ -43,7 +43,8 @@ export default function PruvodcePage() {
               key={guide.slug}
               data-reveal
             >
-              <Media media={{ label: `Ilustrační foto · ${guide.title}`, variant: "square" }} />
+              <Media media={{ label: guide.title, variant: "square",
+                ...(guide.layout === "wrap-budget" ? guide.cover : {}) }} />
               <div className="work-card__meta">
                 <span className="eyebrow">{guide.category}</span>
                 <h3>{guide.title}</h3>

@@ -17,6 +17,7 @@ const contentChanges: Record<string, string> = {
   "/reklama-ostrava": "2026-12-26",
   "/navrh-loga-a-vizualni-identity": "2026-12-26",
   "/moravskoslezsky-kraj": "2026-12-26",
+  "/pruvodce/kolik-stoji-polep-auta": "2026-12-27",
   "/polepy/polepy-aut": "2026-12-23",
   "/polepy/polepy-dodavek": "2026-12-23",
   "/polepy/polepy-vyloh": "2026-12-23",

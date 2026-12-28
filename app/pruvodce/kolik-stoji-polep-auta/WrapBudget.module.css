@@ -1,0 +1,290 @@
+.calculator {
+  display: grid;
+  grid-template-columns: minmax(0, 45fr) minmax(0, 51fr);
+  grid-template-areas: "lead studio" "estimate studio" "actions studio" "counts extras" "tools tools";
+  --controls-gap: clamp(1.75rem, 3vw, 2.85rem);
+  column-gap: 4%;
+  padding-top: clamp(2rem, 3.45vw, 3.75rem);
+  align-items: center;
+}
+.lead { grid-area: lead; }
+.lead h1 { font-size: min(7.05vw, 102px); line-height: .99; letter-spacing: -.042em; }
+.lead h1 span { display: block; width: fit-content; }
+.lead h1 span + span { margin-left: 9%; }
+.lead p { margin-block: clamp(1.45rem, 2.4vw, 2.4rem); text-wrap: pretty; max-width: 21em; }
+.calculator fieldset { border: 0; min-inline-size: 0; margin: 0; padding: 0; }
+.calculator label, .calculator button { cursor: pointer; }
+.calculator button:disabled { opacity: .4; cursor: default; }
+.studio { grid-area: studio; min-width: 0; }
+.types, .scopes, .stepper, .types label, .scopes label {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.types, .stepper { border-radius: 4rem; width: fit-content; }
+.calculator .types { border: 1px solid var(--line); margin: 0 auto; padding: 4px; position: relative; }
+.types::before {
+  content: "";
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  width: calc(50% - 4px);
+  border-radius: inherit;
+  background: var(--ink);
+  transition: translate .46s var(--ease-out);
+}
+.types:has([value="dodavka"]:checked)::before { translate: 100% 0; }
+.types label {
+  min-height: 46px; gap: .55rem;
+  width: clamp(9.875rem, 12vw, 10.5rem);
+  border-radius: inherit;
+  position: relative;
+  transition: color .28s ease;
+}
+.types label:has(:checked) { color: var(--paper); }
+.types label:has(:focus-visible), .scopes label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
+.calculator .scopes { gap: clamp(1.2rem, 3vw, 3.2rem); }
+.scopes label {
+  min-height: 48px;
+  color: var(--muted);
+  transition: color .3s;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  letter-spacing: -.02em;
+  text-align: center;
+  line-height: 1.15;
+  position: relative;
+}
+.scopes label::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  background: var(--ink);
+  height: 2px;
+  transform: scaleX(0);
+  transition: transform .42s var(--ease-out);
+}
+.scopes label:has(:checked), .scopes label:hover { color: var(--ink); }
+.scopes label:has(:checked)::after { transform: scaleX(1); }
+.stage {
+  display: grid;
+  place-items: end center;
+  aspect-ratio: 1.9;
+  width: 100%;
+  margin: clamp(.85rem, 1.8vw, 1.8rem) auto .35rem;
+}
+.stage .lane { margin: 0; }
+.vehicle .partial, .vehicle .full, .glint {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.vehicle .partial, .vehicle .full {
+  mask-image: linear-gradient(black 74%, transparent 93%);
+  clip-path: polygon(125% 0, 125% 0, 100% 100%, 100% 100%);
+  transition: clip-path .85s cubic-bezier(.58,.04,.22,1);
+}
+.vehicle:not([data-scope="logo"]) .partial, .vehicle[data-scope="celopolep"] .full {
+  clip-path: polygon(0% 0, 125% 0, 100% 100%, -25% 100%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vehicle:has(img:not([data-ready])) { --drive-state: paused; }
+  .vehicle[data-intro]:not([data-scope="logo"]) .partial,
+  .vehicle[data-intro][data-scope="celopolep"] .full {
+    animation: applyFilm 1.35s cubic-bezier(.5,0,.24,1) 1.03s backwards;
+    animation-play-state: var(--drive-state, running);
+  }
+  .glint {
+    --shine: linear-gradient(115deg, transparent 39%, #fff8 47%, #fff1 48%, #fff5 50%, transparent 57%);
+    background: var(--shine) 230% 0 / 220% 100% no-repeat;
+    mask: var(--photo) center / contain no-repeat;
+    opacity: 0;
+    animation: reflect .95s cubic-bezier(.52,.01,.27,1);
+    animation-play-state: var(--drive-state, running);
+  }
+  .vehicle[data-intro] .glint { animation-delay: 1.03s; animation-duration: 1.52s; }
+  .estimate output span { animation: reveal .42s var(--ease-out); }
+}
+@keyframes applyFilm {
+  from { clip-path: polygon(125% 0, 125% 0, 100% 100%, 100% 100%); }
+  to { clip-path: polygon(0% 0, 125% 0, 100% 100%, -25% 100%); }
+}
+@keyframes reflect {
+  0% { opacity: 0; background-position: -12% 0; }
+  25%, 80% { opacity: .83; }
+  100% { opacity: 0; background-position: 112% 0; }
+}
+@keyframes reveal {
+  from { opacity: .1; transform: translateY(.4em); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.counts { grid-area: counts; position: relative; }
+@media (min-width: 841px) {
+  .counts, .calculator .extras {
+    align-self: stretch;
+    margin-top: var(--controls-gap);
+    padding-top: 1.6rem;
+  }
+  .counts { display: grid; align-content: center; }
+  .counts::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: calc(100% * 100 / 45);
+    height: 1px;
+    background: var(--line);
+  }
+  .calculator .extras { position: relative; padding-top: 3rem; }
+  .extras legend { position: absolute; top: 1.52rem; }
+}
+.quantity { display: flex; align-items: center; gap: 1.2rem; }
+.stepper { border: 1px solid var(--line); padding: 2px; }
+.stepper button {
+  width: 44px;
+  height: 44px;
+  line-height: 1;
+  border-radius: 50%;
+  font-size: 1.375rem;
+  font-weight: 500;
+  transition: color .3s, background .3s;
+}
+.stepper button:is(:hover, :focus-visible):enabled { color: var(--paper); background: var(--ink); }
+.stepper input {
+  text-align: center;
+  font: inherit;
+  border: none;
+  background: none;
+  color: inherit;
+  appearance: textfield;
+  padding: 0;
+  min-width: 0;
+  width: 2.4rem;
+  height: 44px;
+  font-size: 1.25rem;
+  border-radius: .2rem;
+}
+.stepper input::-webkit-outer-spin-button, .stepper input::-webkit-inner-spin-button { appearance: none; }
+.counts [role="alert"] { margin-top: .5rem; }
+.calculator .extras {
+  grid-area: extras;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.35rem;
+  font-size: var(--fs-small);
+}
+.extras legend { padding: 0; color: var(--muted); font-weight: 500; }
+.extras label { display: flex; align-items: center; gap: .55rem; min-height: 44px; }
+.extras input {
+  appearance: none;
+  border: 1px solid currentColor;
+  background: transparent;
+  margin: 0;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 3px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.extras input:checked { background: var(--ink); }
+.extras input:checked::before {
+  content: "";
+  width: 34%; height: 68%;
+  border: solid var(--paper);
+  border-width: 0 2px 2px 0;
+  display: block;
+  margin: 7% 0 0 35%;
+  rotate: 45deg;
+}
+.estimate {
+  grid-area: estimate;
+  container-type: inline-size;
+}
+.estimate p span { display: inline-block; }
+.estimate output { display: block; font-size: min(4.2vw, 64px); white-space: nowrap; line-height: 1.1; letter-spacing: -.043em; margin: .36rem 0 .6rem; }
+.estimate output[data-wide="true"] { font-size: min(8.05cqw, 60px); }
+.estimate output span { display: inline-block; }
+.estimate p { font-size: var(--fs-small); }
+.estimate p:last-child { color: var(--muted); font-weight: 500; }
+.actions {
+  grid-area: actions;
+  align-self: end;
+  padding-top: 1.55rem;
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+.actions :global(.scroll-cta) { min-height: 44px; }
+.tools {
+  grid-area: tools;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  font-weight: 500;
+  font-size: .85rem;
+  color: var(--muted);
+  gap: 0 1.6rem;
+  margin-top: 1.25rem;
+}
+.tools button { display: flex; align-items: center; gap: .45rem; color: var(--ink); min-height: 44px; }
+.tools button:last-child { margin-left: auto; }
+.tools button:disabled { visibility: hidden; }
+.tools button:hover:enabled { text-decoration: underline; text-underline-offset: .27em; }
+@media (prefers-reduced-motion: reduce) { .tools .play { display: none; } }
+@media (max-width: 1020px) {
+  .calculator .extras { column-gap: .9rem; }
+  .extras label { font-size: .875rem; gap: .38rem; }
+  .calculator .scopes { gap: 1.3rem; }
+  .quantity { gap: 1rem; }
+}
+@media (min-width: 841px) and (max-height: 780px) {
+  .calculator { padding-top: 1.5rem; }
+  .lead h1 { font-size: min(7vw, 11svh); }
+  .lead p { margin-block: 1.35rem; }
+  .studio { width: min(100%, 80svh); justify-self: center; }
+  .actions { padding-top: 1.15rem; }
+}
+@media (max-width: 840px) {
+  .calculator {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "lead" "studio" "counts" "estimate" "extras" "actions" "tools";
+    padding-top: 1.5rem;
+  }
+  .lead h1 { font-size: min(11.25vw, 74px); line-height: 1; }
+  .lead p { max-width: 32em; margin-block: 1.3rem 1.75rem; }
+  .studio { width: min(100%, 34rem); margin-inline: auto; }
+  .counts { margin-top: 1.6rem; }
+  .quantity { justify-content: space-between; }
+  .estimate { margin-top: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+  .estimate output { font-size: min(10vw, 3.3rem); }
+  .estimate output[data-wide="true"] { font-size: min(8.05cqw, 3rem); }
+  .calculator .extras { margin-top: 1.4rem; }
+  .actions { padding-top: .95rem; }
+  .tools { margin-top: 1.6rem; }
+}
+@media (max-width: 570px) {
+  .lead h1 { font-size: 13.65vw; }
+  .stage { margin: .55rem auto 0; }
+  .estimate { margin-top: .75rem; padding-top: .95rem; }
+  .estimate p:last-child { text-wrap: pretty; }
+  .lead p { font-size: clamp(1.0625rem, 4.65vw, 1.1875rem); margin-block: 1rem 1.15rem; }
+  .calculator .scopes { gap: 0; justify-content: space-between; }
+  .scopes label { font-size: clamp(.84rem, 3.7vw, 1.0625rem); }
+  .types label { width: min(42vw, 10rem); gap: .4rem; font-size: .9375rem; min-height: 42px; }
+  .types label svg { width: 1.7rem; }
+  .quantity { font-size: 1rem; }
+  .counts { margin-top: .8rem; }
+  .extras label { min-height: 42px; }
+  .tools { font-size: .8125rem; }
+  .tools { column-gap: .6rem; }
+  .tools span { flex-basis: 100%; }
+  .actions { gap: 1.3rem; }
+}
+@media (max-width: 390px) {
+  .lead h1 { font-size: 14.1vw; }
+  .types label { font-size: .875rem; }
+  .quantity { gap: .5rem; font-size: .93rem; }
+  .stepper input { width: 2rem; }
+  .calculator .extras { flex-direction: column; }
+  .scopes label { font-size: clamp(.775rem, 3.74vw, .935rem); }
+}

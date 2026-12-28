@@ -146,12 +146,14 @@ export type Guide = {
   metaTitle: string;
   metaDescription: string;
   excerpt: string;
-  body: GuideBlock[];
   /** Služba, ke které článek vede. */
   service: LinkItem;
   related: LinkItem[];
   featured?: boolean;
-};
+} & (
+  | { layout?: undefined; body: GuideBlock[] }
+  | { layout: "wrap-budget"; cover: { src: string; alt: string } }
+);
 
 export type Work = {
   slug: string;

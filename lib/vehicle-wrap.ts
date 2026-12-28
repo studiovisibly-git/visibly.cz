@@ -1,13 +1,7 @@
 import type { VehicleScope } from "./poptavka";
+import { vehiclePrices } from "./wrap-budget";
 
-// Stejná orientace v ceně na stránce služby i v průvodci. Částka je za jeden vůz.
-export const vehiclePrices = {
-  logo: "od 3 000 Kč",
-  carPartial: "10 000–25 000 Kč",
-  vanPartial: "15 000–25 000 Kč",
-  carFull: "od 30 000 Kč",
-  vanFull: "od 40 000 Kč",
-};
+export { vehiclePrices };
 
 export type WrapOption = {
   id: VehicleScope;

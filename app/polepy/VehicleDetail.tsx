@@ -44,13 +44,13 @@ function Comparison({ page, quote }: { page: VehicleDetailPage; quote: LinkItem 
   return (
     <section className={`container ${hub.handover}`} id="varianty">
       <SectionHead circleMotion title={van ? "Kolik stojí polep dodávky?" : "Kolik stojí polep auta?"}
-        text={`Porovnejte tři návrhy polepu na voze ${van ? "Ford Transit" : "Škoda Octavia Combi"}. Ceny jsou orientační a zahrnují nalepení na jeden vůz.`} />
+        text={`Porovnejte tři návrhy polepu na voze ${van ? "Ford Transit" : "Škoda Octavia Combi"}. Ceny jsou orientační, bez DPH a zahrnují nalepení na jeden vůz.`} />
       <VehicleSelector key={page.slug} slug={page.slug} options={wrapOptions(van)} quote={quote} />
       <div className={styles.explanation} data-pilot-enter>
         <p>{van
           ? "U dodávky záleží na délce a výšce vozu, počtu oken i členitosti dveří. U flotily spočítáme každý typ zvlášť."
           : "Cenu mění typ fólie i tvar karoserie. Přes zrcátka a prolisy lepíme déle než na rovné dveře."} Návrh grafiky a odstranění starého polepu naceníme podle rozsahu.</p>
-        <Link className="arrow-link" href="/pruvodce/kolik-stoji-polep-auta"><LinkLabel>Co ovlivňuje cenu</LinkLabel></Link>
+        <Link className="arrow-link" href="/pruvodce/kolik-stoji-polep-auta"><LinkLabel>Kalkulačka ceny polepu</LinkLabel></Link>
       </div>
     </section>
   );

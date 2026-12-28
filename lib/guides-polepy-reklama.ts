@@ -7,50 +7,16 @@ export const guidesPolepyReklama: Guide[] = [
     slug: "kolik-stoji-polep-auta",
     category: "Polepy",
     title: "Kolik stojí polep auta",
-    metaTitle: "Kolik stojí polep auta — ceny a co je ovlivňuje | Visibly",
+    layout: "wrap-budget",
+    cover: {
+      src: "/images/realizace-ps-green-polep-optimized.jpg",
+      alt: "Částečný polep bílého pick-upu PS GREEN se siluetou lesa na boku",
+    },
+    metaTitle: "Kolik stojí polep auta? Ceník a kalkulačka | Visibly Opava",
     metaDescription:
-      "Kolik stojí polep auta? Orientační ceny od loga na dveře po celopolep a hlavně: co cenu skutečně ovlivňuje. Rozsah, fólie, tvar karoserie a příprava.",
-    excerpt: "Orientační ceny od loga na dveřích po celopolep — a co cenu skutečně ovlivňuje.",
+      `Logo ${vehiclePrices.logo}, celopolep auta ${vehiclePrices.carFull} bez DPH včetně nalepení. Spočítejte si polep auta i dodávky pro Opavu, Ostravu a celý kraj.`,
+    excerpt: "Vyberte auto nebo dodávku. Porovnejte cenu za logo, částečný polep i změnu barvy celé karoserie.",
     featured: true,
-    body: [
-      {
-        p: "Otázka číslo jedna — a odpověď „to záleží“ nikoho neuspokojí. Tak konkrétně: polep auta pořídíte od pár tisíc za logo s kontaktem po vyšší desítky tisíc za celopolep dodávky prémiovou fólií. Kde přesně skončíte vy, určují čtyři věci.",
-      },
-      { h2: "1. Rozsah polepu" },
-      {
-        table: {
-          head: ["Rozsah", "Orientační cena"],
-          rows: [
-            ["Logo a kontakt na dveřích a zádi", vehiclePrices.logo],
-            ["Částečný polep osobního vozu", vehiclePrices.carPartial],
-            ["Částečný polep dodávky", vehiclePrices.vanPartial],
-            ["Celopolep osobního vozu", vehiclePrices.carFull],
-            ["Celopolep dodávky", vehiclePrices.vanFull],
-          ],
-        },
-      },
-      {
-        p: "Ceny za jeden vůz jsou orientační a zahrnují nalepení. Grafický návrh i odstranění staré fólie naceníme podle rozsahu. U dodávky připište k modelu také délku karoserie a výšku střechy, pokud je znáte.",
-      },
-      { h2: "2. Typ fólie" },
-      {
-        p: "Kalandrované fólie jsou levnější a stačí na rovné plochy s kratší životností. Lité fólie se přizpůsobí prolisům, drží roky a bez problémů se sundávají — na auta je standardně doporučujeme. Rozdíl v ceně materiálu se vrátí v životnosti.",
-      },
-      { h2: "3. Tvar karoserie" },
-      {
-        p: "Rovný bok dodávky je rychlá práce. Prolisy, kliky, zrcátka a nárazníky znamenají hodiny práce navíc — proto může být polep menšího, ale členitého vozu dražší než polep většího rovného.",
-      },
-      { h2: "4. Stav a příprava vozu" },
-      {
-        p: "Fólie drží jen na čistém, odmaštěném laku bez vosku. Zbytky starých polepů, opravované laky nebo koroze práci prodlužují či komplikují — počítejte s tím v ceně i termínu. Jak vůz připravit, popisujeme v samostatném průvodci.",
-      },
-      {
-        tip: {
-          title: "Přesnou cenu řekneme z fotky",
-          text: "Pošlete 2–3 fotky vozu, logo a představu o rozsahu. Vrátíme konkrétní nabídku s návrhem — nezávazně a obvykle do dvou pracovních dnů.",
-        },
-      },
-    ],
     service: { label: "Polepy aut", href: "/polepy/polepy-aut" },
     related: [
       { label: "Polepy dodávek a flotil", href: "/polepy/polepy-dodavek" },

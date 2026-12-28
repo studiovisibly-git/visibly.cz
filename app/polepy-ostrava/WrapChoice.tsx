@@ -103,12 +103,12 @@ export function WrapChoice() {
               </div>
               <div aria-live="polite" aria-atomic="true">
                 <dl key={place + scope}>
-                  <div><dt>Za vůz s aplikací</dt><dd>{current.price}</dd></div>
-                  <div><dt>Čas v dílně</dt><dd>{current.time}</dd></div>
+                  <div><dt>Za vůz bez DPH</dt><dd>{current.price}</dd></div>
+                  <div><dt>Obvyklý čas v dílně</dt><dd>{current.time}</dd></div>
                 </dl>
                 <p>{current.text}</p>
               </div>
-              <p className={styles.note}>Cena i čas jsou orientační. Návrh grafiky a sundání staré fólie počítáme zvlášť.</p>
+              <p className={styles.note}>Cena je orientační a zahrnuje nalepení. Návrh grafiky a sundání staré fólie počítáme zvlášť.</p>
             </>
           )}
           <div data-inline-inquiry="">

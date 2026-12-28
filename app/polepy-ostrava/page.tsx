@@ -12,7 +12,7 @@ import { VehicleViews } from "../polepy/VehicleViews";
 import { WrapChoice } from "./WrapChoice";
 
 const path = "/polepy-ostrava";
-const description = "Polepy aut pro Ostravu od 3 000 Kč za logo a kontakt. Porovnejte cenu a čas v dílně u auta i dodávky. Výlohy a interiéry polepíme přímo v Ostravě.";
+const description = "Polepy aut pro Ostravu od 3 000 Kč bez DPH za logo a kontakt. Porovnejte cenu a čas v dílně u auta i dodávky. Výlohy a interiéry polepíme přímo v Ostravě.";
 const image = "/images/realizace-bbqart-polep-optimized.jpg";
 const inquiry = { label: "Nacenit polep pro Ostravu", href: poptavkaUrl("polepy-ostrava") };
 const offers = [
@@ -30,7 +30,7 @@ export const metadata = buildMetadata({
 const faq = [
   {
     q: "Kolik stojí polep auta pro firmu z Ostravy?",
-    a: "Logo a kontakt na jeden vůz vyjdou od 3 000 Kč včetně nalepení. Na částečný polep osobního auta počítejte orientačně s 10 000 až 25 000 Kč. U dodávky cenu ovlivní i délka a výška nákladového prostoru. Pro přesnou nabídku pošlete model a fotky vozu.",
+    a: "Logo a kontakt na jeden vůz vyjdou od 3 000 Kč včetně nalepení. Na částečný polep osobního auta počítejte orientačně s 10 000 až 25 000 Kč. Ceny jsou bez DPH. U dodávky cenu ovlivní i délka a výška nákladového prostoru. Pro přesnou nabídku pošlete model a fotky vozu.",
   },
   {
     q: "Musím kvůli návrhu přijet do Opavy?",
@@ -79,7 +79,7 @@ export default function PolepyOstrava() {
             <p data-pilot-enter>Všimněte si hran dveří. Aby při pohledu z boku nevykoukla modrá, přetáhli jsme fólii i přes prahy a sloupky. Bílé logo na skle jsme vyřízli zvlášť.</p>
             <div className={hub.actions} data-pilot-enter data-inline-inquiry="">
               <InquiryButton {...inquiry} />
-              <Link className="arrow-link" href="/pruvodce/kolik-stoji-polep-auta"><LinkLabel>Co ovlivňuje cenu</LinkLabel></Link>
+              <Link className="arrow-link" href="/pruvodce/kolik-stoji-polep-auta"><LinkLabel>Kalkulačka ceny polepu</LinkLabel></Link>
             </div>
           </div>
         </div>

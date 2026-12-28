@@ -109,18 +109,24 @@
       --drive-delay: calc(var(--index) * .76s);
     }
   }
+  /* V kalkulačce přijíždí vždy jediný vůz do pravého sloupce. */
+  .vehicle.driving {
+    --approach: calc(100cqw + 11vw);
+    --drive-time: 1.45s;
+    --drive-delay: 0s;
+  }
   /* Počet otáček podle skutečné ujeté vzdálenosti v délkách vozu. */
   @supports (opacity: calc(1px / 1px)) {
     .vehicle { --lengths: calc(var(--approach) / 100cqw); }
   }
   :global(.pilot-motion-ready) .vehicle:not(:has([data-ready])) { visibility: hidden; }
-  :global(.pilot-motion-ready) .option:global(.pilot-entered) .vehicle:has([data-ready=""]) {
+  :global(.pilot-motion-ready) :is(.option:global(.pilot-entered) .vehicle, .vehicle.driving):has([data-ready=""]) {
     animation: arrive var(--drive-time) cubic-bezier(.4,.74,.55,1) var(--drive-delay) backwards;
     animation-play-state: var(--drive-state, running);
   }
   /* Otáčí se jen výřezy disků z téže fotky. Poměr os zachovává perspektivu kol. */
-  :global(.pilot-motion-ready) .option:global(.pilot-entered) .vehicle:has([data-ready=""])::before,
-  :global(.pilot-motion-ready) .option:global(.pilot-entered) .vehicle:has([data-ready=""])::after {
+  :global(.pilot-motion-ready) :is(.option:global(.pilot-entered) .vehicle, .vehicle.driving):has([data-ready=""])::before,
+  :global(.pilot-motion-ready) :is(.option:global(.pilot-entered) .vehicle, .vehicle.driving):has([data-ready=""])::after {
     content: "";
     position: absolute;
     inset: 0;

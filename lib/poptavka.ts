@@ -351,11 +351,13 @@ const STRANKY: Record<string, Stranka> = {
 
 const TEXTILE = "/reklama/reklamni-textil";
 const CATALOG = TEXTILE + "/katalog-malfini";
+const WRAP_GUIDE = "/pruvodce/kolik-stoji-polep-auta";
 
 function pageTopic(pathname: string) {
   // Podstránky katalogu a realizací přebírají téma nadřazené stránky.
   const path = pathname === CATALOG || pathname.startsWith(CATALOG + "/") ? TEXTILE
     : pathname.startsWith("/realizace/") ? "/realizace"
+    : pathname === WRAP_GUIDE ? "/polepy/polepy-aut"
     : pathname.startsWith("/pruvodce/") ? "/pruvodce"
     : pathname;
   const topic = STRANKY[path] ?? STRANKY["/"];
@@ -371,6 +373,13 @@ export function tematStranky(pathname: string): { label: string; slug?: string }
 /** V portfoliu má výběr služby přednost před obecnou poptávkou.
  * URL vybraného modelu ponecháváme celou včetně barvy a kódu. */
 export function temaListy(pathname: string, selection: string | null) {
+  if (pathname === WRAP_GUIDE && selection?.includes("&kalkulacka=polep&")) {
+    for (const slug of ["polepy-aut", "polepy-dodavek"]) {
+      if (selection.startsWith(`/kontakt?sluzba=${slug}&rozsah=`)) {
+        return { ...pageTopic(`/polepy/${slug}`), href: selection, hint: "Výběr přeneseme do zadání." };
+      }
+    }
+  }
   if (selection && pathname === "/realizace") {
     const service = Object.keys(STRANKY).find(path => poptavkaUrl(slugZCesty(path)) === selection);
     if (service) return { ...pageTopic(service), href: selection };

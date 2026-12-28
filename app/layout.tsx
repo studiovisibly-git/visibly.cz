@@ -102,7 +102,9 @@ const GA_ID = process.env.NEXT_PUBLIC_VISIBLY_PREVIEW === "1"
   : (process.env.NEXT_PUBLIC_GA_ID ?? "G-CC6REV52KJ");
 
 // Do klientské lišty patří jen odkaz na službu a výřez zakázky, ne celé články.
-const guideServices = Object.fromEntries(allGuides.map(g => [`/pruvodce/${g.slug}`, g.service.href]));
+const guideServices = Object.fromEntries(allGuides
+  .filter(g => !g.layout) // Kalkulačka vybírá službu podle vozu přímo v temaListy.
+  .map(g => [`/pruvodce/${g.slug}`, g.service.href]));
 const workPhotos = Object.fromEntries(works.map(w => [`/realizace/${w.slug}`, w.hero.src]));
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
