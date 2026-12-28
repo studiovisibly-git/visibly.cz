@@ -15,6 +15,7 @@ import { objectDescription } from "@/lib/print-objects";
 import { bannerSize, printSize } from "@/lib/print-size";
 import { regionFields } from "@/lib/region-order";
 import { rollupFields } from "@/lib/rollup-order";
+import { wallpaperFields } from "@/lib/wallpaper";
 import { signFields } from "@/lib/sign-order";
 import { stationeryFields } from "@/lib/stationery-order";
 import { stickerFields } from "@/lib/sticker-order";
@@ -166,11 +167,12 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const letterOrder = textile || textileSelection ? null : letterFields(params);
   const giftOrder = textile || textileSelection ? null : giftFields(params);
   const rollupOrder = textile || textileSelection ? null : rollupFields(params);
+  const wallpaperOrder = textile || textileSelection ? null : wallpaperFields(params);
   const budget = textile || textileSelection ? null : wrapBudgetFields(params);
   const [data, setData] = useState(() => {
     if (params.has("produkt")) return EMPTY_FIELDS;
     if (giftOrder) return { ...EMPTY_FIELDS, pocet: giftOrder.pocet, termin: giftOrder.termin };
-    const initial = storefront ?? poster ?? flyer ?? stationery ?? pos ?? budget ?? signOrder ?? letterOrder ?? rollupOrder;
+    const initial = storefront ?? poster ?? flyer ?? stationery ?? pos ?? budget ?? signOrder ?? letterOrder ?? rollupOrder ?? wallpaperOrder;
     if (initial) return { ...EMPTY_FIELDS, rozmer: initial.rozmer, pocet: initial.pocet };
     if (params.get("sluzba") === "samolepky-a-folie") {
       return { ...EMPTY_FIELDS, ...stickerFields(params) };
@@ -235,7 +237,8 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const signage = sign ?? letters ?? light;
   const gifts = oblast === OBLASTI.reklama ? giftOrder : null;
   const rollup = oblast === OBLASTI.tisk ? rollupOrder : null;
-  const brief = identity ?? signage ?? gifts ?? rollup;
+  const wallpaper = oblast === OBLASTI.tisk ? wallpaperOrder : null;
+  const brief = identity ?? signage ?? gifts ?? rollup ?? wallpaper;
   const isBanner = !project && slug === "bannery-a-plachty" && oblast === OBLASTI.tisk && !isTextile;
   const isObjectPrint = !project && slug === "potisk-predmetu" && oblast === OBLASTI.tisk && !isTextile;
   const isSticker = !project && slug === "samolepky-a-folie" && oblast === OBLASTI.tisk && !isTextile;
@@ -597,6 +600,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
               {!identity && <label data-pilot-enter className="field">
                 <span>
                   {isTextile || gifts ? <>Velikost potisku <small>— pokud ji znáte</small></> :
+                    wallpaper ? "Šířka × výška stěny" :
                     rollup ? <>Šířka roll-upu <small>— pokud ji znáte</small></> :
                     letters ? <>Rozměr celého loga <small>— stačí i šířka</small></> :
                     signage ? <>Šířka × výška {sign ? "cedule" : "reklamy"} <small>— stačí odhadem</small></> :
@@ -609,12 +613,13 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
                     vehicle ? <>Rozměr polepu <small>— pokud ho znáte</small></> :
                     isObjectPrint ? "Rozměry předmětu a motivu" : <>Rozměr <small>— stačí orientačně</small></>}
                 </span>
-                <input {...inputProps("rozmer")} placeholder={rollup ? "Např. 85 cm" : gifts ? "Např. logo 40 × 15 mm" : letters ? "Např. šířka 200 cm" : sign ? "Např. 200 × 100 cm" : isPos ? "Např. krabička 8 × 5 × 12 cm" : isPoster ? "Např. A2 nebo 50 × 70 cm" : isFlyer ? "Např. A5 nebo 99 × 210 mm" : isStationery ? "Např. 90 × 50 mm nebo A5" : isStorefront ? "Např. 120 × 200 cm" : vehicle ? "Např. logo 40 × 20 cm" : isTextile ? "Např. logo na hrudi 8 cm" : isSticker ? "Např. kruh, Ø 40 mm" : isObjectPrint ? "Např. štítek 8 × 3 cm" : "např. 3 × 1 m"} />
+                <input {...inputProps("rozmer")} placeholder={wallpaper ? "Např. 360 × 250 cm" : rollup ? "Např. 85 cm" : gifts ? "Např. logo 40 × 15 mm" : letters ? "Např. šířka 200 cm" : sign ? "Např. 200 × 100 cm" : isPos ? "Např. krabička 8 × 5 × 12 cm" : isPoster ? "Např. A2 nebo 50 × 70 cm" : isFlyer ? "Např. A5 nebo 99 × 210 mm" : isStationery ? "Např. 90 × 50 mm nebo A5" : isStorefront ? "Např. 120 × 200 cm" : vehicle ? "Např. logo 40 × 20 cm" : isTextile ? "Např. logo na hrudi 8 cm" : isSticker ? "Např. kruh, Ø 40 mm" : isObjectPrint ? "Např. štítek 8 × 3 cm" : "např. 3 × 1 m"} />
               </label>}
               {!textileSelection && !identity && <label data-pilot-enter className="field">
                 <span>
                   {sign ? "Počet cedulí" :
                     gifts ? "Počet dárků" :
+                    wallpaper ? "Počet stěn" :
                     rollup ? "Počet roll-upů" :
                     letters ? "Počet celých nápisů nebo log" :
                     light ? "Počet míst montáže" :
@@ -626,7 +631,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
                     vehicle ? "Počet vozů" :
                     isTextile || isObjectPrint || isBanner ? "Počet kusů" : <>Počet <small>— kusy, plocha, rozsah</small></>}
                 </span>
-                <input {...inputProps("pocet")} placeholder={light ? "Např. 2 vchody" : isPoster ? "Např. porovnat 50 a 100 ks" : isFlyer ? "Např. porovnat 500 a 1 000 ks" : isStationery ? "Např. 300 ks" : isStorefront ? "Např. 3 skla" : vehicle ? "Např. 2 vozy" : isTextile ? "Např. 12 ks" : isSticker ? "Např. 3 motivy po 100 ks" : "např. 2 ks"} />
+                <input {...inputProps("pocet")} placeholder={wallpaper ? "Např. 1" : light ? "Např. 2 vchody" : isPoster ? "Např. porovnat 50 a 100 ks" : isFlyer ? "Např. porovnat 500 a 1 000 ks" : isStationery ? "Např. 300 ks" : isStorefront ? "Např. 3 skla" : vehicle ? "Např. 2 vozy" : isTextile ? "Např. 12 ks" : isSticker ? "Např. 3 motivy po 100 ks" : "např. 2 ks"} />
               </label>}
               {isTextile && !textileSelection && <label data-pilot-enter={textile || undefined} className="field">
                 <span>Velikosti a počty</span>
@@ -640,7 +645,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
               </label>
               <label data-pilot-enter className="field">
                 <span>
-                  {rollup ? "Odkaz na fotku kazety nebo grafiku" : identity || gifts ? "Odkaz na logo nebo podklady" : isPaperPrint ? "Odkaz na podklady k tisku" : isStorefront ? "Odkaz na fotku výlohy" : vehicle ? "Odkaz na fotky vozu" : isTextile ? "Odkaz na logo" : isBanner || isPos || localSign || localWrap || signage ? "Odkaz na fotku místa nebo grafiku" : isSticker ? "Odkaz na motiv nebo fotku" : isObjectPrint ? "Odkaz na fotku nebo logo" : "Odkaz na data"} <small>— volitelné</small>
+                  {wallpaper ? "Odkaz na fotku stěny nebo motiv" : rollup ? "Odkaz na fotku kazety nebo grafiku" : identity || gifts ? "Odkaz na logo nebo podklady" : isPaperPrint ? "Odkaz na podklady k tisku" : isStorefront ? "Odkaz na fotku výlohy" : vehicle ? "Odkaz na fotky vozu" : isTextile ? "Odkaz na logo" : isBanner || isPos || localSign || localWrap || signage ? "Odkaz na fotku místa nebo grafiku" : isSticker ? "Odkaz na motiv nebo fotku" : isObjectPrint ? "Odkaz na fotku nebo logo" : "Odkaz na data"} <small>— volitelné</small>
                 </span>
                 <input {...inputProps("odkaz")} type="url" placeholder="https://…" />
               </label>

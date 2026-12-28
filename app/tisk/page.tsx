@@ -97,8 +97,9 @@ const products = [
     slug: "tapety",
     text: "Fototapetu vytiskneme na přesný rozměr stěny. Pošlete nám její šířku, výšku a fotku, na které uvidíme i okna a dveře.",
     label: "Nacenit tapetu",
-    src: "/images/technologie/solvent-role-media.webp",
-    alt: "Role potištěného materiálu se zeleným vzorem",
+    src: "/images/tapety/detail.webp",
+    alt: "Návrh květinové tapety na dvou rozvinutých pruzích",
+    more: { label: "Vyzkoušet motiv tapety", href: "/tisk/tapety#navrh" },
   },
   {
     title: "Roll-upy",

@@ -9,7 +9,7 @@ import { works } from "@/lib/works";
 // stránky ho upravíme se změnou obsahu. Neznámé datum v XML vynecháme.
 const contentChanges: Record<string, string> = {
   "": "2026-12-17",
-  "/tisk": "2026-12-24",
+  "/tisk": "2026-12-28",
   "/polepy": "2026-12-15",
   "/reklama": "2026-12-17",
   "/tiskarna-ostrava": "2026-12-24",
@@ -27,6 +27,7 @@ const contentChanges: Record<string, string> = {
   "/tisk/letaky": "2026-12-23",
   "/tisk/tiskoviny": "2026-12-23",
   "/tisk/pos-materialy": "2026-12-28",
+  "/tisk/tapety": "2026-12-28",
   "/tisk/roll-upy": "2026-12-28",
   "/reklama/3d-loga": "2026-12-28",
   "/reklama/reklamni-cedule": "2026-12-28",

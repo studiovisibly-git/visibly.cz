@@ -166,8 +166,8 @@ const STRANKY: Record<string, Stranka> = {
   },
   "/tisk/potisk-predmetu": POTISK_PREDMETU,
   "/tisk/tapety": {
-    label: "Poptat tapetu", hint: "Jak široká a vysoká je stěna?",
-    photo: "/images/technologie/solvent-pohled-ze-stroje.webp",
+    label: "Nacenit tapetu", hint: "Jak široká a vysoká je stěna?",
+    photo: "/images/tapety/detail.webp",
   },
   "/tisk/roll-upy": {
     label: "Poptat roll-up", hint: "Kdy začíná vaše akce?",
@@ -388,7 +388,7 @@ export function temaListy(pathname: string, selection: string | null) {
   if (pathname === "/reklama/svetelna-reklama" && selection?.startsWith(`/kontakt?sluzba=${topic.slug}&svetlo=`)) {
     return { ...topic, href: selection, hint: "Provedení přeneseme do zadání." };
   }
-  if (["/navrh-loga-a-vizualni-identity", "/reklama/reklamni-cedule", "/reklama/3d-loga", "/reklama/reklamni-predmety", "/tisk/roll-upy"].includes(pathname) &&
+  if (["/navrh-loga-a-vizualni-identity", "/reklama/reklamni-cedule", "/reklama/3d-loga", "/reklama/reklamni-predmety", "/tisk/roll-upy", "/tisk/tapety"].includes(pathname) &&
       selection?.startsWith(`/kontakt?sluzba=${topic.slug}&`)) {
     return { ...topic, href: selection, hint: "Výběr přeneseme do zadání." };
   }

@@ -6,6 +6,8 @@ import { PosSections } from "./PosSections";
 import { StationerySections } from "./StationerySections";
 import { StickerSheet } from "./StickerSheet";
 import { ServiceDetail } from "./ServiceDetail";
+import { WallpaperSections } from "@/app/tisk/tapety/WallpaperSections";
+import { WallpaperHero, WallpaperProvider } from "@/app/tisk/tapety/Wallpaper";
 import { RollupHero } from "@/app/tisk/roll-upy/RollupHero";
 import { RollupSections } from "@/app/tisk/roll-upy/RollupSections";
 import { BannerSections } from "@/app/tisk/bannery-a-plachty/BannerSections";
@@ -76,14 +78,16 @@ export function ServicePageTemplate({ page }: { page: ServicePage }) {
       stationery: StationerySections,
       pos: PosSections,
       rollups: RollupSections,
+      wallpaper: WallpaperSections,
       stickers: StickerSections,
     }[page.printLayout];
-    return (
+    const detail = (
       <ServiceDetail page={page} crumbs={crumbs} quote={quote}
-        aside={page.printLayout === "rollups" ? <RollupHero /> : page.printLayout === "stickers" ? <StickerSheet media={page.heroMedia} /> : undefined}>
+        aside={page.printLayout === "wallpaper" ? <WallpaperHero /> : page.printLayout === "rollups" ? <RollupHero /> : page.printLayout === "stickers" ? <StickerSheet media={page.heroMedia} /> : undefined}>
         <PrintSections quote={quote} />
       </ServiceDetail>
     );
+    return page.printLayout === "wallpaper" ? <WallpaperProvider>{detail}</WallpaperProvider> : detail;
   }
 
   /* Realizace se štítkem téhle služby napřed, ručně vypsané za nimi.
