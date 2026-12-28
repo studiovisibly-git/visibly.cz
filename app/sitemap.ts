@@ -29,6 +29,7 @@ const contentChanges: Record<string, string> = {
   "/tisk/pos-materialy": "2026-12-24",
   "/reklama/3d-loga": "2026-12-28",
   "/reklama/reklamni-cedule": "2026-12-28",
+  "/reklama/reklamni-predmety": "2026-12-28",
   "/pruvodce/jak-oznacit-provozovnu": "2026-12-28",
   "/reklama/svetelna-reklama": "2026-12-26",
   "/kontakt": "2026-12-28",
@@ -43,7 +44,6 @@ const contentChanges: Record<string, string> = {
   "/reklama/venkovni-reklama": "2026-12-28",
   "/reklama/interierova-reklama": "2026-12-28",
   "/reklama/orientacni-systemy": "2026-12-28",
-  "/reklama/reklamni-predmety": "2026-12-28",
   "/reklama/reklamni-textil": "2026-12-28",
   ...Object.fromEntries(
     allGuides.filter((g) => g.modified).map((g) => [`/pruvodce/${g.slug}`, g.modified]),

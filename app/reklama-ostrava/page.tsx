@@ -26,6 +26,7 @@ const offers = [
   { label: "Venkovní reklama", href: "/reklama/venkovni-reklama" },
   { label: "Interiérová reklama", href: "/reklama/interierova-reklama" },
   { label: "Orientační systémy", href: "/reklama/orientacni-systemy" },
+  { label: "Reklamní předměty a firemní dárky", href: "/reklama/reklamni-predmety" },
 ];
 
 const views = [
