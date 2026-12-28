@@ -325,7 +325,7 @@ const STRANKY: Record<string, Stranka> = {
   },
   "/pruvodce": {
     label: "Probrat zadání", slug: null, hint: "S čím potřebujete poradit?",
-    photo: "/images/realizace-witwit-letaky-optimized.jpg",
+    photo: "/images/letaky/hero.webp",
   },
   "/o-nas": {
     label: "Probrat zakázku", slug: null, hint: "Co pro vás v Opavě vyrobíme?",

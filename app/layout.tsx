@@ -125,7 +125,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip-link" href="#obsah">
           Přeskočit na obsah
         </a>
-        <Header />
+        <Header guideServices={guideServices} />
         <main id="obsah">{children}</main>
         <Footer />
         <MobileCta guideServices={guideServices} workPhotos={workPhotos} />

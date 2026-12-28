@@ -279,26 +279,7 @@ export function Process({ steps }: { steps: ProcessStep[] }) {
 
 /* ---------- Editorial list (karty průvodce) ---------- */
 
-export function EditorialList({
-  items,
-}: {
-  items: { eyebrow?: string; title: string; text?: string; href: string; cta?: string }[];
-}) {
-  return (
-    <div className="editorial">
-      {items.map((item) => (
-        <article className="edit-card" key={item.href + item.title} data-reveal>
-          {item.eyebrow && <span className="eyebrow">{item.eyebrow}</span>}
-          <h3>{item.title}</h3>
-          {item.text && <p>{item.text}</p>}
-          <Link href={item.href} className="edit-card__link edit-card--link">
-            <LinkLabel>{item.cta ?? "Číst průvodce"}</LinkLabel>
-          </Link>
-        </article>
-      ))}
-    </div>
-  );
-}
+export { EditorialList } from "./EditorialList";
 
 /* ---------- Final CTA — sdílená klientská komponenta s řádkovým parallaxem ---------- */
 

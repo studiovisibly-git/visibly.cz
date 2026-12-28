@@ -1,0 +1,56 @@
+.study figcaption, .brief [role="status"] { font-size: var(--fs-small); line-height: 1.45; color: var(--muted); text-wrap: pretty; }
+.choice {
+  display: flex;
+  padding: 0;
+  margin: 0 0 1rem;
+  gap: .6rem;
+  border: none;
+  flex-wrap: wrap;
+  min-inline-size: 0;
+  align-items: center;
+  font-size: var(--fs-small);
+}
+.choice legend { float: left; padding: 0; margin-right: auto; }
+.choice label { position: relative; }
+.choice input { position: absolute; inset: 0; opacity: 0; width: 100%; margin: 0; cursor: pointer; }
+.choice span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 1em;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--line);
+}
+.choice input:checked + span { background: var(--ink); color: var(--paper); }
+.choice input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 3px; }
+.crop, .hem { margin-bottom: 1rem; }
+.crop { container-type: inline-size; position: relative; isolation: isolate; max-width: 34rem; margin-inline: auto; }
+.crop :global(.media) { aspect-ratio: 4/3; }
+.crop::after { content: ""; position: absolute; inset: 0; box-shadow: inset var(--edge,0px) 0 #000a, inset calc(-1 * var(--edge,0px)) 0 #000a; }
+.study:has([value="square"]:checked) .crop { --edge: 12.5cqi; }
+.hem { display: flex; padding: 6%; background: var(--surface); }
+.hem > div { width: 50%; aspect-ratio: 1; background: #ffe493; color: #172752; position: relative; }
+.hem svg { display: block; width: 100%; }
+.hem > div + div { background: #172752; color: #ffe493; }
+.hem > div::before { content: ""; position: absolute; inset: 0; border: 4px solid #fd5133; }
+.hem > div:first-child::before { border-right: 0; }
+.hem > div:last-child::before { border-left: 0; }
+.study:has([value="two"]:checked) .hem > div::before { border-inline: 4px solid #fd5133; }
+.study:has([value="two"]:checked) .hem > div:first-child { translate: -6% 0; }
+.study:has([value="two"]:checked) .hem > div:last-child { translate: 6% 0; }
+.two, .study:has([value="two"]:checked) .one { display: none; }
+.study:has([value="two"]:checked) .two { display: inline; }
+.brief { background: var(--surface); padding: clamp(1.25rem, 3vw, 2.5rem); }
+.brief pre { font: inherit; font-weight: 500; white-space: pre-wrap; line-height: 1.6; margin: 1.25rem 0 1.75rem; }
+.brief [role="status"]:not(:empty) { display: block; margin-top: .8rem; }
+@media (max-width: 520px) {
+  .choice legend { width: 100%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .crop::after { transition: box-shadow .6s var(--ease-out); }
+  .hem > div { transition: translate .6s var(--ease-out); }
+}
+@media (scripting: none) {
+  .brief button { display: none; }
+}

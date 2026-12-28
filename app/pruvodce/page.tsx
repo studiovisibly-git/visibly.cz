@@ -1,100 +1,80 @@
-import { LinkLabel } from "@/components/LinkLabel";
-import Link from "next/link";
-import { Hero } from "@/components/Hero";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { Media } from "@/components/Media";
-import { Band, FinalCta } from "@/components/Sections";
+import { CircleMotion } from "@/components/CircleMotion";
+import { JsonLd } from "@/components/JsonLd";
+import { EditorialList, FinalCta } from "@/components/Sections";
+import { ScrollCta } from "@/components/ScrollCta";
 import { allGuides, guideCategories } from "@/lib/guides";
 import { buildMetadata } from "@/lib/seo";
-import { INQUIRY_URL } from "@/lib/site";
+import { INQUIRY_URL, SITE_URL } from "@/lib/site";
+import { Archive } from "./Archive";
+import { editorialItem } from "./editorial";
+import s from "./Guide.module.css";
+
+const title = "Průvodce tiskem a reklamou";
+const description = "Jak připravit PDF pro tisk, vybrat banner nebo spočítat cenu polepu auta? Projděte si ukázky z výroby, srovnání materiálů a návody z dílny Visibly v Opavě.";
 
 export const metadata = buildMetadata({
-  title: "Průvodce tiskem a reklamou — praktické rady | Visibly Opava",
-  description:
-    "Praktické rady z tiskárny: příprava dat, ceny polepů, výběr cedule či banneru. Každý článek vede k jasnému rozhodnutí a související službě.",
+  title: title + " — praktické rady | Visibly Opava",
+  description,
   path: "/pruvodce",
+  image: "/images/letaky/hero.webp",
 });
 
 export default function PruvodcePage() {
-  const featured = allGuides.filter((g) => g.featured);
-  const rest = allGuides.filter((g) => !g.featured);
+  const shortcuts = allGuides.flatMap(guide => guide.featured
+    ? [{ ...guide.featured, cover: guide.cover, href: `/pruvodce/${guide.slug}` }] : []
+  ).sort((a, b) => a.position - b.position);
+
+  const items = guideCategories.flatMap(category => allGuides
+    .filter(guide => guide.category === category)
+    .map(guide => ({
+      ...editorialItem(guide),
+      keywords: [
+        guide.metaDescription, guide.service.label, guide.searchTerms,
+        ...(guide.layout ? [] : guide.body.flatMap(block => "h2" in block ? [block.h2] : [])),
+      ].join(" "),
+    })));
 
   return (
-    <>
+    <CircleMotion className={s.page} fullViewport>
       <Breadcrumbs items={[{ label: "Průvodce", href: "/pruvodce" }]} />
-
-      <Hero
-        variant="plain"
-        displayClass="display-xl"
-        eyebrow="Rady z dílny"
-        title="Průvodce tiskem a reklamou."
-        titleLines={["Průvodce tiskem", "a reklamou."]}
-        sub="Jak připravit data pro tisk, vybrat fólii na výlohu nebo odhadnout cenu polepu auta? Podívejte se na příklady z výroby."
-        primary={{ label: "Probrat zadání", href: INQUIRY_URL }}
-        scroll={{ label: "Rady, které vedou k výsledku", href: "#temata" }}
-      />
-
-      <section className="section--tight section--rule container" id="temata">
-        <div className="stagger-gallery">
-          {featured.map((guide) => (
-            <Link
-              href={`/pruvodce/${guide.slug}`}
-              className="work-card"
-              key={guide.slug}
-              data-reveal
-            >
-              <Media media={{ label: guide.title, variant: "square", ...guide.cover }} />
-              <div className="work-card__meta">
-                <span className="eyebrow">{guide.category}</span>
-                <h3>{guide.title}</h3>
-                <p>{guide.excerpt}</p>
-              </div>
-            </Link>
-          ))}
+      <section className={`container ${s.opening}`} aria-labelledby="nazev" data-inquiry-intro="">
+        <div>
+          <h1 className="display-xl" data-pilot-drift="hero" id="nazev">
+            <span data-pilot-line>Průvodce tiskem</span>{" "}
+            <span data-pilot-line>a reklamou.<span className={s.inks} aria-hidden="true"><i /><i /><i /></span></span>
+          </h1>
+          <div className={s.intro} data-pilot-enter>
+            <p className="hero__sub">Na ukázkách z naší dílny v Opavě uvidíte, jak vybrat materiál, připravit data a za co se vyplatí připlatit.</p>
+            <ScrollCta href="#temata">Všechny články ({items.length})</ScrollCta>
+          </div>
+        </div>
+        <div>
+          <h2 className="sr-only">S čím potřebujete poradit?</h2>
+          <EditorialList variant="shortcuts" items={shortcuts} />
         </div>
       </section>
 
-      <section className="section container">
-        <h2 className="h2 indent-1" style={{ marginBottom: "2.5rem" }}>
-          Rady, které vedou k výsledku.
-        </h2>
-        {guideCategories.map((category) => {
-          const items = rest.filter((g) => g.category === category);
-          if (items.length === 0) return null;
-          return (
-            <div key={category} style={{ marginBottom: "2.5rem" }}>
-              <span className="eyebrow" style={{ marginBottom: "1rem" }}>
-                {category}
-              </span>
-              <div className="editorial">
-                {items.map((guide) => (
-                  <article className="edit-card" key={guide.slug} data-reveal>
-                    <h3>{guide.title}</h3>
-                    <p>{guide.excerpt}</p>
-                    <Link href={`/pruvodce/${guide.slug}`} className="edit-card__link edit-card--link">
-                      <LinkLabel>Číst průvodce</LinkLabel>
-                    </Link>
-                  </article>
-                ))}
-              </div>
-            </div>
-          );
-        })}
-      </section>
+      <Archive items={items} />
 
-      <section className="section--tight container">
-        <Band
-          title="Přejděte od rady rovnou k výrobě."
-          text="Tisk · Polepy · Reklamní výroba"
-          cta={{ label: "Probrat zadání", href: INQUIRY_URL }}
-        />
-      </section>
-
-      <FinalCta
-        title="Nenašli jste odpověď?"
-        text="Napište nám, co řešíte — poradíme i bez článku."
-        cta={{ label: "Poslat dotaz", href: INQUIRY_URL }}
+      <FinalCta circleMotion
+        title="Potřebujete poradit?"
+        text="Napište, co chcete vyrobit a kde to budete používat. Společně vybereme materiál i provedení."
+        cta={{ label: "Probrat zadání", href: INQUIRY_URL }}
       />
-    </>
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "@id": SITE_URL + "/pruvodce",
+        url: SITE_URL + "/pruvodce", name: title, description, inLanguage: "cs",
+        mainEntity: {
+          "@type": "ItemList",
+          numberOfItems: items.length,
+          itemListElement: items.map((item, index) => ({
+            "@type": "ListItem", position: index + 1, name: item.title, url: SITE_URL + item.href,
+          })),
+        },
+      }} />
+    </CircleMotion>
   );
 }

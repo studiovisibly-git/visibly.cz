@@ -146,6 +146,7 @@ export function WrapGuide({ guide }: { guide: PriceGuide }) {
             {guide.related.slice(1).map(item => (
               <Link key={item.href} href={item.href} className="arrow-link" data-pilot-enter><LinkLabel>{item.label}</LinkLabel></Link>
             ))}
+            <Link href="/pruvodce#temata" className="arrow-link" data-pilot-enter><LinkLabel>Všechny články</LinkLabel></Link>
           </div>
           <CircleFaq name="cena-polepu" items={faq} inSequence />
         </section>
@@ -155,6 +156,7 @@ export function WrapGuide({ guide }: { guide: PriceGuide }) {
         "@context": "https://schema.org", "@type": "Article",
         headline: guide.title + "?", description: guide.metaDescription, inLanguage: "cs",
         url: SITE_URL + path, image: SITE_URL + guide.cover.src, dateModified: "2026-12-27",
+        mainEntityOfPage: SITE_URL + path, isPartOf: { "@id": SITE_URL + "/pruvodce" }, articleSection: guide.category,
         author: { "@type": "Organization", name: "Visibly", url: SITE_URL },
         publisher: { "@type": "Organization", name: "Visibly", url: SITE_URL },
       }} />

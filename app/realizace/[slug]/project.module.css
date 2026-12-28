@@ -141,7 +141,7 @@
 :global(html):has(.lightbox[open]) { overflow: hidden; }
 .lightbox[open] { display: grid; place-items: center; }
 .lightbox figure { width: min(78vw, calc(100dvh - 7rem), 1254px); margin: 0; }
-.lightbox img { width: 100%; height: auto; aspect-ratio: 1; touch-action: pan-y pinch-zoom; }
+.lightbox img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; touch-action: pan-y pinch-zoom; }
 .lightbox figcaption { display: flex; gap: 1.5rem; align-items: baseline; padding-top: 1rem; font-weight: 700; font-size: var(--fs-small); }
 .lightbox figcaption span { flex-shrink: 0; color: var(--muted); }
 .lightbox button { position: absolute; color: inherit; background: transparent; padding: .8rem; display: grid; place-items: center; border: 0; }

@@ -43,7 +43,7 @@ function DotsIcon() {
   );
 }
 
-export function Header() {
+export function Header({ guideServices }: { guideServices: Record<string, string> }) {
   const [phase, setPhase] = useState<"closed" | "open" | "closing">("closed");
   const open = phase === "open";
   const [showMore, setShowMore] = useState(false);
@@ -51,7 +51,7 @@ export function Header() {
   const desktopNav = useMemo(() => <DesktopNav pathname={pathname} />, [pathname]);
   /* I tlačítko v hlavičce nese, na které stránce se kliklo. */
   const productInquiry = useProductInquiry();
-  const poptat = projectFromPath(pathname)?.href ?? temaListy(pathname, productInquiry).href;
+  const poptat = projectFromPath(pathname)?.href ?? temaListy(guideServices[pathname] ?? pathname, productInquiry).href;
   const headerRef = useRef<HTMLElement>(null);
 
   const menuRef = useRef<HTMLDialogElement>(null);

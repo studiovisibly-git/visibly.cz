@@ -1,0 +1,119 @@
+.page :global(.final__title .tline) { animation: none; }
+.page :global(.final__title .tline) > span { display: block; }
+.page :global(.final p) { max-width: 32rem; text-wrap: balance; }
+.page :global(.final a) { max-width: 100%; text-align: center; white-space: normal; }
+.opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: var(--page-grid-gap);
+  align-items: center;
+  margin-block: clamp(2.5rem, 3.4vw, 3.5rem) clamp(5rem, 7.5vw, 7rem);
+}
+.opening h1 {
+  --pilot-travel: min(2vw, 30px);
+  font-size: min(7.05vw, 102px);
+  line-height: 1;
+  letter-spacing: -.05em;
+}
+.opening h1 > span { display: block; width: fit-content; }
+.opening h1 > span + span { margin-left: .55em; }
+.inks {
+  display: inline-flex;
+  margin-left: .24em;
+  vertical-align: .025em;
+  isolation: isolate;
+}
+.inks i { width: .68em; aspect-ratio: 1; border-radius: 50%; background: #00c3ee; mix-blend-mode: multiply; }
+.inks i + i { margin-left: -.225em; background: #ff2386; }
+.inks i:last-child { background: #ffe532; }
+@media (prefers-reduced-motion: no-preference) {
+  .inks i { animation: print .95s .26s var(--ease-out) backwards; }
+  .inks i:nth-child(2) { animation-delay: .34s; }
+  .inks i:nth-child(3) { animation-delay: .42s; }
+}
+@keyframes print {
+  from { opacity: 0; scale: .3; translate: -.48em 0; }
+}
+.intro { margin-top: clamp(1.7rem, 2.45vw, 2.5rem); --pilot-opening-delay: .25s; }
+.intro p { max-width: 21em; text-wrap: pretty; }
+.intro :global(.scroll-cta) { margin-top: 1.15rem; min-height: 44px; }
+.archive { scroll-margin-top: 8rem; margin-bottom: var(--page-section-space); }
+.tools { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
+.tools h2 { letter-spacing: -.035em; }
+.search {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  width: min(100%, 20rem);
+  min-height: 48px;
+  border-bottom: 1px solid var(--ink);
+}
+.search:focus-within { box-shadow: 0 1px var(--ink); }
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: .5rem 0;
+  outline: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  font: inherit;
+  appearance: none;
+}
+.search input::placeholder { color: var(--muted); opacity: 1; }
+.search input::-webkit-search-cancel-button { display: none; }
+.search button { width: 44px; height: 44px; font-size: 1.65rem; }
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .12rem clamp(1.25rem, 2.75vw, 2.75rem);
+  margin: clamp(1.25rem, 2vw, 2rem) 0 clamp(2rem, 3vw, 3rem);
+}
+.categories button {
+  position: relative;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: var(--fs-lead);
+  line-height: 1;
+}
+.categories button:is([aria-pressed=true], :hover, :focus-visible) { color: var(--ink); }
+.categories sup { font-size: .6em; margin-left: .25em; vertical-align: super; }
+.categories button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: currentColor;
+  transform-origin: left;
+  scale: 0 1;
+}
+.categories button:is([aria-pressed=true], :hover, :focus-visible)::after { scale: 1 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .categories button::after { transition: scale .36s var(--ease-out); }
+}
+.empty { display: grid; gap: 1rem; padding-block: 3rem; }
+@media (max-width: 960px) {
+  .opening { grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr); gap: 2rem; }
+  .opening h1 { font-size: 6.45vw; }
+}
+@media (max-width: 760px) {
+  .opening { grid-template-columns: minmax(0, 1fr); gap: 1.45rem; margin-block: 2rem 4rem; }
+  .opening h1 { font-size: 11.25vw; }
+  .intro { margin-top: 1.5rem; }
+  .intro p { font-size: 1.125rem; }
+  .intro :global(.scroll-cta) { margin-top: .5rem; }
+  .tools { align-items: stretch; flex-direction: column; }
+  .search { width: 100%; }
+  .categories { margin-top: .8rem; gap: 0 1.15rem; }
+  .categories button { font-size: 1rem; }
+  .archive { scroll-margin-top: 6rem; }
+}
+.return { margin-top: 2rem; min-height: 44px; align-items: center; }
+@media (min-width: 1000px) and (min-height: 700px) {
+  .categories { position: sticky; top: 6.25rem; padding-block: .5rem; background: var(--paper); z-index: 3; }
+  .archive article { scroll-margin-block: 11rem 7rem; }
+}
+@media (scripting: none) {
+  .categories, .search { display: none; }
+  .tools { margin-bottom: 2.5rem; }
+}

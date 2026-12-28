@@ -152,12 +152,14 @@ export type GiftDetailPage = DetailPageBase & {
 export type ServicePage = StandardServicePage | GiftDetailPage | LetterDetailPage | SignDetailPage | LightDetailPage | IdentityDetailPage | PrintDetailPage | VehicleDetailPage | StorefrontDetailPage;
 
 export type GuideBlock =
+  | { study: "bleed" | "vector" | "laminate" | "crop" | "brief" | "hem" }
   | { link: LinkItem }
   | { h2: string }
   | { h3: string }
   | { p: string }
   | { ul: string[] }
   | { ol: string[] }
+  | { checklist: string[] }
   | { tip: { title: string; text: string } }
   | { table: { head: string[]; rows: string[][] } };
 
@@ -172,10 +174,21 @@ export type Guide = {
   /** Služba, ke které článek vede. */
   service: LinkItem;
   related: LinkItem[];
-  featured?: boolean;
+  /** Synonyma a další tvary slov pro místní hledání. */
+  searchTerms?: string;
+  featured?: { position: number; title: string };
+  /** Druhý snímek do úvodní dvojice, například detail uchycení. */
+  detail?: { src: string; alt: string };
+  cover: { src: string; alt: string };
 } & (
-  | { layout?: undefined; body: GuideBlock[]; cover?: { src: string; alt: string } }
-  | { layout: "wrap-budget"; cover: { src: string; alt: string } }
+  | {
+      layout?: undefined;
+      /** Počet slov v první skupině nadpisu. */
+      breakAfter: number;
+      /** Odpověď v úvodu, pak alespoň jedna pojmenovaná část. */
+      body: [{ p: string }, { h2: string }, ...GuideBlock[]];
+    }
+  | { layout: "wrap-budget" }
 );
 
 export type Work = {

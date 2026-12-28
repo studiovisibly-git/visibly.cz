@@ -1,0 +1,61 @@
+.study {
+  --zoom: 1;
+  font-size: var(--fs-small);
+  font-weight: var(--weight-heading);
+}
+.study:has([value="3"]:checked) { --zoom: 3; }
+.study:has([value="5"]:checked) { --zoom: 5; }
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.5rem, 2vw, 1.25rem);
+  text-align: center;
+}
+.frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  margin-bottom: .8rem;
+  overflow: hidden;
+  background: var(--surface);
+}
+/* Při 5× přesně vystředíme bod (-14, -47.25) na obou obrázcích. */
+.raster, .mark {
+  transform: scale(var(--zoom));
+}
+.mark { transform-origin: -17.5px -59.0625px; }
+.raster {
+  transform-origin: 40.2778% 17.1875%;
+  width: 100%;
+  height: 100%;
+  filter: var(--logo-filter);
+  image-rendering: pixelated;
+  /* PNG téhož SVG ve 48 × 48 px. Zvětšení funguje i bez JavaScriptu. */
+  background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAMFBMVEVMaXEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACbsZG/AAAAD3RSTlMAcZEfEjDryaoHSNj9WGEkJV0tAAAACXBIWXMAAAsTAAALEwEAmpwYAAABlUlEQVR4nM1SvUsCYRx+7E5Cw3ASazEkpG9vaongaHDIxUWkFtGE2qzBIgykhtbTloYWi5oNCqJJaKlJpeY+aHZRUA81fvFqZ/f1B/ib3nue+73PBy8w9GPNm+O5B9EU54pbJiCAC3IaiTMAnmbWSLgBZGS2+rGhxm3bAIo1gJeoOaH22RWBTBsIEj2fCP/EONP1NwCJYhrLDkoAnw3YSdZG4coyEGhgtKt3LJETI21ES3q7QSqBK8H/pSd4qeuEF3FjQnumnl3jDsG/pvcGBVz3ovhSdkeI8xHRnUJE+olWBY5fICLqKCtjMeV0tXQTvjwdtGyhncnw5vecUpzrVjkV2QVPosC99eOmFJEVIooL1ko+Eg+x73WFsLkPFkWcC9M2f8vkPczDC0tZ1yKzUEdVQJXu9US1gcIULCTrF8q7iCYAqSvoW8wj+gMEqKLBXeyKaJ2lVRHczBEx0UIL4Mu9KH+TS9KLCHg6APY1EtZ3JikxR8fGhLZkDcCskbDQIwCt294sd0xAZjmtfrWqsZv/P1TzCwerhtK2/k2YAAAAAElFTkSuQmCC") center / cover no-repeat;
+}
+.selection { stroke: #3276fb; }
+.selection path { vector-effect: non-scaling-stroke; }
+.zoom {
+  margin-block: 1.2rem .85rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.zoom > span { margin-right: auto; }
+.zoom label { position: relative; cursor: pointer; }
+.zoom label span {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+.zoom :focus-visible + span { outline: 2px solid var(--ink); outline-offset: 3px; }
+.zoom label:hover span { border-color: var(--ink); }
+.zoom :checked + span { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+.study figcaption { color: var(--muted); line-height: 1.45; text-wrap: pretty; }
+@media (prefers-reduced-motion: no-preference) {
+  .raster, .mark { transition: transform var(--dur-slow) var(--ease-out); }
+  .zoom label span { transition: background-color .2s, color .2s, border-color .2s; }
+}

@@ -4,6 +4,8 @@ import type { Guide } from "./types";
 export const guidesPripravaTisk: Guide[] = [
   {
     slug: "jak-pripravit-data-pro-tisk",
+    searchTerms: "spadávka ořez vizitky letáky plakáty PDF DPI PPI",
+    breakAfter: 2,
     modified: "2026-12-28",
     cover: { src: "/images/letaky/hero.webp", alt: "Růžové a žluté letáky s ilustracemi rajčat a ředkviček pro trhy v Opavě a Ostravě" },
     category: "Příprava dat",
@@ -12,7 +14,6 @@ export const guidesPripravaTisk: Guide[] = [
     metaDescription:
       "Rozměry vizitky se spadávkou, bezpečný odstup textu u skládaného letáku a rozlišení fotek na plakát. Zkontrolujte PDF před odesláním do tisku.",
     excerpt: "Kolik přidat na ořez, kam umístit QR kód a jak uložit oboustranný leták do PDF.",
-    featured: true,
     body: [
       {
         p: "V grafickém programu nastavte stránku na rozměr po ořezu a před složením. Pozadí protáhněte přes čáru řezu a při exportu do PDF zahrňte i tento přesah. Říká se mu spadávka. Díky ní po ořezu nezůstane u kraje bílý proužek.",
@@ -27,6 +28,7 @@ export const guidesPripravaTisk: Guide[] = [
           ],
         },
       },
+      { study: "bleed" },
       {
         p: "U oboustranného letáku uložte líc na první stránku PDF a rub na druhou. Skládaný leták připravte rozložený. U skladu do C se jedna část schová dovnitř a potřebuje být užší. Před sazbou si proto vyžádejte šablonu.",
       },
@@ -39,9 +41,10 @@ export const guidesPripravaTisk: Guide[] = [
         p: "U banneru napište výsledný rozměr, měřítko dat a způsob zavěšení. Prostor na lem nebo tunel závisí na uchycení. Přesah z vizitky tu nepomůže.",
       },
       { link: { label: "Jak vybrat banner a uchycení", href: "/pruvodce/jak-vybrat-reklamni-banner" } },
+      { link: { label: "Požadavky na tisk bannerů a plachet", href: "/tisk/bannery-a-plachty" } },
       { h2: "Poslední kontrola před odesláním" },
       {
-        ol: [
+        checklist: [
           "Otevřete vyexportované PDF. Zkontrolujte rozměr, pořadí stránek a vložená písma včetně diakritiky.",
           "Překontrolujte telefon, adresu a datum. QR kód zkuste načíst z výtisku ve skutečné velikosti, ideálně už po složení.",
           "Záleží na přesném odstínu loga? Přiložte barevnou specifikaci z manuálu značky. Na monitoru se může barva jevit jinak než na papíře.",
@@ -57,6 +60,10 @@ export const guidesPripravaTisk: Guide[] = [
   },
   {
     slug: "jaky-format-loga-poslat-do-tiskarny",
+    searchTerms: "křivky vektor rastr bitmapa JPG AI EPS ploter",
+    breakAfter: 3,
+    detail: { src: "/images/realizace-reformlab-poukazy-optimized.jpg", alt: "Stejná značka na poukazu a vizitce studia ReformLab" },
+    cover: { src: "/images/realizace-reformlab-polep-optimized.jpg", alt: "Řezané nápisy a jemné linky na skle výlohy a dveří ReformLab" },
     modified: "2026-12-28",
     category: "Příprava dat",
     title: "Jaký formát loga poslat do tiskárny",
@@ -84,9 +91,11 @@ export const guidesPripravaTisk: Guide[] = [
       {
         p: "I PDF může uvnitř obsahovat obyčejný obrázek. Zvětšete si v něm šikmý okraj písmene. Viditelné čtverečky prozradí obrázek. Hladká hrana sama o sobě křivky nepotvrdí. Ve vektorovém editoru zkuste vybrat samotný obrys písmene a zobrazit jeho body.",
       },
+      { study: "vector" },
       {
         p: "Uložením JPG do PDF dráhy pro řezání nevzniknou. Zkuste najít původní soubory v balíčku s logem od grafika. Pokud se nedochovaly, podle obrázku a velikosti nápisu posoudíme, co bude potřeba překreslit.",
       },
+      { link: { label: "Jak vyrábíme nápisy z řezané fólie", href: "/polepy/rezana-grafika" } },
       { h2: "Stejné logo na výlohu i na dveře" },
       {
         p: "V brněnském ReformLabu jsme na výlohu dali velký motiv. Na dveřích jsme z fólie vyřezali i jemné linky. Když posíláte jeden podklad pro dvě skla, uveďte šířku obou nápisů. U menší verze je potřeba ověřit, zda půjdou oddělit i nejtenčí tahy.",
@@ -102,6 +111,11 @@ export const guidesPripravaTisk: Guide[] = [
   },
   {
     slug: "jak-vybrat-reklamni-banner",
+    searchTerms: "mesh bannerovina plachty oko uchycení",
+    breakAfter: 2,
+    detail: { src: "/images/technologie/vzorek-oko.webp", alt: "Zpevněný lem plachty s kovovým okem" },
+    featured: { position: 1, title: "Vybrat materiál na banner" },
+    cover: { src: "/images/technologie/vzorky-povrch.webp", alt: "Stejný žlutočerný motiv na plné bannerovině a na síťovině" },
     modified: "2026-12-28",
     category: "Tisk",
     title: "Jak vybrat reklamní banner",
@@ -134,6 +148,7 @@ export const guidesPripravaTisk: Guide[] = [
           ],
         },
       },
+      { study: "hem" },
       {
         p: "Na jednom banneru 4 × 2 m vedou dva metry napříč rolí. V Opavě tiskneme do šířky 3,2 m, takže čtyřmetrový motiv můžeme vytisknout vcelku. U rozměrů blízko limitu je potřeba připočítat rezervu na dokončení okrajů.",
       },
@@ -153,6 +168,10 @@ export const guidesPripravaTisk: Guide[] = [
   },
   {
     slug: "matna-nebo-leskla-laminace",
+    searchTerms: "matná lesklá fólie etikety ochrana povrch",
+    breakAfter: 2,
+    detail: { src: "/images/realizace-bbqart-poukazka-optimized.jpg", alt: "Odlesk na hladkém povrchu stříbrného poukazu BBQ Art" },
+    cover: { src: "/images/realizace-bbqart-samolepky-optimized.jpg", alt: "Kruhové etikety BBQ Art s barevnými motivy na černém podkladu" },
     modified: "2026-12-28",
     category: "Tisk",
     title: "Matná nebo lesklá laminace",
@@ -165,6 +184,7 @@ export const guidesPripravaTisk: Guide[] = [
         p: "Pod lampou nebo proti oknu se drobný text obvykle lépe čte na matném povrchu. Na lesku víc vynikne kontrast fotografie. Než vyberete povrch, zvažte, jak často bude někdo na tisk sahat a čím ho bude čistit.",
       },
       { h2: "Kdy přidat ochrannou fólii?" },
+      { study: "laminate" },
       {
         table: {
           head: ["Co tisknete", "Co doporučujeme zvážit"],
@@ -177,6 +197,7 @@ export const guidesPripravaTisk: Guide[] = [
         },
       },
       { link: { label: "Tištěná samolepka a nápis z řezané fólie", href: "/tisk/samolepky-a-folie" } },
+      { link: { label: "Porovnat druhy polepů aut", href: "/polepy/polepy-aut" } },
       { h2: "Půjde na matný povrch psát?" },
       {
         p: "Matná fólie může na pohled připomínat papír, ale inkoust se na ní může rozmazat. U poukazu, kam obsluha dopisuje datum a částku, nechte rub určený k vyplnění bez laminace. Vyzkoušejte na vzorku stejnou propisku nebo razítko, jaké používáte na provozovně.",
@@ -196,6 +217,10 @@ export const guidesPripravaTisk: Guide[] = [
   },
   {
     slug: "jak-kvalitni-fotku-na-fotoobraz",
+    searchTerms: "fotka fotografie plátno pixely DPI PPI",
+    breakAfter: 3,
+    detail: { src: "/images/visibly-service-fotoobrazy-optimized.jpg", alt: "Barevný portrét a černobílá fotografie vytištěné na plátno" },
+    cover: { src: "/images/realizace-andante-fotoobrazy-optimized.jpg", alt: "Dva fotoobrazy nad čelem postele v pokoji hotelu Andante" },
     modified: "2026-12-28",
     category: "Tisk",
     title: "Jak kvalitní fotku potřebuji na fotoobraz",
@@ -224,13 +249,15 @@ export const guidesPripravaTisk: Guide[] = [
       {
         p: "Pro vlastní snímek vydělte šířku fotky po ořezu v pixelech šířkou obrazu v centimetrech a vynásobte 2,54. U obrazu nad pohovkou se na jemné detaily díváte z větší dálky než u portrétu vedle pracovního stolu.",
       },
+      { link: { label: "Vybrat rozměr fotoobrazu", href: "/tisk/tisk-fotoobrazu" } },
       { h2: "Co se ztratí na čtverci?" },
       {
         p: "Při ořezu stejné fotky na čtverec zbude 3 000 × 3 000 pixelů. Když výřez umístíte na střed, zleva i zprava zmizí po 500 pixelech. Pokud na kraji skupinové fotky někdo stojí, lépe poslouží obdélník.",
       },
+      { study: "crop" },
       { h2: "Co zkontrolovat před odesláním?" },
       {
-        ol: [
+        checklist: [
           "Zvětšete původní snímek na 100 % a podívejte se na hlavní detail, třeba oči u portrétu. Vysoký počet pixelů nezachrání rozmazanou tvář.",
           "Přes odkaz na úložiště pošlete originál z fotoaparátu nebo telefonu. Kopie uložená z chatu může být zmenšená.",
           "Připište rozměr obrazu, vzdálenost, ze které se na něj budete dívat, a co musí zůstat v záběru. Podle toho ověříme vhodný formát.",
@@ -246,6 +273,9 @@ export const guidesPripravaTisk: Guide[] = [
   },
   {
     slug: "jak-poznat-dobrou-tiskarnu-reklamni-vyrobu",
+    searchTerms: "tiskárna výběr dodavatele reference ukázky",
+    breakAfter: 3,
+    detail: { src: "/images/realizace-ribenhouse-3d-logo-optimized.jpg", alt: "Hotový monogram a prostorový nápis Riben House" },
     cover: { src: "/images/realizace-ribenhouse-montaz-optimized.jpg", alt: "Montáž písmen v hale RIBEN HOUSE podle vodováhy" },
     category: "Důvěra",
     title: "Jak poznat dobrou tiskárnu a reklamní výrobu",
@@ -253,7 +283,6 @@ export const guidesPripravaTisk: Guide[] = [
     metaDescription:
       "Na co se ptát před zadáním zakázky tiskárně či reklamní výrobě: vlastní stroje, kontrola dat, reference a komunikace. Checklist před objednávkou.",
     excerpt: "Co si ověřit, než někomu svěříte zakázku — vlastní výroba, kontrola dat, reference.",
-    featured: true,
     body: [
       {
         p: "Tiskáren a „reklamek“ je všude plno a z webů se tváří stejně. Rozdíly poznáte až na zakázce — nebo dřív, když víte, na co se ptát. Tenhle checklist píšeme z druhé strany pultu.",
@@ -270,10 +299,12 @@ export const guidesPripravaTisk: Guide[] = [
       {
         p: "Když poptáte „banner 3 × 1 m“ a nikdo se nezeptá, kde bude viset, zbystřete. Materiál, konfekce i grafika se odvíjejí od místa — kdo se neptá, střílí naslepo.",
       },
+      { link: { label: "Možnosti velkoformátového tisku", href: "/tisk/velkoformatovy-tisk" } },
       { h2: "4. Ukazují skutečné realizace?" },
       {
         p: "Fotky z vlastní dílny a konkrétní zakázky s příběhem znamenají víc než banka obrázků. Ptejte se na realizace podobné té vaší — a klidně si o firmě od reference řekněte.",
       },
+      { link: { label: "Jak jsme vyráběli a montovali nápis v Riben House", href: "/realizace/ribenhouse" } },
       { h2: "5. Mluví srozumitelně?" },
       {
         p: "Kdo vám bez ptaní sype zkratky (solvent, mactac, blueback), možná zakrývá, že neumí poradit. Dobrý dodavatel překládá technologii do vašich rozhodnutí: vydrží to X let, bude to stát Y, doporučuji Z, protože…",
@@ -293,6 +324,10 @@ export const guidesPripravaTisk: Guide[] = [
   },
   {
     slug: "partnersky-tisk-pro-agentury",
+    searchTerms: "agentura brief rozpis zásilky",
+    breakAfter: 2,
+    detail: { src: "/images/letaky/serie.webp", alt: "Dva druhy letáků připravené k rozdělení do balíků" },
+    cover: { src: "/images/plakaty/serie.webp", alt: "Dvě barevné verze plakátu Jazz pro Opavu a Ostravu" },
     modified: "2026-12-28",
     category: "B2B tisk",
     title: "Partnerský tisk pro agentury a grafiky",
@@ -321,12 +356,13 @@ export const guidesPripravaTisk: Guide[] = [
       { link: { label: "Jak sestavit sadu tiskovin pro prodejnu", href: "/tisk/pos-materialy" } },
       { h2: "Co doplnit k rozpisu?" },
       {
-        ol: [
+        checklist: [
           "Ke každému výrobku připište materiál, počet potištěných stran a dokončení. U letáku se skladem uveďte také rozložený formát.",
           "Určete, kdo z agentury schvaluje náhledy a změny. Když se změní otevírací doba jedné prodejny, nahraďte jen příslušný soubor a opravte jeho název v rozpisu.",
           "Ke každé zásilce doplňte adresu, příjemce a požadovaný den doručení. Pokud do balíku patří váš dodací list, přiložte verzi pro danou pobočku.",
         ],
       },
+      { study: "brief" },
       {
         tip: {
           title: "Jak porovnat dvě nabídky",

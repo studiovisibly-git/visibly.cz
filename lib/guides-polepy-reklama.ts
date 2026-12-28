@@ -5,6 +5,8 @@ import { vehiclePrices } from "./vehicle-wrap";
 export const guidesPolepyReklama: Guide[] = [
   {
     slug: "kolik-stoji-polep-auta",
+    searchTerms: "auto cena kalkulačka ceník dodávka celopolep",
+    featured: { position: 3, title: "Spočítat cenu polepu auta" },
     category: "Polepy",
     title: "Kolik stojí polep auta",
     layout: "wrap-budget",
@@ -16,7 +18,6 @@ export const guidesPolepyReklama: Guide[] = [
     metaDescription:
       `Logo ${vehiclePrices.logo}, celopolep auta ${vehiclePrices.carFull} bez DPH včetně nalepení. Spočítejte si polep auta i dodávky pro Opavu, Ostravu a celý kraj.`,
     excerpt: "Vyberte auto nebo dodávku. Porovnejte cenu za logo, částečný polep i změnu barvy celé karoserie.",
-    featured: true,
     service: { label: "Polepy aut", href: "/polepy/polepy-aut" },
     related: [
       { label: "Polepy dodávek a flotil", href: "/polepy/polepy-dodavek" },
@@ -26,15 +27,20 @@ export const guidesPolepyReklama: Guide[] = [
   },
   {
     slug: "jak-dlouho-vydrzi-polep-auta",
+    modified: "2026-12-28",
+    searchTerms: "auto životnost fólie mytí údržba lak",
+    breakAfter: 3,
+    detail: { src: "/images/realizace-ps-green-polep-optimized.jpg", alt: "Částečný polep PS GREEN s motivem přes lem zadního kola" },
+    cover: { src: "/images/realizace-rezani-betonu-dodavka-optimized.jpg", alt: "Motiv přes boční dveře a zadní blatník dodávky Řezání betonu" },
     category: "Polepy",
     title: "Jak dlouho vydrží polep auta",
     metaTitle: "Jak dlouho vydrží polep auta — životnost fólií | Visibly",
     metaDescription:
-      "Životnost polepu auta: 3–8 let podle typu fólie, laminace a péče. Co polep ničí, jak o něj pečovat a kdy je čas na výměnu.",
-    excerpt: "3–8 let podle fólie a péče. Co polep ničí a jak mu prodloužit život.",
+      "Jak se liší životnost levné fólie a polepu s laminací? Jak auto šetrně umýt, kdy zkontrolovat hrany a podle čeho poznat čas na výměnu.",
+    excerpt: "Jak se na fólii projeví slunce, mytí a parkování venku. Kdy stačí oprava a kdy už polep vyměnit.",
     body: [
       {
-        p: "Krátká odpověď: kvalitní polep s laminací vydrží 5–8 let, levné řešení 2–3 roky. Dlouhá odpověď je zajímavější, protože životnost máte z velké části ve svých rukou.",
+        p: "U kvalitního polepu s laminací počítejte orientačně s 5–8 lety, u levného řešení se 2–3 roky. Skutečnou životnost ovlivní i to, kde parkujete a jak auto myjete. Délku záruky si ověřte u konkrétní fólie.",
       },
       { h2: "Co životnost určuje" },
       {
@@ -45,6 +51,7 @@ export const guidesPolepyReklama: Guide[] = [
           "Strany světové — jižní bok vozu vybledne dřív než severní. Fyzika, nic osobního.",
         ],
       },
+      { link: { label: "Vybrat fólii podle plánované životnosti", href: "/polepy/polepy-aut" } },
       { h2: "Co polep zabíjí" },
       {
         ol: [
@@ -77,6 +84,11 @@ export const guidesPolepyReklama: Guide[] = [
   },
   {
     slug: "jak-pripravit-auto-pred-polepem",
+    modified: "2026-12-28",
+    searchTerms: "příprava vůz vozidlo vosk myčka",
+    breakAfter: 3,
+    detail: { src: "/images/realizace-witwit-hero-optimized.jpg", alt: "Stejný vůz WIT WIT po polepení matnou černou fólií" },
+    cover: { src: "/images/realizace-witwit-pred-optimized.jpg", alt: "Modrá dodávka WIT WIT s výstražnými pruhy před celopolepem" },
     category: "Polepy",
     title: "Jak připravit auto před polepem",
     metaTitle: "Jak připravit auto před polepem — checklist | Visibly",
@@ -85,11 +97,11 @@ export const guidesPolepyReklama: Guide[] = [
     excerpt: "Mytí bez vosku, suchý vůz, čisté hrany — checklist, který zrychlí aplikaci.",
     body: [
       {
-        p: "Fólie je náročná spolubydlící: drží jen na dokonale čistém a odmaštěném laku. Deset minut čtení tohoto checklistu ušetří hodinu práce při aplikaci — a prodlouží život celému polepu.",
+        p: "Přivezte čisté a suché auto umyté bez vosku. Vodu nechte vytéct i ze spár a zpod lišt. Pokud jste některý díl nechali přelakovat nebo na autě zůstala stará fólie, ozvěte se nám předem.",
       },
       { h2: "Den až dva předem" },
       {
-        ul: [
+        checklist: [
           "Umyjte auto — ideálně ručně nebo bezkontaktně, bez vosku a leštěnek. Program „s voskem“ je před polepem zakázané slovo.",
           "Vynechte konzervace a tekuté stěrky — vytvářejí film, na kterém fólie nedrží.",
           "Nechte auto vyschnout, hlavně lišty, spáry a gumy — voda z nich vytéká ještě hodiny.",
@@ -97,7 +109,7 @@ export const guidesPolepyReklama: Guide[] = [
       },
       { h2: "Co nahlásit předem" },
       {
-        ol: [
+        checklist: [
           "Opravované nebo přelakované díly — čerstvý lak potřebuje vytvrdnout, jinak fólii nesnese.",
           "Zbytky starého polepu — odstranění je práce navíc, ale zvládneme ji.",
           "Korozi či odloupaný lak — fólie na nich nedrží a při sundání může lak vzít s sebou.",
@@ -108,6 +120,7 @@ export const guidesPolepyReklama: Guide[] = [
       {
         p: "Přijeďte s čistým suchým vozem, vyklizeným prostorem kolem polepovaných ploch (nosiče, reklamní magnety, samolepky dolů) a s trochou časové rezervy. Aplikujeme v temperované dílně — počasí venku roli nehraje.",
       },
+      { link: { label: "Jak probíhá aplikace polepu auta", href: "/polepy/polepy-aut" } },
       { h2: "Péče po polepu" },
       { h3: "Prvních 48 hodin" },
       { p: "Fólii nechte v klidu. Drobné bublinky nemačkejte ani nepropichujte. Když se někde zvedá okraj, vyfoťte ho a ozvěte se nám." },
@@ -130,6 +143,10 @@ export const guidesPolepyReklama: Guide[] = [
   },
   {
     slug: "co-dat-na-vylohu-provozovny",
+    searchTerms: "výloha výlohy sklo mléčná fólie soukromí",
+    breakAfter: 2,
+    detail: { src: "/images/realizace-reformlab-polep-optimized.jpg", alt: "Polep s hlavním motivem na výloze a informacemi u dveří" },
+    cover: { src: "/images/realizace-linealux-polep-optimized.jpg", alt: "Výrobní plán polepu LineaLux s rozměry jednotlivých tabulí skla" },
     category: "Polepy",
     title: "Co dát na výlohu provozovny",
     metaTitle: "Co dát na výlohu provozovny — a co na ni nepatří | Visibly",
@@ -142,7 +159,7 @@ export const guidesPolepyReklama: Guide[] = [
       },
       { h2: "Základní vrstva: co na skle nesmí chybět" },
       {
-        ul: [
+        checklist: [
           "Název a logo — čitelné z protějšího chodníku.",
           "Co děláte — jedním souslovím. „Kadeřnictví“, ne „péče o vaši krásu“.",
           "Otevírací doba — nejhledanější informace na dveřích vůbec.",
@@ -153,6 +170,7 @@ export const guidesPolepyReklama: Guide[] = [
       {
         p: "Akce, novinky a sezónní komunikace patří do vyměnitelné vrstvy — tištěné fólie nebo plakátové kapsy, které obměníte bez škrabání celého skla. Zlaté pravidlo: jedna kampaň v jednu chvíli. Tři akce vedle sebe se navzájem vyruší.",
       },
+      { link: { label: "Vyzkoušet různé fólie na výloze", href: "/polepy/polepy-vyloh" } },
       { h2: "Co výlohu zabíjí" },
       {
         ol: [
@@ -181,6 +199,10 @@ export const guidesPolepyReklama: Guide[] = [
   },
   {
     slug: "jak-oznacit-provozovnu",
+    searchTerms: "označení provozovna cedule navigace výstrč vchod",
+    breakAfter: 3,
+    detail: { src: "/images/realizace-ribenhouse-vstup-optimized.jpg", alt: "Označení vstupu do apartmánů Riben House nad dveřmi" },
+    featured: { position: 4, title: "Označit provozovnu" },
     cover: { src: "/images/realizace-rezani-betonu-hero-optimized.jpg", alt: "Cedule Řezání betonu s červenobílým řezným kotoučem v Opavě" },
     category: "Reklama",
     title: "Jak označit provozovnu, aby byla vidět",
@@ -188,7 +210,6 @@ export const guidesPolepyReklama: Guide[] = [
     metaDescription:
       "Jak označit provozovnu: cedule, výloha, navigace ke vchodu a světlo. V jakém pořadí investovat a jaké chyby dělají provozovny nejčastěji.",
     excerpt: "Cedule, výloha, navádění a světlo — v jakém pořadí investovat a proč.",
-    featured: true,
     body: [
       {
         p: "Nad dveřmi už máte jméno firmy, ale lidé pořád volají z parkoviště. Začněte tam, kde zabloudí poprvé. Někdy pomůže větší nápis na fasádě, jindy jediná šipka u brány.",
@@ -235,6 +256,10 @@ export const guidesPolepyReklama: Guide[] = [
   },
   {
     slug: "jaky-material-na-reklamni-ceduli",
+    searchTerms: "dibondu deska plexisklo fasáda PVC",
+    breakAfter: 3,
+    detail: { src: "/images/cedule/dibond.webp", alt: "Detail sendvičové desky s hliníkovými vrstvami na obou stranách" },
+    cover: { src: "/images/realizace-ribenhouse-cedulky-optimized.jpg", alt: "Stříbrná směrovka s čísly apartmánů a šipkami v Riben House" },
     modified: "2026-12-28",
     category: "Reklama",
     title: "Jaký materiál zvolit na reklamní ceduli",
@@ -258,6 +283,7 @@ export const guidesPolepyReklama: Guide[] = [
           ],
         },
       },
+      { link: { label: "Vybrat provedení reklamní cedule", href: "/reklama/reklamni-cedule" } },
       { h2: "Kdy dává dibond smysl i uvnitř?" },
       {
         p: "V pražském Riben House jsme chtěli na každé směrovce zachovat stříbrný povrch kolem čísla a šipky. Cedulky jsme vyfrézovali z dibondu se zaoblenými rohy a značení vytiskli UV tiskem přímo na desku.",
@@ -283,6 +309,10 @@ export const guidesPolepyReklama: Guide[] = [
   },
   {
     slug: "svetelna-reklama-nebo-cedule",
+    searchTerms: "osvětlení světlo LED box reflektor",
+    breakAfter: 2,
+    detail: { src: "/images/realizace-rezani-betonu-hero-optimized.jpg", alt: "Nesvětelná reklamní cedule s kontrastním nápisem pro Řezání betonu" },
+    cover: { src: "/images/svetlo/pismeno.webp", alt: "Detail svítícího písmene V na tmavé stěně" },
     category: "Reklama",
     title: "Světelná reklama, nebo nesvětelná cedule",
     metaTitle: "Světelná reklama, nebo cedule? Jak se rozhodnout | Visibly",
@@ -313,6 +343,7 @@ export const guidesPolepyReklama: Guide[] = [
       {
         p: "Provozní náklady LED jsou dnes zanedbatelné (koruny denně). Skutečný rozdíl je v pořízení a případném povolování — světelná reklama častěji zajímá úřady, zvlášť v památkových zónách.",
       },
+      { link: { label: "Vybrat nesvětelnou ceduli", href: "/reklama/reklamni-cedule" } },
       { h2: "Zlatá střední cesta, na kterou se zapomíná" },
       {
         p: "Kvalitní nesvětelná cedule + dobře mířený reflektor. Za výrazně méně peněz získáte 80 % efektu — a kdykoli později můžete upgradovat na prosvětlená písmena, aniž byste měnili koncept označení.",
@@ -332,6 +363,11 @@ export const guidesPolepyReklama: Guide[] = [
   },
   {
     slug: "jak-vybrat-potisk-textilu-pro-firmu",
+    searchTerms: "trička tričko mikiny oblečení logo termolis MALFINI",
+    breakAfter: 3,
+    detail: { src: "/images/realizace-ps-green-textil-tiskoviny-optimized.jpg", alt: "Světlá a tmavá varianta potisku triček PS GREEN" },
+    featured: { position: 2, title: "Vybrat potisk pro tým" },
+    cover: { src: "/images/realizace-bbqart-textil-optimized.jpg", alt: "Stříbrný motiv burgeru na černém tričku pro BBQ Art" },
     modified: "2026-12-28",
     category: "Textil",
     title: "Jak vybrat potisk textilu pro firmu",

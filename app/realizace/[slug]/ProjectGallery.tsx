@@ -6,7 +6,7 @@ import styles from "./project.module.css";
 type Picture = { src: string; label: string; alt: string };
 
 /** Všechny snímky v příběhu tvoří jednu galerii. Bez JS odkaz otevře originál. */
-export function ProjectGallery({ pictures, children }: { pictures: Picture[]; children: ReactNode }) {
+export function ProjectGallery({ pictures, children, label = "Fotografie realizace" }: { pictures: Picture[]; children: ReactNode; label?: string }) {
   const box = useRef<HTMLDialogElement>(null);
   const touch = useRef<[number, number] | null>(null);
   const [target, setTarget] = useState<number | null>(null);
@@ -45,7 +45,7 @@ export function ProjectGallery({ pictures, children }: { pictures: Picture[]; ch
   return (
     <>
       <div onClick={open}>{children}</div>
-      <dialog ref={box} className={styles.lightbox} aria-label="Fotografie realizace"
+      <dialog ref={box} className={styles.lightbox} aria-label={label}
         onClose={() => { setIndex(null); setTarget(null); }}
         onClick={event => { if (event.target === event.currentTarget) box.current?.close(); }}
         onKeyDown={event => {
