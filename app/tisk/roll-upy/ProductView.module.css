@@ -1,0 +1,97 @@
+.studio {
+  container-type: inline-size;
+  position: relative; isolation: isolate; overflow: hidden;
+  aspect-ratio: 1 / 1.07; background: radial-gradient(ellipse at 56% 62%, #efedef, #d6d4d7 78%, #c4c0c2);
+  color: #242323;
+}
+.single {
+  width: var(--studio); max-width: none; aspect-ratio: auto;
+  position: absolute; bottom: 0; left: 50%; translate: -50% 0;
+  height: 100cqw; object-fit: fill;
+  mask-image: linear-gradient(90deg, transparent, black 13%, black 87%, transparent),
+    linear-gradient(transparent, black 4%);
+  mask-composite: intersect;
+}
+.vertical, .horizontal {
+  position: absolute; display: flex; justify-content: center; align-items: center;
+  font-size: clamp(10px, 3.2cqw, 1.18rem); font-weight: 700; gap: 1.5cqw;
+}
+.horizontal { top: 6%; left: 50%; width: var(--print); translate: -50% -50%; }
+.vertical { writing-mode: vertical-rl; top: 12.6%; height: 73.7%; left: calc(55% + var(--print) / 2); }
+.horizontal::before, .horizontal::after, .vertical::before, .vertical::after {
+  content: ""; flex: 1; background: currentColor; block-size: 1px; opacity: .8;
+}
+
+/* Dvě šikmé plochy končí v samostatných drážkách široké kazety.
+   Osa otáčení drží uprostřed základny, kóty stojí mimo scénu. */
+.camera, .rig, .sheets, .face, .reverse { position: absolute; inset: 0; }
+.camera { top: auto; aspect-ratio: 1; perspective: 270cqw; }
+.rig, .sheets, .housing { transform-style: preserve-3d; }
+.rig[data-turned=true] { transform: rotateY(-180deg); }
+.face, .reverse {
+  backface-visibility: hidden;
+  overflow: hidden; width: var(--print); left: calc((100% - var(--print)) / 2);
+  height: 80.2%; top: 5.3%; bottom: auto;
+  transform: translateZ(2.24cqw) rotateX(2.1deg);
+}
+.reverse { transform: rotateY(180deg) translateZ(2.24cqw) rotateX(2.1deg); }
+/* Pás včetně lišty zabírá 80,2 % výšky záběru a začíná v 5,3 %. */
+.face img, .reverse img {
+  position: absolute; width: var(--zoom); max-width: none; height: 124.688%; object-fit: fill;
+  top: -6.61%; left: calc((100% - var(--zoom)) / 2);
+}
+/* Na širokém motivu otočíme jen šipku, text zůstane čitelný. */
+.arrow {
+  clip-path: inset(71.25% calc(96% - var(--arrow)) 24.5% calc(var(--arrow) - 4%));
+  transform: scaleX(-1); transform-origin: var(--arrow) 50%;
+}
+/* Také WebKit musí při obratu zobrazit právě jednu čitelnou stranu. */
+.sheets[data-back=false] .reverse, .sheets[data-back=true] .face { visibility: hidden; }
+.lining, .liningBack {
+  position: absolute; top: 5.65%; height: 79.4%; width: var(--print);
+  left: calc((100% - var(--print)) / 2);
+  background: linear-gradient(90deg, #bbbaba, #888584 28%, #63605f 50%, #868382 72%, #cdcbca);
+  transform: translateZ(2.06cqw) rotateX(2.1deg) rotateY(180deg);
+  backface-visibility: hidden;
+}
+.liningBack { transform: rotateY(180deg) translateZ(2.06cqw) rotateX(2.1deg) rotateY(180deg); }
+.pole {
+  position: absolute; inset: 6% 49.25% 14%;
+  background: linear-gradient(90deg,#61605a,#faf9f7,#6f706f);
+  transform: rotateY(90deg);
+}
+.housing { position: absolute; bottom: 8.5%; left: 50%; width: calc(var(--print) * 1.13); height: 6.9%; transform: translateX(-50%); }
+.front, .rear {
+  position: absolute; inset: 0; border-radius: 2cqw 2cqw .65cqw .65cqw;
+  background: url(/images/rollupy/oboustranny.webp) 50% 91.4% / 239% 1438%;
+  transform: translateZ(4.3cqw); backface-visibility: hidden;
+}
+.rear { transform: rotateY(180deg) translateZ(4.3cqw); }
+.left, .right {
+  position: absolute; width: 8.6cqw; height: 100%; left: 0;
+  transform: translateX(-50%) rotateY(90deg);
+  border-radius: 12%;
+  background: radial-gradient(circle at 15% 68%, #333 2%, transparent 4%),
+    radial-gradient(circle at 85% 68%, #333 2%, transparent 4%),
+    linear-gradient(140deg, #646363, #ececeb 40%, #989899 78%, #454342);
+  box-shadow: inset 0 0 0 .25cqw #514f4d;
+}
+.right { left: 100%; }
+.slot, .shadow {
+  position: absolute; width: 100%; height: 8.6cqw;
+  background: linear-gradient(#bbb, #222 10%, #ababab 14%, #eee 50%, #aaa 86%, #222 90%, #ccc);
+  transform: translateY(-50%) rotateX(90deg);
+}
+.slot { top: 2%; width: 89%; left: 5.5%; }
+.shadow {
+  top: 100%; border-radius: 50%; background: #241e19b3;
+  box-shadow: 0 0 4cqw 3cqw #36292365, 0 0 7cqw 6cqw #36292328;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rig { transition: transform 1.14s cubic-bezier(.52,.03,.48,.97); }
+  .face, .reverse { transition: visibility 0s .57s; }
+}
+@media (max-width: 800px) {
+  .vertical, .horizontal { font-size: max(10px, 6cqw); }
+  .vertical { left: calc(53% + var(--print) / 2); }
+}

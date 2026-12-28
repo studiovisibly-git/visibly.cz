@@ -77,6 +77,7 @@ export function PosSections({ quote }: { quote: LinkItem }) {
           <div data-pilot-enter>
             <h3>Kdy musí být zboží na pultu?</h3>
             <p>Pošlete datum zahájení akce a čas, který prodejny potřebují na instalaci. Od něj odvodíme termín pro schválení vzorku, tisk i expedici.</p>
+            <Link className="arrow-link" href="/tisk/roll-upy"><LinkLabel>Roll-up s nabídkou u vchodu</LinkLabel></Link>
             <Link className="arrow-link" href="/pro-agentury"><LinkLabel>Kompletace pro agentury</LinkLabel></Link>
           </div>
           <div className={hub.actions} data-pilot-enter>

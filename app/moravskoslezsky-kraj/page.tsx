@@ -115,6 +115,7 @@ export default function MoravskoslezskyKraj() {
             <Link href="/tisk/letaky" className="arrow-link"><LinkLabel>Tisk a skládání letáků</LinkLabel></Link>
             <Link href="/tisk/plakaty" className="arrow-link"><LinkLabel>Formáty a papíry na plakáty</LinkLabel></Link>
             <Link href="/tisk/pos-materialy" className="arrow-link"><LinkLabel>Počet stojánků pro pobočky</LinkLabel></Link>
+            <Link href="/tisk/roll-upy" className="arrow-link"><LinkLabel>Roll-upy ke vchodu</LinkLabel></Link>
             <Link href="/tisk/tiskoviny" className="arrow-link"><LinkLabel>Vizitky pro více jmen</LinkLabel></Link>
           </div>
           <div data-pilot-enter>

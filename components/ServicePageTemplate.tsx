@@ -6,6 +6,8 @@ import { PosSections } from "./PosSections";
 import { StationerySections } from "./StationerySections";
 import { StickerSheet } from "./StickerSheet";
 import { ServiceDetail } from "./ServiceDetail";
+import { RollupHero } from "@/app/tisk/roll-upy/RollupHero";
+import { RollupSections } from "@/app/tisk/roll-upy/RollupSections";
 import { BannerSections } from "@/app/tisk/bannery-a-plachty/BannerSections";
 import { LetterDetail } from "@/app/reklama/3d-loga/LetterDetail";
 import { GiftDetail } from "@/app/reklama/reklamni-predmety/GiftDetail";
@@ -73,11 +75,12 @@ export function ServicePageTemplate({ page }: { page: ServicePage }) {
       flyers: FlyerSections,
       stationery: StationerySections,
       pos: PosSections,
+      rollups: RollupSections,
       stickers: StickerSections,
     }[page.printLayout];
     return (
       <ServiceDetail page={page} crumbs={crumbs} quote={quote}
-        aside={page.printLayout === "stickers" ? <StickerSheet media={page.heroMedia} /> : undefined}>
+        aside={page.printLayout === "rollups" ? <RollupHero /> : page.printLayout === "stickers" ? <StickerSheet media={page.heroMedia} /> : undefined}>
         <PrintSections quote={quote} />
       </ServiceDetail>
     );

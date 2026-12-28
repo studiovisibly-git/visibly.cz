@@ -171,7 +171,7 @@ const STRANKY: Record<string, Stranka> = {
   },
   "/tisk/roll-upy": {
     label: "Poptat roll-up", hint: "Kdy začíná vaše akce?",
-    photo: "/images/visibly-service-tisk-optimized.jpg",
+    photo: "/images/rollupy/kazeta.webp",
   },
   "/tisk/billboardy-a-citylighty": {
     label: "Poptat tisk plochy", hint: "Jaký formát má vaše plocha?",
@@ -388,7 +388,7 @@ export function temaListy(pathname: string, selection: string | null) {
   if (pathname === "/reklama/svetelna-reklama" && selection?.startsWith(`/kontakt?sluzba=${topic.slug}&svetlo=`)) {
     return { ...topic, href: selection, hint: "Provedení přeneseme do zadání." };
   }
-  if (["/navrh-loga-a-vizualni-identity", "/reklama/reklamni-cedule", "/reklama/3d-loga", "/reklama/reklamni-predmety"].includes(pathname) &&
+  if (["/navrh-loga-a-vizualni-identity", "/reklama/reklamni-cedule", "/reklama/3d-loga", "/reklama/reklamni-predmety", "/tisk/roll-upy"].includes(pathname) &&
       selection?.startsWith(`/kontakt?sluzba=${topic.slug}&`)) {
     return { ...topic, href: selection, hint: "Výběr přeneseme do zadání." };
   }
