@@ -16,7 +16,7 @@
 .spread h1[data-long] { font-size: min(5.48vw, 79px); }
 .spread h1 > span { display: block; width: fit-content; }
 .spread h1 > span + span { margin-left: .55em; max-width: calc(100% - .55em); }
-.intro { text-wrap: pretty; --pilot-opening-delay: .18s; }
+.intro { text-wrap: pretty; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.8rem; margin-top: 1.2rem; }
 .actions > span { font-size: var(--fs-small); color: var(--muted); }
 .actions a { min-height: 44px; }
@@ -30,7 +30,6 @@
   flex: 1;
   min-width: 0;
   cursor: zoom-in;
-  --pilot-opening-delay: .22s;
 }
 .pictures :global(.media) { width: 100%; aspect-ratio: 1.56; }
 .pictures a:only-child :global(.media) { aspect-ratio: 2.85; }

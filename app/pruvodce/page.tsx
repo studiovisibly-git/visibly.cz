@@ -36,17 +36,17 @@ export default function PruvodcePage() {
     })));
 
   return (
-    <CircleMotion className={s.page} fullViewport>
+    <CircleMotion className={s.page}>
       <Breadcrumbs items={[{ label: "Průvodce", href: "/pruvodce" }]} />
-      <section className={`container ${s.opening}`} aria-labelledby="nazev" data-inquiry-intro="">
+      <section className={`container ${s.opening}`} aria-labelledby="nazev" data-inquiry-intro="" data-pilot-opening="" data-pilot-sequence="reading">
         <div>
           <h1 className="display-xl" data-pilot-drift="hero" id="nazev">
             <span data-pilot-line>Průvodce tiskem</span>{" "}
             <span data-pilot-line>a reklamou.<span className={s.inks} aria-hidden="true"><i /><i /><i /></span></span>
           </h1>
-          <div className={s.intro} data-pilot-enter>
-            <p className="hero__sub">Na ukázkách z naší dílny v Opavě uvidíte, jak vybrat materiál, připravit data a za co se vyplatí připlatit.</p>
-            <ScrollCta href="#temata">Všechny články ({items.length})</ScrollCta>
+          <div className={s.intro}>
+            <p className="hero__sub" data-pilot-enter>Na ukázkách z naší dílny v Opavě uvidíte, jak vybrat materiál, připravit data a za co se vyplatí připlatit.</p>
+            <div data-pilot-enter><ScrollCta href="#temata">Všechny články ({items.length})</ScrollCta></div>
           </div>
         </div>
         <div>

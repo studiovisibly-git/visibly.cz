@@ -47,21 +47,21 @@ function Block({ block }: { block: GuideBlock }) {
     const Study = studies[block.study];
     return <Study />;
   }
-  if ("link" in block) return <Link className="arrow-link" href={block.link.href}><LinkLabel>{block.link.label}</LinkLabel></Link>;
-  if ("h3" in block) return <h3 className="h3">{block.h3}</h3>;
-  if ("p" in block) return <p>{block.p}</p>;
+  if ("link" in block) return <Link className="arrow-link" href={block.link.href} data-pilot-enter><LinkLabel>{block.link.label}</LinkLabel></Link>;
+  if ("h3" in block) return <h3 className="h3" data-pilot-enter>{block.h3}</h3>;
+  if ("p" in block) return <p data-pilot-enter>{block.p}</p>;
   if ("checklist" in block)
     return (
       <ul className={s.checklist}>
         {block.checklist.map(item => (
-          <li key={item}><label><input type="checkbox" /><span>{item}</span></label></li>
+          <li key={item} data-pilot-enter><label><input type="checkbox" /><span>{item}</span></label></li>
         ))}
       </ul>
     );
   if ("ul" in block || "ol" in block) {
     const List = "ul" in block ? "ul" : "ol";
     const items = "ul" in block ? block.ul : block.ol;
-    return <List className={s.list}>{items.map(item => <li key={item}>{item}</li>)}</List>;
+    return <List className={s.list}>{items.map(item => <li key={item} data-pilot-enter>{item}</li>)}</List>;
   }
   if ("tip" in block)
     return (
@@ -73,7 +73,7 @@ function Block({ block }: { block: GuideBlock }) {
   if ("table" in block) {
     const { head, rows } = block.table;
     return (
-      <table className={s.table}>
+      <table className={s.table} data-pilot-enter>
         <thead><tr>{head.map(h => <th scope="col" key={h}>{h}</th>)}</tr></thead>
         <tbody>
           {rows.map(([name, ...cells]) => (
@@ -98,12 +98,12 @@ function Opening({ guide }: { guide: Extract<Guide, { layout?: undefined }> }) {
   const lines = [words.slice(0, guide.breakAfter).join(" "), words.slice(guide.breakAfter).join(" ")];
 
   return (
-    <header className={`container ${s.opening}`} id="uvod" data-wide={!guide.detail || undefined}>
+    <header className={`container ${s.opening}`} id="uvod" data-pilot-opening="" data-pilot-sequence="reading" data-wide={!guide.detail || undefined}>
       <div className={s.spread}>
         <h1 className="display-xl" data-pilot-drift="hero" data-long={guide.title.length > 30 || undefined}>
           {lines.map((line, i) => <span key={line} data-pilot-line>{i ? " " : ""}{line}</span>)}
         </h1>
-        <div className={s.intro} data-pilot-sequence="reading">
+        <div className={s.intro}>
           <p className="hero__sub" data-pilot-enter>{guide.body[0].p}</p>
           <div className={s.actions} data-pilot-enter>
             <ScrollCta href="#clanek">Číst článek</ScrollCta>
@@ -112,7 +112,7 @@ function Opening({ guide }: { guide: Extract<Guide, { layout?: undefined }> }) {
         </div>
       </div>
       <ProjectGallery pictures={pictures} label="Fotografie k článku">
-        <div className={s.pictures} data-inquiry-intro="" data-pilot-sequence="">
+        <div className={s.pictures} data-inquiry-intro="">
           {pictures.map(photo => (
             <a key={photo.src} href={photo.src} data-picture="" data-pilot-enter aria-haspopup="dialog"
               aria-label={`Zvětšit snímek – ${photo.alt}`}>
@@ -133,10 +133,10 @@ function Related({ guide }: { guide: Guide }) {
     return related ? [editorialItem(related)] : [];
   });
   return (
-    <section className={`container ${s.related}`} aria-labelledby="dalsi">
+    <section className={`container ${s.related}`} aria-labelledby="dalsi" data-pilot-sequence="reading">
       <div className={s.more}>
         <h2 className="h2" id="dalsi" data-pilot-enter="heading">Čtěte dál</h2>
-        <Link className="arrow-link" href="/pruvodce#temata"><LinkLabel>Všechny články</LinkLabel></Link>
+        <Link className="arrow-link" href="/pruvodce#temata" data-pilot-enter><LinkLabel>Všechny články</LinkLabel></Link>
       </div>
       <EditorialList variant="photos" items={items} />
     </section>
@@ -157,7 +157,7 @@ export default async function GuidePage({ params }: Route) {
 
   const studio = { "@type": "Organization", "@id": BUSINESS_ID, name: "Visibly", url: SITE_URL };
   return (
-    <CircleMotion className={common.page} fullViewport>
+    <CircleMotion className={common.page}>
       <Breadcrumbs items={[
         { label: "Průvodce", href: "/pruvodce" },
         { label: guide.title, href: path },
@@ -168,20 +168,20 @@ export default async function GuidePage({ params }: Route) {
           <Contents headings={headings} />
           <div id="text-clanku" className={s.body}>
             {headings.map(({ id, title, index }, i) => (
-              <section key={id} aria-labelledby={id} className={s.chapter}>
+              <section key={id} aria-labelledby={id} className={s.chapter} data-pilot-sequence="reading">
                 <h2 className="h2" id={id} data-pilot-enter="heading">{title}</h2>
                 {blocks.slice(index + 1, headings[i + 1]?.index).map((block, j) => (
                   <Block block={block} key={j} />
                 ))}
               </section>
             ))}
-            <footer className={s.end}>
-              <div>
+            <footer className={s.end} data-pilot-sequence="reading">
+              <div data-pilot-enter>
                 <span className="eyebrow">Související služba</span>
                 <Link href={guide.service.href} className="arrow-link"><LinkLabel>{guide.service.label}</LinkLabel></Link>
               </div>
-              {links.map(item => <Link className="arrow-link" key={item.href} href={item.href}><LinkLabel>{item.label}</LinkLabel></Link>)}
-              <div className={s.credit}>
+              {links.map(item => <Link className="arrow-link" key={item.href} href={item.href} data-pilot-enter><LinkLabel>{item.label}</LinkLabel></Link>)}
+              <div className={s.credit} data-pilot-enter>
                 <span>Visibly · Opava{guide.modified && <> · Aktualizováno{" "}
                   <time dateTime={guide.modified}>{new Date(guide.modified).toLocaleDateString("cs-CZ", { timeZone: "UTC" })}</time></>}</span>
                 <a className="arrow-link" href="#uvod"><LinkLabel arrow="↑">Na začátek</LinkLabel></a>

@@ -57,10 +57,10 @@ export function Archive({ items }: { items: Entry[] }) {
   }
 
   return (
-    <section ref={archive} className={`container ${s.archive}`} id="temata" aria-labelledby="clanky">
-      <div className={s.tools} data-inquiry-clearance="">
+    <section ref={archive} className={`container ${s.archive}`} id="temata" aria-labelledby="clanky" data-pilot-sequence="reading">
+      <div className={s.tools} data-inquiry-clearance="" data-pilot-edge="" data-pilot-controls="">
         <h2 className="h2" id="clanky" data-pilot-enter="heading">Články podle tématu</h2>
-        <div className={s.search} role="search">
+        <div className={s.search} role="search" data-pilot-enter>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
             <circle cx="10" cy="10" r="7.5" /><path d="m16 16 6 6" />
           </svg>
@@ -72,7 +72,7 @@ export function Archive({ items }: { items: Entry[] }) {
           }}>×</button>}
         </div>
       </div>
-      <div className={s.categories} role="group" aria-label="Téma článků">
+      <div className={s.categories} role="group" aria-label="Téma článků" data-pilot-edge="" data-pilot-enter>
         {categories.map(topic => (
           <button type="button" key={topic} aria-pressed={category === topic}
             onClick={() => selectTopic(topic)}>
@@ -89,7 +89,7 @@ export function Archive({ items }: { items: Entry[] }) {
         }}><LinkLabel arrow="↑">Zobrazit všechny články</LinkLabel></button>
       </div>}
       <EditorialList items={results} variant="photos" />
-      {count > 3 && <a className={`arrow-link ${s.return}`} href="#temata"><LinkLabel arrow="↑">Zpět k tématům</LinkLabel></a>}
+      <a className={`arrow-link ${s.return}`} href="#temata" hidden={count <= 3} data-pilot-enter><LinkLabel arrow="↑">Zpět k tématům</LinkLabel></a>
     </section>
   );
 }

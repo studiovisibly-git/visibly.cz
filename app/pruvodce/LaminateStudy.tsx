@@ -67,7 +67,7 @@ export function LaminateStudy() {
   }
 
   return (
-    <figure className={s.study} data-inquiry-clearance="">
+    <figure className={s.study} data-inquiry-clearance="" data-pilot-enter>
       <div className={s.stage} ref={stage} role="img"
         aria-label="Stejná etiketa sirupu pod jedním světlem. Vlevo se na matné fólii světlo rozptýlí, vpravo lesklá fólie odráží jasný pruh."
         onPointerDown={event => { event.currentTarget.setPointerCapture(event.pointerId); point(event); }}

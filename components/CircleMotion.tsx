@@ -16,9 +16,11 @@ function animateCircle(root: HTMLElement, fullViewport: boolean) {
     height: 0,
     position: NaN,
   }));
+  const opening = root.querySelector("[data-pilot-opening]");
   const observers: IntersectionObserver[] = [];
-  const visible = new Set<HTMLElement>();
-  const nextStart = new WeakMap<Element, number>();
+  const visible = new Map<HTMLElement, number>();
+  let nextStart = new WeakMap<Element, number>();
+  let lastScroll = window.scrollY;
   let frame = 0;
   let observedHeight = 0;
 
@@ -56,7 +58,7 @@ function animateCircle(root: HTMLElement, fullViewport: boolean) {
     if (!(event.target instanceof Element)) return;
     const target = event.target.closest<HTMLElement>("[data-pilot-enter]");
     if (target) settle(target);
-    const control = event.target.closest("a, button, summary");
+    const control = event.target.closest("a, button, summary, input, select, textarea, label");
     if (control) {
       const group = control.closest("[data-pilot-controls]") ?? control;
       group.querySelectorAll<HTMLElement>("[data-pilot-enter]").forEach(settle);
@@ -66,12 +68,19 @@ function animateCircle(root: HTMLElement, fullViewport: boolean) {
   function startEntries() {
     frame = 0;
     const now = performance.now();
+    // Po skoku na jinou část průvodce nečekáme na položky z předchozí obrazovky.
+    if (opening && Math.abs(window.scrollY - lastScroll) > observedHeight / 2) {
+      nextStart = new WeakMap();
+    }
+    lastScroll = window.scrollY;
     const mobile = window.innerWidth <= 700;
     const headingGap = mobile ? 300 : 200;
     const copyGap = mobile ? 190 : 150;
+    let row: { group: Element; top: number; delay: number } | undefined;
     // Oba prahy mohou být překročeny v témže snímku. Nástupy drží pořadí textu v DOM.
     for (const element of elements) {
-      if (!visible.has(element)) continue;
+      const top = visible.get(element);
+      if (top === undefined) continue;
       for (const observer of observers) observer.unobserve(element);
       const group = element.closest<HTMLElement>("[data-pilot-sequence]");
       if (group) {
@@ -79,7 +88,12 @@ function animateCircle(root: HTMLElement, fullViewport: boolean) {
         const reading = group.dataset.pilotSequence === "reading";
         const remaining = Math.max(0, (nextStart.get(group) ?? now) - now);
         // V běžných skupinách zachovej dosavadní strop. V posloupnosti textu z něj nevytvářej společný nástup.
-        const delay = reading ? remaining : Math.min(circle ? 800 : 600, remaining);
+        let delay = reading ? remaining : Math.min(circle ? 800 : 600, remaining);
+        // Když se odkryje více řádků naráz, další řádek navazuje na začátek předchozího.
+        if (element.dataset.pilotEnter === "card") {
+          if (row?.group === group && row.top !== top) delay = row.delay + (mobile ? copyGap : headingGap);
+          if (row?.group !== group || row.top !== top) row = { group, top, delay };
+        }
         const heading = element.dataset.pilotEnter === "heading";
         let gap = circle ? 100 : 150;
         if (reading && !circle) gap = heading ? headingGap : copyGap;
@@ -97,24 +111,47 @@ function animateCircle(root: HTMLElement, fullViewport: boolean) {
     for (const observer of observers) observer.disconnect();
     observers.length = 0;
     const footer = root.classList.contains("footer__grid");
-    for (const inset of footer ? [.10] : [.15, .20]) {
+    const insets = footer ? [.10] : [.15, .20];
+    if (opening) insets.push(0);
+    for (const inset of insets) {
       observers.push(new IntersectionObserver(changes => {
         for (const change of changes) {
           const element = change.target as HTMLElement;
-          if (change.isIntersecting && !element.classList.contains("pilot-entered")) visible.add(element);
+          if (change.isIntersecting && !element.classList.contains("pilot-entered")) visible.set(element, change.boundingClientRect.top);
           else visible.delete(element);
         }
         if (visible.size && !frame) frame = requestAnimationFrame(startEntries);
       }, { rootMargin: `0px 0px -${Math.round(observedHeight * (fullViewport ? 0 : inset))}px 0px` }));
     }
     for (const element of elements) {
-      if (!element.classList.contains("pilot-entered")) observers[element.closest("summary") ? 1 : 0].observe(element);
+      if (element.classList.contains("pilot-entered")) continue;
+      // Úvod a ovládání mohou sahat až k okraji. Články počkají, až budou v záběru.
+      const edge = opening && element.closest("[data-pilot-opening], [data-pilot-edge]");
+      const index = edge ? 2 : element.closest("summary") ? 1 : 0;
+      observers[index].observe(element);
     }
   }
 
   function end(event: AnimationEvent) {
     if (event.target instanceof HTMLElement && event.target.hasAttribute("data-pilot-enter") && event.animationName.startsWith("pilot-")) {
       event.target.classList.remove("pilot-entering");
+    }
+  }
+
+  // Při pomalém načtení skriptů už CSS ukázalo obsah. Čtenáři ho znovu neschováme.
+  if (opening && getComputedStyle(root).getPropertyValue("--pilot-visible").trim() === "1") {
+    const shown = elements.filter(element => {
+      const rect = element.getBoundingClientRect();
+      return rect.height && rect.bottom > 0 && rect.top < window.innerHeight;
+    });
+    shown.forEach(settle);
+  }
+
+  // Pokud je další sekce vidět už při otevření, nejprve nastoupí úvodní text.
+  if (opening && window.scrollY === 0) {
+    const next = root.querySelector("[data-pilot-edge]")?.closest("[data-pilot-sequence]");
+    if (next && next.getBoundingClientRect().top < window.innerHeight) {
+      nextStart.set(next, performance.now() + (window.innerWidth <= 700 ? 800 : 620));
     }
   }
 
@@ -127,6 +164,7 @@ function animateCircle(root: HTMLElement, fullViewport: boolean) {
   window.addEventListener("resize", observe);
   root.addEventListener("toggle", measure, true);
   root.addEventListener("animationend", end);
+  root.addEventListener("animationcancel", end);
   root.addEventListener("focusin", interact);
   root.addEventListener("click", interact);
   return () => {
@@ -141,6 +179,7 @@ function animateCircle(root: HTMLElement, fullViewport: boolean) {
     window.removeEventListener("resize", observe);
     root.removeEventListener("toggle", measure, true);
     root.removeEventListener("animationend", end);
+    root.removeEventListener("animationcancel", end);
     root.removeEventListener("focusin", interact);
     root.removeEventListener("click", interact);
   };

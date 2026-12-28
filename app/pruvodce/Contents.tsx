@@ -42,7 +42,7 @@ export function Contents({ headings }: { headings: { id: string; title: string }
   }, [headings]);
 
   return (
-    <nav className={s.contents} aria-label="Obsah článku">
+    <nav className={s.contents} aria-label="Obsah článku" data-pilot-enter>
       <strong>V článku</strong>
       <div className={s.track} aria-hidden="true"><span ref={indicator} /></div>
       <ol>

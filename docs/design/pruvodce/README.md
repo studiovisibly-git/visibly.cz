@@ -18,4 +18,6 @@ Ukázky kombinují fotografie realizací a ilustrační podklady ze stránek slu
 
 [Vzor vizitky](../../../public/pruvodce/vizitka-spadavka.pdf) má po ořezu 90 × 50 mm. Přesah 3 mm na každé straně dává celkem 96 × 56 mm. Šablona zadání pro agenturu se kopíruje až po stisku tlačítka. Zaškrtnutí položek kontrolního seznamu se neposílá do poptávky.
 
-Nadpisy, snímky a odkazy používají pohyb Circle. Při omezení pohybu lze všechny příklady dál ručně ovládat. Při kontrole na mobilu zkontrolujte čitelnost tabulek, polohu kapitol pod hlavičkou a přístup k ovládání nad spodní lištou. Na počítači přepněte téma i po odrolování k posledním kartám a ověřte, že je vidět první výsledek.
+Na výpisu i v článku řídí nástupy [CircleMotion](../../../components/CircleMotion.tsx). Úvod a ovládání výpisu se ukážou až k dolnímu okraji okna. Další obsah se začne hýbat po dosažení 85 % výšky okna. Nadpis připlouvá zleva, potom zdola následují odstavce, tabulky, ukázky a odkazy. Je-li vidět víc řádků karet najednou, každý další řádek naváže na začátek předchozího. Při návratu k přečtené části se nástup neopakuje.
+
+Při testu přejděte klávesnicí na odkaz ještě během animace. Musí být hned vidět. Se zapnutým omezením pohybu musí být obsah čitelný rovnou a všechny příklady musí jít dál ovládat. Na mobilu zkontrolujte čitelnost tabulek, polohu kapitol pod hlavičkou a přístup k ovládání nad spodní lištou. Na počítači přepněte téma i po odrolování k posledním kartám a ověřte, že je vidět první výsledek.

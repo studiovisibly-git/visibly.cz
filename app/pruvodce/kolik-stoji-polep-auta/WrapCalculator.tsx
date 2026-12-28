@@ -48,7 +48,7 @@ export function WrapCalculator() {
   }
 
   return (
-    <section className={`container product-opening ${s.calculator}`} id="kalkulacka" aria-labelledby="nazev" data-pilot-controls="">
+    <section className={`container product-opening ${s.calculator}`} id="kalkulacka" aria-labelledby="nazev" data-pilot-controls="" data-pilot-opening="" data-pilot-sequence="reading">
       <div className={s.lead}>
         <h1 className="display-xl" id="nazev" data-pilot-drift="hero">
           <span data-pilot-line>Kolik stojí</span>{" "}<span data-pilot-line>polep auta?</span>
@@ -58,7 +58,7 @@ export function WrapCalculator() {
         </p>
       </div>
 
-      <div className={s.studio}>
+      <div className={s.studio} data-pilot-enter>
         <fieldset className={s.types}>
           <legend className="sr-only">Typ vozu</legend>
           {[false, true].map(isVan => (
@@ -82,7 +82,7 @@ export function WrapCalculator() {
         </fieldset>
       </div>
 
-      <div className={s.counts} data-inquiry-clearance="">
+      <div className={s.counts} data-pilot-enter data-inquiry-clearance="">
         <div className={s.quantity}>
           <label htmlFor="pocet-vozu">Počet stejných vozů</label>
           <div className={s.stepper}>
@@ -98,7 +98,7 @@ export function WrapCalculator() {
         {!total && <p role="alert" id="chyba-poctu">Zadejte celý počet vozů od 1 do 99.</p>}
       </div>
 
-      <div className={s.estimate} aria-live="polite" aria-atomic="true">
+      <div className={s.estimate} data-pilot-enter aria-live="polite" aria-atomic="true">
         <p>{choice.label} · {total && <>{count} {count === 1 ? "vůz" : count <= 4 ? "vozy" : "vozů"} · </>}bez DPH</p>
         <output id="cena-polepu" htmlFor="pocet-vozu" data-wide={total.length > 16}>
           <span key={total}>{total || "—"}</span>
@@ -106,18 +106,18 @@ export function WrapCalculator() {
         <p>{count > 1 && total ? `Za vůz ${choice.price}` : "Orientační cena"} · <span>v dílně {choice.time}{count > 1 && total ? " na vůz" : ""}</span></p>
       </div>
 
-      <fieldset className={s.extras}>
+      <fieldset className={s.extras} data-pilot-enter>
         <legend>Přidat k poptávce mimo výpočet</legend>
         <label><input id="grafika" type="checkbox" checked={budget.design}
           onChange={event => update({ design: event.target.checked })} />Grafický návrh</label>
         <label><input id="odstraneni" type="checkbox" checked={budget.removal}
           onChange={event => update({ removal: event.target.checked })} />Odstranění starého polepu</label>
       </fieldset>
-      <div className={s.actions} data-inquiry-intro="" data-inline-inquiry="">
+      <div className={s.actions} data-pilot-enter data-inquiry-intro="" data-inline-inquiry="">
         {total ? <InquiryButton href={href} label={quote} /> : <button className="btn btn--solid btn--lg" disabled>{quote}</button>}
         <ScrollCta href="#cenik">Celý ceník</ScrollCta>
       </div>
-      <div className={s.tools}>
+      <div className={s.tools} data-pilot-enter>
         <span>Vizualizace · {van ? "Ford Transit" : "Škoda Octavia Combi"}</span>
         <button type="button" className={s.play} onClick={() => { setShowIntro(true); setReplay(replay + 1); }}>
           <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">

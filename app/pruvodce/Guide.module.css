@@ -1,7 +1,29 @@
+.page :global(.editorial) > [data-pilot-enter] { transition-delay: 0s; }
 .page :global(.final__title .tline) { animation: none; }
 .page :global(.final__title .tline) > span { display: block; }
 .page :global(.final p) { max-width: 32rem; text-wrap: balance; }
 .page :global(.final a) { max-width: 100%; text-align: center; white-space: normal; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .page :global(.container .pilot-entering[data-pilot-enter="heading"]) {
+    --pilot-in-x: -100px;
+    --pilot-in-y: 0px;
+  }
+  .page :global(.breadcrumbs nav) { animation: trail .7s var(--ease-out) backwards; }
+  /* Před hydratací nesmí text probliknout. Při chybě skriptu se odkryje i bez něj. */
+  @media (scripting: enabled) {
+    .page:not(:global(.pilot-motion-ready)) { animation: pending 1.6s step-end forwards; }
+    .page:not(:global(.pilot-motion-ready)) [data-pilot-enter]:not(:focus-within) {
+      opacity: var(--pilot-visible, 1);
+    }
+  }
+}
+@keyframes trail {
+  from { opacity: 0; transform: translateY(16px); }
+}
+@keyframes pending {
+  from { --pilot-visible: 0; }
+  to { --pilot-visible: 1; }
+}
 .opening {
   display: grid;
   grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
@@ -34,7 +56,7 @@
 @keyframes print {
   from { opacity: 0; scale: .3; translate: -.48em 0; }
 }
-.intro { margin-top: clamp(1.7rem, 2.45vw, 2.5rem); --pilot-opening-delay: .25s; }
+.intro { margin-top: clamp(1.7rem, 2.45vw, 2.5rem); }
 .intro p { max-width: 21em; text-wrap: pretty; }
 .intro :global(.scroll-cta) { margin-top: 1.15rem; min-height: 44px; }
 .archive { scroll-margin-top: 8rem; margin-bottom: var(--page-section-space); }
@@ -108,6 +130,7 @@
   .categories button { font-size: 1rem; }
   .archive { scroll-margin-top: 6rem; }
 }
+.return[hidden] { display: none; }
 .return { margin-top: 2rem; min-height: 44px; align-items: center; }
 @media (min-width: 1000px) and (min-height: 700px) {
   .categories { position: sticky; top: 6.25rem; padding-block: .5rem; background: var(--paper); z-index: 3; }

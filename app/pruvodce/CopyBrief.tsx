@@ -25,7 +25,7 @@ export function CopyBrief() {
     }
   }
   return (
-    <div className={s.brief} data-inquiry-clearance="">
+    <div className={s.brief} data-inquiry-clearance="" data-pilot-enter>
       <h3 className="h3">Vzor zadání pro agenturu</h3>
       <pre ref={text}>{brief}</pre>
       <button type="button" className="btn" onClick={copy}>Zkopírovat zadání</button>

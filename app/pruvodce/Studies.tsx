@@ -7,7 +7,7 @@ import s from "./Studies.module.css";
 
 function CropStudy() {
   return (
-    <figure className={s.study} data-inquiry-clearance="">
+    <figure className={s.study} data-inquiry-clearance="" data-pilot-enter>
       <fieldset className={s.choice}>
         <legend>Výřez fotografie</legend>
         <label><input type="radio" name="vyrez" value="full" defaultChecked /><span>Celý snímek</span></label>
@@ -23,7 +23,7 @@ function CropStudy() {
 
 function HemStudy() {
   return (
-    <figure className={s.study} data-inquiry-clearance="">
+    <figure className={s.study} data-inquiry-clearance="" data-pilot-enter>
       <fieldset className={s.choice}>
         <legend>Stejná plocha tisku</legend>
         <label><input type="radio" name="lem" value="one" defaultChecked /><span>Jeden kus</span></label>

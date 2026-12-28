@@ -8,7 +8,7 @@ const stroke = "M0 -7Q-17 -32.5 -14 -47.25Q-11 -62 12 -66Q-10 -52 0 -7Z";
 export function VectorStudy() {
   const name = useId();
   return (
-    <figure className={s.study} data-inquiry-clearance="">
+    <figure className={s.study} data-inquiry-clearance="" data-pilot-enter>
       <div className={s.pair}>
         <div>
           <div className={s.frame} aria-hidden="true"><div className={s.raster} /></div>
