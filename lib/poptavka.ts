@@ -244,7 +244,7 @@ const STRANKY: Record<string, Stranka> = {
     photo: "/images/svetlo/pismeno.webp",
   },
   "/reklama/3d-loga": {
-    label: "Poptat 3D logo", hint: "Kam ho připevníme?",
+    label: "Nacenit 3D logo", hint: "Kam ho připevníme?",
     photo: "/images/realizace-ribenhouse-3d-logo-optimized.jpg",
   },
   "/reklama/venkovni-reklama": {
@@ -388,7 +388,7 @@ export function temaListy(pathname: string, selection: string | null) {
   if (pathname === "/reklama/svetelna-reklama" && selection?.startsWith(`/kontakt?sluzba=${topic.slug}&svetlo=`)) {
     return { ...topic, href: selection, hint: "Provedení přeneseme do zadání." };
   }
-  if ((pathname === "/navrh-loga-a-vizualni-identity" || pathname === "/reklama/reklamni-cedule") &&
+  if (["/navrh-loga-a-vizualni-identity", "/reklama/reklamni-cedule", "/reklama/3d-loga"].includes(pathname) &&
       selection?.startsWith(`/kontakt?sluzba=${topic.slug}&`)) {
     return { ...topic, href: selection, hint: "Výběr přeneseme do zadání." };
   }

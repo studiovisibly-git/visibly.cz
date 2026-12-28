@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: page.metaTitle,
     description: page.metaDescription,
     path: `/reklama/${page.slug}`,
-    image: "lightProject" in page || "signProject" in page ? page.heroMedia.src : undefined,
+    image: "lightProject" in page || "signProject" in page || "letterProject" in page ? page.heroMedia.src : undefined,
   });
 }
 

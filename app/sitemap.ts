@@ -27,6 +27,7 @@ const contentChanges: Record<string, string> = {
   "/tisk/letaky": "2026-12-23",
   "/tisk/tiskoviny": "2026-12-23",
   "/tisk/pos-materialy": "2026-12-24",
+  "/reklama/3d-loga": "2026-12-28",
   "/reklama/reklamni-cedule": "2026-12-28",
   "/pruvodce/jak-oznacit-provozovnu": "2026-12-28",
   "/reklama/svetelna-reklama": "2026-12-26",

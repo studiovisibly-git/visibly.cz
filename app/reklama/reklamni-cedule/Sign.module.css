@@ -188,11 +188,6 @@ figure figcaption.caption { position: static; }
   .readout span { font-size: 2rem; }
   .layouts button { font-size: .93rem; }
 }
-.section { display: block; width: min(72%, 240px); margin: 0 0 1.65rem; }
-@media (max-width: 800px) {
-  .section { width: min(53%, 194px); margin: 0 0 .75rem; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  :global(.pilot-entering) .lid { animation: lift 1.4s var(--ease-out) both; }
-}
-@keyframes lift { from { transform: translateY(11px); } to { transform: translateY(0); } }
+.sample { width: 100%; aspect-ratio: 3/2; overflow: hidden; margin-bottom: clamp(1.2rem, 2vw, 1.85rem); }
+.sample img { width: 100%; height: auto; }
+.sample > div { transform: scale(var(--s, 1)); }

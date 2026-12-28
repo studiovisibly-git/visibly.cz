@@ -135,7 +135,14 @@ export type SignDetailPage = DetailPageBase & {
   heroMedia: MediaSpec & { src: string; alt: string };
 };
 
-export type ServicePage = StandardServicePage | SignDetailPage | LightDetailPage | IdentityDetailPage | PrintDetailPage | VehicleDetailPage | StorefrontDetailPage;
+export type LetterDetailPage = DetailPageBase & {
+  hub: "reklama";
+  slug: "3d-loga";
+  letterProject: string;
+  heroMedia: MediaSpec & { src: string; alt: string };
+};
+
+export type ServicePage = StandardServicePage | LetterDetailPage | SignDetailPage | LightDetailPage | IdentityDetailPage | PrintDetailPage | VehicleDetailPage | StorefrontDetailPage;
 
 export type GuideBlock =
   | { link: LinkItem }

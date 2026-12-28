@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { trackAcceptedLead, trackLeadStep } from "@/lib/contact-analytics";
 import { flyerFields } from "@/lib/flyer-order";
 import { identityFields } from "@/lib/identity-order";
+import { letterFields } from "@/lib/letter-order";
 import { lightFields } from "@/lib/light-order";
 import { posFields } from "@/lib/pos-order";
 import { posterFields } from "@/lib/poster-order";
@@ -160,10 +161,11 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const pos = textile || textileSelection ? null : posFields(params);
   const region = textile || textileSelection ? null : regionFields(params);
   const signOrder = textile || textileSelection ? null : signFields(params);
+  const letterOrder = textile || textileSelection ? null : letterFields(params);
   const budget = textile || textileSelection ? null : wrapBudgetFields(params);
   const [data, setData] = useState(() => {
     if (params.has("produkt")) return EMPTY_FIELDS;
-    const initial = storefront ?? poster ?? flyer ?? stationery ?? pos ?? budget ?? signOrder;
+    const initial = storefront ?? poster ?? flyer ?? stationery ?? pos ?? budget ?? signOrder ?? letterOrder;
     if (initial) return { ...EMPTY_FIELDS, rozmer: initial.rozmer, pocet: initial.pocet };
     if (params.get("sluzba") === "samolepky-a-folie") {
       return { ...EMPTY_FIELDS, ...stickerFields(params) };
@@ -219,7 +221,8 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const identity = !isTextile && !produkt && oblast === OBLASTI.studio ? identityFields(params) : null;
   const light = !isTextile && !produkt && oblast === OBLASTI.reklama ? lightFields(params) : null;
   const sign = oblast === OBLASTI.reklama ? signOrder : null;
-  const signage = sign ?? light;
+  const letters = oblast === OBLASTI.reklama ? letterOrder : null;
+  const signage = sign ?? letters ?? light;
   const isBanner = !project && slug === "bannery-a-plachty" && oblast === OBLASTI.tisk && !isTextile;
   const isObjectPrint = !project && slug === "potisk-predmetu" && oblast === OBLASTI.tisk && !isTextile;
   const isSticker = !project && slug === "samolepky-a-folie" && oblast === OBLASTI.tisk && !isTextile;
@@ -582,6 +585,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
               {!identity && <label data-pilot-enter className="field">
                 <span>
                   {isTextile ? <>Velikost potisku <small>— pokud ji znáte</small></> :
+                    letters ? <>Rozměr celého loga <small>— stačí i šířka</small></> :
                     signage ? <>Šířka × výška {sign ? "cedule" : "reklamy"} <small>— stačí odhadem</small></> :
                     isPoster ? "Formát nebo rozměr plakátu" :
                     isFlyer ? "Rozměr rozloženého letáku" :
@@ -592,11 +596,12 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
                     vehicle ? <>Rozměr polepu <small>— pokud ho znáte</small></> :
                     isObjectPrint ? "Rozměry předmětu a motivu" : <>Rozměr <small>— stačí orientačně</small></>}
                 </span>
-                <input {...inputProps("rozmer")} placeholder={sign ? "Např. 200 × 100 cm" : isPos ? "Např. krabička 8 × 5 × 12 cm" : isPoster ? "Např. A2 nebo 50 × 70 cm" : isFlyer ? "Např. A5 nebo 99 × 210 mm" : isStationery ? "Např. 90 × 50 mm nebo A5" : isStorefront ? "Např. 120 × 200 cm" : vehicle ? "Např. logo 40 × 20 cm" : isTextile ? "Např. logo na hrudi 8 cm" : isSticker ? "Např. kruh, Ø 40 mm" : isObjectPrint ? "Např. štítek 8 × 3 cm" : "např. 3 × 1 m"} />
+                <input {...inputProps("rozmer")} placeholder={letters ? "Např. šířka 200 cm" : sign ? "Např. 200 × 100 cm" : isPos ? "Např. krabička 8 × 5 × 12 cm" : isPoster ? "Např. A2 nebo 50 × 70 cm" : isFlyer ? "Např. A5 nebo 99 × 210 mm" : isStationery ? "Např. 90 × 50 mm nebo A5" : isStorefront ? "Např. 120 × 200 cm" : vehicle ? "Např. logo 40 × 20 cm" : isTextile ? "Např. logo na hrudi 8 cm" : isSticker ? "Např. kruh, Ø 40 mm" : isObjectPrint ? "Např. štítek 8 × 3 cm" : "např. 3 × 1 m"} />
               </label>}
               {!textileSelection && !identity && <label data-pilot-enter className="field">
                 <span>
                   {sign ? "Počet cedulí" :
+                    letters ? "Počet celých nápisů nebo log" :
                     light ? "Počet míst montáže" :
                     isSticker ? "Počet kusů a motivů" :
                     isPoster ? "Počet plakátů" :

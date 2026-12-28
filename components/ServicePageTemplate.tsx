@@ -7,6 +7,7 @@ import { StationerySections } from "./StationerySections";
 import { StickerSheet } from "./StickerSheet";
 import { ServiceDetail } from "./ServiceDetail";
 import { BannerSections } from "@/app/tisk/bannery-a-plachty/BannerSections";
+import { LetterDetail } from "@/app/reklama/3d-loga/LetterDetail";
 import { SignDetail } from "@/app/reklama/reklamni-cedule/SignDetail";
 import { LightDetail } from "@/app/reklama/svetelna-reklama/LightDetail";
 import { IdentityDetail } from "@/app/navrh-loga-a-vizualni-identity/IdentityDetail";
@@ -53,6 +54,7 @@ export function ServicePageTemplate({ page }: { page: ServicePage }) {
       ]
     : [{ label: page.navLabel, href: path }];
 
+  if ("letterProject" in page) return <LetterDetail page={page} crumbs={crumbs} />;
   if ("signProject" in page) return <SignDetail page={page} crumbs={crumbs} />;
   if ("lightProject" in page) return <LightDetail page={page} crumbs={crumbs} />;
   if ("identityProject" in page) return <IdentityDetail page={page} crumbs={crumbs} />;
