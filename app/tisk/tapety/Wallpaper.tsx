@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { wallpaperUrl, type Wallpaper } from "@/lib/wallpaper";
@@ -8,10 +8,16 @@ import { registerProductInquiry } from "@/lib/product-inquiry";
 import { Mural, imageSize, type Artwork, type Crop } from "./Mural";
 import s from "./Wallpaper.module.css";
 
+function sample(src: string, name: string) {
+  // Jeden malý soubor pro kolečko i první snímky rozvíjení na pomalé síti.
+  const preview = getImageProps({ src, width: 120, height: 80, alt: "" }).props.src;
+  return { src, preview, ratio: 1.5, name };
+}
+
 const examples = {
-  les: { src: "/images/tapety/les.webp", ratio: 1.5, name: "Horský les" },
-  kvetiny: { src: "/images/tapety/kvetiny.webp", ratio: 1.5, name: "Květy" },
-  tvary: { src: "/images/tapety/tvary.webp", ratio: 1.5, name: "Geometrie" },
+  les: sample("/images/tapety/les.webp", "Horský les"),
+  kvetiny: sample("/images/tapety/kvetiny.webp", "Květy"),
+  tvary: sample("/images/tapety/tvary.webp", "Geometrie"),
 };
 const presets = Object.keys(examples) as (keyof typeof examples)[];
 const labels = { les: "Les", kvetiny: "Květy", tvary: "Tvary" };
@@ -52,7 +58,7 @@ function Motifs({ hero, onPick, children }: { hero?: boolean; onPick?: () => voi
       {presets.map(key => (
         <button type="button" key={key} aria-pressed={key === selection.motif} aria-label={hero ? examples[key].name : labels[key]}
           onClick={() => { onPick?.(); edit({ motif: key, ...center }); }}>
-          <Image src={examples[key].src} width={90} height={90} alt="" />
+          <Image unoptimized src={examples[key].preview} width={120} height={80} alt="" />
           {!hero && <span>{labels[key]}</span>}
         </button>
       ))}

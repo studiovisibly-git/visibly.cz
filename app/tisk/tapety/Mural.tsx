@@ -3,7 +3,7 @@
 import { useLayoutEffect, useId, useRef } from "react";
 import s from "./Wallpaper.module.css";
 
-export type Artwork = { src: string; ratio: number; name: string };
+export type Artwork = { src: string; preview?: string; ratio: number; name: string };
 export type Crop = { x: number; y: number; zoom: number };
 
 export function imageSize(aspect: number, ratio: number, zoom: number) {
@@ -90,7 +90,7 @@ export function Mural({ art, crop, strips, aspect, replay, room, bare }: MuralPr
     const asset = new Image();
     asset.onload = () => { if (!stopped) observer.observe(svg); };
     asset.onerror = finish;
-    asset.src = art.src;
+    asset.src = art.preview ?? art.src;
     motion.addEventListener("change", finish);
     if (!room) svg.addEventListener("pointerdown", finish);
     return () => {
@@ -99,7 +99,7 @@ export function Mural({ art, crop, strips, aspect, replay, room, bare }: MuralPr
       motion.removeEventListener("change", finish);
       svg.removeEventListener("pointerdown", finish);
     };
-  }, [art.src, bare, full, height, replay, room, strip, strips]);
+  }, [art.preview, art.src, bare, full, height, replay, room, strip, strips]);
 
   return (
     <svg ref={root} className={s.mural} viewBox={`0 0 ${width} ${room ? width : height}`}
@@ -118,9 +118,12 @@ export function Mural({ art, crop, strips, aspect, replay, room, bare }: MuralPr
       </defs>
       {room && <image href="/images/tapety/pokoj.webp" width={width} height={width} />}
       <g clipPath={room ? `url(#${id}wall)` : undefined} opacity={bare ? 0 : 1}>
-        <image href={art.src} x={width * (1 - size.width) * crop.x / 100} y={height * (1 - size.height) * crop.y / 100}
-          width={width * size.width} height={height * size.height} preserveAspectRatio="none"
-          style={room ? { mixBlendMode: "multiply" } : undefined} clipPath={`url(#${id})`} />
+        <g style={room ? { mixBlendMode: "multiply" } : undefined} clipPath={`url(#${id})`}>
+          {(art.preview ? [art.preview, art.src] : [art.src]).map(src => (
+            <image key={src} href={src} x={width * (1 - size.width) * crop.x / 100} y={height * (1 - size.height) * crop.y / 100}
+              width={width * size.width} height={height * size.height} preserveAspectRatio="none" />
+          ))}
+        </g>
         {Array.from({ length: strips }, (_, i) =>
           <rect data-roll="" key={i} x={i * strip} width={strip} height="0" rx="2" fill={`url(#${id}edge)`} />)}
       </g>
