@@ -5,7 +5,7 @@ export const guidesPripravaTisk: Guide[] = [
   {
     slug: "jak-pripravit-data-pro-tisk",
     modified: "2026-12-28",
-    cover: { src: "/images/realizace-witwit-letaky-optimized.jpg", alt: "Letáky WIT WIT s fotografiemi a ceníkem praní" },
+    cover: { src: "/images/letaky/hero.webp", alt: "Růžové a žluté letáky s ilustracemi rajčat a ředkviček pro trhy v Opavě a Ostravě" },
     category: "Příprava dat",
     title: "Jak připravit data pro tisk",
     metaTitle: "Jak připravit PDF pro tisk | Spadávka a rozlišení | Visibly",
