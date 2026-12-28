@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
-      // Kanonická doména je www.visibly.cz — apex přesměruj na www (301)
+      // Kanonická doména je www.visibly.cz — apex přesměruj na www (308)
       {
         source: "/:path*",
         has: [{ type: "host", value: "visibly.cz" }],
@@ -23,6 +23,12 @@ const nextConfig: NextConfig = {
       },
       // Bezpečnostní přesměrování starých variant URL
       { source: "/tisk-fotoobrazu", destination: "/tisk/tisk-fotoobrazu", permanent: true },
+      { source: "/index", destination: "/", permanent: true },
+      { source: "/kontakty", destination: "/kontakt", permanent: true },
+      { source: "/kontakt.html", destination: "/kontakt", permanent: true },
+      { source: "/tisk-a-vyroba", destination: "/tisk", permanent: true },
+      { source: "/tisk.html", destination: "/tisk", permanent: true },
+      { source: "/polepy.html", destination: "/polepy", permanent: true },
       { source: "/index.html", destination: "/", permanent: true },
       { source: "/home", destination: "/", permanent: true },
       { source: "/kontakt-formular", destination: "/kontakt#poptavka", permanent: true },
