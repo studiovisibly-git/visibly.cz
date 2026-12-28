@@ -1,0 +1,116 @@
+.planner {
+  --gap: clamp(1.1rem, 2.5svh, 1.65rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas: "preview start" "preview finish";
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: var(--gap) var(--page-grid-gap);
+  max-width: 76rem;
+  margin-inline: auto;
+}
+.start, .finish { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr); }
+.start { grid-area: start; }
+.finish { grid-area: finish; }
+.preview { grid-area: preview; width: min(100%, 64svh); position: sticky; top: 7rem; justify-self: center; }
+.planner fieldset { border: 0; min-inline-size: 0; margin: 0; padding: 0; }
+.planner legend, .fields label { padding: 0; font-size: 1rem; line-height: 1.3; }
+.choices, .swatches {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: .55rem;
+  margin-top: .6rem;
+}
+.choices label, .swatches label { position: relative; }
+.choices input, .swatches input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  scroll-margin-block: 7rem;
+}
+.choices span, .swatches span {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 46px;
+  height: 100%;
+  line-height: 1.2;
+  text-align: center;
+  font-size: 1rem;
+}
+.choices span { padding: .5rem .3rem; border: 1px solid var(--line); }
+.choices input:checked + span { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.swatches { margin-top: .9rem; }
+.swatches span { font-size: var(--fs-small); gap: .65rem; }
+.swatches span::before {
+  content: "";
+  width: clamp(2.35rem, 3.2vw, 2.9rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+  background: var(--sample);
+}
+.swatches [value="bila"] + span { --sample: #fff; }
+.swatches [value="cerna"] + span { --sample: #1b1b1b; }
+.swatches [value="zlata"] + span { --sample: linear-gradient(120deg, #916932, #eac57c 45%, #c79d4c 70%, #a67e3e); }
+.swatches [value="cervena"] + span { --sample: #d43128; }
+.swatches [value="vlastni"] + span { --sample: conic-gradient(#e76342, #f8c56d, #93c68f, #73b8d5, #b790d4, #e76342); }
+.swatches input:checked + span::before { outline-color: var(--ink); }
+.choices input:focus-visible + span, .swatches input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 4px; }
+@media (hover: hover) {
+  .choices input:hover + span { border-color: var(--ink); }
+  .swatches input:hover:not(:checked) + span::before { outline-color: var(--line); }
+}
+.planner .fields { grid-template-columns: 1fr 1fr .85fr; }
+.planner .fields input {
+  min-height: 44px;
+  margin-top: .3rem;
+  font-size: clamp(1.3rem, 2vw, 1.75rem);
+  scroll-margin-block: 8rem;
+}
+.fields input::placeholder { color: var(--muted); opacity: .8; }
+.fields input[aria-invalid=true] { border-bottom-style: dashed; }
+.note, .transfer { font-size: var(--fs-small); line-height: 1.4; text-wrap: pretty; }
+.note { color: var(--muted); margin-top: .55rem; }
+.fields:has([aria-invalid=true]) + .note { color: var(--ink); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1.4rem; margin-top: .85rem; }
+.actions button { min-height: 44px; font-size: var(--fs-small); text-decoration: underline; text-underline-offset: .25em; }
+@media (max-width: 980px) {
+  .planner { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); column-gap: 2rem; }
+}
+@media (max-width: 800px) {
+  .planner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "start" "preview" "finish";
+    max-width: 36rem;
+  }
+  .preview { position: static; width: min(100%, max(13rem, 39svh)); scroll-margin-block: 6rem .5rem; }
+}
+@media (max-width: 480px) {
+  .choices, .swatches { gap: .4rem; }
+  .choices span, .fields label { font-size: .925rem; }
+  .planner .fields { gap: .65rem; }
+  .swatches span { font-size: .835rem; }
+  .actions { justify-content: space-between; gap: .2rem .72rem; }
+}
+@media (max-width: 370px) {
+  .choices span, .fields label { font-size: .85rem; }
+  .swatches span { font-size: .76rem; }
+  .actions a { width: 100%; }
+  .actions button { margin-inline: auto; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .choices span { transition: background .2s, color .2s, border-color .2s; }
+  .swatches span::before { transition: outline-color .2s; }
+}
+@media (forced-colors: active) {
+  .planner input:checked + span { outline: 3px solid Highlight; outline-offset: -3px; }
+}

@@ -1,0 +1,101 @@
+.study { margin: 0; }
+.scene {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  aspect-ratio: 1;
+  container-type: inline-size;
+  background: #d3cebf;
+}
+.scene[data-surface="sklo"] { background: #2a231c; }
+.scene[data-surface="auto"] { background: linear-gradient(#e9e9e6, #fff 60%); }
+.scene img { position: absolute; width: 100%; }
+.scene[data-surface="auto"] img { width: 187%; max-width: none; left: -63%; top: 10%; }
+.scene[data-surface="deska"] {
+  background:
+    linear-gradient(132deg, #39302033 15%, transparent 36% 61%, #69594822 78%),
+    linear-gradient(36deg, #cec4b3, #ebe6da);
+}
+.panel {
+  position: absolute;
+  inset: 12%;
+  background: linear-gradient(127deg, #42574c, #233e36 48%, #192e27);
+  box-shadow: .2cqw .47cqw #13221e, .46cqw 1.15cqw 1.8cqw #201d1859, 2cqw 4cqw 3.2cqw #201d1840, inset 0 .2cqw #b6b5ad;
+}
+.panel i, .door i {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(from 25deg, #999a94, #ebecdf 8%, #a9a9a1 34%, #72726d, #efeee9, #9f9e95, #deddd9, #999a94);
+  box-shadow: 0 .16cqw .16cqw #05080b, .4cqw .65cqw .45cqw #11151491, inset 0 .14cqw .1cqw #fff9;
+}
+.panel i { width: 3%; inset: 5%; }
+.panel i:nth-child(2) { left: auto; }
+.panel i:nth-child(3) { top: auto; }
+.panel i:last-child { top: auto; left: auto; }
+.door {
+  position: absolute;
+  inset: -2% 5%;
+  background: linear-gradient(117deg, #c48e60, #a56d46 70%, #935d37);
+  border-inline: .5cqw solid #442919;
+  box-shadow: 0 0 0 1.7cqw #ad754e, 0 0 0 1.98cqw #86532e, 0 0 1.5cqw 2cqw #4b3a2688, inset 1cqw 0 2cqw #46241152;
+}
+.door::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(90deg, transparent, #7a461637 .2%, transparent .48%, #f8d7ab20 .98%),
+    repeating-linear-gradient(90deg, transparent, #eab27c15 7%, #4f201322 9%, transparent 11%);
+}
+.door i { width: 10%; right: 6%; bottom: 14%; }
+.door i::after {
+  content: "";
+  position: absolute;
+  left: -173%; top: 26%;
+  width: 248%; height: 45%;
+  border-radius: .55cqw 3cqw 3cqw .55cqw;
+  background: linear-gradient(#adaca6, #e6e5db 22%, #868379 68%, #585550 95%, #dcdad4);
+  box-shadow: 0 .3cqw .3cqw #3b2b1d91, .7cqw 2cqw 1.6cqw #4420058c;
+}
+.sign {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+}
+.sign[data-sample="napis"] { width: 61%; }
+.sign[data-sample="symbol"] { width: 32%; }
+[data-surface="sklo"] .sign { left: 47%; top: 47%; }
+[data-surface="interier"] .sign { top: 40%; }
+[data-surface="auto"] .sign { top: 43.5%; transform: translate(-50%, -50%) skewY(-1deg) scaleX(.9); width: 31%; }
+[data-surface="auto"] .sign[data-sample="napis"] { width: 47%; }
+[data-surface="auto"] .sign[data-sample="symbol"] { width: 25%; }
+[data-film="cerna"] .sign { color: #1b1b1b; }
+[data-film="zlata"] .sign { color: #d5ab60; }
+[data-film="cervena"] .sign { color: #d43128; }
+.decal { filter: drop-shadow(0 .15cqw .12cqw #100d0b59); }
+.decal svg { display: block; width: 100%; height: auto; }
+.decal svg:not([fill]) { fill: currentColor; }
+.transfer {
+  position: absolute;
+  inset: -4cqw;
+  background: linear-gradient(115deg, #d6ebed5e, #f8fbff44 56%, #f2faff69 75%, #cbd9df5e),
+    linear-gradient(#20324755 .16cqw, transparent .16cqw) center/5cqw 5cqw,
+    linear-gradient(90deg, #20324755 .16cqw, transparent .16cqw) center/5cqw 5cqw;
+  border: 1px solid #fff9;
+  clip-path: polygon(-25% 0, -2% 0, -22% 100%, -25% 100%);
+}
+.transfer[data-on="true"] { clip-path: polygon(0 0, 120% 0, 100% 100%, 0 100%); }
+.study figcaption { margin-top: .5rem; font-size: var(--fs-small); }
+.study button { display: flex; gap: .55rem; min-height: 44px; align-items: center; }
+.study button:hover { text-decoration: underline; text-underline-offset: .25em; }
+.study p { font-weight: 500; line-height: 1.4; max-width: 46ch; text-wrap: pretty; }
+@media (prefers-reduced-motion: no-preference) {
+  .decal { animation: apply .55s var(--ease-out); }
+  .sign { transition: color .35s ease; }
+  .transfer { transition: clip-path .75s var(--ease-out); }
+}
+@keyframes apply { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }

@@ -223,8 +223,8 @@ const STRANKY: Record<string, Stranka> = {
     photo: "/images/realizace-andante-recepce-optimized.jpg",
   },
   "/polepy/rezana-grafika": {
-    label: "Poptat řezanou grafiku", hint: "Kam přijde nápis nebo logo?",
-    photo: "/images/technologie/polep-na-stribrne-folii.webp",
+    label: "Nacenit řezaný nápis", hint: "Kam přijde nápis nebo logo?",
+    photo: "/images/realizace-witwit-logo-optimized.jpg",
   },
   "/polepy-ostrava": {
     label: "Nacenit polep pro Ostravu", hint: "Co chcete polepit?",
@@ -388,7 +388,7 @@ export function temaListy(pathname: string, selection: string | null) {
   if (pathname === "/reklama/svetelna-reklama" && selection?.startsWith(`/kontakt?sluzba=${topic.slug}&svetlo=`)) {
     return { ...topic, href: selection, hint: "Provedení přeneseme do zadání." };
   }
-  if (["/navrh-loga-a-vizualni-identity", "/reklama/reklamni-cedule", "/reklama/3d-loga", "/reklama/reklamni-predmety", "/tisk/roll-upy", "/tisk/tapety"].includes(pathname) &&
+  if (["/navrh-loga-a-vizualni-identity", "/reklama/reklamni-cedule", "/reklama/3d-loga", "/reklama/reklamni-predmety", "/tisk/roll-upy", "/tisk/tapety", "/polepy/rezana-grafika"].includes(pathname) &&
       selection?.startsWith(`/kontakt?sluzba=${topic.slug}&`)) {
     return { ...topic, href: selection, hint: "Výběr přeneseme do zadání." };
   }

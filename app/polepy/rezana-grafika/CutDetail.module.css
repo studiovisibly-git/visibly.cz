@@ -1,0 +1,5 @@
+.vector { grid-area: 1 / 1 / 3; min-width: 0; }
+.van { transform: scale(1.82); transform-origin: 50% 35%; }
+@media (max-width: 800px) {
+  .vector { grid-area: auto; }
+}
