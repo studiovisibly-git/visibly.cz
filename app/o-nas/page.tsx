@@ -31,7 +31,7 @@ export default function ONasPage() {
         sub="Navrhujeme, tiskneme a vyrábíme reklamu, která obstojí na obrazovce i v reálném provozu."
         primary={{ label: "Poptat výrobu", href: INQUIRY_URL }}
         scroll={{ label: "Tři principy, které jsou vidět v práci", href: "#principy" }}
-        media={{ label: "Kruhová fotografie · práce ve výrobě", variant: "circle" }}
+        media={{ label: "Detail barevného tisku ve velkoformátové tiskárně", src: "/images/technologie/prehled-stroj.webp", variant: "circle" }}
       />
 
       <section className="section section--rule container statement">
@@ -54,22 +54,22 @@ export default function ONasPage() {
         <Split
           media={{ label: "Video z výroby", variant: "circle", src: "/video/epson-tisk-mini.mp4", alt: "Velkoformátový tisk na Epson SureColor" }}
           eyebrow="Od návrhu po předání"
-          title="Jedna zakázka. Jeden souvislý kontext."
-          text="Grafika počítá s materiálem, tisk s dokončením a dokončení s místem aplikace."
+          title="Co vzniká v opavské dílně?"
+          text="Tady tiskneme na role i pevné desky, vyřezáváme grafiku a polepujeme auta. K výloze nebo na montáž nápisu přijedeme po domluvě i do Ostravy."
           cta={{ label: "Prohlédnout výrobu", href: "/technologie" }}
         />
       </section>
 
       <section className="section section--rule container">
-        <SectionHead title="Důvěra stojí na konkrétních věcech." indent={1} />
+        <SectionHead title="Od tisku po montáž." indent={1} />
         <div className="case">
           <div data-reveal>
-            <Media media={{ label: "Fotografie · zakázky v dílně", variant: "tall" }} />
+            <Media media={{ label: "Montáž zelených písmen v hale RIBEN HOUSE podle vodováhy", src: "/images/realizace-ribenhouse-montaz-optimized.jpg", variant: "tall" }} />
           </div>
           <div className="facts" data-reveal>
             <div>
               <span className="eyebrow">Kde jsme</span>
-              <h3>{ADDRESS_FULL}</h3>
+              <h3><Link href="/kontakt#studio">{ADDRESS_FULL}</Link></h3>
             </div>
             <div>
               <span className="eyebrow">Tisk</span>
@@ -81,7 +81,7 @@ export default function ONasPage() {
             </div>
             <div>
               <span className="eyebrow">Co navazuje</span>
-              <h3>Laminace, termolis a aplikace</h3>
+              <h3><Link href="/realizace/ribenhouse">Montáž písmen v RIBEN HOUSE v Praze</Link></h3>
             </div>
             <div>
               <span className="eyebrow">Přímý kontakt</span>

@@ -156,6 +156,7 @@ export type GuideBlock =
 
 export type Guide = {
   slug: string;
+  modified?: string;
   category: string;
   title: string;
   metaTitle: string;
@@ -166,7 +167,7 @@ export type Guide = {
   related: LinkItem[];
   featured?: boolean;
 } & (
-  | { layout?: undefined; body: GuideBlock[] }
+  | { layout?: undefined; body: GuideBlock[]; cover?: { src: string; alt: string } }
   | { layout: "wrap-budget"; cover: { src: string; alt: string } }
 );
 

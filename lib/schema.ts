@@ -136,7 +136,10 @@ export const localBusinessSchema = {
     areaServed: "CZ",
     availableLanguage: ["cs"],
   },
-  sameAs: ["https://www.instagram.com/studiovisibly/"],
+  sameAs: [
+    "https://www.instagram.com/studiovisibly/",
+    "https://www.firmy.cz/detail/13431651-visibly-reklama-tisk-opava-predmesti.html",
+  ],
   areaServed,
   knowsAbout,
   makesOffer,

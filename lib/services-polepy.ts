@@ -174,11 +174,11 @@ export const polepyServices: ServicePage[] = [
     h1: "Interiér, který mluví vaší značkou.",
     intro:
       "Stěny, skla, dveře a recepce. Polepy v interiéru dělají z obyčejného prostoru místo, kde je značka vidět — a kde se klienti i tým cítí, že jsou správně.",
-    heroMedia: { label: "Kruhová fotografie · grafika na stěně kanceláře", variant: "circle" },
+    heroMedia: { label: "Bílý podpis hotelu Andante na černém čele recepčního pultu", src: "/images/realizace-andante-recepce-optimized.jpg", variant: "circle" },
     split: {
       title: "Prostor je médium, které máte zadarmo.",
       text: "Recepce bez značky je jen chodba. Grafika na stěně, hodnoty na skle zasedačky nebo mapa provozu u vstupu — interiér umí pracovat pro firmu každý den.",
-      media: { label: "Detail · mléčná fólie na skle zasedačky", variant: "circle" },
+      media: { label: "Pískovaná fólie na prosklených dveřích hotelu Andante", src: "/images/realizace-andante-dvere-optimized.jpg", variant: "circle" },
     },
     proof: [
       { title: "Materiál podle povrchu", text: "Jiná fólie na sklo, jiná na zeď, jiná na nábytek." },
@@ -246,11 +246,11 @@ export const polepyServices: ServicePage[] = [
     h1: "Řezaná grafika: čisté logo bez pozadí.",
     intro:
       "Logo, nápis nebo piktogram vyříznutý přesně po obrysu. Žádný rámeček, žádné pozadí — jen vaše značka na skle, autě, stěně nebo ceduli.",
-    heroMedia: { label: "Kruhová fotografie · řezané logo na skle", variant: "circle" },
+    heroMedia: { label: "Řezaný nápis a monogramy nad vchodem do RIBEN HOUSE", src: "/images/realizace-ribenhouse-vstup-optimized.jpg", variant: "circle" },
     split: {
       title: "Nejjednodušší řešení bývá nejelegantnější.",
       text: "Řezaná fólie je disciplína přesnosti: ostrý řez, správné předlepení a čistá aplikace. Odmění se vzhledem, který vypadá jako malovaný — a vydrží roky.",
-      media: { label: "Detail · ploter Roland při řezu", variant: "circle" },
+      media: { label: "Logo hotelu Andante vyříznuté z fólie s pískovaným efektem", src: "/images/realizace-andante-dvere-optimized.jpg", variant: "circle" },
     },
     proof: [
       { title: "Přesný řez po křivce", text: "Roland CAMM-1 řeže přesně to, co je v datech." },

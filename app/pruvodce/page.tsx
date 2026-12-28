@@ -26,10 +26,10 @@ export default function PruvodcePage() {
       <Hero
         variant="plain"
         displayClass="display-xl"
-        eyebrow="Obsahový hub"
+        eyebrow="Rady z dílny"
         title="Průvodce tiskem a reklamou."
         titleLines={["Průvodce tiskem", "a reklamou."]}
-        sub="Vyberte téma podle problému. Každý článek vede k jasnému rozhodnutí a související službě."
+        sub="Jak připravit data pro tisk, vybrat fólii na výlohu nebo odhadnout cenu polepu auta? Podívejte se na příklady z výroby."
         primary={{ label: "Probrat zadání", href: INQUIRY_URL }}
         scroll={{ label: "Rady, které vedou k výsledku", href: "#temata" }}
       />
@@ -43,8 +43,7 @@ export default function PruvodcePage() {
               key={guide.slug}
               data-reveal
             >
-              <Media media={{ label: guide.title, variant: "square",
-                ...(guide.layout === "wrap-budget" ? guide.cover : {}) }} />
+              <Media media={{ label: guide.title, variant: "square", ...guide.cover }} />
               <div className="work-card__meta">
                 <span className="eyebrow">{guide.category}</span>
                 <h3>{guide.title}</h3>

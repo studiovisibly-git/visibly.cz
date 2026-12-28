@@ -7,7 +7,8 @@ import { ParallaxHeading } from "@/components/ParallaxHeading";
 import { FinalCta } from "@/components/Sections";
 import { allGuides, getGuide } from "@/lib/guides";
 import { buildMetadata } from "@/lib/seo";
-import { INQUIRY_URL, SITE_URL } from "@/lib/site";
+import { poptavkaUrl, slugZCesty } from "@/lib/poptavka";
+import { SITE_URL } from "@/lib/site";
 import type { GuideBlock } from "@/lib/types";
 import { WrapGuide } from "../kolik-stoji-polep-auta/WrapGuide";
 import { ScrollCta } from "@/components/ScrollCta";
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return buildMetadata({
     title: guide.metaTitle,
     description: guide.metaDescription,
-    image: guide.layout === "wrap-budget" ? guide.cover.src : undefined,
+    image: guide.cover?.src,
     path: `/pruvodce/${guide.slug}`,
   });
 }
@@ -87,6 +88,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const guide = getGuide(slug);
   if (!guide) notFound();
   if (guide.layout === "wrap-budget") return <WrapGuide guide={guide} />;
+  const inquiry = poptavkaUrl(guide.service.href === "/technologie" ? undefined : slugZCesty(guide.service.href));
 
   return (
     <>
@@ -117,6 +119,16 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             {guide.body.map((block, i) => (
               <Block block={block} key={i} />
             ))}
+            {guide.modified && (
+              <p>
+                <small>
+                  Visibly · Aktualizováno{" "}
+                  <time dateTime={guide.modified}>
+                    {new Date(guide.modified).toLocaleDateString("cs-CZ", { timeZone: "UTC" })}
+                  </time>
+                </small>
+              </p>
+            )}
           </article>
 
           <aside className="article-aside">
@@ -144,7 +156,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             <div className="aside-box">
               <h3>Raději to probrat?</h3>
               <p>Napište, co řešíte. Poradíme konkrétně k vaší situaci.</p>
-              <Link href={INQUIRY_URL} className="btn btn--sm">
+              <Link href={inquiry} className="btn btn--sm">
                 Poslat dotaz
               </Link>
             </div>
@@ -154,7 +166,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
       <FinalCta
         title="Přejděte od rady k výrobě."
-        cta={{ label: "Poptat výrobu", href: INQUIRY_URL }}
+        cta={{ label: "Poptat výrobu", href: inquiry }}
         secondary={{ label: guide.service.label, href: guide.service.href }}
       />
 
@@ -163,6 +175,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           "@context": "https://schema.org",
           "@type": "Article",
           headline: guide.title,
+          dateModified: guide.modified,
+          image: guide.cover ? SITE_URL + guide.cover.src : undefined,
           description: guide.metaDescription,
           inLanguage: "cs",
           url: `${SITE_URL}/pruvodce/${guide.slug}`,

@@ -65,11 +65,11 @@ export const studioServices: ServicePage[] = [
     h1: "Web, který ladí s cedulí na vaší fasádě.",
     intro:
       "Firemní web a webová vizitka od studia, které zná vaši značku z výroby. Zákazník, který vás našel v ulici, u vás pozná i web — a naopak.",
-    heroMedia: { label: "Kruhová fotografie · web na notebooku", variant: "circle" },
+    heroMedia: { label: "Web ReformLab na notebooku před prosklenou stěnou studia pilates", src: "/images/realizace-reformlab-hero-optimized.jpg", variant: "circle" },
     split: {
       title: "Web je vaše provozovna, která nikdy nezavírá.",
       text: "Většina zákazníků si vás před návštěvou či telefonátem prohlédne online. Stavíme weby, které řeknou podstatné za pár vteřin: co děláte, pro koho a jak vás kontaktovat.",
-      media: { label: "Detail · responzivní náhledy webu", variant: "circle" },
+      media: { label: "Návrh webu LineaLux s osvětleným interiérem na monitoru", src: "/images/realizace-linealux-web-optimized.jpg", variant: "circle" },
     },
     proof: [
       { title: "Jednotná značka", text: "Web navazuje na logo, polepy i tiskoviny." },

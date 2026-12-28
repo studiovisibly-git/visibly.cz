@@ -684,9 +684,9 @@ export const tiskServices: ServicePage[] = [
       alt: "Zarámovaná kresba a\u00a0fotoobraz na stěně v\u00a0obývacím pokoji",
     },
     split: {
-      title: "Z galerie v mobilu na stěnu v obýváku.",
-      text: "Nejlepší fotky si nezaslouží zůstat v telefonu. Poradíme s výběrem snímku, ověříme kvalitu dat a doporučíme formát podle stěny, na kterou obraz míří.",
-      media: { label: "Detail · tisk fotografie", variant: "circle" },
+      title: "Jeden snímek domů, celá série do hotelu.",
+      text: "Do pokojů pražského hotelu Andante jsme vytiskli desítky fotoobrazů. Pro sérii nám pošlete původní snímky, rozměry stěn a počet obrazů do každé místnosti. Společně vybereme formát a ořez.",
+      media: { label: "Dvojice fotoobrazů nad postelí v pokoji hotelu Andante v Praze", src: "/images/realizace-andante-fotoobrazy-optimized.jpg", variant: "circle" },
     },
     proof: [
       { title: "Fotografická kvalita", text: "Tisk s věrnými barvami a jemným detailem." },
@@ -698,7 +698,7 @@ export const tiskServices: ServicePage[] = [
       { title: "Do domácnosti", text: "Rodinné fotky, svatba, cestování.", href: "/kontakt#poptavka", cta: "Poptat fotoobraz" },
       { title: "Do firmy či ordinace", text: "Atmosféra prostoru, které si klienti všimnou.", href: "/kontakt#poptavka", cta: "Poptat do firmy" },
       { title: "Jako dárek", text: "Obraz z fotky je dárek, který se nevrací.", href: "/kontakt#poptavka", cta: "Stihnout dárek" },
-      { title: "Sérii do interiéru", text: "Více obrazů v jednotném stylu a rozměrech.", href: "/polepy/interierove-polepy", cta: "Projít interiéry" },
+      { title: "Sérii do interiéru", text: "Více obrazů v jednotném stylu a rozměrech.", href: "/kontakt#poptavka", cta: "Nacenit sérii fotoobrazů" },
     ],
     band: {
       title: "Nevíte, jestli fotka stačí?",

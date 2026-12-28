@@ -15,6 +15,8 @@ export const ADDRESS_FULL = `${ADDRESS_STREET}, ${ADDRESS_CITY}`;
    bez mezer. Nepřepisovat na „s. r. o.", i když to typografická příručka
    doporučuje: v rejstříku je to takhle a fakturační údaje musí sedět. */
 export const COMPANY_LEGAL = "studio visibly s.r.o.";
+// Sídlo dle ARES. Pro návštěvu a předání zakázek platí adresa studia výše.
+export const COMPANY_SEAT = "Bezručovo náměstí 610/2";
 export const COMPANY_ICO = "17760712";
 export const COMPANY_DIC = "CZ17760712";
 export const COMPANY_BANK = "8912255002/5500";

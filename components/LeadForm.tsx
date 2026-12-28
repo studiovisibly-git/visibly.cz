@@ -151,7 +151,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
      jako „null = zatím nesaháno". Hodnota do pole se pak skládá až při
      vykreslení z toho, co víme z odkazu. */
   const [oblastRucne, setOblastRucne] = useState<string | null>(null);
-  const [selectedServices, setSelectedServices] = useState<Oblast[]>([]);
+  const [manualServices, setManualServices] = useState<Oblast[] | null>(null);
   const [popisRucne, setPopisRucne] = useState<string | null>(null);
   const params = useSearchParams();
   const storefront = textile || textileSelection ? null : storefrontFields(params);
@@ -205,7 +205,12 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const slug = params.get("sluzba") ?? "";
   const sluzba = Object.hasOwn(sluzby, slug) ? sluzby[slug] : undefined;
 
-  const project = !produkt && sluzba ? projectForForm(params.get("realizace"), slug) : undefined;
+  const project = !produkt && !textileSelection ? projectForForm(params) : undefined;
+  const bundle = project?.items;
+  const selectedServices = manualServices ?? bundle?.map(item => OBLASTI[item.key]) ?? [];
+  const serviceLabel = (value: Oblast) =>
+    bundle?.find(item => OBLASTI[item.key] === value)?.label ?? guidance[value].label;
+  const sourceLabel = bundle ? "Firemní sada" : sluzba?.label;
 
   /* Katalog má přednost: ví o zakázce víc než jméno stránky. */
   const predvyplneno = produkt
@@ -214,7 +219,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
         popis: "",
         zdroj: "Katalog MALFINI",
       }
-    : { oblast: sluzba?.oblast ?? "", popis: "", zdroj: sluzba?.label };
+    : { oblast: bundle ? MULTIPLE : sluzba?.oblast ?? "", popis: "", zdroj: sourceLabel };
 
   const oblast = oblastRucne ?? predvyplneno.oblast;
   const isTextile = textile || oblast === OBLASTI.textil;
@@ -245,14 +250,14 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const isCombined = oblast === MULTIPLE;
   // Příjem eviduje jedinou oblast. První výběr určí zařazení, celý seznam patří do zadání.
   const serviceList = isCombined
-    ? `Více služeb najednou: ${selectedServices.map(value => guidance[value].label).join(" + ")}\n\n`
+    ? `Více služeb najednou: ${selectedServices.map(serviceLabel).join(" + ")}\n\n`
     : "";
   const description = isTextile
     ? textileInquiryDescription({ produkt, umisteni, velikosti: textileSelection ? "" : velikosti, popis })
     : serviceList + popis.trim();
   const formClass = `form-card ${styles.card}`;
 
-  const zdroj = project ? `Realizace ${project.name} · ${sluzba?.label}`
+  const zdroj = project ? `Realizace ${project.name} · ${sourceLabel}`
     : region?.kind === "misto" ? "Moravskoslezský kraj" : budget?.source ?? predvyplneno.zdroj;
 
   function startForm() {
@@ -406,7 +411,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
     firstStepCompleted.current = false;
     focusHeading.current = true;
     setOblastRucne(null);
-    setSelectedServices([]);
+    setManualServices(null);
     setPopisRucne(null);
     setData(EMPTY_FIELDS);
     setUmisteni("");
@@ -502,10 +507,10 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
                           checked={selectedServices.includes(value)}
                           onChange={event => {
                             const checked = event.currentTarget.checked;
-                            setSelectedServices(current => checked ? [...current, value] : current.filter(item => item !== value));
+                            setManualServices(checked ? [...selectedServices, value] : selectedServices.filter(item => item !== value));
                           }}
                         />
-                        {guidance[value].label}
+                        {serviceLabel(value)}
                       </label>
                     ))}
                   </div>
@@ -513,7 +518,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
               )}
 
               {project && (
-                <p className="form-prefill">Podle realizace <strong>{project.name}</strong>{oblast === predvyplneno.oblast && !textile ? ` · ${sluzba?.label}` : ""}</p>
+                <p className="form-prefill">Podle realizace <strong>{project.name}</strong>{oblast === predvyplneno.oblast && !textile ? ` · ${sourceLabel}` : ""}</p>
               )}
               {!project && zdroj && !textile && oblast && oblast === predvyplneno.oblast && (
                 <p className="form-prefill">
@@ -545,6 +550,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
               <small className={styles.hint} aria-live="polite">
                 {textileSelection ? "Popište logo nebo nápis. Pokud se potisk u jednotlivých modelů liší, uveďte u něj kód modelu a barvu." :
                   produkt ? "Popište motiv a kam ho na vybraný textil umístíme." :
+                  isCombined && bundle && manualServices ? "Ke každé vybrané položce napište, co potřebujete a v jakém množství." :
                   project && oblast === predvyplneno.oblast ? project.hint :
                   identity ? identity.hint :
                   signage ? signage.hint :

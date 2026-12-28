@@ -217,7 +217,7 @@ export const works: Work[] = [
         link: "tiskoviny",
       },
     ],
-    closing: "Co oblékne váš tým?",
+    closing: "Chcete sladit auto, oblečení i vizitky?",
     related: ["bbq-art", "witwit"],
   },
   {

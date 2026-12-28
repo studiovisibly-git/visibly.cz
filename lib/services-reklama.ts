@@ -179,11 +179,11 @@ export const reklamaServices: ServicePage[] = [
     h1: "Venkovní reklama, kterou nikdo nepřehlédne.",
     intro:
       "Ulice je největší mediální prostor, který máte k dispozici. Pomůžeme vám ho obsadit — od áčka před vchodem po kompletní fasádu.",
-    heroMedia: { label: "Kruhová fotografie · označená provozovna z ulice", variant: "circle" },
+    heroMedia: { label: "Černá cedule Řezání betonu s červenobílým řezným kotoučem v Opavě", src: "/images/realizace-rezani-betonu-hero-optimized.jpg", variant: "circle" },
     split: {
       title: "Venku vyhrává čitelnost, ne křik.",
       text: "Kolemjdoucí věnuje reklamě vteřinu, řidič půl. Venkovní reklamu proto skládáme z prvků, které se doplňují: značka na fasádě, navigace k vchodu, nabídka u dveří.",
-      media: { label: "Fotografie · áčko a výloha", variant: "circle" },
+      media: { label: "Polep výlohy a označení vstupu do brněnského studia ReformLab", src: "/images/realizace-reformlab-polep-optimized.jpg", variant: "circle" },
     },
     proof: [
       { title: "Systém, ne jednotlivosti", text: "Prvky navrhujeme tak, aby spolupracovaly." },
@@ -254,11 +254,11 @@ export const reklamaServices: ServicePage[] = [
     h1: "Interiérová reklama: značka i za dveřmi.",
     intro:
       "Zákazník vešel — a značka by neměla zůstat venku. Recepce, prodejna, čekárna i zasedačka umí pracovat pro důvěru ve vaši firmu.",
-    heroMedia: { label: "Kruhová fotografie · logo na stěně recepce", variant: "circle" },
+    heroMedia: { label: "Prostorový nápis s hvězdami v hale pražského hotelu Andante", src: "/images/realizace-andante-logo-optimized.jpg", variant: "circle" },
     split: {
       title: "Interiér prodává důvěru.",
       text: "Prostor, kde je značka vidět promyšleně, říká: víme, co děláme. Kombinujeme 3D loga, polepy, tištěnou grafiku i navigaci tak, aby interiér mluvil jedním hlasem.",
-      media: { label: "Detail · značení v interiéru", variant: "circle" },
+      media: { label: "Monogram RH a prostorová písmena na stěně vstupní haly", src: "/images/realizace-ribenhouse-3d-logo-optimized.jpg", variant: "circle" },
     },
     proof: [
       { title: "Jeden vizuální jazyk", text: "Recepce, dveře i zasedačky v jednom systému." },
@@ -326,11 +326,11 @@ export const reklamaServices: ServicePage[] = [
     h1: "Orientační systém: ať se u vás nikdo neztratí.",
     intro:
       "Směrovky, čísla dveří, piktogramy a mapy areálu. Dobrá navigace šetří čas návštěvníkům i vašim lidem — a působí profesionálně od prvního kroku.",
-    heroMedia: { label: "Kruhová fotografie · směrovky v budově", variant: "circle" },
+    heroMedia: { label: "Směrovka k apartmánům 102 a 103 v RIBEN HOUSE", src: "/images/realizace-ribenhouse-cedulky-optimized.jpg", variant: "circle" },
     split: {
       title: "Nejlepší navigace je ta, které si nevšimnete.",
       text: "Prostě dojdete, kam potřebujete. Orientační systém stavíme od rozhodovacích bodů — míst, kde se člověk zastaví a hledá. Tam patří informace, nikde jinde.",
-      media: { label: "Detail · piktogram na dveřích", variant: "circle" },
+      media: { label: "Vstup do RIBEN HOUSE s názvem domu nad dveřmi", src: "/images/realizace-ribenhouse-vstup-optimized.jpg", variant: "circle" },
     },
     proof: [
       { title: "Logika před grafikou", text: "Nejdřív cesty a rozhodovací body, pak design." },
@@ -502,11 +502,11 @@ export const reklamaServices: ServicePage[] = [
     h1: "Reklamní předměty s vaším logem.",
     intro:
       "Hledáte dárek pro klienty nebo drobnost na veletrh? Napište, pro koho je, kolik kusů potřebujete a kolik chcete utratit. Vybereme vhodné předměty a zajistíme potisk.",
-    heroMedia: { label: "Kruhová fotografie · reklamní předměty s logem", variant: "circle" },
+    heroMedia: { label: "Ukázková sada s logem RYS na metru, propiskách, přívěsku a zápisníku", src: "/images/potisk-predmetu-kolekce.webp", variant: "circle" },
     split: {
       title: "Kritérium je jediné: zůstane to na stole?",
       text: "Předmět, který skončí v šuplíku, jsou vyhozené peníze. Proto vybíráme věci, které se používají — a protože potisk děláme sami, můžeme nejdřív udělat jediný kus a podívat se, jestli na tom stole obstojí.",
-      media: { label: "Detail · potisk hrnku", variant: "circle" },
+      media: { label: "Ukázka umístění loga na klipu modré a bílé propisky", src: "/images/potisk-predmetu-propisky.webp", variant: "circle" },
     },
     proof: [
       { title: "Vlastní UV tiskárna", text: "Potisk děláme u sebe v Opavě, ne přes dodavatele." },

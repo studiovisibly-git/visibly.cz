@@ -42,6 +42,8 @@ const page: TextileDetailPage = {
       a: "Ano. V katalogu přidejte každou variantu tlačítkem plus. Pak zvolte „Poptat výběr“. U tašek stačí počet kusů, u triček můžete rozepsat i velikosti." },
     { q: "Co když ještě nevím, který model vybrat?",
       a: "Napište, kdo bude oblečení nosit, při jaké práci a jak často se bude prát. Podle toho doporučíme materiál, střih i způsob potisku." },
+    { q: "Jak doobjednáme trička pro nové kolegy?",
+      a: "Pošlete číslo nebo datum původní zakázky a počty triček podle velikostí. Připište, jestli chcete zachovat barvu triček, velikost loga i jeho umístění." },
     { q: "Můžete potisknout naše vlastní oblečení?",
       a: "Pošlete fotku místa pro potisk a štítku se složením látky. Nejdřív ověříme, jestli materiál a švy dovolí požadovaný potisk." },
     { q: "V jakém formátu poslat logo?",
@@ -137,14 +139,23 @@ export default async function TextileServicePage() {
 
       <section className={`container ${hub.handover} ${s.price}`} id="cena" data-pilot-sequence="reading">
         <div>
-          <h2 className="h2" data-pilot-enter="heading">Kolik stojí tričko s potiskem?</h2>
-          <p className="hero__sub" data-pilot-enter>V katalogu vidíte cenu samotného textilu. K ní připočteme přípravu motivu a potisk.</p>
+          <h2 className="h2" data-pilot-enter="heading">Jak počítáme cenu 30 triček s logem?</h2>
+          <p className="hero__sub" data-pilot-enter>K ceně triček připočteme přípravu motivu, potisk a případnou dopravu. Když součet bez DPH vydělíte 30, získáte cenu za kus.</p>
           <div data-pilot-enter><InquiryButton {...quote} /></div>
         </div>
         <dl>
-          <div data-pilot-enter><dt>Kolik kusů a velikostí?</dt><dd>U každé barvy rozepište počty. Třeba 12 černých triček, z toho 2× S, 6× M a 4× L.</dd></div>
-          <div data-pilot-enter><dt>Kam přijde logo?</dt><dd>Na levé prso, rukáv nebo přes celá záda? Uveďte přibližnou šířku motivu a všechna místa potisku.</dd></div>
-          <div data-pilot-enter><dt>Kde a kdy budete textil potřebovat?</dt><dd>Pokud chystáte akci, napište její datum a místo. Domluvíme předání v Opavě nebo dodání k vám.</dd></div>
+          <div data-pilot-enter>
+            <dt>Příklad poptávky</dt>
+            <dd>„Potřebujeme 30 černých pracovních triček (6× M, 14× L a 10× XL). Vlevo na hrudi chceme bílé logo široké 9 cm. Podklady posíláme v PDF. Prosíme o doručení do Ostravy nejpozději 15. května.“</dd>
+          </div>
+          <div data-pilot-enter>
+            <dt>Cena samotných triček</dt>
+            <dd>V detailu modelu vyberte černou barvu a otevřete „Ceny podle velikosti“. Použijte ceny bez DPH a sečtěte 6× cenu za M, 14× cenu za L a 10× cenu za XL.</dd>
+          </div>
+          <div data-pilot-enter>
+            <dt>Kolik potisků nacenit?</dt>
+            <dd>Při jednom logu na hrudi počítáme 30 potisků. S logem i na zádech už je to 60 potisků. Uveďte proto šířku motivu pro každé místo zvlášť.</dd>
+          </div>
         </dl>
       </section>
       <PrintPair id="realizace" title="Jak vypadá hotový potisk?" items={examples} square />

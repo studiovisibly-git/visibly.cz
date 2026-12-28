@@ -1,7 +1,10 @@
+import type { OBLASTI } from "./poptavka";
+
 /** Malý společný slovník drží poptávku v detailu, liště a formuláři pohromadě.
  * Do formuláře pouštíme jen známé dvojice zakázky a služby. */
-type Offer = { service: string; label: string; hint: string };
-type Project = { name: string; primary: Offer & { brief: string }; alternative?: Offer };
+type Item = { key: Exclude<keyof typeof OBLASTI, "poradit">; label: string };
+type Offer = { service: string; label: string; hint: string; brief?: string; items?: Item[] };
+type Project = { name: string; primary: Offer & { brief: string }; alternative?: Offer; combined?: Offer };
 
 const projects: Record<string, Project> = {
   "bbq-art": {
@@ -23,6 +26,17 @@ const projects: Record<string, Project> = {
   },
   "ps-green": {
     name: "PS GREEN",
+    combined: {
+      service: "firemni-sada",
+      brief: "Poptat sadu",
+      label: "Poptat celou sadu",
+      hint: "Napište model auta, počty triček a mikin podle velikostí a kolik vizitek potřebuje každý člen týmu.",
+      items: [
+        { key: "polep", label: "Polep auta" },
+        { key: "textil", label: "Potisk oblečení" },
+        { key: "tisk", label: "Vizitky" },
+      ],
+    },
     primary: { brief: "Poptat potisk", service: "reklamni-textil", label: "Poptat oblečení pro tým", hint: "Napište, kolik triček a mikin chcete v jednotlivých velikostech a kam má přijít potisk." },
     alternative: { service: "polepy-aut", label: "Poptat polep auta", hint: "Napište značku a model auta. Přidejte fotku boku a údaje, které mají být na voze vidět." },
   },
@@ -41,12 +55,14 @@ const projects: Record<string, Project> = {
   },
 };
 
-export function projectOffer(slug: string, choice: "primary" | "alternative" = "primary") {
+export function projectOffer(slug: string, choice?: "primary" | "alternative" | "combined") {
   const project = Object.hasOwn(projects, slug) ? projects[slug] : undefined;
-  const offer = project?.[choice];
-  if (!offer || !project) return;
+  if (!project) return;
+  // Úvod, lišta a závěr nabízejí celou sadu, kapitoly mohou dál poptat jedinou službu.
+  const offer = choice ? project[choice] : project.combined ?? project.primary;
+  if (!offer) return;
   const query = new URLSearchParams({ sluzba: offer.service, realizace: slug });
-  return { ...offer, brief: project.primary.brief, name: project.name, href: `/kontakt?${query}#poptavka` };
+  return { ...offer, brief: offer.brief ?? project.primary.brief, name: project.name, href: `/kontakt?${query}#poptavka` };
 }
 
 export function projectFromPath(pathname: string) {
@@ -54,7 +70,11 @@ export function projectFromPath(pathname: string) {
   return slug ? projectOffer(slug) : undefined;
 }
 
-export function projectForForm(slug: string | null, service: string) {
-  if (!slug) return;
-  return [projectOffer(slug), projectOffer(slug, "alternative")].find(offer => offer?.service === service);
+export function projectForForm(params: Pick<URLSearchParams, "getAll">) {
+  const slugs = params.getAll("realizace");
+  const services = params.getAll("sluzba");
+  if (slugs.length !== 1 || services.length !== 1) return;
+  const slug = slugs[0];
+  return [projectOffer(slug, "primary"), projectOffer(slug, "alternative"), projectOffer(slug, "combined")]
+    .find(offer => offer?.service === services[0]);
 }

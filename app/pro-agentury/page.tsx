@@ -53,7 +53,7 @@ export default function ProAgenturyPage() {
         note="První odpověď obvykle do 24 hodin."
         primary={{ label: "Chci partnerský ceník", href: poptavkaUrl("pro-agentury") }}
         scroll={{ label: "Jedna výroba pro celé vaše portfolio", href: "#co-vyrobite" }}
-        media={{ label: "Kruhová fotografie · výroba / tiskový stroj", variant: "circle" }}
+        media={{ label: "Velkoformátová tiskárna Epson při tisku na roli", src: "/images/visibly-service-tisk-optimized.jpg", variant: "circle" }}
       />
 
       <ProofStrip

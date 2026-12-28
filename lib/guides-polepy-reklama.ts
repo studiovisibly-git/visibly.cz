@@ -181,6 +181,7 @@ export const guidesPolepyReklama: Guide[] = [
   },
   {
     slug: "jak-oznacit-provozovnu",
+    cover: { src: "/images/realizace-rezani-betonu-hero-optimized.jpg", alt: "Cedule Řezání betonu s červenobílým řezným kotoučem v Opavě" },
     category: "Reklama",
     title: "Jak označit provozovnu, aby byla vidět",
     metaTitle: "Jak označit provozovnu, aby byla vidět | Visibly",
@@ -234,53 +235,49 @@ export const guidesPolepyReklama: Guide[] = [
   },
   {
     slug: "jaky-material-na-reklamni-ceduli",
+    modified: "2026-12-28",
     category: "Reklama",
     title: "Jaký materiál zvolit na reklamní ceduli",
-    metaTitle: "Jaký materiál na reklamní ceduli — dibond, PVC, plexi | Visibly",
+    metaTitle: "Dibond, PVC, nebo plexi? Výběr reklamní cedule | Visibly",
     metaDescription:
-      "Dibond, PVC deska, plexisklo nebo banner? Srovnání materiálů pro reklamní cedule podle životnosti, umístění a ceny. Vyberte podle místa, ne dojmu.",
-    excerpt: "Dibond, PVC, plexi, nebo banner? Srovnání podle životnosti, místa a ceny.",
+      "Jakou desku zvolit na fasádu, ke dveřím nebo na sezónní stánek? Srovnání materiálů, příklad směrovek a podklady pro nacenění montáže.",
+    excerpt: "Co bude vidět za čirým plexi, kdy stačí PVC a proč jsme na vnitřní směrovky zvolili dibond.",
     body: [
       {
-        p: "„Chci ceduli“ může znamenat desítku různých materiálů — a rozdíly nejsou kosmetické. Špatná volba znamená zkroucenou desku po prvním létě nebo zbytečně předraženou výrobu. Tady je přehled bez balastu.",
+        p: "Pro dlouhodobé označení fasády obvykle volíme dibond. Na sezónní výdejní místo často stačí lehké pěněné PVC. Pokud má kolem loga prosvítat původní zdivo, zvažte čiré plexisklo.",
       },
-      { h2: "Dibond: standard pro roky venku" },
-      {
-        p: "Hliníkový sendvič s plastovým jádrem. Nekroutí se, nerezaví, vypadá prémiově a vydrží venku 10+ let. Pro trvalé označení provozovny je to naše první doporučení — vyšší cena se rozpočítá do let služby.",
-      },
-      { h2: "PVC deska: ekonomická volba" },
-      {
-        p: "Lehká pěněná deska, snadná výroba, nižší cena. Ideální do interiéru a na kratší venkovní nasazení (sezóna, stavba, akce). Na jižní fasádě se časem může zvlnit — proto na trvalé venkovní použití doporučujeme spíš dibond.",
-      },
-      { h2: "Plexisklo: efekt a hloubka" },
-      {
-        p: "Čiré nebo mléčné, často s distančníky od zdi nebo podsvitem. Působí luxusně — recepce, ordinace, butiky. Venku funguje také, ale za vyšší cenu; vybíráme ho tam, kde má vzhled prioritu.",
-      },
-      { h2: "Banner: cedule na dobu určitou" },
-      {
-        p: "Potřebujete-li „ceduli“ na měsíc nebo na plot stavby, netiskněte desku — banner splní stejnou službu za zlomek ceny. Podrobně v průvodci výběrem banneru.",
-      },
+      { h2: "Jaký materiál se hodí na vaše místo?" },
       {
         table: {
-          head: ["Materiál", "Životnost venku", "Kdy zvolit"],
+          head: ["Místo", "Materiál", "Co rozhoduje"],
           rows: [
-            ["Dibond", "10+ let", "trvalé označení, fasády"],
-            ["PVC deska", "2–5 let", "interiér, sezónní použití"],
-            ["Plexisklo", "10+ let", "prémiový vzhled, podsvit"],
-            ["Banner", "1–3 roky", "dočasné a kampaňové plochy"],
+            ["Fasáda nebo vjezd do areálu", "Dibond", "Deska s hliníkovými vrstvami drží tvar i na větší ploše."],
+            ["Stánek nebo regál v prodejně", "Pěněné PVC", "Lehkou ceduli snadno vyměníte s novou nabídkou."],
+            ["Recepce nebo dveře", "Plexisklo", "Čiré odhalí stěnu za nápisem, mléčné potlačí rušivou kresbu podkladu."],
+            ["Plot s dočasnou nabídkou", "Banner", "Pružnou plachtu lze po akci srolovat a uložit."],
           ],
         },
       },
+      { h2: "Kdy dává dibond smysl i uvnitř?" },
+      {
+        p: "V pražském Riben House jsme chtěli na každé směrovce zachovat stříbrný povrch kolem čísla a šipky. Cedulky jsme vyfrézovali z dibondu se zaoblenými rohy a značení vytiskli UV tiskem přímo na desku.",
+      },
+      { link: { label: "Směrovky pro apartmány Riben House", href: "/realizace/ribenhouse" } },
+      { h2: "Jak porovnat cenu dvou cedulí?" },
+      {
+        p: "U obou variant zadejte stejný rozměr a grafiku. Ověřte si, zda cena zahrnuje i řezání do tvaru, otvory, úchyty, dopravu a montáž. U cedule nad vchodem může cenu změnit i přístup k fasádě.",
+      },
       {
         tip: {
-          title: "Rozhoduje místo, ne katalog",
-          text: "Pošlete fotku místa, kam cedule míří. Doporučíme materiál, tloušťku i kotvení — a naceníme rovnou dvě varianty k porovnání.",
+          title: "Dvě fotky pro první návrh",
+          text: "Z dálky vyfoťte vchod ze směru, kterým přichází zákazník. Zblízka zaberte povrch stěny a případné staré úchyty. Připište město, rozměr cedule a výšku její spodní hrany nad zemí.",
         },
       },
     ],
     service: { label: "Reklamní cedule", href: "/reklama/reklamni-cedule" },
     related: [
-      { label: "Jak označit provozovnu", href: "/pruvodce/jak-oznacit-provozovnu" },
+      { label: "Cedule a banner pro Řezání betonu v Opavě", href: "/realizace/rezani-betonu" },
+      { label: "Kdy zvolit světelnou reklamu", href: "/pruvodce/svetelna-reklama-nebo-cedule" },
       { label: "Jak vybrat reklamní banner", href: "/pruvodce/jak-vybrat-reklamni-banner" },
     ],
   },
@@ -335,62 +332,52 @@ export const guidesPolepyReklama: Guide[] = [
   },
   {
     slug: "jak-vybrat-potisk-textilu-pro-firmu",
+    modified: "2026-12-28",
     category: "Textil",
     title: "Jak vybrat potisk textilu pro firmu",
-    metaTitle: "Jak vybrat potisk textilu pro firmu | Visibly",
+    metaTitle: "Potisk firemních triček a mikin | Jak vybrat motiv | Visibly",
     metaDescription:
-      "Termolis, sítotisk, DTF nebo výšivka? Jak vybrat potisk firemního textilu podle počtu kusů, motivu a nasazení — a jaký textil zvolit.",
-    excerpt: "Termolis, sítotisk, nebo výšivka? Rozhodněte podle počtu kusů, motivu a nasazení.",
+      "Jak vybrat potisk na světlá a tmavá trička, kam dát logo a jak porovnat cenu za kus. Příklad objednávky pro tým a dvě realizace z Opavy.",
+    excerpt: "Jedno logo na dvě barvy triček. Jak vybrat motiv, rozepsat velikosti a porovnat cenu za kus.",
     body: [
       {
-        p: "Firemní trička se dají pokazit dvěma způsoby: špatným textilem, který se po třech vypráních zkroutí, a špatnou technologií potisku, která se sloupne. Obojí se dá vybrat správně za pět minut — pojďme na to.",
+        p: "Nejdřív si ujasněte, odkud má být značka vidět. U obsluhy za pultem se nabízí menší logo na prsou. U montérů, kteří pracují zády k zákazníkovi, může lépe fungovat velký nápis na zádech.",
       },
-      { h2: "Technologie podle situace" },
+      { h2: "Jaký potisk vybrat podle motivu?" },
+      {
+        ul: [
+          "Jednobarevný symbol s čistým obrysem lze vyříznout z nažehlovací fólie. Pro opavské BBQ Art jsme tak na černá trička přenesli stříbrný burger.",
+          "U fotky nebo barevného přechodu pošlete původní soubor a rozměr potisku. Podle detailů motivu a složení látky vybereme vhodnou tiskovou techniku.",
+          "U jmen na zádech připojte ke každému jménu velikost trička. Na nejmenším střihu ověřte, jestli se vejde i nejdelší jméno.",
+        ],
+      },
+      { link: { label: "Stříbrný potisk pro BBQ Art", href: "/realizace/bbq-art" } },
+      { h2: "Potřebujete pro dvě barvy triček dvě loga?" },
+      {
+        p: "U opavské firmy PS GREEN jsme na tmavě zelená trička dali světlý nápis a na bílá tmavý. Červený strom zůstal stejný. Obě verze jsme na oblečení přenesli v termolisu.",
+      },
+      { link: { label: "Obě varianty potisku pro PS GREEN", href: "/realizace/ps-green" } },
+      { h2: "Jak zadat a porovnat cenu za 12 triček?" },
+      {
+        p: "V katalogu MALFINI vidíte cenu textilu bez potisku a DPH. Pro nabídku doplňte ke kódu modelu počty kusů, šířku motivu a každé místo potisku. Takto může vypadat rozpis pro jeden tým.",
+      },
       {
         table: {
-          head: ["Technologie", "Nejlepší pro", "Poznámka"],
+          head: ["Barva", "Velikosti", "Potisk"],
           rows: [
-            ["Termolis (nažehlovací fólie)", "malé série, jména, čísla", "naše hlavní technologie — od 1 kusu"],
-            ["DTF tisk", "barevné motivy, střední série", "fotografické motivy bez omezení barev"],
-            ["Sítotisk", "velké série (100+)", "nejnižší cena za kus ve velkém"],
-            ["Výšivka", "polokošile, čepice, prémiový vzhled", "nejtrvanlivější, cena dle stehů"],
+            ["Černá · 8 ks", "2× S, 4× M, 2× L", "Světlé logo vlevo na prsou, šířka 8 cm"],
+            ["Bílá · 4 ks", "2× M, 2× L", "Tmavé logo vlevo na prsou, šířka 8 cm"],
           ],
         },
       },
       {
-        p: "Pro většinu menších firem vychází nejlépe termolis nebo DTF: žádné minimální náklady, přesná pozice, snadné doobjednání velikostí. Velké kampaně a stovky kusů posouvají výhodu k sítotisku.",
-      },
-      { h2: "Textil: nešetřete na gramáži" },
-      {
-        ul: [
-          "Trička na denní nošení: 160–190 g/m², česaná bavlna — drží tvar i barvu.",
-          "Pracovní textil: směsové materiály, které vydrží prádelnu.",
-          "Nejlevnější trika z e-shopů: po pár praních vytahaná — logo na nich firmu spíš poškodí.",
-        ],
-      },
-      { h2: "Motiv: méně je víc" },
-      {
-        p: "Logo na prsou (srdce nebo střed), případně větší motiv na zádech — klasika, která funguje. Web a telefon na záda dává smysl u řemesel (reklama v terénu), u „kancelářských“ triček působí lépe čistota.",
-      },
-      { h2: "Na co se ptát dodavatele" },
-      {
-        ol: [
-          "Vydrží potisk 50 pracích cyklů? Jak o něj pečovat?",
-          "Můžu si objednat vzorový kus před celou sérií?",
-          "Jak řešíte doobjednávky velikostí za půl roku?",
-        ],
-      },
-      {
-        tip: {
-          title: "Vzorky střihů máme ve studiu",
-          text: "Přijďte si textil osahat — gramáž a střih se z e-shopu poznat nedá. A vzorové tričko s vaším logem uděláme před sérií rádi.",
-        },
+        p: "Chcete znát příplatek za záda? U stejných 12 kusů si nechte nacenit i variantu s druhým potiskem. Rozdíl obou celkových cen vydělte dvanácti. Před porovnáním zkontrolujte, že obě nabídky zahrnují přípravu motivu a stejný způsob dodání.",
       },
     ],
-    service: { label: "Reklamní textil", href: "/reklama/reklamni-textil" },
+    service: { label: "Potisk firemního textilu", href: "/reklama/reklamni-textil" },
     related: [
+      { label: "Katalog textilu MALFINI", href: "/reklama/reklamni-textil/katalog-malfini" },
       { label: "Jaký formát loga poslat do tiskárny", href: "/pruvodce/jaky-format-loga-poslat-do-tiskarny" },
-      { label: "Reklamní předměty", href: "/reklama/reklamni-predmety" },
     ],
   },
 ];

@@ -15,7 +15,7 @@ import { allServices } from "@/lib/services";
 import { OSTATNI_STRANKY, oblastSluzby, normalizeTextileProduct, type PoptavkaSluzba } from "@/lib/poptavka";
 import {
   ADDRESS_CITY, ADDRESS_FULL, ADDRESS_STREET, COMPANY_BANK, COMPANY_DIC, COMPANY_ICO,
-  COMPANY_LEGAL, EMAIL, EMAIL_HREF, MAPS_URL, PHONE_DISPLAY, PHONE_HREF, SITE_URL,
+  COMPANY_LEGAL, COMPANY_SEAT, EMAIL, EMAIL_HREF, MAPS_URL, PHONE_DISPLAY, PHONE_HREF, SITE_URL,
 } from "@/lib/site";
 import styles from "./kontakt.module.css";
 import "./contact-motion.css";
@@ -132,7 +132,7 @@ function Billing() {
       <h2 className="h2" id="udaje" data-pilot-enter="heading">Fakturační údaje</h2>
       <dl className="fakturace">
         <div data-pilot-enter><dt>Firma</dt><dd>{COMPANY_LEGAL}</dd></div>
-        <div data-pilot-enter><dt>Sídlo</dt><dd>{ADDRESS_STREET}<br />{POSTAL_CODE} {ADDRESS_CITY}</dd></div>
+        <div data-pilot-enter><dt>Sídlo</dt><dd>{COMPANY_SEAT}<br />{POSTAL_CODE} {ADDRESS_CITY}</dd></div>
         <div data-pilot-enter><dt>IČO</dt><dd>{COMPANY_ICO}</dd></div>
         <div data-pilot-enter><dt>DIČ</dt><dd>{COMPANY_DIC}</dd></div>
         <div data-pilot-enter><dt>Bankovní účet</dt><dd>{COMPANY_BANK}</dd></div>

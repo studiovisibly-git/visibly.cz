@@ -4002,7 +4002,7 @@ body:has([role="dialog"][aria-modal="true"], dialog[open], :fullscreen) .mobile-
 
 @media (max-width: 960px) {
   .article-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .article-aside {
@@ -4189,6 +4189,13 @@ body:has([role="dialog"][aria-modal="true"], dialog[open], :fullscreen) .mobile-
   text-align: left;
   padding: 0.75rem 0.9rem;
   border-bottom: 1px solid var(--line);
+}
+
+@media (max-width: 420px) {
+  .prose th,
+  .prose td {
+    padding-inline: 0.4rem;
+  }
 }
 
 .prose th {
