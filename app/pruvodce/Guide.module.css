@@ -8,6 +8,8 @@
     --pilot-in-x: -100px;
     --pilot-in-y: 0px;
   }
+  .page :global(.pilot-entering):has(:global(.btn)) { --pilot-in-y: 16px; }
+  .page :global(.pilot-entering):active { animation-play-state: paused; }
   .page :global(.breadcrumbs nav) { animation: trail .7s var(--ease-out) backwards; }
   /* Před hydratací nesmí text probliknout. Při chybě skriptu se odkryje i bez něj. */
   @media (scripting: enabled) {

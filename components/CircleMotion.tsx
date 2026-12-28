@@ -56,6 +56,8 @@ function animateCircle(root: HTMLElement, fullViewport: boolean) {
 
   function interact(event: Event) {
     if (!(event.target instanceof Element)) return;
+    // Při stisku se nesmí odkaz nebo tlačítko přesunout pod prstem před událostí click.
+    if (opening && event.type === "focusin" && event.target.matches("a:active, button:active")) return;
     const target = event.target.closest<HTMLElement>("[data-pilot-enter]");
     if (target) settle(target);
     const control = event.target.closest("a, button, summary, input, select, textarea, label");
