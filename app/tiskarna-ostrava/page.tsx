@@ -68,6 +68,7 @@ const otherProducts = [
   { label: "Vizitky a firemní tiskoviny", href: "/tisk/tiskoviny" },
   { label: "POS materiály do prodejen", href: "/tisk/pos-materialy" },
   { label: "Potisk textilu", href: "/reklama/reklamni-textil" },
+  { label: "Reklamní předměty s logem", href: "/reklama/reklamni-predmety" },
 ];
 
 const references = [

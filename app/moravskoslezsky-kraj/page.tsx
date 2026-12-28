@@ -57,7 +57,7 @@ const offers = [
 const views = [
   { id: "vuz", label: "Přívěs", src: "/images/realizace-bbqart-hero-optimized.jpg", alt: "Zrcadlový přívěs BBQ ART s černým logem mezi stromy v Opavě" },
   { id: "folie", label: "Detail fólie", src: "/images/realizace-bbqart-polep-optimized.jpg", alt: "Bílá linka kolem burgeru na stříbrné fólii" },
-  { id: "sada", label: "Pro obsluhu", src: "/images/realizace-bbqart-sada-optimized.jpg", alt: "Šedé tričko s metalickým potiskem a věrnostní kartička bistra BBQ ART" },
+  { id: "sada", label: "Pro obsluhu", src: "/images/realizace-bbqart-sada-optimized.jpg", alt: "Tmavé tričko s metalickým potiskem a stříbrný dárkový poukaz bistra BBQ ART" },
 ];
 
 const faq = [
@@ -135,9 +135,10 @@ export default function MoravskoslezskyKraj() {
             project={{ label: "BBQ ART · Opava", href: "/realizace/bbq-art" }} />
           <div className={hub.caseText} data-pilot-sequence="reading">
             <p data-pilot-enter>V plechu opavského bistra BBQ ART se na každé zastávce zrcadlí jiná ulice. Černý znak jsme na stříbrné fólii obtáhli bílou linkou, aby nezmizel v tmavém odrazu.</p>
-            <p data-pilot-enter>Stejný burger pak hosté potkají na tričku obsluhy a odnesou si ho domů na věrnostní kartičce.</p>
+            <p data-pilot-enter>Stejný burger pak hosté potkají na tričku obsluhy a odnesou si ho domů na stříbrném dárkovém poukazu.</p>
             <div className={hub.actions} data-pilot-enter>
               <Link className="arrow-link" href="/reklama/reklamni-textil"><LinkLabel>Potisk firemního oblečení</LinkLabel></Link>
+              <Link className="arrow-link" href="/reklama/reklamni-predmety"><LinkLabel>Firemní dárky s logem</LinkLabel></Link>
             </div>
           </div>
         </div>
