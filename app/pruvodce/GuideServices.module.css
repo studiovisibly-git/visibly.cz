@@ -1,0 +1,45 @@
+.services {
+  --inset: clamp(1.125rem, 2.4vw, 1.75rem);
+  background: var(--surface);
+}
+.service {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto;
+  align-items: center;
+  gap: .55rem 1rem;
+  padding: 1.1rem var(--inset);
+  font-size: clamp(1.25rem, 2.2vw, var(--fs-h3));
+  line-height: 1.25;
+  letter-spacing: -.02em;
+  font-weight: 700;
+}
+.service:first-child {
+  grid-template-rows: auto auto;
+  padding-block: var(--inset);
+}
+.service + .service { border-top: 1px solid var(--line); }
+.service :global(.link-label) {
+  justify-self: start;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.service :global(.arr) {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  display: grid;
+  place-items: center;
+  width: 1.9em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--paper);
+  translate: none;
+}
+.service:is(:hover, :focus-visible) :global(.arr) {
+  background: var(--ink);
+  color: var(--paper);
+}
+.service:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .service :global(.arr) { transition: background-color var(--dur-fast), color var(--dur-fast); }
+}

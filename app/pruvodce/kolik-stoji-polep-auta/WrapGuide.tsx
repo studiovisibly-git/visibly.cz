@@ -13,6 +13,7 @@ import { ADDRESS_FULL, MAPS_URL, SITE_URL } from "@/lib/site";
 import type { Guide } from "@/lib/types";
 import { wrapOptions } from "@/lib/vehicle-wrap";
 import { WrapCalculator, WrapClosing } from "./WrapCalculator";
+import { GuideServices } from "../GuideServices";
 import common from "../Guide.module.css";
 import s from "./WrapGuide.module.css";
 
@@ -63,10 +64,10 @@ function PriceList({ guide }: { guide: PriceGuide }) {
           </tbody>
         </table>
         <p data-pilot-enter>Čas v dílně počítáme od přistavení vozu se schválenou grafikou. Návrh, odstranění staré fólie a dočištění lepidla naceníme podle fotek zvlášť.</p>
-        <div className={hub.actions} data-pilot-enter>
-          <Link className="arrow-link" href={guide.service.href}><LinkLabel>Prohlédnout varianty polepu auta</LinkLabel></Link>
-          <Link className="arrow-link" href={guide.related[0].href}><LinkLabel>{guide.related[0].label}</LinkLabel></Link>
-        </div>
+        <GuideServices services={[
+          { href: guide.service.href, label: "Prohlédnout varianty polepu auta" },
+          guide.related[0],
+        ]} />
       </div>
     </section>
   );

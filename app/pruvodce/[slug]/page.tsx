@@ -11,15 +11,19 @@ import { allGuides, getGuide } from "@/lib/guides";
 import { buildMetadata } from "@/lib/seo";
 import { temaListy } from "@/lib/poptavka";
 import { BUSINESS_ID } from "@/lib/schema";
+import { allServices } from "@/lib/services";
 import { SITE_URL } from "@/lib/site";
 import type { Guide, GuideBlock } from "@/lib/types";
 import { ProjectGallery } from "@/app/realizace/[slug]/ProjectGallery";
 import { WrapGuide } from "../kolik-stoji-polep-auta/WrapGuide";
+import { GuideServices } from "../GuideServices";
 import { Contents } from "../Contents";
 import { studies } from "../Studies";
 import { editorialItem } from "../editorial";
 import common from "../Guide.module.css";
 import s from "../Article.module.css";
+
+const servicePaths = allServices.map(({ hub, slug }) => hub ? `/${hub}/${slug}` : `/${slug}`);
 
 export function generateStaticParams() {
   return allGuides.map((g) => ({ slug: g.slug }));
@@ -150,7 +154,14 @@ export default async function GuidePage({ params }: Route) {
 
   const path = `/pruvodce/${guide.slug}`;
   const inquiry = temaListy(guide.service.href, null);
-  const links = guide.related.filter(item => !item.href.startsWith("/pruvodce/"));
+  const services = [guide.service];
+  const links = [];
+  for (const item of guide.related) {
+    if (item.href.startsWith("/pruvodce/")) continue;
+    const path = item.href.split(/[?#]/, 1)[0];
+    if (servicePaths.some(base => path === base || path.startsWith(base + "/"))) services.push(item);
+    else links.push(item);
+  }
   const blocks = guide.body;
   const headings = blocks.flatMap((block, index) => "h2" in block ? [{ title: block.h2, index }] : [])
     .map((heading, i) => ({ ...heading, id: `cast-${i + 1}` }));
@@ -176,10 +187,7 @@ export default async function GuidePage({ params }: Route) {
               </section>
             ))}
             <footer className={s.end} data-pilot-sequence="reading">
-              <div data-pilot-enter>
-                <span className="eyebrow">Související služba</span>
-                <Link href={guide.service.href} className="arrow-link"><LinkLabel>{guide.service.label}</LinkLabel></Link>
-              </div>
+              <GuideServices services={services} />
               {links.map(item => <Link className="arrow-link" key={item.href} href={item.href} data-pilot-enter><LinkLabel>{item.label}</LinkLabel></Link>)}
               <div className={s.credit} data-pilot-enter>
                 <span>Visibly · Opava{guide.modified && <> · Aktualizováno{" "}
