@@ -174,8 +174,8 @@ export function Header({ guideServices }: { guideServices: Record<string, string
 
           <div className="header__actions">
             <ThemeToggle />
-            <Link href={poptat} className="btn header__cta">
-              Poptat výrobu
+            <Link href={poptat} className="btn header__cta" aria-label="Poptat výrobu">
+              <span>Poptat<span className="header__cta-detail"> výrobu</span></span>
             </Link>
           </div>
 

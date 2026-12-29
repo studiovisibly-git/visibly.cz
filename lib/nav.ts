@@ -56,9 +56,17 @@ export const technologieLinks: MenuLink[] = [
   { label: "Řezací plotr", href: "/technologie/rezaci-ploter", group: "Tisk z role a řezání" },
 ];
 
-export const studioLinks: (LinkItem & { shortLabel?: string })[] = [
-  { label: "Návrh loga a vizuální identity", shortLabel: "Logo a identita", href: "/navrh-loga-a-vizualni-identity" },
-  { label: "Webdesign", href: "/webdesign" },
+export const studioLinks = [
+  {
+    label: "Logo a vizuální identita", shortLabel: "Logo a identita", href: "/navrh-loga-a-vizualni-identity",
+    photo: "/images/realizace-rezani-betonu-brand-480.jpg",
+    detail: "Návrh loga, barvy, písmo a manuál značky.",
+  },
+  {
+    label: "Tvorba webových stránek", shortLabel: "Webdesign", href: "/webdesign",
+    photo: "/images/realizace-ps-green-480.jpg",
+    detail: "Webdesign od jednoduché vizitky po firemní web.",
+  },
 ];
 
 export const mainNav: NavItem[] = [
@@ -91,6 +99,13 @@ export const groupedNav = mainNav.map(item => {
   }));
   return { ...item, groups };
 });
+
+// Studio nemá vlastní rozcestník. Na mobilu vedou obě služby rovnou na detail.
+const studio = { label: "Logo a web", services: studioLinks };
+type DesktopItem = (typeof groupedNav)[number] | typeof studio;
+export const desktopNav = groupedNav.flatMap<DesktopItem>(item =>
+  item.href === "/reklama" ? [item, studio] : [item]
+);
 
 /** Řazení podle skupin a odkazů v hlavičce. Služby mimo menu zůstanou v původním pořadí na konci. */
 export function byMenuOrder(path: string) {

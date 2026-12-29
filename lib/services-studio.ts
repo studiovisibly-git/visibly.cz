@@ -98,8 +98,8 @@ export const studioServices: StudioPage[] = [
         a: "Stačí, když nám ukážete svou práci. Zeptáme se, na co se před objednávkou ptají vaši zákazníci, a připravíme podle toho texty. Z vašich fotek vybereme použitelné záběry a domluvíme, co zbývá nafotit. Můžeme navrhnout i logo.",
       },
       {
-        q: "Jak dlouho tvorba webu trvá?",
-        a: "Termín navrhneme podle rozsahu a toho, které podklady už máte. Jestli web potřebujete k otevření provozovny, napište nám datum. Domluvíme, co musí být venku první den a které části můžeme doplnit po otevření.",
+        q: "Jak dlouho trvá výroba webových stránek?",
+        a: "Termín navrhneme podle počtu stránek, požadovaných funkcí a toho, které podklady už máte hotové. Otevíráte třeba novou provozovnu? Napište nám datum. Ještě před otevřením můžeme spustit stránku s nabídkou, otevírací dobou a mapou. Fotky z otevření a první reference doplníme později.",
       },
       {
         q: "Dostaneme se na první místo v Googlu?",

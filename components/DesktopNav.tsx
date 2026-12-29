@@ -2,9 +2,25 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { groupedNav } from "@/lib/nav";
+import { desktopNav, studioLinks } from "@/lib/nav";
 import { LinkLabel } from "./LinkLabel";
 import { Media } from "./Media";
+
+function StudioLinks({ pathname }: { pathname: string }) {
+  return (
+    <div className="container mega__inner mega__studio">
+      {studioLinks.map(({ href, label, photo, detail }) => (
+        <Link key={href} href={href} className="mega__service" aria-current={pathname === href ? "page" : undefined}>
+          <Media media={{ label, variant: "circle", src: photo, alt: "" }} sizes="156px" />
+          <div>
+            <span className="arrow-link"><LinkLabel>{label}</LinkLabel></span>
+            <p>{detail}</p>
+          </div>
+        </Link>
+      ))}
+    </div>
+  );
+}
 
 export function DesktopNav({ pathname }: { pathname: string }) {
   const nav = useRef<HTMLElement>(null);
@@ -13,15 +29,15 @@ export function DesktopNav({ pathname }: { pathname: string }) {
   const [active, setActive] = useState<string | null>(null);
 
   const cancelHover = useCallback(() => window.clearTimeout(timer.current), []);
-  const show = useCallback((href: string | null) => {
+  const show = useCallback((key: string | null) => {
     cancelHover();
-    setActive(href);
+    setActive(key);
   }, [cancelHover]);
 
   // Při šikmém přejezdu z názvu do nabídky může kurzor krátce potkat sousední obor.
-  function hover(href: string | null) {
+  function hover(key: string | null) {
     cancelHover();
-    if (href !== active) timer.current = window.setTimeout(() => setActive(href), active ? 180 : 110);
+    if (key !== active) timer.current = window.setTimeout(() => setActive(key), active ? 180 : 110);
   }
 
   useEffect(() => {
@@ -64,60 +80,70 @@ export function DesktopNav({ pathname }: { pathname: string }) {
         if (event.target instanceof Element && event.target.closest("a")) show(null);
       }}
     >
-      {groupedNav.map(item => {
-        const expanded = item.href === active;
-        const panelId = `nabidka-${item.href.slice(1)}`;
+      {desktopNav.map(item => {
+        const studio = "services" in item;
+        const key = studio ? "studio" : item.href.slice(1);
+        const hasPanel = studio || !!item.groups;
+        const expanded = key === active;
+        const panelId = `nabidka-${key}`;
         return (
-          <div className="nav__item" key={item.href}
+          <div className="nav__item" key={key}
             onBlur={event => {
               if (expanded && !event.currentTarget.contains(event.relatedTarget)) show(null);
             }}
             onPointerEnter={event => {
-              if (event.pointerType === "mouse") hover(item.groups ? item.href : null);
+              if (event.pointerType === "mouse") hover(hasPanel ? key : null);
             }}
             onKeyDown={event => {
-              if (event.key !== "ArrowDown" || !item.groups || (event.target as Element).closest(".mega")) return;
+              if (event.key !== "ArrowDown" || !hasPanel || (event.target as Element).closest(".mega")) return;
               event.preventDefault();
               const first = event.currentTarget.querySelector<HTMLAnchorElement>(".mega a");
-              show(item.href);
+              show(key);
               requestAnimationFrame(() => first?.focus());
             }}
           >
-            <Link href={item.href} className="nav__link"
-              aria-current={pathname === item.href ? "page" : pathname.startsWith(`${item.href}/`) ? "location" : undefined}
-            >
-              {item.label}
-            </Link>
-            {item.groups && (
+            {!studio && (
+              <Link href={item.href} className="nav__link"
+                aria-current={pathname === item.href ? "page" : pathname.startsWith(`${item.href}/`) ? "location" : undefined}
+              >
+                {item.label}
+              </Link>
+            )}
+            {hasPanel && (
               <>
-                <button className="nav__expand" type="button" aria-expanded={expanded} aria-controls={panelId}
-                  aria-label={`Nabídka – ${item.label}`} onClick={() => show(expanded ? null : item.href)}>
+                <button className={studio ? "nav__expand nav__studio" : "nav__expand"} type="button"
+                  aria-expanded={expanded} aria-controls={panelId}
+                  aria-current={studio && item.services.some(link => link.href === pathname) ? "location" : undefined}
+                  aria-label={studio ? undefined : `Nabídka – ${item.label}`} onClick={() => show(expanded ? null : key)}>
+                  {studio && <span className="nav__link">{item.label}</span>}
                   <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                     <path d="m2 4 4 4 4-4" stroke="currentColor" strokeWidth="1.6" />
                   </svg>
                 </button>
                 <div className="mega" id={panelId} onPointerEnter={cancelHover}>
-                  <div className="container mega__inner">
-                    {item.groups.map(({ title, links }) => (
-                      <div key={title} className="mega__group">
-                        <div className="eyebrow">{title}</div>
-                        <ul aria-label={title}>
-                          {links.map(link => (
-                            <li key={link.href}>
-                              <Link className="mega__link" href={link.href}
-                                aria-current={pathname === link.href ? "page" : undefined}>
-                                <LinkLabel>{link.label}</LinkLabel>
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                    <Link href={item.href} className="mega__hub">
-                      <Media media={{ label: item.label, variant: "circle", src: item.photo, alt: "" }} sizes="220px" />
-                      <span className="arrow-link"><LinkLabel>{item.overview}</LinkLabel></span>
-                    </Link>
-                  </div>
+                  {studio ? <StudioLinks pathname={pathname} /> : item.groups && (
+                    <div className="container mega__inner">
+                      {item.groups.map(({ title, links }) => (
+                        <div key={title} className="mega__group">
+                          <div className="eyebrow">{title}</div>
+                          <ul aria-label={title}>
+                            {links.map(link => (
+                              <li key={link.href}>
+                                <Link className="mega__link" href={link.href}
+                                  aria-current={pathname === link.href ? "page" : undefined}>
+                                  <LinkLabel>{link.label}</LinkLabel>
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                      <Link href={item.href} className="mega__hub">
+                        <Media media={{ label: item.label, variant: "circle", src: item.photo, alt: "" }} sizes="220px" />
+                        <span className="arrow-link"><LinkLabel>{item.overview}</LinkLabel></span>
+                      </Link>
+                    </div>
+                  )}
                 </div>
               </>
             )}

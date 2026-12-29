@@ -114,7 +114,7 @@ export function WebDetail({ page, crumbs }: { page: WebDetailPage; crumbs: LinkI
       </section>
 
       <section className={`container ${hub.handover}`} data-pilot-sequence="reading" id="predani">
-        <SectionHead title="Tvorba webů v Opavě a Ostravě" />
+        <SectionHead title="Tvorba webových stránek v Opavě a Ostravě" />
         <div className={hub.places}>
           <div data-pilot-enter>
             <h3>První schůzka v Opavě nebo online</h3>

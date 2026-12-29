@@ -9,7 +9,6 @@ import { PhoneLink } from "./PhoneLink";
 
 const pages = groupedNav.filter(item => !item.groups);
 const extra = [
-  ...studioLinks.map(({ shortLabel, label, href }) => ({ label: shortLabel ?? label, href })),
   { label: "Průvodce", href: "/pruvodce" },
   { label: "Pro agentury", href: "/pro-agentury" },
 ];
@@ -74,6 +73,14 @@ export const MobileNav = memo(function MobileNav({ pathname, poptat }: { pathnam
         </div>
       ))}
       <div className="mobile-nav__shortcuts">
+        <div className="mobile-nav__studio">
+          {studioLinks.map(({ href, shortLabel, photo }) => (
+            <Link key={href} href={href} prefetch={false} aria-current={pathname === href ? "page" : undefined}>
+              <Media media={{ label: shortLabel, variant: "circle", src: photo, alt: "" }} sizes="56px" />
+              <span className="link-label">{shortLabel}</span>
+            </Link>
+          ))}
+        </div>
         <div className="mobile-nav__pages">{pages.map(link)}</div>
         <div className="mobile-nav__extra">{extra.map(link)}</div>
         <div className="mobile-nav__actions">

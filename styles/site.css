@@ -118,6 +118,8 @@ main {
 }
 
 .nav__link:is(:hover, :focus-visible)::after,
+.nav__studio:is(:hover, :focus-visible) .nav__link::after,
+.nav:not(:has([aria-expanded="true"])) .nav__studio[aria-current] .nav__link::after,
 .nav:not(:has([aria-expanded="true"])) .nav__link[aria-current]::after,
 .nav__item:has([aria-expanded="true"]) .nav__link::after {
   transform: scaleX(1);
@@ -156,7 +158,7 @@ main {
 
 .nav__expand[aria-expanded="true"] + .mega,
 .nav:not([data-ready]) .nav__item:is(:hover, :focus-within) .mega { display: block; }
-.nav:not([data-ready]) .nav__expand { visibility: hidden; }
+.nav:not([data-ready]) .nav__expand:not(.nav__studio) { visibility: hidden; }
 
 @media (width > 960px) {
   .header::after {
@@ -180,6 +182,13 @@ main {
   .header__inner { column-gap: 1rem; }
   .nav { gap: clamp(.5rem, 3vw - 1.3rem, 1.875rem); }
   .nav__expand { width: 40px; }
+}
+
+.nav__studio {
+  width: auto;
+  gap: 7px;
+  padding-right: 7px;
+  font-weight: 700;
 }
 
 .mega__inner {
@@ -223,14 +232,41 @@ main {
 
 .mega__hub .media { width: var(--disc); }
 
+.mega__studio {
+  max-width: calc(1120px + 2 * var(--gutter));
+  column-gap: min(5vw, 5rem);
+}
+
+.mega__service {
+  display: grid;
+  grid-template-columns: clamp(7rem, 11vw, 9.75rem) 1fr;
+  gap: clamp(1.25rem, 2vw, 2rem);
+  align-items: center;
+}
+
+.mega__service .arrow-link {
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  letter-spacing: -.025em;
+  line-height: 1.2;
+}
+
+.mega__service p {
+  color: var(--muted);
+  margin-top: .5rem;
+  max-width: 29ch;
+  text-wrap: balance;
+}
+
+.mega__service[aria-current] { --link-line: 1; }
+
 @media (prefers-reduced-motion: no-preference) {
   .header::after { transition: opacity .2s ease-out; }
   .nav__link::after { transition: transform var(--dur-fast) var(--ease-out); }
   .nav__expand svg { transition: rotate var(--dur-fast) var(--ease-out); }
   .mega__inner { animation: nav-in var(--dur-fast) var(--ease-out); }
   .mega__hub .media { animation: fade-in var(--dur-medium) var(--ease-out); }
-  .mega__hub img { transition: scale var(--dur-medium) var(--ease-out); }
-  .mega__hub:is(:hover, :focus-visible) img { scale: 1.07; }
+  :is(.mega__hub, .mega__service) img { transition: scale var(--dur-medium) var(--ease-out); }
+  :is(.mega__hub, .mega__service):is(:hover, :focus-visible) img { scale: 1.07; }
   .mega__link .arr { transition: opacity .16s, translate var(--dur-fast) var(--ease-out); }
 }
 
@@ -248,6 +284,23 @@ main {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+}
+
+@media (960px < width < 1200px) {
+  .header__inner { column-gap: .875rem; }
+  .header__actions { gap: .5rem; }
+  .header__cta { padding-inline: .875rem; }
+  .nav { gap: clamp(.75rem, 4vw - 1.75rem, 1.25rem); }
+  .nav__studio { margin-right: 0; padding-right: 0; }
+  .nav__link { font-size: clamp(.875rem, 1.45vw, var(--fs-small)); }
+}
+
+@media (960px < width <= 1090px) {
+  .header__cta-detail { display: none; }
+}
+
+@media (pointer: coarse) and (960px < width < 1150px) {
+  .nav__expand:not(.nav__studio) { width: 32px; }
 }
 
 /* ---------- Přepínač světlý / tmavý ---------- */
@@ -655,6 +708,30 @@ main {
     .mobile-nav__group .mobile-menu__sub a { font-size: var(--fs-body); }
   }
 
+  .mobile-nav__studio {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem;
+    border-bottom: 1px solid var(--line);
+    padding-block: var(--row-space);
+  }
+
+  .mobile-nav__studio a {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    gap: clamp(.5rem, 2.5cqi, 1rem);
+    font-weight: 700;
+    font-size: clamp(.9375rem, 5.2cqi, 1.5rem);
+    letter-spacing: -.02em;
+  }
+
+  .mobile-nav__studio .media {
+    width: clamp(2.125rem, 12cqi, 3.5rem);
+    flex: none;
+  }
+
   .mobile-nav__pages, .mobile-nav__extra {
     justify-content: space-between;
     column-gap: 1rem;
@@ -717,7 +794,8 @@ main {
   }
 
   @container (min-width: 35rem) {
-    .mobile-nav__extra { grid-template-columns: repeat(4, auto); font-size: var(--fs-body); }
+    .mobile-nav__studio { justify-content: start; gap: 3rem; }
+    .mobile-nav__extra { font-size: var(--fs-body); }
   }
 
   /* Na ležato zůstanou hlavní cíle vedle oborů, i když se některý rozbalí. */
@@ -3370,6 +3448,18 @@ a.circle-chip:hover small {
   font-weight: 700;
   font-size: 1rem;
   max-width: 24em;
+}
+
+.footer__studio {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.75rem;
+  margin-top: .875rem;
+}
+
+.footer__studio a {
+  min-height: 44px;
+  align-items: center;
 }
 
 .footer h3 {

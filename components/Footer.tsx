@@ -1,6 +1,7 @@
 import { CircleMotion } from "@/components/CircleMotion";
 import { LinkLabel } from "@/components/LinkLabel";
 import Link from "next/link";
+import { footerCompanyLinks, studioLinks } from "@/lib/nav";
 import {
   ADDRESS_FULL,
   COMPANY_LEGAL,
@@ -10,16 +11,6 @@ import {
   PHONE_DISPLAY,
   PHONE_HREF,
 } from "@/lib/site";
-
-const sitemapLinks = [
-  { label: "Realizace", href: "/realizace" },
-  { label: "Technologie", href: "/technologie" },
-  { label: "O nás", href: "/o-nas" },
-  { label: "Průvodce", href: "/pruvodce" },
-  { label: "Pro agentury", href: "/pro-agentury" },
-  { label: "Reklamní plochy Opava", href: "/reklamni-plochy-opava" },
-  { label: "Kontakt", href: "/kontakt" },
-];
 
 const pusobnostLinks = [
   { label: "Tiskárna Ostrava", href: "/tiskarna-ostrava" },
@@ -38,14 +29,21 @@ export function Footer() {
             <Link href="/" className="footer-logo" aria-label="Visibly — úvodní stránka">
               <img src="/visibly-logo.svg" alt="Visibly" width={64} height={64} />
             </Link>
-            <p>
-              Jsme tiskárna a reklamní studio z Opavy. Na montáže jezdíme po Moravskoslezském kraji,
-              tiskoviny posíláme do celého Česka.
-            </p>
+            <div>
+              <p>
+                Jsme tiskárna a reklamní studio z Opavy. Na montáže jezdíme po Moravskoslezském kraji,
+                tiskoviny posíláme do celého Česka.
+              </p>
+              <nav className="footer__studio" aria-label="Logo a web">
+                {studioLinks.map(({ href, label }) => (
+                  <Link key={href} href={href} className="arrow-link"><LinkLabel>{label}</LinkLabel></Link>
+                ))}
+              </nav>
+            </div>
           </div>
 
           <nav className="footer__sitemap" data-pilot-enter="footer" aria-label="Mapa webu">
-            <h3>Sitemap</h3>
+            <h3>Mapa webu</h3>
             <ul>
               <li>
                 <Link href="/tisk">Tisk</Link>
@@ -56,7 +54,7 @@ export function Footer() {
               <li>
                 <Link href="/reklama">Reklama</Link>
               </li>
-              {sitemapLinks.map((l) => (
+              {footerCompanyLinks.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href}>{l.label}</Link>
                 </li>
