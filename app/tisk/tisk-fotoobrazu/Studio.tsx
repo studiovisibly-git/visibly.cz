@@ -3,14 +3,14 @@
 import Link from "next/link";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { registerProductInquiry } from "@/lib/product-inquiry";
-import { photoCm, photoCount, photoInquiryUrl } from "@/lib/photo-order";
+import { photoCm, photoCount, photoFinishes, photoInquiryUrl, type PhotoFinish } from "@/lib/photo-order";
 import { photoCrop, type Room } from "@/lib/photo-preview";
 import { Crop, Rooms, Wall, type Picture, type Position } from "./Preview";
 import s from "./Studio.module.css";
 
 const example: Picture = { src: "/images/fotoobrazy/pobrezi.webp", px: 1536, py: 1024 };
 const center = { cropX: 50, cropY: 50, zoom: 100 };
-const initial = { width: "120", height: "80", count: "1", ...center };
+const initial = { width: "120", height: "80", count: "1", finish: "na-ramu" as PhotoFinish, ...center };
 type Selection = typeof initial;
 
 function usePhoto() {
@@ -20,7 +20,7 @@ function usePhoto() {
   const [mode, show] = useState<"wall" | "crop">("wall");
   const source = own ?? example;
   const width = photoCm(values.width), height = photoCm(values.height), count = photoCount(values.count);
-  const preview = { width: width ?? 120, height: height ?? 80, source, position: values };
+  const preview = { width: width ?? 120, height: height ?? 80, source, position: values, finish: values.finish };
   const quality = photoCrop(source.px, source.py, preview.width, preview.height, values.zoom);
   const href = width && height && count ? photoInquiryUrl({ ...values, original: !!own, ppi: quality.ppi }) : null;
   useEffect(() => () => { if (own) URL.revokeObjectURL(own.src); }, [own]);
@@ -40,10 +40,26 @@ export function PhotoProvider({ children }: { children: ReactNode }) {
   return <Context.Provider value={studio}>{children}</Context.Provider>;
 }
 
+function FinishPicker({ onSelect }: { onSelect: () => void }) {
+  const { values, edit } = useContext(Context)!;
+  return <div role="group" aria-label="Provedení fotoobrazu" className={s.finishes}>
+    {(["na-ramu", "do-ramu"] as const).map(finish =>
+      <button key={finish} type="button" aria-pressed={values.finish === finish}
+        onClick={() => { edit({ finish }); onSelect(); }}>
+        <svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+          {finish === "do-ramu"
+            ? <path d="M1 2h24v18H1zM4 5h18v12H4z"/>
+            : <path d="M1 5h20v15H1zM1 5l4-3h20v15l-4 3M21 5l4-3"/>}
+        </svg>
+        {photoFinishes[finish]}
+      </button>)}
+  </div>;
+}
+
 export function PhotoHero() {
   const { preview, room, choose, count, width, height, own, edit } = useContext(Context)!;
   const [bare, hide] = useState(false);
-  useEffect(() => hide(false), [room, width, height, count, own]);
+  useEffect(() => hide(false), [room, width, height, count, own, preview.finish]);
   return <figure className={s.hero} data-pilot-enter data-pilot-controls="" data-inquiry-clearance="">
     <div className={s.wall}>
       <Wall {...preview} room={room} count={count ?? 1} bare={bare} hero />
@@ -54,6 +70,7 @@ export function PhotoHero() {
       </button>
     </div>
     <figcaption>
+      <FinishPicker onSelect={() => hide(false)} />
       <Rooms active={room} choose={choose} />
       <button className={s.resize} type="button" onClick={() => {
         edit(width === 80 && height === 60 ? {width:"120",height:"80"} : {width:"80",height:"60"});
@@ -150,6 +167,10 @@ export function Planner() {
   return <div className={s.planner}>
     <div className={s.first} data-pilot-enter>
       <FilePicker />
+      <FinishPicker onSelect={() => show("wall")} />
+      <p className={s.finishHint} aria-live="polite">{values.finish === "na-ramu"
+        ? "Plátno napneme na rám skrytý za fotkou. Zepředu vidíte motiv až do krajů."
+        : "Fotku vytiskneme na fotopapír. Máte už rám? Zadejte rozměr původní fotky uvnitř."}</p>
       <div className={s.sizes} role="group" aria-label="Vybrat formát v centimetrech">
         {[[40,30],[60,60],[80,60],[120,80]].map(([w,h]) =>
           <button type="button" key={w} aria-pressed={width===w && height===h}
@@ -175,7 +196,7 @@ export function Planner() {
       <p>{series ? "Počítáme s obrazy stejné velikosti. Do poptávky připište, kolik různých motivů chcete a kam přijdou." : "Pro fotku nad pohovkou změřte volnou plochu od opěradla. U dárku nám připište datum předání."}</p>
       {href && <>
         <Link prefetch={false} href={href} className="btn btn--solid btn--lg">{series ? "Nacenit sérii fotoobrazů" : "Posoudit fotku pro tisk obrazu"}</Link>
-        <p className={s.small}>{own ? "Do poptávky přeneseme rozměry, počet i nastavení výřezu. Odkaz na originál doplníte v dalším kroku." : "Přeneseme rozměry a počet kusů. Odkaz na fotku můžete doplnit později."}</p>
+        <p className={s.small}>{own ? "Do poptávky přeneseme provedení, rozměry, počet i nastavení výřezu. Odkaz na originál doplníte v dalším kroku." : "Přeneseme provedení, rozměry a počet kusů. Odkaz na fotku můžete doplnit později."}</p>
       </>}
     </div>
   </div>;

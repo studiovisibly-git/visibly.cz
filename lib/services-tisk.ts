@@ -609,10 +609,10 @@ export const tiskServices: ServicePage[] = [
     printLayout: "photo",
     navLabel: "Tisk fotoobrazů",
     metaTitle: "Tisk fotoobrazů v Opavě – náhled vlastní fotky na stěně | Visibly",
-    metaDescription: "Vyzkoušejte si vlastní fotku na stěně, upravte výřez a ověřte rozlišení pro tisk. V Opavě tiskneme jednotlivé fotoobrazy i série do firem a hotelů.",
+    metaDescription: "Plátno na rámu, nebo fotka do rámu? Porovnejte obě provedení na stěně, upravte výřez a ověřte rozlišení. Tisk fotoobrazů v Opavě od jednoho kusu po série.",
     eyebrow: "Tisk · Fotoobrazy",
     h1: "Tisk\nfotoobrazů.",
-    intro: "Jak velký obraz se hodí nad pohovku? Vyzkoušejte si vlastní fotku na stěně a podívejte se, co zůstane po ořezu.",
+    intro: "Plátno na rámu, nebo fotka do rámu? Vyzkoušejte si obě provedení nad pohovkou a dolaďte výřez vlastní fotky.",
     hint: "Tiskneme v Opavě od jednoho kusu po hotelové série.",
     heroMedia: {
       label: "Fotoobrazy v hotelu Andante",
@@ -625,7 +625,11 @@ export const tiskServices: ServicePage[] = [
     faq: [
       {
         q: "Kolik stojí tisk fotoobrazu?",
-        a: "Cenu určí rozměr, počet kusů, materiál a způsob dokončení. U série nám napište i počet různých fotek. V nabídce upřesníme, kolik stojí úprava snímků, tisk a předání.",
+        a: "Cenu určí rozměr, počet kusů a to, jestli chcete plátno na rámu, nebo fotku do rámu. U série nám napište i počet různých fotek. V nabídce upřesníme cenu tisku i dokončení.",
+      },
+      {
+        q: "Jaký je rozdíl mezi plátnem na rámu a fotkou do rámu?",
+        a: "Plátno napneme na rám, který je zepředu skrytý. Motiv tak sahá až k okrajům obrazu. U fotky na fotopapíru zůstane po zarámování kolem snímku viditelná lišta. Rám v náhledu je ilustrační. Máte už vlastní rám? Změřte šířku a výšku původní fotky uvnitř.",
       },
       {
         q: "Stačí fotka z mobilu?",

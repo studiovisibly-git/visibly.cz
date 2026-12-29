@@ -1,6 +1,17 @@
 export const PHOTO_SLUG = "tisk-fotoobrazu";
 
+export const photoFinishes = {
+  "na-ramu": "Plátno na rámu",
+  "do-ramu": "Fotka do rámu",
+};
+export type PhotoFinish = keyof typeof photoFinishes;
+
+function validFinish(value: unknown): value is PhotoFinish {
+  return typeof value === "string" && Object.hasOwn(photoFinishes, value);
+}
+
 export type PhotoOrder = {
+  finish?: PhotoFinish;
   width: string;
   height: string;
   count: string;
@@ -34,6 +45,7 @@ export function photoInquiryUrl(order: PhotoOrder | null): string {
       query.set("sirka", String(width));
       query.set("vyska", String(height));
       query.set("pocet", String(count));
+      if (validFinish(order.finish)) query.set("provedeni", order.finish);
       if (order.original === true && validCrop(order.cropX, order.cropY, order.zoom)) {
         query.set("original", "1");
         query.set("x", String(order.cropX));
@@ -51,10 +63,12 @@ export function photoFields(params: Pick<URLSearchParams, "get" | "getAll" | "ke
   if (params.get("sluzba") !== PHOTO_SLUG) return null;
   for (const key of params.keys()) {
     if (/^(utm_|gclid$|fbclid$)/.test(key)) continue;
-    if (!["sluzba", "sirka", "vyska", "pocet", "original", "x", "y", "zoom", "ppi"].includes(key)
+    if (!["sluzba", "sirka", "vyska", "pocet", "provedeni", "original", "x", "y", "zoom", "ppi"].includes(key)
         || params.getAll(key).length !== 1) return null;
   }
 
+  const finish = params.get("provedeni");
+  if (finish !== null && !validFinish(finish)) return null;
   const width = photoCm(params.get("sirka")), height = photoCm(params.get("vyska")), count = photoCount(params.get("pocet"));
   const configured = width && height && count;
   const series = configured && count > 1;
@@ -65,6 +79,7 @@ export function photoFields(params: Pick<URLSearchParams, "get" | "getAll" | "ke
   const rozmer = configured ? `${width} × ${height} cm` : "";
   let description = "";
   if (configured) description = series ? "Prosím o nacenění série fotoobrazů.\n" : "Prosím o nacenění fotoobrazu.\n";
+  if (configured && finish) description += photoFinishes[finish] + ".\n";
   if (original) {
     description += `Výřez vlastní fotky pro ${rozmer} – ${x} % zleva, ${y} % shora, přiblížení ${zoom} %.\n`;
     if (ppi) description += `Rozlišení po ořezu přibližně ${ppi} PPI.\n`;
@@ -74,6 +89,8 @@ export function photoFields(params: Pick<URLSearchParams, "get" | "getAll" | "ke
     rozmer, pocet: configured ? String(count) : "", description,
     question: series ? "Jakou sérii fotoobrazů potřebujete?" : "Jaký fotoobraz potřebujete?",
     hint: series ? "Připište, kolik různých motivů chcete a kolik kusů od každého."
+      : !configured || !finish ? "Přejete si plátno na rámu, nebo fotku do rámu? Pokud váháte, poradíme vám."
+      : finish === "do-ramu" ? "Pokud už máte rám, zkontrolujte rozměr podle původní fotky uvnitř."
       : "Napište, kam obraz přijde a co má na fotce zůstat i po ořezu.",
     files: (original ? "Fotka z náhledu se neodesílá. " : "") +
       "Vložte odkaz na originál v plném rozlišení nebo na složku s fotkami. Soubory můžete přiložit i k odpovědi na potvrzovací e-mail.",

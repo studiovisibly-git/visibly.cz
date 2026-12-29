@@ -7,6 +7,7 @@
 ## Návrh
 
 - První obrazovka přebírá úvod ze stránky tapet s komponentou `ServiceDetail`. Vedle rozloženého titulku a cesty k ceně se ukazuje jeden motiv v různých pokojích. Ovladače mění prostor, velikost a viditelnost obrazu. `ProductIndex` drží stejné pořadí jako následující sekce.
+- Úvod a editor sdílejí volbu mezi plátnem na skrytém rámu a fotkou do rámu. Tmavá lišta leží vně výtisku a slouží pro ilustraci. Změna provedení zachová výřez, rozměr tisku i rozlišení. Do poptávky se přenese také provedení. Starší odkazy bez něj zůstávají platné.
 - Dvousloupcový editor navazuje na plánování tapet. Na mobilu se formát volí přímo nad náhledem. Změny mezi místnostmi spojují prolínačky a postupné zavěšení obrazů. Při změně rozměrů se plynule posunou okraje a fotka si zachovává poměr stran. Ovladače výřezu reagují ihned. Při omezení pohybu je vidět rovnou výsledek.
 - Pro modelové stěny jsou referencí odhadované šířky nábytku. Pro sérii se opakuje jeden motiv, podle místa maximálně třikrát. Větší formáty ukáže samostatný nákres. Hodnoty 10 až 200 cm, počet 1 až 9 999 a soubory JPG, PNG nebo WebP do 32 MB platí pro tuto pomůcku. Ostatní zadání lze probrat ve formuláři.
 - Fotografie dvojice obrazů v hotelu Andante pochází z [realizace Visibly](https://www.visibly.cz/realizace/hotel-andante). `caseGrid` ji odděluje od modelových scén. Následuje předání originálu, odkaz na technologii, otázky a kontakt. Typografie Satoshi, nástupy a společné ovládání vycházejí ze šablony Circle.

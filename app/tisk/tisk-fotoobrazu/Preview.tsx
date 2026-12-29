@@ -1,4 +1,5 @@
 import { useRef, type PointerEvent } from "react";
+import { photoFinishes, type PhotoFinish } from "@/lib/photo-order";
 import { onWall, photoCrop, rooms, type Room } from "@/lib/photo-preview";
 import s from "./Studio.module.css";
 
@@ -17,8 +18,8 @@ export function Rooms({ active, choose }: { active: Room; choose: (key: Room) =>
   </div>;
 }
 
-export function Wall({ source, width, height, position, room, count, bare = false, hero = false }:
-  Preview & { room: Room; count: number; bare?: boolean; hero?: boolean }) {
+export function Wall({ source, width, height, position, room, count, finish, bare = false, hero = false }:
+  Preview & { room: Room; count: number; finish: PhotoFinish; bare?: boolean; hero?: boolean }) {
   const { zoom, cropX, cropY } = position;
   const anchor = `${cropX}% ${cropY}%`;
   const scene = rooms[room];
@@ -26,10 +27,11 @@ export function Wall({ source, width, height, position, room, count, bare = fals
   const copies = layout.fits ? layout.copies : 1;
   // Switch to a dimensioned drawing for a piece taller than the free section of the wall.
   const span = layout.fits ? scene.span : Math.max(width * 1.4, height * 2.25);
-  const note = layout.fits ? scene.note + " · orientační měřítko" : "Na tuto stěnu je obraz příliš velký. Zkuste jiný pokoj nebo menší rozměr.";
+  const detail = finish === "do-ramu" && !bare ? "ilustrační rám" : "orientační měřítko";
+  const note = layout.fits ? `${scene.note} · ${detail}` : "Na tuto stěnu je obraz příliš velký. Zkuste jiný pokoj nebo menší rozměr.";
   return <>
-    <div className={s.scene} data-room={room} data-drawing={!layout.fits} data-bare={bare} role="img"
-      aria-label={bare ? "Stěna bez obrazu" : `${layout.fits ? scene.label : "Nákres"} · ${copies}× fotoobraz ${width} × ${height} cm`}>
+    <div className={s.scene} data-room={room} data-drawing={!layout.fits} data-bare={bare} data-finish={finish} role="img"
+      aria-label={bare ? "Stěna bez obrazu" : `${layout.fits ? scene.label : "Nákres"} · ${photoFinishes[finish]} · ${copies}× ${width} × ${height} cm`}>
       {labels.map(key =>
         <img key={key} src={`/images/fotoobrazy/${key}.webp`} alt="" draggable="false" width={1536} height={1024}
           fetchPriority={hero && key === "obyvak" ? "high" : "low"}

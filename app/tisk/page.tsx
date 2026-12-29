@@ -130,7 +130,7 @@ const products = [
   {
     title: "Tisk fotoobrazů",
     slug: "tisk-fotoobrazu",
-    text: "Podívejte se, jak bude vaše fotka vypadat nad pohovkou. Změňte velikost obrazu a zkontrolujte výřez i rozlišení.",
+    text: "Plátno na rámu, nebo fotka do rámu? Porovnejte obě provedení na stěně a zkontrolujte výřez i rozlišení vlastní fotky.",
     label: "Nacenit fotoobraz",
     more: { label: "Vyzkoušet vlastní fotku", href: "/tisk/tisk-fotoobrazu#zadani" },
     src: "/images/realizace-andante-fotoobrazy-optimized.jpg",
