@@ -151,6 +151,13 @@ export type WayfindingDetailPage = DetailPageBase & {
   heroMedia: MediaSpec & { src: string; alt: string };
 };
 
+export type BrandingDetailPage = DetailPageBase & {
+  hub: "reklama";
+  slug: "interierova-reklama";
+  brandingProject: "hotel-andante";
+  heroMedia: MediaSpec & { src: string; alt: string };
+};
+
 export type OutdoorDetailPage = DetailPageBase & {
   hub: "reklama";
   slug: "venkovni-reklama";
@@ -188,7 +195,7 @@ export type WebDetailPage = DetailPageBase & {
 
 export type StudioPage = IdentityDetailPage | WebDetailPage;
 
-export type ServicePage = StandardServicePage | GiftDetailPage | LetterDetailPage | WayfindingDetailPage | OutdoorDetailPage | SignDetailPage | LightDetailPage | IdentityDetailPage | PrintDetailPage | VehicleDetailPage | StorefrontDetailPage | CutDetailPage | InteriorWrapDetailPage;
+export type ServicePage = StandardServicePage | BrandingDetailPage | GiftDetailPage | LetterDetailPage | WayfindingDetailPage | OutdoorDetailPage | SignDetailPage | LightDetailPage | IdentityDetailPage | PrintDetailPage | VehicleDetailPage | StorefrontDetailPage | CutDetailPage | InteriorWrapDetailPage;
 
 export type GuideBlock =
   | { study: "bleed" | "vector" | "laminate" | "crop" | "brief" | "hem" }

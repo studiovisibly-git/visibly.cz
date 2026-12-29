@@ -1,0 +1,185 @@
+.showcase { margin: clamp(2rem,4vw,4rem) 0 0; }
+.frame {
+  position: relative;
+  aspect-ratio: 2 / 1;
+  background: #e3cda9;
+  overflow: hidden;
+  isolation: isolate;
+}
+/* Oba záběry mají shodnou perspektivu a souřadnice 1536 × 1024.
+   Ořez pro široké obrazovky se vztahuje na celou scénu. */
+.scene { position: absolute; width: 100%; aspect-ratio: 3 / 2; top: 50%; transform: translateY(-50%); }
+.scene img, .patch, .patch::before { position: absolute; inset: 0; width: 100%; height: 100%; }
+.patch::before {
+  content: "";
+  background: url("/images/interierova-reklama/pred.webp") center / cover no-repeat;
+  opacity: 0;
+}
+.patch[data-hidden=true]::before { opacity: 1; }
+.patch[data-part=logo] { clip-path: inset(18% 29.5% 52% 28%); }
+.patch[data-part=sklo] { clip-path: inset(33.6% 72.8% 46.5% 0); }
+.patch[data-part=znaceni] { clip-path: inset(26.5% 21.3% 61% 71.6%); }
+.patch[data-part=stena] { clip-path: polygon(84.45% 17.4%,100% 0,100% 78.9%,84.45% 69%); }
+.patch[data-part=pult] { clip-path: inset(63% 55% 20% 24%); }
+/* Na omítce a dřevě se rozptýlené stíny obou snímků mírně liší. */
+@supports (mask-composite: intersect) {
+  .patch[data-part=logo], .patch[data-part=pult] { mask-composite: intersect; }
+  .patch[data-part=logo] {
+    mask-image: linear-gradient(to right, transparent 28%, black 31.5% 68.5%, transparent 70.5%),
+      linear-gradient(transparent 18%, black 27% 40%, transparent 48%);
+  }
+  .patch[data-part=pult] {
+    mask-image: linear-gradient(to right, transparent 24%, black 27% 41.5%, transparent 45%),
+      linear-gradient(transparent 63%, black 66.5% 73%, transparent 80%);
+  }
+}
+.compare, .replay {
+  position: absolute;
+  bottom: clamp(.85rem,2vw,2rem);
+  display: flex;
+  align-items: center;
+  font-size: .97rem;
+  background: #fff;
+  color: #141412;
+  border-radius: 100px;
+  min-height: 48px;
+}
+.compare { left: clamp(.85rem,2vw,2rem); padding: 3px; }
+.compare button { min-width: 4.2rem; min-height: 42px; border-radius: inherit; }
+.compare button[aria-pressed=true] { background: #141412; color: white; }
+.replay { right: clamp(.85rem,2vw,2rem); justify-content: center; gap: .55rem; width: 12.5rem; }
+.replay:hover, .compare button[aria-pressed=false]:hover { background: #edece7; }
+.replay:focus-visible, .compare button:focus-visible { outline: 3px solid #ef5919; outline-offset: 3px; }
+.legend { margin-top: 1.15rem; }
+.legend p { font-size: .94rem; font-weight: 500; color: var(--muted); }
+.legend p span { padding-inline: .2em; }
+.tools, .parts, .parts button, .summary, .flag, .options label {
+  display: flex;
+  align-items: center;
+}
+.tools, .summary { justify-content: space-between; gap: 1.25rem; }
+.tools { margin-top: .5rem; }
+.tools a { flex-shrink: 0; min-height: 44px; align-items: center; font-size: 1rem; }
+.parts { gap: .4rem clamp(1.1rem, 2.8vw, 3.2rem); flex-wrap: wrap; }
+.parts button { gap: .55rem; min-height: 44px; letter-spacing: -.025em; }
+.check, .plan input {
+  flex: none;
+  appearance: none;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  border-radius: 50%;
+  border: 1px solid var(--ink);
+  width: 1.6rem;
+  height: 1.6rem;
+  cursor: pointer;
+  background: var(--paper);
+  color: var(--ink);
+}
+.check::before, .plan input::before, .check::after, .plan input::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: 46%;
+  height: 2px;
+  background: currentColor;
+}
+.check::after, .plan input::after { transform: rotate(90deg); }
+.parts [aria-pressed=true] .check, .plan input:checked { color: var(--paper); background: var(--ink); }
+.parts [aria-pressed=true] .check::before, .plan input:checked::before {
+  transform: translateY(-12%) rotate(-45deg);
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  height: 24%;
+  background: transparent;
+}
+.parts [aria-pressed=true] .check::after, .plan input:checked::after { display: none; }
+.plan {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 8vw, 9rem);
+}
+.spaces { display: grid; grid-template-columns: repeat(4, 1fr); gap: .2rem; }
+.spaces button {
+  min-height: 48px;
+  padding: .5rem .1rem;
+  font-size: clamp(.92rem,1.3vw,1.2rem);
+  letter-spacing: -.025em;
+  border-block: 1px solid var(--line);
+}
+.spaces button:hover { background: var(--surface); }
+.spaces button[aria-pressed=true] { color: var(--paper); background: var(--ink); border-color: var(--ink); border-radius: .16rem; }
+.advice {
+  min-height: 4.35em;
+  max-width: 36em;
+  margin: clamp(1rem,2vw,2rem) 0 1.25rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+  font-weight: 500;
+}
+.flag, .options label { gap: .8rem; cursor: pointer; min-height: 48px; }
+.options { padding: 0; border: 0; margin: 0; min-width: 0; }
+.options legend { padding: 0; margin-bottom: 1rem; font-size: var(--fs-project); line-height: 1.15; letter-spacing: -.035em; }
+.options label { justify-content: space-between; border-top: 1px solid var(--line); padding-block: .72rem; }
+.options label:last-child { border-bottom: 1px solid var(--line); }
+.summary { margin-top: 2.5rem; padding-block: 1.75rem; border-block: 1px solid var(--line); }
+.summary div { flex: 1; container-type: inline-size; }
+/* Pro souhrn rezervujeme i prostor pro všech pět prvků a oba požadavky na montáž. */
+.summary strong { display: block; }
+@container (max-width: 59em) { .summary strong { min-height: 2lh; } }
+@container (max-width: 31em) { .summary strong { min-height: 3lh; } }
+@container (max-width: 21em) { .summary strong { min-height: 4lh; } }
+.summary p { color: var(--muted); font-size: var(--fs-small); margin-bottom: .35rem; }
+.summary button { font-size: 1rem; min-height: 44px; text-decoration: underline; text-underline-offset: .22em; }
+.summary button:disabled { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .patch::before { transition: opacity .42s ease; }
+  .patch:is([data-part=sklo],[data-part=stena])::before {
+    opacity: 1;
+    clip-path: inset(0 0 0 28%);
+    transition: clip-path .65s var(--ease-out);
+  }
+  .patch[data-part=stena]::before { clip-path: inset(80% 0 0); }
+  .patch:is([data-part=sklo],[data-part=stena])[data-hidden=true]::before { clip-path: inset(0); }
+  .compare button, .spaces button, .check, .plan input { transition: color .22s, background-color .22s, scale .2s; }
+  .plan label:hover input, .parts button:hover .check { scale: 1.08; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .replay { display: none; }
+}
+@media (max-width: 1100px) {
+  .tools { align-items: flex-start; }
+  .plan { gap: 2rem; }
+}
+@media (max-width: 960px) {
+  .tools { flex-direction: column; gap: 0; }
+  .parts { gap: 0 1rem; }
+  .spaces { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  .frame { aspect-ratio: 1.5; }
+  .showcase { margin-top: 1.5rem; }
+  .compare, .replay { font-size: .85rem; min-height: 44px; bottom: .55rem; }
+  .compare { left: .55rem; padding: 2px; }
+  .compare button { min-width: 3.1rem; min-height: 40px; }
+  .replay { right: .55rem; width: 10.1rem; gap: .32rem; }
+  .legend p { font-size: .875rem; }
+  .parts { display: grid; grid-template-columns: auto auto; width: 100%; gap: 0 .45rem; }
+  .parts button { font-size: .94rem; gap: .4rem; }
+  .plan { grid-template-columns: minmax(0,1fr); }
+  .spaces { grid-template-columns: repeat(4, 1fr); }
+  .advice { min-height: 4.35em; }
+  .summary { flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; padding-block: 1rem; }
+  .summary div { flex-basis: 100%; }
+  .summary button { font-size: .9rem; }
+}
+@media (max-width: 450px) {
+  .spaces { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 365px) {
+  .legend p { font-size: .8rem; }
+  .compare, .replay { bottom: .28rem; }
+  .advice { min-height: 5.8em; }
+  .parts button { font-size: .83rem; }
+  .check { width: 1.4rem; height: 1.4rem; }
+  .replay { font-size: .78rem; width: 9.4rem; }
+}
