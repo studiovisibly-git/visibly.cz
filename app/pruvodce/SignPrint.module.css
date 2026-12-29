@@ -3,13 +3,35 @@
   font-size: var(--fs-body);
   line-height: 1.45;
 }
-.scene {
-  width: 100%;
-  display: block;
-  background: linear-gradient(132deg, #f8f2e7, #dfd7ca 75%, #ebe3d5);
-  forced-color-adjust: none;
+.photos { display: grid; grid-template-columns: 3fr 2fr; gap: .65rem; }
+.photos button {
+  position: relative; cursor: zoom-in; min-width: 0;
+  display: block; color: var(--ink); background: var(--surface);
+  font: inherit; border: 0; padding: 0;
 }
-.shadow { filter: drop-shadow(6px 12px 10px #35241552); }
+.photos button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.photos img, .panel, .study .panel img { display: block; width: 100%; height: auto; }
+.panel { position: relative; container-type: inline-size; isolation: isolate; }
+.study .panel img { aspect-ratio: 3 / 2; }
+.hours {
+  position: absolute;
+  top: 67.8%;
+  left: 48.65%;
+  transform: translate(-50%, -50%) rotate(-.18deg);
+  font: 700 7.7cqi/1 var(--font-sans);
+  color: #37264c;
+  mix-blend-mode: multiply;
+  white-space: nowrap;
+  letter-spacing: -.025em;
+  font-variant-numeric: tabular-nums;
+}
+.study dialog button {
+  z-index: 1;
+  background: var(--paper);
+  border-radius: 50%;
+}
+.study dialog .panel { width: min(94vw, 128dvh, 1536px); }
+.study dialog .enlarged { width: min(94vw, 86dvh, 1100px); }
 .note {
   color: var(--muted);
   font-size: var(--fs-small);
@@ -25,13 +47,12 @@
   margin-bottom: .5rem;
 }
 .study a { display: flex; align-items: center; min-height: 44px; margin-top: .75rem; }
-@container (max-width: 27rem) {
+@container (max-width: 32rem) {
+  .photos { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+  .photos button > img { aspect-ratio: 2.45; object-fit: cover; object-position: 50% 62%; }
   .study fieldset legend { width: 100%; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .hours { animation: apply .55s var(--ease-out); }
-  .lift { animation: peel .7s var(--ease-out); transform-origin: -48px 6px; }
+@media (scripting: none) {
+  .study fieldset, .photos button > span[aria-hidden] { display: none; }
+  .photos button { cursor: auto; }
 }
-@keyframes apply { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-@keyframes peel { from { rotate: 12deg; } to { rotate: 0deg; } }
-@media (scripting: none) { .study fieldset { display: none; } }

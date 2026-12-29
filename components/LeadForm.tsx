@@ -5,6 +5,7 @@ import { projectForForm } from "@/lib/workInquiries";
 import { useSearchParams } from "next/navigation";
 import { trackAcceptedLead, trackLeadStep } from "@/lib/contact-analytics";
 import { agencyFields } from "@/lib/agency-order";
+import { finishingBrief } from "@/lib/finishing-order";
 import { flyerFields } from "@/lib/flyer-order";
 import { cutFields } from "@/lib/cut-order";
 import { WEB_SLUG, webFields } from "@/lib/web-order";
@@ -291,7 +292,9 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const objects = isObjectPrint ? objectDescription(params.get("predmety")) : "";
   const selection = oblast === OBLASTI.tisk ? poster ?? flyer ?? stationery ?? pos : isStorefront ? storefront : null;
   const localBrief = region && (localWrap || region.kind === "misto") ? region.description : "";
-  const popis = popisRucne ?? (localBrief + (bannerBrief || objects || vehicle?.description || selection?.description || brief?.description || predvyplneno.popis));
+  const finishing = isPoster || printItem === "vizitky" || (isSticker && stickerFields(params)) ? finishingBrief(params) : "";
+  const initialBrief = bannerBrief || objects || vehicle?.description || selection?.description || brief?.description || predvyplneno.popis;
+  const popis = popisRucne ?? (localBrief + initialBrief + finishing);
   const isCombined = oblast === MULTIPLE;
   // Příjem eviduje jedinou oblast. První výběr určí zařazení, celý seznam patří do zadání.
   const serviceList = isCombined

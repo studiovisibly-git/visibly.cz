@@ -94,3 +94,20 @@
   .section[id] { scroll-margin-block-start: 5.85rem; }
   .pair input { font-size: clamp(1.25rem, 6vw, 1.65rem); }
 }
+
+.finishing {
+  margin-bottom: 1.25rem;
+  padding: 1rem 1rem .25rem;
+  background: var(--surface);
+  color: var(--ink);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.finishing p { margin-top: .35rem; font-size: var(--fs-small); }
+.finishing button {
+  min-height: 44px;
+  font-size: var(--fs-small);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.finishing button:hover { text-decoration-thickness: 2px; }

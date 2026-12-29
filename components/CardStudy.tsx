@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { finishingHref, readFinishing } from "@/lib/finishing-order";
+import { FinishingChoice, useFinishingChoice } from "./FinishingChoice";
 import { useEffect, useState } from "react";
 import { registerProductInquiry } from "@/lib/product-inquiry";
 import { cardCount, cardFinishes, cardFormats, cardMm, cardOrder, type CardFinish, type CardSides } from "@/lib/stationery-order";
@@ -40,11 +42,17 @@ const sample = {
 export function CardStudy() {
   const [values, setValues] = useState(sample);
   const [edited, setEdited] = useState(false);
+  const { choice, setChoice, remove } = useFinishingChoice();
   const { width, height, people, perPerson, sides, finish } = values;
   const w = cardMm(width), h = cardMm(height);
   const valid = { width: w, height: h, people: cardCount(people), perPerson: cardCount(perPerson) };
   const order = cardOrder(width, height, people, perPerson, sides, finish);
-  const selected = edited && order?.href;
+  const href = finishingHref(order, choice);
+  const selected = (edited || choice) && href;
+
+  useEffect(() => {
+    setChoice(readFinishing(new URLSearchParams(window.location.search), "vizitka"));
+  }, [setChoice]);
 
   useEffect(() => {
     if (selected) return registerProductInquiry(selected);
@@ -86,6 +94,7 @@ export function CardStudy() {
         </div>
         <div className={styles.order}>
           <div className={`${shared.fields} ${sheet.fields}`} data-pilot-enter>
+            <FinishingChoice choice={choice} remove={remove} />
             <p>Rozměr vizitky v mm</p>
             <SheetDimensions values={values} update={update} w={w} h={h} field={field} formats={cardFormats} legend="Rozměr vizitky" />
             <fieldset className={styles.sides}>
@@ -105,13 +114,13 @@ export function CardStudy() {
           </div>
           <div className={shared.result} data-pilot-enter>
             <div id="vizitky-stav" aria-live="polite" aria-atomic="true">
-              {order ? <>
+              {order && !href ? <p>Zvětšete vizitku tak, aby kolem QR kódu zbylo místo na ořez.</p> : order ? <>
                 <h3>Celkem {order.total.toLocaleString("cs-CZ")} ks</h3>
                 <p>{cardFinishes[finish]} · {sides === "1" ? "jednostranný" : "oboustranný"} tisk na pevném papíru.</p>
               </> : <p>{!w || !h ? "Oba rozměry zadejte v celých milimetrech od 1 do 99 999."
                 : "Počet osob i kusů na osobu musí být celé číslo od 1 do 999 999."}</p>}
             </div>
-            {order && <Link className="btn btn--solid btn--lg" href={order.href} prefetch={false}>Nacenit vizitky</Link>}
+            {href && <Link className="btn btn--solid btn--lg" href={href} prefetch={false}>Nacenit vizitky</Link>}
           </div>
         </div>
       </div>

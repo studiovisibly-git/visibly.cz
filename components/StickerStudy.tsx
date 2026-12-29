@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { finishingHref, readFinishing, sampleLabelSize } from "@/lib/finishing-order";
+import { FinishingChoice, useFinishingChoice } from "./FinishingChoice";
 import { useEffect, useState } from "react";
 import { labelFromQuery } from "@/lib/label-measure";
 import { registerProductInquiry } from "@/lib/product-inquiry";
@@ -93,25 +95,31 @@ export function StickerStudy({ label }: { label: string }) {
   const [shape, setShape] = useState<StickerShape>("kruh");
   const [values, setValues] = useState({ width: "40", height: "30", pieces: "100", designs: "3" });
   const [edited, setEdited] = useState(false);
+  const { choice, setChoice, remove } = useFinishingChoice();
   useEffect(() => {
-    const dimensions = labelFromQuery(new URLSearchParams(window.location.search));
-    if (!dimensions) return;
-    setShape("obdelnik");
-    setValues(current => ({ ...current, ...dimensions }));
+    const params = new URLSearchParams(window.location.search);
+    const dimensions = labelFromQuery(params);
+    const finishing = readFinishing(params, "etiketa");
+    if (!dimensions && !finishing) return;
+    setChoice(finishing);
+    setShape(finishing?.key === "vyrez" ? "obrys" : "obdelnik");
+    const size = dimensions ?? (finishing?.key === "qr" ? sampleLabelSize(finishing.value) : null);
+    if (size) setValues(current => ({ ...current, ...size }));
     setEdited(true);
-  }, []);
+  }, [setChoice]);
 
   const order = stickerOrder(shape, values.width, values.height, values.pieces, values.designs);
   const w = millimetres(values.width);
   const h = shape === "kruh" ? w : millimetres(values.height);
-  const selected = edited && order?.href;
+  const href = finishingHref(order, choice, shape);
+  const selected = edited && href;
   useEffect(() => {
     if (selected) return registerProductInquiry(selected);
   }, [selected]);
 
   function field(key: keyof typeof values, title: string) {
     const decimal = key === "width" || key === "height";
-    const valid = decimal ? millimetres(values[key]) : stickerCount(values[key], key);
+    const valid = decimal ? millimetres(values[key]) && (!order || !!href) : stickerCount(values[key], key);
     return (
       <label>{title}
         <input value={values[key]} inputMode={decimal ? "decimal" : "numeric"} autoComplete="off"
@@ -132,12 +140,18 @@ export function StickerStudy({ label }: { label: string }) {
         </figure>
 
         <div className={styles.fields} data-pilot-enter>
+          <FinishingChoice choice={choice} remove={remove}
+            hint={choice?.key === "qr" ? "Níže upravte rozměry celé etikety. Kolem kódu nechte místo na ořez." : undefined} />
           <fieldset className={s.cuts}>
             <legend className="sr-only">Tvar samolepky</legend>
             {cuts.map(cut => (
               <label key={cut.id}>
                 <input className="sr-only" type="radio" name="tvar" value={cut.id}
-                  checked={shape === cut.id} onChange={() => { setShape(cut.id); setEdited(true); }} />
+                  checked={shape === cut.id} onChange={() => {
+                    if (choice?.key === "vyrez") remove();
+                    setShape(cut.id);
+                    setEdited(true);
+                  }} />
                 <span>{cut.label}</span>
               </label>
             ))}
@@ -153,14 +167,16 @@ export function StickerStudy({ label }: { label: string }) {
 
         <div className={styles.result} data-pilot-enter data-inquiry-clearance="">
           <div id="serie-status" aria-live="polite" aria-atomic="true">
-            {order ? <>
+            {order && !href ? <p>{shape === "kruh"
+              ? "Zvětšete průměr etikety. Do kruhu se musí vejít i rohy QR kódu."
+              : "Šířka i výška etikety musí být větší než strana QR kódu."}</p> : order ? <>
               <h3>Celkem {order.total.toLocaleString("cs-CZ")} {order.total === 1 ? "samolepka" : order.total <= 4 ? "samolepky" : "samolepek"}</h3>
               <p>{order.size}. V poptávce doplníte povrch a termín.</p>
             </> : <p>{!w || !h ? "Rozměr zadejte v milimetrech od 0,1 do 9 999,9. Stačí jedno desetinné místo."
               : !stickerCount(values.designs, "designs") ? "Zadejte celý počet motivů od 1 do 999."
               : "Zadejte celý počet kusů od 1 do 999 999 pro každý motiv."}</p>}
           </div>
-          {order && <Link className="btn btn--solid" prefetch={false} href={order.href}>{label}</Link>}
+          {href && <Link className="btn btn--solid" prefetch={false} href={href}>{label}</Link>}
         </div>
       </div>
       <div className={styles.methods} data-pilot-sequence="reading">

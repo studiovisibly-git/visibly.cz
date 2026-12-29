@@ -198,7 +198,7 @@ export type StudioPage = IdentityDetailPage | WebDetailPage;
 export type ServicePage = StandardServicePage | BrandingDetailPage | GiftDetailPage | LetterDetailPage | WayfindingDetailPage | OutdoorDetailPage | SignDetailPage | LightDetailPage | IdentityDetailPage | PrintDetailPage | VehicleDetailPage | StorefrontDetailPage | CutDetailPage | InteriorWrapDetailPage;
 
 export type GuideBlock =
-  | { study: "bleed" | "vector" | "laminate" | "crop" | "brief" | "hem" | "canvaProof" | "posterResolution" | "labelMeasure" | "signPrint" | "rollupProof" | "bannerReading" }
+  | { study: "bleed" | "vector" | "laminate" | "crop" | "brief" | "hem" | "canvaProof" | "posterResolution" | "labelMeasure" | "signPrint" | "rollupProof" | "bannerReading" | "stickerCut" | "qrProof" }
   | { link: LinkItem }
   | { h2: string }
   | { h3: string }

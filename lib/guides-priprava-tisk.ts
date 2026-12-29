@@ -34,6 +34,7 @@ export const guidesPripravaTisk: Guide[] = [
         p: "U oboustranného letáku uložte líc na první stránku PDF a rub na druhou. Skládaný leták připravte rozložený. U skladu do C se jedna část schová dovnitř a potřebuje být užší. Před sazbou si proto vyžádejte šablonu.",
       },
       { link: { label: "Vyzkoušet skládání letáku do C a do Z", href: "/tisk/letaky" } },
+      { link: { label: "Otestovat QR kód před složením a po něm", href: "/pruvodce/velikost-qr-kodu-pro-tisk" } },
       { h2: "Stačí rozlišení fotky i po zvětšení?" },
       {
         p: "U vizitek a letáků míříme na 300 obrazových bodů na palec (PPI), u plakátů A2 až A0 čtených zblízka na 150–200 PPI. Počítejte s velikostí fotky na hotovém výtisku. Když stejný snímek roztáhnete z 10 cm na 20 cm, jeho rozlišení klesne na polovinu.",
@@ -69,7 +70,7 @@ export const guidesPripravaTisk: Guide[] = [
     breakAfter: 3,
     detail: { src: "/images/realizace-reformlab-poukazy-optimized.jpg", alt: "Stejná značka na poukazu a vizitce studia ReformLab" },
     cover: { src: "/images/realizace-reformlab-polep-optimized.jpg", alt: "Řezané nápisy a jemné linky na skle výlohy a dveří ReformLab" },
-    modified: "2026-12-28",
+    modified: "2026-12-29",
     category: "Příprava dat",
     title: "Jaký formát loga poslat do tiskárny",
     metaTitle: "Jaký formát loga poslat do tiskárny? PDF, SVG, PNG | Visibly",
@@ -92,6 +93,7 @@ export const guidesPripravaTisk: Guide[] = [
           ],
         },
       },
+      { link: { label: "Vyzkoušet řezací konturu kolem loga", href: "/pruvodce/jak-pripravit-samolepku-na-vyrez" } },
       { h2: "Jak poznám, že mám logo v křivkách?" },
       {
         p: "I PDF může uvnitř obsahovat obyčejný obrázek. Zvětšete si v něm šikmý okraj písmene. Viditelné čtverečky prozradí obrázek. Hladká hrana sama o sobě křivky nepotvrdí. Ve vektorovém editoru zkuste vybrat samotný obrys písmene a zobrazit jeho body.",

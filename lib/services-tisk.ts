@@ -149,6 +149,8 @@ export const tiskServices: ServicePage[] = [
       },
     ],
     guides: [
+      { label: "Jak připravit samolepku na výřez do tvaru", href: "/pruvodce/jak-pripravit-samolepku-na-vyrez" },
+      { label: "Zkouška QR kódu na etiketě", href: "/pruvodce/velikost-qr-kodu-pro-tisk" },
       { label: "Kdy na ceduli použít fólii", href: "/pruvodce/uv-tisk-na-desku-nebo-polep" },
       { label: "Změřit etiketu na lahev nebo sklenici", href: "/pruvodce/jak-zmerit-etiketu-na-lahev-nebo-sklenici" },
       { label: "Jak připravit data pro tisk", href: "/pruvodce/jak-pripravit-data-pro-tisk" },
@@ -425,6 +427,7 @@ export const tiskServices: ServicePage[] = [
       },
     ],
     guides: [
+      { label: "Jak velký QR kód dát na plakát", href: "/pruvodce/velikost-qr-kodu-pro-tisk" },
       { label: "Spočítat rozlišení fotky na plakát", href: "/pruvodce/rozmery-plakatu-a-rozliseni-pro-tisk" },
       { label: "Jak připravit data pro tisk", href: "/pruvodce/jak-pripravit-data-pro-tisk" },
       { label: "Velkoformátový tisk", href: "/tisk/velkoformatovy-tisk" },
@@ -544,6 +547,7 @@ export const tiskServices: ServicePage[] = [
       },
     ],
     guides: [
+      { label: "Zkušební arch QR kódů na vizitky", href: "/pruvodce/velikost-qr-kodu-pro-tisk" },
       { label: "Jak stáhnout PDF z Canvy", href: "/pruvodce/jak-pripravit-pdf-pro-tisk-z-canvy" },
       { label: "Příprava dat pro tisk", href: "/pruvodce/jak-pripravit-data-pro-tisk" },
       { label: "Matná nebo lesklá laminace", href: "/pruvodce/matna-nebo-leskla-laminace" },

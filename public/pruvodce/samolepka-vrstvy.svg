@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+  width="70mm" height="70mm" viewBox="0 0 700 700" role="img" aria-labelledby="nazev popis">
+  <title id="nazev">Visibly · Samolepka s bílým lemem</title>
+  <desc id="popis">Výukový vzor vrstev. Ve vrstvě Motiv je květina. Ve vrstvě Řezací kontura
+    je jedna uzavřená křivka bez výplně. Růžová čára slouží jen pro zobrazení řezu.
+    Před výrobou ověřte název, barvu a nastavení křivky s tiskárnou.</desc>
+  <g id="Motiv" inkscape:groupmode="layer" inkscape:label="Motiv">
+    <path fill="#ff542d" d="M278.029 109.931 A78 78 0 0 1 421.971 109.931 A36 36 0 0 0 468.863 129.354
+      A78 78 0 0 1 570.646 231.137 A36 36 0 0 0 590.069 278.029
+      A78 78 0 0 1 590.069 421.971 A36 36 0 0 0 570.646 468.863
+      A78 78 0 0 1 468.863 570.646 A36 36 0 0 0 421.971 590.069
+      A78 78 0 0 1 278.029 590.069 A36 36 0 0 0 231.137 570.646
+      A78 78 0 0 1 129.354 468.863 A36 36 0 0 0 109.931 421.971
+      A78 78 0 0 1 109.931 278.029 A36 36 0 0 0 129.354 231.137
+      A78 78 0 0 1 231.137 129.354 A36 36 0 0 0 278.029 109.931 Z"/>
+    <g fill="#ffb6bc" transform="translate(350 350)">
+      <path transform="rotate(0)" d="M0 -47 C-9 -105 -40 -166 -40 -209 A40 40 0 0 1 40 -209 C40 -166 9 -105 0 -47 Z"/>
+      <path transform="rotate(45)" d="M0 -47 C-9 -105 -40 -166 -40 -209 A40 40 0 0 1 40 -209 C40 -166 9 -105 0 -47 Z"/>
+      <path transform="rotate(90)" d="M0 -47 C-9 -105 -40 -166 -40 -209 A40 40 0 0 1 40 -209 C40 -166 9 -105 0 -47 Z"/>
+      <path transform="rotate(135)" d="M0 -47 C-9 -105 -40 -166 -40 -209 A40 40 0 0 1 40 -209 C40 -166 9 -105 0 -47 Z"/>
+      <path transform="rotate(180)" d="M0 -47 C-9 -105 -40 -166 -40 -209 A40 40 0 0 1 40 -209 C40 -166 9 -105 0 -47 Z"/>
+      <path transform="rotate(225)" d="M0 -47 C-9 -105 -40 -166 -40 -209 A40 40 0 0 1 40 -209 C40 -166 9 -105 0 -47 Z"/>
+      <path transform="rotate(270)" d="M0 -47 C-9 -105 -40 -166 -40 -209 A40 40 0 0 1 40 -209 C40 -166 9 -105 0 -47 Z"/>
+      <path transform="rotate(315)" d="M0 -47 C-9 -105 -40 -166 -40 -209 A40 40 0 0 1 40 -209 C40 -166 9 -105 0 -47 Z"/>
+    </g>
+    <circle cx="350" cy="350" r="115" fill="#281839"/>
+    <path fill="#ffda3a" d="M350 254 C361 321 379 339 446 350 C379 361 361 379 350 446 C339 379 321 361 254 350 C321 339 339 321 350 254 Z"/>
+  </g>
+  <g id="Rezaci-kontura" inkscape:groupmode="layer" inkscape:label="Řezací kontura">
+    <path id="Obrys" fill="none" stroke="#cf005b" stroke-width="2" d="M257.729 101.450 A100 100 0 0 1 442.271 101.450 A14 14 0 0 0 460.507 109.003
+      A100 100 0 0 1 590.997 239.493 A14 14 0 0 0 598.550 257.729
+      A100 100 0 0 1 598.550 442.271 A14 14 0 0 0 590.997 460.507
+      A100 100 0 0 1 460.507 590.997 A14 14 0 0 0 442.271 598.550
+      A100 100 0 0 1 257.729 598.550 A14 14 0 0 0 239.493 590.997
+      A100 100 0 0 1 109.003 460.507 A14 14 0 0 0 101.450 442.271
+      A100 100 0 0 1 101.450 257.729 A14 14 0 0 0 109.003 239.493
+      A100 100 0 0 1 239.493 109.003 A14 14 0 0 0 257.729 101.450 Z"/>
+  </g>
+</svg>

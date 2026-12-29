@@ -226,7 +226,7 @@ export const technologyDetails: Record<string, TechnologyDetailContent> = {
       items: [
         { title: "Provozní doba na výlohu", text: "Jednobarevný text nechá sklo mezi písmeny volné. Pískovaná fólie přidá matný efekt a pomůže označit prosklené dveře.", detail: { label: "Materiál", value: "Barevná nebo pískovaná samolepicí fólie" }, links: [{ label: "Polepy výloh", href: "/polepy/polepy-vyloh" }] },
         { title: "Logo na auto nebo dodávku", text: "Na lak vybereme fólii podle členitosti karoserie. Telefon a adresu lze dodat na společné přenosové fólii.", detail: { label: "Co poslat", value: "Logo a fotografii místa na voze" }, links: [{ label: "Polepy dodávek", href: "/polepy/polepy-dodavek" }] },
-        { title: "Samolepky do tvaru", text: "Fotografii či vícebarevnou grafiku nejdřív vytiskneme. Plotr pak vyřízne konturu kolem každého motivu a samolepky zůstanou na archu.", links: [{ label: "Samolepky a fólie", href: "/tisk/samolepky-a-folie" }] },
+        { title: "Samolepky do tvaru", text: "Fotografii či vícebarevnou grafiku nejdřív vytiskneme. Plotr pak vyřízne konturu kolem každého motivu a samolepky zůstanou na archu.", links: [{ label: "Jak připravit konturu", href: "/pruvodce/jak-pripravit-samolepku-na-vyrez" }, { label: "Samolepky a fólie", href: "/tisk/samolepky-a-folie" }] },
         { title: "Jméno nebo číslo na textil", text: "Hladký flex a sametový flock nabídnou odlišný povrch. Materiál vybereme podle textilie a výsledné velikosti znaku.", links: [{ label: "Reklamní textil", href: "/reklama/reklamni-textil" }] },
       ],
     },

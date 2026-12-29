@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { finishingHref, readFinishing } from "@/lib/finishing-order";
+import { FinishingChoice, useFinishingChoice } from "./FinishingChoice";
 import { useEffect, useState } from "react";
 import {
   posterCount, posterFormats, posterMm, posterOrder, posterPaperHref, posterPapers, type PosterPaper,
@@ -96,6 +98,7 @@ function PosterSize({ label, paper, onSelect }: {
 }) {
   const [values, setValues] = useState({ width: "420", height: "594", pieces: "1", compare: "" });
   const [edited, setEdited] = useState(false);
+  const { choice, setChoice, remove } = useFinishingChoice();
   const { width, height, pieces, compare } = values;
   const order = posterOrder(width, height, pieces, compare, paper);
   const w = posterMm(width), h = posterMm(height);
@@ -103,16 +106,19 @@ function PosterSize({ label, paper, onSelect }: {
   const other = posterCount(compare);
 
   useEffect(() => {
-    const selection = readPosterFormat(new URLSearchParams(window.location.search));
+    const params = new URLSearchParams(window.location.search);
+    setChoice(readFinishing(params, "plakat"));
+    const selection = readPosterFormat(params);
     if (!selection) return;
     const [a, b] = posterFormats[selection.format];
     const [w, h] = selection.landscape ? [b, a] : [a, b];
     setValues(current => ({ ...current, width: String(w), height: String(h) }));
     setEdited(true);
-  }, []);
+  }, [setChoice]);
 
   // Formát vybraný v průvodci se počítá stejně jako ručně zadaný rozměr.
-  const selected = edited ? order?.href : paper && posterPaperHref(paper);
+  const href = finishingHref(order, choice);
+  const selected = edited || choice ? href : paper && posterPaperHref(paper);
   useEffect(() => {
     if (selected) return registerProductInquiry(selected);
   }, [selected]);
@@ -127,6 +133,7 @@ function PosterSize({ label, paper, onSelect }: {
       <h2 className="h2" id="formaty-title" data-pilot-enter="heading">Jak velký bude váš plakát?</h2>
       <div className={shared.layout} data-pilot-controls="" data-inquiry-clearance="">
         <div className={shared.fields} data-pilot-enter>
+          <FinishingChoice choice={choice} remove={remove} />
           <p>Vyberte formát nebo zadejte vlastní rozměry.</p>
           <SheetFields values={values} update={update} w={w} h={h} count={count} other={other}
             formats={posterFormats} legend="Formát plakátu" status="plakat-stav"
@@ -140,7 +147,7 @@ function PosterSize({ label, paper, onSelect }: {
 
         <div className={shared.result} data-pilot-enter>
           <div id="plakat-stav" aria-live="polite" aria-atomic="true">
-            {order ? <>
+            {order && !href ? <p>Zvětšete plakát tak, aby kolem QR kódu zbylo místo na ořez.</p> : order ? <>
               <h3>{order.size} · {order.count.toLocaleString("cs-CZ")}{order.compare && ` a ${order.compare.toLocaleString("cs-CZ")}`} ks</h3>
               <p>{Math.min(w, h) > 1600 ? "U tak velkého plakátu ověříme, jestli ho na vybraný papír vytiskneme v jednom kuse."
                 : order.compare ? "Obě množství naceníme zvlášť. V poptávce doplníte termín a místo předání."
@@ -149,7 +156,7 @@ function PosterSize({ label, paper, onSelect }: {
               : count && count === other ? "Pro porovnání zadejte dvě různá množství nebo druhé pole nechte prázdné."
               : "Zadejte celý počet kusů od 1 do 999 999. Druhé množství je volitelné."}</p>}
           </div>
-          {order && <Link className="btn btn--solid btn--lg" href={order.href} prefetch={false}>{label}</Link>}
+          {href && <Link className="btn btn--solid btn--lg" href={href} prefetch={false}>{label}</Link>}
         </div>
       </div>
     </section>

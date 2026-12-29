@@ -16,7 +16,7 @@ export const largePrintGuides: Guide[] = [
     body: [
       { p: "Stálý název firmy můžeme vytisknout přímo na Dibond. Pokud se na stejné ceduli každou sezónu mění otevírací doba, vyplatí se jí nechat vlastní pruh na polep. Při další změně pak řešíte jen tenhle pruh." },
       { h2: "Co se změní, když prodloužíte otevírací dobu?" },
-      { p: "Květinářství začne místo v pět zavírat v sedm. V ukázce přepněte hodiny a podívejte se na hranu cedule. Deska, nápis i barvy zůstávají stejné. Liší se vrstva, ve které je původní čas." },
+      { p: "Květinářství začne místo v pět zavírat v sedm. Zvětšete si detail hrany a porovnejte přímý potisk s fólií. Pak přepněte otevírací dobu na 9–19 h. Na první pohled vypadají obě cedule stejně, ale u každé se hodiny mění jinak." },
       { study: "signPrint" },
       { p: "U přímého UV tisku nanášíme barvu na desku a vytvrzujeme ji UV světlem. Číslici z ní nesloupnete. Když potřebujete hodiny opravit, může je překrýt neprůsvitná fólie. Místo malé záplaty přes jednu číslici obvykle vypadá lépe nový pruh přes celý řádek." },
       { p: "U polepu tiskneme na samolepicí fólii a tu aplikujeme na desku. Samostatný pruh s hodinami jde po ověření povrchu vyměnit. Jestli ale tvoří název i čas jeden souvislý polep, sejmutím celé fólie by zmizelo obojí." },
@@ -93,6 +93,7 @@ export const largePrintGuides: Guide[] = [
         "Telefon nebo web umístěte nad překážky. U QR kódu ponechte volný okraj a vyzkoušejte ho z výtisku v konečné velikosti.",
         "Bude-li kód za stolem mimo dosah telefonu, zopakujte ho na malém stojánku přímo na pultu.",
       ] },
+      { link: { label: "Vytisknout si šest velikostí QR kódu pro zkoušku na místě", href: "/pruvodce/velikost-qr-kodu-pro-tisk" } },
       { link: { label: "Vyzkoušet výhled na roll-up přes pult", href: "/tisk/roll-upy#citelnost" } },
       { link: { label: "Stojánky a další tisk na pult", href: "/tisk/pos-materialy" } },
       { h2: "Co poslat před tiskem nebo výměnou grafiky?" },

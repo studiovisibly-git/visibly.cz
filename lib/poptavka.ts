@@ -352,6 +352,8 @@ const STRANKY: Record<string, Stranka> = {
 const TEXTILE = "/reklama/reklamni-textil";
 const CATALOG = TEXTILE + "/katalog-malfini";
 const printGuideServices: Record<string, string> = {
+  "/pruvodce/jak-pripravit-samolepku-na-vyrez": "/tisk/samolepky-a-folie",
+  "/pruvodce/velikost-qr-kodu-pro-tisk": "/tisk/tiskoviny",
   "/pruvodce/uv-tisk-na-desku-nebo-polep": "/reklama/reklamni-cedule",
   "/pruvodce/jak-pripravit-grafiku-na-roll-up": "/tisk/roll-upy",
   "/pruvodce/velikost-pisma-na-banner": "/tisk/bannery-a-plachty",

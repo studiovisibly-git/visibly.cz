@@ -1,4 +1,6 @@
 import { Media } from "@/components/Media";
+import { StickerCut } from "./StickerCut";
+import { QrProof } from "./QrProof";
 import { SignPrint } from "./SignPrint";
 import { RollupProof } from "./RollupProof";
 import { BannerReading } from "./BannerReading";
@@ -56,6 +58,7 @@ function HemStudy() {
 }
 
 export const studies = {
+  stickerCut: StickerCut, qrProof: QrProof,
   signPrint: SignPrint, rollupProof: RollupProof, bannerReading: BannerReading,
   canvaProof: CanvaProof, posterResolution: PosterResolution, labelMeasure: LabelMeasure,
   bleed: BleedStudy, laminate: LaminateStudy, vector: VectorStudy,
