@@ -135,6 +135,13 @@ export type LightDetailPage = DetailPageBase & {
   heroMedia: MediaSpec & { src: string; alt: string };
 };
 
+export type OutdoorDetailPage = DetailPageBase & {
+  hub: "reklama";
+  slug: "venkovni-reklama";
+  outdoorProject: string;
+  heroMedia: MediaSpec & { src: string; alt: string };
+};
+
 export type SignDetailPage = DetailPageBase & {
   hub: "reklama";
   slug: "reklamni-cedule";
@@ -156,7 +163,7 @@ export type GiftDetailPage = DetailPageBase & {
   heroMedia: MediaSpec & { src: string; alt: string };
 };
 
-export type ServicePage = StandardServicePage | GiftDetailPage | LetterDetailPage | SignDetailPage | LightDetailPage | IdentityDetailPage | PrintDetailPage | VehicleDetailPage | StorefrontDetailPage | CutDetailPage;
+export type ServicePage = StandardServicePage | GiftDetailPage | LetterDetailPage | OutdoorDetailPage | SignDetailPage | LightDetailPage | IdentityDetailPage | PrintDetailPage | VehicleDetailPage | StorefrontDetailPage | CutDetailPage;
 
 export type GuideBlock =
   | { study: "bleed" | "vector" | "laminate" | "crop" | "brief" | "hem" }

@@ -44,7 +44,7 @@ const contentChanges: Record<string, string> = {
   "/tisk/tisk-fotoobrazu": "2026-12-28",
   "/polepy/interierove-polepy": "2026-12-28",
   "/polepy/rezana-grafika": "2026-12-29",
-  "/reklama/venkovni-reklama": "2026-12-28",
+  "/reklama/venkovni-reklama": "2026-12-29",
   "/reklama/interierova-reklama": "2026-12-28",
   "/reklama/orientacni-systemy": "2026-12-28",
   "/reklama/reklamni-textil": "2026-12-28",

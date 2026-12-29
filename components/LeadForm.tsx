@@ -10,6 +10,7 @@ import { giftFields } from "@/lib/gift-order";
 import { identityFields } from "@/lib/identity-order";
 import { letterFields } from "@/lib/letter-order";
 import { lightFields } from "@/lib/light-order";
+import { exteriorFields } from "@/lib/exterior-order";
 import { posFields } from "@/lib/pos-order";
 import { posterFields } from "@/lib/poster-order";
 import { objectDescription } from "@/lib/print-objects";
@@ -167,6 +168,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const pos = textile || textileSelection ? null : posFields(params);
   const region = textile || textileSelection ? null : regionFields(params);
   const signOrder = textile || textileSelection ? null : signFields(params);
+  const exteriorOrder = textile || textileSelection ? null : exteriorFields(params);
   const letterOrder = textile || textileSelection ? null : letterFields(params);
   const giftOrder = textile || textileSelection ? null : giftFields(params);
   const rollupOrder = textile || textileSelection ? null : rollupFields(params);
@@ -176,7 +178,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const [data, setData] = useState(() => {
     if (params.has("produkt")) return EMPTY_FIELDS;
     if (giftOrder) return { ...EMPTY_FIELDS, pocet: giftOrder.pocet, termin: giftOrder.termin };
-    const initial = cutOrder ?? storefront ?? poster ?? flyer ?? stationery ?? pos ?? budget ?? signOrder ?? letterOrder ?? rollupOrder ?? wallpaperOrder ?? outdoorOrder;
+    const initial = cutOrder ?? storefront ?? poster ?? flyer ?? stationery ?? pos ?? budget ?? signOrder ?? exteriorOrder ?? letterOrder ?? rollupOrder ?? wallpaperOrder ?? outdoorOrder;
     if (initial) return { ...EMPTY_FIELDS, rozmer: initial.rozmer, pocet: initial.pocet };
     if (params.get("sluzba") === "samolepky-a-folie") {
       return { ...EMPTY_FIELDS, ...stickerFields(params) };
@@ -238,7 +240,8 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const light = !isTextile && !produkt && oblast === OBLASTI.reklama ? lightFields(params) : null;
   const sign = oblast === OBLASTI.reklama ? signOrder : null;
   const letters = oblast === OBLASTI.reklama ? letterOrder : null;
-  const signage = sign ?? letters ?? light;
+  const exterior = oblast === OBLASTI.reklama ? exteriorOrder : null;
+  const signage = sign ?? letters ?? light ?? exterior;
   const gifts = oblast === OBLASTI.reklama ? giftOrder : null;
   const rollup = oblast === OBLASTI.tisk ? rollupOrder : null;
   const wallpaper = oblast === OBLASTI.tisk ? wallpaperOrder : null;
