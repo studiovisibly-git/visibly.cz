@@ -36,11 +36,23 @@ export function MobileCta({ guideServices, workPhotos }: {
     const closing = content?.querySelector(".final, .textile-catalog__help") ?? document.querySelector("footer");
     const form = pathname === "/kontakt" ? content?.querySelector("#poptavka") : null;
     const clearances = Array.from(content?.querySelectorAll("[data-inquiry-clearance]") ?? []);
+    const home = content?.querySelector(".hero--home");
+    const phone = home && window.matchMedia("(pointer: coarse) and (width < 560px)");
+    let limits: { from: number; until: number } | undefined;
     let frame = 0;
 
-    function update() {
-      frame = 0;
-      if (!bar) return;
+    function shouldHide() {
+      // Na telefonu je vzorník pod tlačítky a nemění při posunu velikost.
+      // Při rychlém tahu čteme jen polohu stránky, ne rozměry pěti prvků.
+      if (phone?.matches && observer && clearances.length === 1 && closing) {
+        const y = window.scrollY;
+        limits ??= {
+          from: y + clearances[0].getBoundingClientRect().bottom - (header?.getBoundingClientRect().bottom ?? 0),
+          until: y + closing.getBoundingClientRect().top - document.documentElement.clientHeight,
+        };
+        return y < limits.from || y >= limits.until;
+      }
+
       const height = document.documentElement.clientHeight;
       // U interaktivní ukázky ponecháme místo pro výsledek a jeho tlačítko.
       const passedIntro = intro
@@ -53,7 +65,13 @@ export function MobileCta({ guideServices, workPhotos }: {
         const bounds = element.getBoundingClientRect();
         return bounds.top < height && bounds.bottom > (header?.getBoundingClientRect().bottom ?? 0);
       });
-      const hidden = !passedIntro || Boolean(atClosing || formVisible || nearResult);
+      return !passedIntro || Boolean(atClosing || formVisible || nearResult);
+    }
+
+    function update() {
+      frame = 0;
+      if (!bar) return;
+      const hidden = shouldHide();
       if (hidden !== bar.inert) bar.inert = hidden;
     }
 
@@ -61,18 +79,27 @@ export function MobileCta({ guideServices, workPhotos }: {
       if (!frame) frame = requestAnimationFrame(update);
     }
 
-    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(schedule);
+    function invalidate() {
+      limits = undefined;
+      schedule();
+    }
+
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(invalidate);
     observer?.observe(document.body);
+    if (home) {
+      observer?.observe(home);
+      if (header) observer?.observe(header);
+    }
     window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    window.addEventListener("pageshow", schedule);
+    window.addEventListener("resize", invalidate);
+    window.addEventListener("pageshow", invalidate);
     schedule();
 
     return () => {
       observer?.disconnect();
       window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      window.removeEventListener("pageshow", schedule);
+      window.removeEventListener("resize", invalidate);
+      window.removeEventListener("pageshow", invalidate);
       if (frame) cancelAnimationFrame(frame);
       bar.inert = true;
     };

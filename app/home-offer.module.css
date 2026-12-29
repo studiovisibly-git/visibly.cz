@@ -21,7 +21,8 @@
   .swatches { width: min(80%, 21rem); margin: 1.75rem auto 0; }
 }
 @media (pointer: coarse) {
-  .swatches > button,
+  /* Otevřený vzorník se při posunu skládá jako jeden celek. */
+  .swatches > button { transform: translateZ(0); will-change: auto; }
   .services :global(.media__parallax) { transform: none; will-change: auto; }
 }
 /* Text stoupá po skupinách v rytmu pilotu technologií. Vodorovný

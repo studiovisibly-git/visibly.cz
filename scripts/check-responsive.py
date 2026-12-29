@@ -61,6 +61,12 @@ def check(page, base):
         palette.evaluate("el => Promise.all(el.getAnimations({subtree: true}).map(a => a.finished.catch(() => {})))")
         assert abs(page.evaluate("scrollY") - 480) <= 4
 
+    # Po dojezdu uvolnit vrstvy listů i v případě, že paleta zůstala v záběru.
+    leaf = palette.locator("[style]").first
+    expect(leaf).to_have_css("will-change", "auto")
+    padding = page.evaluate("getComputedStyle(document.documentElement).scrollPaddingBottom")
+    expect(page.locator(".mobile-cta")).to_have_attribute("inert", "")
+
     # Schování lišty během dalšího tahu nesmí znovu nastartovat paletu
     # ani měnit měřítko fotek ve chvíli, kdy se objevují služby.
     for y, h in [(520, 780), (600, 805), (680, 844)]:
@@ -73,7 +79,14 @@ def check(page, base):
     expect(image).to_have_css("opacity", "1")
     expect(image.locator(".media__parallax")).to_have_css("transform", "none")
 
+    # Rychlý přejezd přes celý vzorník a zpět nesmí změnit odsazení dokumentu.
+    page.evaluate("window.scrollTo({top: 1350, behavior: 'instant'})")
+    page.locator(".mobile-cta:not([inert])").wait_for()
+    assert page.evaluate("getComputedStyle(document.documentElement).scrollPaddingBottom") == padding
+    assert page.evaluate("parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom) > 0")
     page.evaluate("window.scrollTo({top: 0, behavior: 'instant'})")
+    expect(page.locator(".mobile-cta")).to_have_attribute("inert", "")
+    expect(leaf).to_have_css("will-change", "auto")
     for w, h in [(320, 568), (600, 960), (768, 1024), (1024, 768), (1366, 768), (1920, 1080), (2560, 1440)]:
         page.set_viewport_size({"width": w, "height": h})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), w
@@ -85,8 +98,7 @@ def check(page, base):
     page.set_viewport_size({"width": 390, "height": 844})
     page.evaluate("window.scrollTo({top: 1650, behavior: 'instant'})")
     page.locator(".mobile-cta:not([inert])").wait_for()
-    # Po změně rozměrů a dokončení posunu už skryté listy nepotřebují vlastní vrstvy.
-    expect(palette.locator("[style]").first).to_have_css("will-change", "auto")
+    expect(leaf).to_have_css("will-change", "auto")
     menu = page.locator("#mobile-menu")
 
     def tap_toggle():

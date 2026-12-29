@@ -14,19 +14,20 @@ const colours = [
 
 export function Swatches() {
   const [closed, setClosed] = useState(false);
-  const ref = useRef<HTMLButtonElement>(null);
+  const coverRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const button = ref.current;
-    if (!button || !("IntersectionObserver" in window) || !window.matchMedia("(pointer: coarse)").matches) return;
+    const cover = coverRef.current;
+    const button = cover?.closest("button");
+    if (!cover || !button || !window.matchMedia("(pointer: coarse)").matches) return;
 
-    // Neskládat všechny listy do jedné vrstvy uprostřed tahu. Uvolnění
-    // naplánujeme až mimo výřez a po zastavení setrvačného posunu.
+    // Kryt se otáčí po celou dobu rozevírání i zavírání. Po dojezdu animace
+    // a posunu už jednotlivé listy vlastní vrstvy nepotřebují ani při návratu.
     let timer = 0;
     const scheduleRelease = () => {
       clearTimeout(timer);
       timer = window.setTimeout(() => {
-        button.removeAttribute("data-near");
+        button.removeAttribute("data-moving");
         window.removeEventListener("scroll", scheduleRelease);
       }, 200);
     };
@@ -34,25 +35,26 @@ export function Swatches() {
       clearTimeout(timer);
       window.removeEventListener("scroll", scheduleRelease);
     };
-    const observer = new IntersectionObserver(entries => {
-      // Při otočení a posunu může přijít několik změn pro stejný vzorník.
-      if (entries[entries.length - 1].isIntersecting) {
+    const sync = () => {
+      if (cover.getAnimations().some(animation => animation.playState === "running")) {
         cancelRelease();
-        button.setAttribute("data-near", "");
-      } else if (button.hasAttribute("data-near")) {
+        button.setAttribute("data-moving", "");
+      } else if (button.hasAttribute("data-moving")) {
         window.addEventListener("scroll", scheduleRelease, { passive: true });
         scheduleRelease();
       }
-    }, { rootMargin: "100px 0px" });
-    observer.observe(button);
+    };
+    const events = ["transitionrun", "transitionend", "transitioncancel"];
+    events.forEach(event => cover.addEventListener(event, sync));
+    sync(); // První rozevření může začít ještě před načtením skriptů.
     return () => {
-      observer.disconnect();
+      events.forEach(event => cover.removeEventListener(event, sync));
       cancelRelease();
     };
   }, []);
 
   return (
-    <button ref={ref} className={s.sample} type="button" aria-label="Barevný vzorník" aria-expanded={!closed}
+    <button className={s.sample} type="button" aria-label="Barevný vzorník" aria-expanded={!closed}
       data-inquiry-clearance=""
       onClick={() => setClosed(!closed)}>
       <span className={s.fan} aria-hidden="true">
@@ -65,7 +67,7 @@ export function Swatches() {
             <span className={s.number}>{String(i + 1).padStart(2, "0")}</span>
           </span>
         ))}
-        <span className={s.cover}>
+        <span ref={coverRef} className={s.cover}>
           <span className={s.label}><img alt="" src="/visibly-logo.svg" width="72" height="72" draggable={false} /></span>
           <span className={s.registration} />
           <span className={s.inks} />

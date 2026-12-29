@@ -3694,8 +3694,18 @@ body:has(.mobile-menu[open]) .mobile-cta {
   transition: opacity .16s, visibility 0s .16s;
 }
 
-:root:not([data-consent="ask"]):has(.mobile-cta:not([inert])) {
-  scroll-padding-bottom: calc(7rem + env(safe-area-inset-bottom));
+/* Na dotykové homepage neměníme při přejezdu přes vzorník styl celého
+   dokumentu. Rezerva pro posun na odkaz je stejná před i po nástupu lišty. */
+@media (pointer: coarse) {
+  :root:not([data-consent="ask"]):has(.hero--home),
+  :root:not([data-consent="ask"]):not(:has(.hero--home)):has(.mobile-cta:not([inert])) {
+    scroll-padding-bottom: calc(7rem + env(safe-area-inset-bottom));
+  }
+}
+@media not (pointer: coarse) {
+  :root:not([data-consent="ask"]):has(.mobile-cta:not([inert])) {
+    scroll-padding-bottom: calc(7rem + env(safe-area-inset-bottom));
+  }
 }
 
 .mobile-cta__inquiry {
