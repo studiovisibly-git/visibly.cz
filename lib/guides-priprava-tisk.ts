@@ -44,6 +44,9 @@ export const guidesPripravaTisk: Guide[] = [
       { link: { label: "Spočítat rozlišení fotky po ořezu na A3 až A0", href: "/pruvodce/rozmery-plakatu-a-rozliseni-pro-tisk" } },
       { link: { label: "Jak vybrat banner a uchycení", href: "/pruvodce/jak-vybrat-reklamni-banner" } },
       { link: { label: "Požadavky na tisk bannerů a plachet", href: "/tisk/bannery-a-plachty" } },
+      { h3: "A když grafika zajíždí do stojanu?" },
+      { p: "U roll-upu vycházejte ze šablony konkrétní sestavy. Spodní část pásu se schová v kazetě, proto do ní protáhněte pozadí a text posuňte výš." },
+      { link: { label: "Podívat se na tiskový soubor a sestavený roll-up", href: "/pruvodce/jak-pripravit-grafiku-na-roll-up" } },
       { h2: "Poslední kontrola před odesláním" },
       {
         checklist: [
@@ -118,7 +121,7 @@ export const guidesPripravaTisk: Guide[] = [
     detail: { src: "/images/technologie/vzorek-oko.webp", alt: "Zpevněný lem plachty s kovovým okem" },
     featured: { position: 1, title: "Vybrat materiál na banner" },
     cover: { src: "/images/technologie/vzorky-povrch.webp", alt: "Stejný žlutočerný motiv na plné bannerovině a na síťovině" },
-    modified: "2026-12-28",
+    modified: "2026-12-29",
     category: "Tisk",
     title: "Jak vybrat reklamní banner",
     metaTitle: "Jak vybrat reklamní banner na plot, fasádu a lešení | Visibly",
@@ -137,6 +140,7 @@ export const guidesPripravaTisk: Guide[] = [
           "U stávající konstrukce vyfoťte celek i detail uchycení. Připište, jestli je místo vystavené větru.",
         ],
       },
+      { link: { label: "Vyzkoušet velikost písma na banneru z 5 až 20 metrů", href: "/pruvodce/velikost-pisma-na-banner" } },
       { h2: "Proč dvě menší plachty potřebují víc lemu?" },
       {
         p: "Při nacenění počítáme vedle potištěné plochy také délku lemu a počet ok. Při lemování po celém obvodu vychází tento rozdíl.",

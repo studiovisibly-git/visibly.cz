@@ -1,0 +1,17 @@
+.study { container-type: inline-size; font-variant-numeric: tabular-nums; }
+.scene { width: 100%; display: block; margin-bottom: 1.15rem; }
+.scene text { font-family: var(--font-satoshi), sans-serif; letter-spacing: 0; }
+.caption strong {
+  display: block;
+  font-size: clamp(1.6rem, 5cqi, 2.5rem);
+  line-height: 1.08;
+  letter-spacing: -.035em;
+  margin: 1.55rem 0 .75rem;
+}
+.caption > div + div { color: var(--muted); font-size: var(--fs-small); line-height: 1.45; margin: .75rem 0 1rem; }
+.caption a { display: flex; width: fit-content; align-items: center; min-height: 44px; }
+@container (max-width: 29rem) {
+  .study fieldset legend { width: 100%; }
+  .study fieldset span { padding-inline: .75em; }
+}
+@media (scripting: none) { .study fieldset { display: none; } }

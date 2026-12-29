@@ -1,3 +1,5 @@
+import type { BannerDistance } from "./banner-reading";
+
 /** Centimetry ve formuláři i v odkazu. Přijímáme desetinnou čárku i tečku. */
 export function printSize(width: string | null, height: string | null) {
   function cm(value: string | null) {
@@ -17,7 +19,7 @@ export function printSize(width: string | null, height: string | null) {
 }
 
 /** Modelový lem vede po celém obvodu každého kusu. Neurčuje počet ani rozteč ok. */
-export function bannerSize(width: string | null, height: string | null, quantity: string | null) {
+export function bannerSize(width: string | null, height: string | null, quantity: string | null, distance?: BannerDistance) {
   const size = printSize(width, height);
   if (!size || !quantity || !/^\d{1,4}$/.test(quantity) || Number(quantity) === 0) return null;
   const count = Number(quantity);
@@ -29,6 +31,6 @@ export function bannerSize(width: string | null, height: string | null, quantity
   return {
     ...size, count,
     area: format(sqm), hem: format(edge),
-    href: `/kontakt?sluzba=bannery-a-plachty&sirka=${size.w}&vyska=${size.h}&pocet=${count}#poptavka`,
+    href: `/kontakt?sluzba=bannery-a-plachty&sirka=${size.w}&vyska=${size.h}&pocet=${count}${distance ? "&vzdalenost=" + distance : ""}#poptavka`,
   };
 }

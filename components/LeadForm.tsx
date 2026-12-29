@@ -19,6 +19,7 @@ import { exteriorFields } from "@/lib/exterior-order";
 import { posFields } from "@/lib/pos-order";
 import { posterFields } from "@/lib/poster-order";
 import { objectDescription } from "@/lib/print-objects";
+import { bannerDistance } from "@/lib/banner-reading";
 import { bannerSize, printSize } from "@/lib/print-size";
 import { regionFields } from "@/lib/region-order";
 import { rentalFields } from "@/lib/rental-order";
@@ -285,10 +286,12 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const vehicle = !project && !produkt && !isTextile && oblast === OBLASTI.polep
     ? budget ?? vehicleFields(vehicleSlug, params.has("kalkulacka") ? null : params.get("rozsah")) : null;
   const isStorefront = (storefront !== null || region?.kind === "vyloha") && oblast === OBLASTI.polep;
+  const distance = isBanner && params.getAll("sluzba").length === 1 ? bannerDistance(params) : undefined;
+  const bannerBrief = distance ? `Nápis má být čitelný ze vzdálenosti ${distance} m.\n` : "";
   const objects = isObjectPrint ? objectDescription(params.get("predmety")) : "";
   const selection = oblast === OBLASTI.tisk ? poster ?? flyer ?? stationery ?? pos : isStorefront ? storefront : null;
   const localBrief = region && (localWrap || region.kind === "misto") ? region.description : "";
-  const popis = popisRucne ?? (localBrief + (objects || vehicle?.description || selection?.description || brief?.description || predvyplneno.popis));
+  const popis = popisRucne ?? (localBrief + (bannerBrief || objects || vehicle?.description || selection?.description || brief?.description || predvyplneno.popis));
   const isCombined = oblast === MULTIPLE;
   // Příjem eviduje jedinou oblast. První výběr určí zařazení, celý seznam patří do zadání.
   const serviceList = isCombined

@@ -1,0 +1,77 @@
+.study {
+  container-type: inline-size;
+  font-size: var(--fs-body);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+.stage, .empty {
+  width: 100%;
+  aspect-ratio: 3550 / 2500;
+  position: relative;
+  margin-bottom: 1.25rem;
+}
+.stage {
+  background: linear-gradient(128deg, #f8f2e7, #dfd7ca 75%, #ebe3d5);
+  color: #211e1a;
+  forced-color-adjust: none;
+}
+.stage svg { display: block; width: 100%; }
+.shadow { filter: drop-shadow(12px 23px 24px #4d341452); }
+.dimension {
+  position: absolute;
+  top: 4.5%;
+  left: 44.23%;
+  font-size: clamp(.74rem, 3cqi, 1.125rem);
+  line-height: 1.16;
+}
+.dimension strong { display: block; font-size: 5.4cqi; letter-spacing: -.035em; }
+.empty { display: grid; place-items: center; text-align: center; background: var(--surface); }
+.controls {
+  display: grid;
+  align-items: end;
+  grid-template-columns: minmax(11rem,.8fr) minmax(0,1.65fr);
+  gap: 1.75rem;
+  margin-bottom: 1.5rem;
+  font-size: var(--fs-small);
+}
+.extra input {
+  display: block;
+  width: 100%;
+  margin-top: .5rem;
+  min-height: 44px;
+  padding: 0 0 .35rem;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid currentColor;
+  border-radius: 0;
+  color: inherit;
+  font: 500 clamp(1.25rem, 5cqi, 2.25rem)/1.2 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+.extra input[aria-invalid] { border-bottom-style: dashed; }
+.controls .slider { grid-template-columns: minmax(0,1fr) auto; gap: .5rem; margin-top: 0; }
+.controls .slider input { grid-area: 2 / 1 / 3 / -1; }
+.study [role="status"] { font-weight: 500; text-wrap: pretty; }
+.study [role="status"] strong {
+  display: block;
+  margin-bottom: .5rem;
+  font-size: var(--fs-h3);
+  line-height: 1.25;
+  letter-spacing: -.025em;
+}
+.note { margin-top: .75rem; font-size: var(--fs-small); line-height: 1.45; color: var(--muted); text-wrap: pretty; }
+.study figcaption a { display: flex; width: fit-content; padding-block: .5rem; min-height: 44px; align-items: center; }
+.study figcaption a:first-of-type { margin-top: .625rem; }
+@container (max-width: 35rem) {
+  .controls { grid-template-columns: 1fr; gap: .9rem; margin-bottom: 1rem; }
+  .extra { display: grid; align-items: center; grid-template-columns: 1fr 5rem; gap: 1rem; }
+  .extra input { margin-top: 0; text-align: right; padding-bottom: 0; }
+  .study fieldset legend { width: 100%; }
+}
+@container (max-width: 26rem) {
+  .study fieldset span { padding-inline: .75em; }
+  .study figcaption a { font-size: var(--fs-small); text-wrap: balance; }
+}
+@media (scripting: none) {
+  .study fieldset, .controls, .hint { display: none; }
+}

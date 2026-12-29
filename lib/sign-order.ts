@@ -1,7 +1,16 @@
 export const SIGN_SLUG = "reklamni-cedule";
 
 const materials = { dibond: "Dibond", pvc: "PVC", plexi: "Plexisklo" } as const;
+const graphics = { uv: "přímý UV tisk", folie: "polep fólií" } as const;
+
+export function signGraphic(params: Pick<URLSearchParams, "getAll">) {
+  const values = params.getAll("grafika");
+  const key = values[0];
+  return values.length === 1 && (key === "uv" || key === "folie") ? key : null;
+}
+
 export type SignOrder = {
+  graphic: keyof typeof graphics | null;
   material: keyof typeof materials | null;
   mount: "ano" | "ne" | null;
   width: string;
@@ -27,6 +36,7 @@ function isDistance(value: number | null): value is number {
 export function signInquiryUrl(order: SignOrder | null): string {
   const query = new URLSearchParams({ sluzba: SIGN_SLUG });
   if (order) {
+    if (order.graphic === "uv" || order.graphic === "folie") query.set("grafika", order.graphic);
     if (isMaterial(order.material)) query.set("material", order.material);
     if (order.mount === "ano" || order.mount === "ne") query.set("montaz", order.mount);
     const size = signSize(order.width, order.height);
@@ -53,6 +63,8 @@ export function signFields(params: Pick<URLSearchParams, "getAll" | "has">) {
   const meters = single("vzdalenost");
   const distance = /^\d{1,2}$/.test(meters) ? Number(meters) : null;
   let description = "";
+  const graphic = signGraphic(params);
+  if (graphic) description += `Grafika: ${graphics[graphic]}\n`;
   if (isMaterial(material)) description += `Materiál: ${materials[material]}\n`;
   if (mount === "ano" || mount === "ne") description += `Montáž: ${mount}\n`;
   if (isDistance(distance)) description += `Čitelnost ze vzdálenosti ${distance} m\n`;

@@ -352,6 +352,9 @@ const STRANKY: Record<string, Stranka> = {
 const TEXTILE = "/reklama/reklamni-textil";
 const CATALOG = TEXTILE + "/katalog-malfini";
 const printGuideServices: Record<string, string> = {
+  "/pruvodce/uv-tisk-na-desku-nebo-polep": "/reklama/reklamni-cedule",
+  "/pruvodce/jak-pripravit-grafiku-na-roll-up": "/tisk/roll-upy",
+  "/pruvodce/velikost-pisma-na-banner": "/tisk/bannery-a-plachty",
   "/pruvodce/jak-pripravit-pdf-pro-tisk-z-canvy": "/tisk/letaky",
   "/pruvodce/rozmery-plakatu-a-rozliseni-pro-tisk": "/tisk/plakaty",
   "/pruvodce/jak-zmerit-etiketu-na-lahev-nebo-sklenici": "/tisk/samolepky-a-folie",

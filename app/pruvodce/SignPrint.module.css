@@ -1,0 +1,37 @@
+.study {
+  container-type: inline-size;
+  font-size: var(--fs-body);
+  line-height: 1.45;
+}
+.scene {
+  width: 100%;
+  display: block;
+  background: linear-gradient(132deg, #f8f2e7, #dfd7ca 75%, #ebe3d5);
+  forced-color-adjust: none;
+}
+.shadow { filter: drop-shadow(6px 12px 10px #35241552); }
+.note {
+  color: var(--muted);
+  font-size: var(--fs-small);
+  margin: .7rem 0 1.25rem;
+  text-wrap: pretty;
+}
+.study [role="status"] { font-weight: 500; text-wrap: pretty; }
+.study strong {
+  display: block;
+  font-size: var(--fs-h3);
+  line-height: 1.25;
+  letter-spacing: -.025em;
+  margin-bottom: .5rem;
+}
+.study a { display: flex; align-items: center; min-height: 44px; margin-top: .75rem; }
+@container (max-width: 27rem) {
+  .study fieldset legend { width: 100%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hours { animation: apply .55s var(--ease-out); }
+  .lift { animation: peel .7s var(--ease-out); transform-origin: -48px 6px; }
+}
+@keyframes apply { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes peel { from { rotate: 12deg; } to { rotate: 0deg; } }
+@media (scripting: none) { .study fieldset { display: none; } }

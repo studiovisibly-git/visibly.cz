@@ -34,6 +34,7 @@ export const solventDetail: TechnologyDetailContent = {
         links: [
           { label: "Bannery a plachty", href: "/tisk/bannery-a-plachty" },
           { label: "Roll-upy", href: "/tisk/roll-upy" },
+          { label: "Grafika do kazety roll-upu", href: "/pruvodce/jak-pripravit-grafiku-na-roll-up" },
           { label: "Velkoformátový tisk", href: "/tisk/velkoformatovy-tisk" },
         ],
       },

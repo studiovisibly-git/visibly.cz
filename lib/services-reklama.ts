@@ -50,6 +50,7 @@ export const reklamaServices: ServicePage[] = [
       },
     ],
     guides: [
+      { label: "UV tisk na desku, nebo polep fólií?", href: "/pruvodce/uv-tisk-na-desku-nebo-polep" },
       { label: "Jaký materiál na reklamní ceduli", href: "/pruvodce/jaky-material-na-reklamni-ceduli" },
       { label: "Jak označit provozovnu", href: "/pruvodce/jak-oznacit-provozovnu" },
       { label: "Světelná reklama nebo cedule", href: "/pruvodce/svetelna-reklama-nebo-cedule" },

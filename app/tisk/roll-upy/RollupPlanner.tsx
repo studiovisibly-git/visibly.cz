@@ -5,7 +5,7 @@ import { InquiryButton } from "@/components/FinalCta";
 import { SectionHead } from "@/components/Sections";
 import hub from "@/components/ServiceHub.module.css";
 import { registerProductInquiry } from "@/lib/product-inquiry";
-import { rollupCount, rollupDate, rollupInquiryUrl, rollupSidesAllowed, type RollupOrder } from "@/lib/rollup-order";
+import { rollupExampleOrder, rollupCount, rollupDate, rollupInquiryUrl, rollupSidesAllowed, type RollupOrder } from "@/lib/rollup-order";
 import { ProductView } from "./ProductView";
 import s from "./Rollup.module.css";
 
@@ -41,7 +41,11 @@ function SizedPreview({ width, twoSided }: { width: number; twoSided: boolean })
 export function RollupPlanner() {
   const [order, setOrder] = useState(empty);
   const [today, setToday] = useState("");
-  useEffect(() => { setToday(prague.format(new Date())); }, []);
+  useEffect(() => {
+    setToday(prague.format(new Date()));
+    const selection = rollupExampleOrder(new URLSearchParams(window.location.search));
+    if (selection) setOrder(current => ({ ...current, ...selection }));
+  }, []);
 
   const { variant, width, sides, quantity, artwork, date, delivery } = order;
   const count = rollupCount(quantity);

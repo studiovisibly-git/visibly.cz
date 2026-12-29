@@ -4,15 +4,19 @@ import { useEffect, useState, type ReactNode } from "react";
 import { InquiryButton } from "@/components/FinalCta";
 import hub from "@/components/ServiceHub.module.css";
 import { registerProductInquiry } from "@/lib/product-inquiry";
-import { signInquiryUrl, signSize, type SignOrder } from "@/lib/sign-order";
+import { signGraphic, signInquiryUrl, signSize, type SignOrder } from "@/lib/sign-order";
 import { SignStudy } from "./SignStudy";
 import s from "./Sign.module.css";
 
-const empty: SignOrder = { material: null, mount: null, width: "", height: "", distance: null };
+const empty: SignOrder = { graphic: null, material: null, mount: null, width: "", height: "", distance: null };
 const area = new Intl.NumberFormat("cs-CZ", { maximumFractionDigits: 4 });
 
 export function SignPlanner({ street, children }: { street: ReactNode; children: ReactNode }) {
   const [order, setOrder] = useState(empty);
+  useEffect(() => {
+    const graphic = signGraphic(new URLSearchParams(window.location.search));
+    if (graphic) setOrder(current => ({ ...current, graphic }));
+  }, []);
   const [dirtySize, setDirtySize] = useState(false);
   const update = (patch: Partial<SignOrder>) => setOrder(current => ({ ...current, ...patch }));
   const size = signSize(order.width, order.height);
@@ -72,6 +76,18 @@ export function SignPlanner({ street, children }: { street: ReactNode; children:
                 <label key={label}>
                   <input type="radio" name="material" value={id ?? ""} checked={order.material === id}
                     onChange={() => update({ material: id })} />
+                  <span>{label}</span>
+                </label>
+              )}
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Grafika na desce</legend>
+            <div>
+              {([["uv", "UV tisk"], ["folie", "Polep"], [null, "Poradit"]] as const).map(([id, label]) =>
+                <label key={label}>
+                  <input type="radio" name="grafika" value={id ?? ""} checked={order.graphic === id}
+                    onChange={() => update({ graphic: id })} />
                   <span>{label}</span>
                 </label>
               )}

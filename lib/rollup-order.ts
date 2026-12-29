@@ -37,6 +37,14 @@ export function rollupDate(value: string): string | null {
   return `${day}. ${month}. ${year}`;
 }
 
+export function rollupExampleOrder(params: Pick<URLSearchParams, "getAll">) {
+  const variants = params.getAll("varianta"), widths = params.getAll("sirka");
+  if (variants.length !== 1) return null;
+  if (variants[0] === "vymena" && !widths.length) return { variant: "vymena", width: null } as const;
+  if (variants[0] === "nova" && widths.length === 1 && widths[0] === "85") return { variant: "nova", width: "85" } as const;
+  return null;
+}
+
 export function rollupInquiryUrl(order: RollupOrder | null) {
   const query = new URLSearchParams({ sluzba: ROLLUP_SLUG });
   if (order) {

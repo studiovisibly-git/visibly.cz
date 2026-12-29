@@ -198,7 +198,7 @@ export type StudioPage = IdentityDetailPage | WebDetailPage;
 export type ServicePage = StandardServicePage | BrandingDetailPage | GiftDetailPage | LetterDetailPage | WayfindingDetailPage | OutdoorDetailPage | SignDetailPage | LightDetailPage | IdentityDetailPage | PrintDetailPage | VehicleDetailPage | StorefrontDetailPage | CutDetailPage | InteriorWrapDetailPage;
 
 export type GuideBlock =
-  | { study: "bleed" | "vector" | "laminate" | "crop" | "brief" | "hem" | "canvaProof" | "posterResolution" | "labelMeasure" }
+  | { study: "bleed" | "vector" | "laminate" | "crop" | "brief" | "hem" | "canvaProof" | "posterResolution" | "labelMeasure" | "signPrint" | "rollupProof" | "bannerReading" }
   | { link: LinkItem }
   | { h2: string }
   | { h3: string }
@@ -223,7 +223,7 @@ export type Guide = {
   /** Synonyma a další tvary slov pro místní hledání. */
   searchTerms?: string;
   featured?: { position: number; title: string };
-  pictureFocus?: "top";
+  pictureFocus?: "top" | "first-top";
   /** Druhý snímek do úvodní dvojice, například detail uchycení. */
   detail?: { src: string; alt: string };
   cover: { src: string; alt: string };

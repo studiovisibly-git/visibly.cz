@@ -46,6 +46,7 @@ export const tiskServices: ServicePage[] = [
       },
     ],
     guides: [
+      { label: "Velikost písma na banner", href: "/pruvodce/velikost-pisma-na-banner" },
       { label: "Rozměry plakátů A3 až A0 v pixelech", href: "/pruvodce/rozmery-plakatu-a-rozliseni-pro-tisk" },
       { label: "Jak připravit data pro tisk", href: "/pruvodce/jak-pripravit-data-pro-tisk" },
     ],
@@ -93,6 +94,7 @@ export const tiskServices: ServicePage[] = [
       },
     ],
     guides: [
+      { label: "Zkouška čitelnosti nápisu z 5 až 20 m", href: "/pruvodce/velikost-pisma-na-banner" },
       { label: "Jak připravit data pro tisk", href: "/pruvodce/jak-pripravit-data-pro-tisk" },
       { label: "Další možnosti velkoformátového tisku", href: "/tisk/velkoformatovy-tisk" },
     ],
@@ -147,6 +149,7 @@ export const tiskServices: ServicePage[] = [
       },
     ],
     guides: [
+      { label: "Kdy na ceduli použít fólii", href: "/pruvodce/uv-tisk-na-desku-nebo-polep" },
       { label: "Změřit etiketu na lahev nebo sklenici", href: "/pruvodce/jak-zmerit-etiketu-na-lahev-nebo-sklenici" },
       { label: "Jak připravit data pro tisk", href: "/pruvodce/jak-pripravit-data-pro-tisk" },
       { label: "Velkoformátový tisk", href: "/tisk/velkoformatovy-tisk" },
@@ -314,6 +317,7 @@ export const tiskServices: ServicePage[] = [
       },
     ],
     guides: [
+      { label: "Jak připravit grafiku na roll-up 85 × 200 cm", href: "/pruvodce/jak-pripravit-grafiku-na-roll-up" },
       { label: "Jak připravit data pro tisk", href: "/pruvodce/jak-pripravit-data-pro-tisk" },
       { label: "Bannery a plachty na ven", href: "/tisk/bannery-a-plachty" },
     ],

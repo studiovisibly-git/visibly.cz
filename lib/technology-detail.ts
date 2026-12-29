@@ -75,7 +75,7 @@ export const technologyDetails: Record<string, TechnologyDetailContent> = {
       title: ["Kam přijde", "vaše cedule?"],
       intro: "Podle místa vybereme nosnou desku, podle montáže navrhneme hranu a otvory.",
       items: [
-        { title: "Na fasádu nebo k vjezdu", text: "Hliníková kompozitní deska drží rovinu. Rozměr panelu, umístění otvorů i kotvení sladíme s podkladem.", detail: { label: "Materiál", value: "Dibond, hliníkový kompozit" }, links: [{ label: "Reklamní cedule", href: "/reklama/reklamni-cedule" }] },
+        { title: "Na fasádu nebo k vjezdu", text: "Hliníková kompozitní deska drží rovinu. Rozměr panelu, umístění otvorů i kotvení sladíme s podkladem.", detail: { label: "Materiál", value: "Dibond, hliníkový kompozit" }, links: [{ label: "Reklamní cedule", href: "/reklama/reklamni-cedule" }, { label: "Přímý tisk, nebo polep?", href: "/pruvodce/uv-tisk-na-desku-nebo-polep" }] },
         { title: "Ke dveřím a na rozcestí", text: "Čísla pokojů, směrovky a názvy místností vyrobíme v jedné sérii. Pro další patro stačí doplnit seznam.", detail: { label: "Materiál", value: "Kompozit, plexisklo" }, links: [{ label: "Orientační systémy", href: "/reklama/orientacni-systemy" }] },
         { title: "Do vitríny a prodejny", text: "Lehké desky se hodí na krátkou kampaň. Na čirém plexiskle můžeme část grafiky nechat průhlednou.", detail: { label: "Materiál", value: "Pěněné PVC, plexisklo, výstavní deska" }, links: [{ label: "POS materiály", href: "/tisk/pos-materialy" }] },
       ],
@@ -126,7 +126,7 @@ export const technologyDetails: Record<string, TechnologyDetailContent> = {
       title: ["Kde bude", "grafika viset?"],
       intro: "Z fotografie místa vyčteme měřítko, způsob uchycení i směr, odkud lidé přicházejí.",
       items: [
-        { title: "Na plot nebo mezi sloupy", text: "Plnou plachtu zakončíme zesíleným lemem s oky nebo tunelem pro tyč. Typ a rozteč uchycení určíme podle místa.", detail: { label: "Materiál", value: "Plná bannerovina, neprůsvitný blockout" }, links: [{ label: "Bannery a plachty", href: "/tisk/bannery-a-plachty" }] },
+        { title: "Na plot nebo mezi sloupy", text: "Plnou plachtu zakončíme zesíleným lemem s oky nebo tunelem pro tyč. Typ a rozteč uchycení určíme podle místa.", detail: { label: "Materiál", value: "Plná bannerovina, neprůsvitný blockout" }, links: [{ label: "Bannery a plachty", href: "/tisk/bannery-a-plachty" }, { label: "Zkouška čitelnosti banneru", href: "/pruvodce/velikost-pisma-na-banner" }] },
         { title: "Na lešení nebo fasádu", text: "Pro rozměrnou plochu vystavenou větru prověříme síťovinu mesh a dělení na díly. Uchycení sladíme s konstrukcí.", detail: { label: "Materiál", value: "Síťovina mesh" }, links: [{ label: "Venkovní reklama", href: "/reklama/venkovni-reklama" }] },
         { title: "Do billboardu nebo citylightu", text: "Do světelného boxu patří prosvětlovací médium. U billboardu připravíme díly a přesahy podle požadavků provozovatele.", detail: { label: "Podklady k ploše", value: "Viditelný formát, přesahy a specifikace provozovatele" }, links: [{ label: "Billboardy a citylighty", href: "/tisk/billboardy-a-citylighty" }] },
       ],

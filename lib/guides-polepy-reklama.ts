@@ -260,7 +260,7 @@ export const guidesPolepyReklama: Guide[] = [
     breakAfter: 3,
     detail: { src: "/images/cedule/dibond.webp", alt: "Detail sendvičové desky s hliníkovými vrstvami na obou stranách" },
     cover: { src: "/images/realizace-ribenhouse-cedulky-optimized.jpg", alt: "Stříbrná směrovka s čísly apartmánů a šipkami v Riben House" },
-    modified: "2026-12-28",
+    modified: "2026-12-29",
     category: "Reklama",
     title: "Jaký materiál zvolit na reklamní ceduli",
     metaTitle: "Dibond, PVC, nebo plexi? Výběr reklamní cedule | Visibly",
@@ -289,6 +289,7 @@ export const guidesPolepyReklama: Guide[] = [
         p: "V pražském Riben House jsme chtěli na každé směrovce zachovat stříbrný povrch kolem čísla a šipky. Cedulky jsme vyfrézovali z dibondu se zaoblenými rohy a značení vytiskli UV tiskem přímo na desku.",
       },
       { link: { label: "Směrovky pro apartmány Riben House", href: "/realizace/ribenhouse" } },
+      { link: { label: "Porovnat přímý UV tisk a polep na stejné desce", href: "/pruvodce/uv-tisk-na-desku-nebo-polep" } },
       { h2: "Jak porovnat cenu dvou cedulí?" },
       {
         p: "U obou variant zadejte stejný rozměr a grafiku. Ověřte si, zda cena zahrnuje i řezání do tvaru, otvory, úchyty, dopravu a montáž. U cedule nad vchodem může cenu změnit i přístup k fasádě.",

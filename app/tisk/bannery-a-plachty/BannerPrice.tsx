@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { LinkLabel } from "@/components/LinkLabel";
 import { PrintProof } from "@/components/SizeStudy";
 import styles from "@/components/SizeStudy.module.css";
+import { readBannerExample, type BannerDistance } from "@/lib/banner-reading";
 import { bannerSize } from "@/lib/print-size";
 import { registerProductInquiry } from "@/lib/product-inquiry";
 
@@ -33,7 +34,16 @@ export function BannerPrice({ label }: { label: string }) {
   const [height, setHeight] = useState("100");
   const [quantity, setQuantity] = useState("1");
   const [edited, setEdited] = useState(false);
-  const order = bannerSize(width, height, quantity);
+  const [distance, setDistance] = useState<BannerDistance>();
+  useEffect(() => {
+    const example = readBannerExample(new URLSearchParams(window.location.search));
+    if (!example) return;
+    setWidth(example.width);
+    setHeight(example.height);
+    setDistance(example.distance);
+    setEdited(true);
+  }, []);
+  const order = bannerSize(width, height, quantity, distance);
   const selected = edited && order?.href;
   useEffect(() => {
     if (selected) return registerProductInquiry(selected);
@@ -56,6 +66,10 @@ export function BannerPrice({ label }: { label: string }) {
             <button type="button" onClick={() => preset(200, 100)}>Plot 2 × 1 m</button>
             <button type="button" onClick={() => preset(400, 200)}>Fasáda 4 × 2 m</button>
           </div>
+          {distance && <div className="banner-presets">
+            <span>Čitelnost ze vzdálenosti {distance} m</span>
+            <button type="button" onClick={() => setDistance(undefined)}>Odebrat vzdálenost</button>
+          </div>}
           <div className={`${styles.pair} banner-fields`} onChange={() => setEdited(true)}>
             <label>Šířka v cm<input inputMode="decimal" maxLength={7} autoComplete="off" value={width}
               onFocus={e => e.target.select()} onChange={e => setWidth(e.target.value)} /></label>
