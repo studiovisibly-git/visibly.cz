@@ -40,18 +40,21 @@ export function PhotoProvider({ children }: { children: ReactNode }) {
   return <Context.Provider value={studio}>{children}</Context.Provider>;
 }
 
-function FinishPicker({ onSelect }: { onSelect: () => void }) {
-  const { values, edit } = useContext(Context)!;
-  return <div role="group" aria-label="Provedení fotoobrazu" className={s.finishes}>
+function FinishPicker({ compare }: { compare?: { bare: boolean; hide: (bare: boolean) => void } }) {
+  const { values, edit, show } = useContext(Context)!;
+  function select(finish: PhotoFinish) {
+    edit({ finish });
+    if (compare) compare.hide(false);
+    else show("wall");
+  }
+  return <div role="group" aria-label={compare ? "Porovnání na stěně" : "Provedení fotoobrazu"}
+    className={compare ? s.compare : s.finishes}>
+    {compare && <button type="button" aria-pressed={compare.bare}
+      onClick={() => compare.hide(true)}>Bez obrazu</button>}
     {(["na-ramu", "do-ramu"] as const).map(finish =>
-      <button key={finish} type="button" aria-pressed={values.finish === finish}
-        onClick={() => { edit({ finish }); onSelect(); }}>
-        <svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-          {finish === "do-ramu"
-            ? <path d="M1 2h24v18H1zM4 5h18v12H4z"/>
-            : <path d="M1 5h20v15H1zM1 5l4-3h20v15l-4 3M21 5l4-3"/>}
-        </svg>
-        {photoFinishes[finish]}
+      <button key={finish} type="button" aria-pressed={!compare?.bare && values.finish === finish}
+        aria-label={photoFinishes[finish]} onClick={() => select(finish)}>
+        {compare ? (finish === "na-ramu" ? "Na rámu" : "Do rámu") : photoFinishes[finish]}
       </button>)}
   </div>;
 }
@@ -63,14 +66,9 @@ export function PhotoHero() {
   return <figure className={s.hero} data-pilot-enter data-pilot-controls="" data-inquiry-clearance="">
     <div className={s.wall}>
       <Wall {...preview} room={room} count={count ?? 1} bare={bare} hero />
-      <button aria-pressed={bare} className={s.compare} type="button" onClick={() => hide(!bare)}>
-        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-          <path d="M10 1v18M7 4H2v12h5m6-12h5v12h-5" />
-        </svg>{bare ? "S obrazem" : "Bez obrazu"}
-      </button>
+      <FinishPicker compare={{ bare, hide }} />
     </div>
     <figcaption>
-      <FinishPicker onSelect={() => hide(false)} />
       <Rooms active={room} choose={choose} />
       <button className={s.resize} type="button" onClick={() => {
         edit(width === 80 && height === 60 ? {width:"120",height:"80"} : {width:"80",height:"60"});
@@ -167,10 +165,10 @@ export function Planner() {
   return <div className={s.planner}>
     <div className={s.first} data-pilot-enter>
       <FilePicker />
-      <FinishPicker onSelect={() => show("wall")} />
+      <FinishPicker />
       <p className={s.finishHint} aria-live="polite">{values.finish === "na-ramu"
-        ? "Plátno napneme na rám skrytý za fotkou. Zepředu vidíte motiv až do krajů."
-        : "Fotku vytiskneme na fotopapír. Máte už rám? Zadejte rozměr původní fotky uvnitř."}</p>
+        ? "Rám je skrytý pod plátnem. Fotka sahá až do krajů."
+        : "Máte už rám? Změřte původní fotku uvnitř."}</p>
       <div className={s.sizes} role="group" aria-label="Vybrat formát v centimetrech">
         {[[40,30],[60,60],[80,60],[120,80]].map(([w,h]) =>
           <button type="button" key={w} aria-pressed={width===w && height===h}

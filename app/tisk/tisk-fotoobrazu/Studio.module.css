@@ -1,7 +1,7 @@
 .hero, .monitor, .form, .first { min-width: 0; }
 .hero button, .planner button { min-height: 44px; font-size: .96rem; font-weight: 700; }
 .hero :focus-visible, .planner :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-.hero figcaption, .toggle, .rooms, .resize, .compare, .picker, .upload, .quality, .axes, .zoom {
+.hero figcaption, .toggle, .rooms, .resize, .picker, .upload, .quality, .axes, .zoom {
   display: flex; align-items: center;
 }
 .hero figcaption, .quality, .axes { justify-content: space-between; gap: .75rem; }
@@ -13,7 +13,7 @@
   background: currentColor; transform: scaleX(0); transform-origin: left;
 }
 .rooms button[aria-pressed=true]::after, .toggle button[aria-pressed=true]::after { transform: scaleX(1); }
-.resize, .compare, .upload { gap: .55rem; }
+.resize, .upload { gap: .55rem; }
 .wall, .scene, .original, .cropMat, .invalid { position: relative; }
 .scene, .cropMat, .invalid { width: 100%; aspect-ratio: 1.5; background: var(--surface); overflow: hidden; }
 .scene { isolation: isolate; container-type: inline-size; --rim: .95cqw; }
@@ -52,11 +52,14 @@
 .wall { display: grid; grid-template-columns: minmax(0, 1fr); }
 .wall .scene, .compare { grid-area: 1 / 1; }
 .compare {
-  z-index: 1; align-self: end; justify-self: end; margin: .85rem; padding: 0 1rem;
-  color: #141412; background: #fff; border-radius: 2rem;
+  z-index: 1; align-self: end; justify-self: center;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  margin: clamp(.55rem, 1.4vw, 1.4rem); padding-inline: .5rem;
+  color: var(--ink); background: var(--paper); border-radius: 2rem;
 }
-.hero .compare { font-size: .85rem; }
-.compare:focus-visible { outline-color: #000; box-shadow: 0 0 0 6px white; }
+.hero .compare button { font-size: .875rem; padding-inline: .65rem; white-space: nowrap; }
+.compare button:focus-visible { outline-offset: -4px; }
+.wall:has([data-drawing=true]) .compare { grid-area: 2 / 1; margin-block: .4rem 0; }
 .caption, .hotel figcaption, .small, .toggle span {
   font-size: .9rem; font-weight: 500; color: var(--muted); line-height: 1.42; text-wrap: pretty;
 }
@@ -67,15 +70,22 @@
   align-items: start; gap: 1.55rem clamp(2.5rem, 6vw, 6rem);
 }
 .first { grid-area: first; padding-top: .4rem; }
-.finishes { width: 100%; display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem; }
-.finishes button {
-  display: flex; align-items: center; justify-content: center; gap: .6rem;
-  border: 1px solid var(--line); padding: .55rem .25rem;
+.finishes { display: flex; width: fit-content; gap: 1.5rem; margin-top: 1rem; }
+.finishes, .compare { position: relative; }
+.finishes button, .compare button { color: var(--muted); }
+.finishes button:is(:hover, [aria-pressed=true]), .compare button:is(:hover, [aria-pressed=true]) { color: inherit; }
+.finishes::after, .compare::after {
+  content: ""; position: absolute; pointer-events: none; background: currentColor;
+  height: 2px; bottom: .4rem; left: 0; width: calc(50% - .75rem);
 }
-.finishes button[aria-pressed=true] { border-color: var(--ink); background: var(--surface); }
-.finishes button:hover { border-color: var(--ink); }
-.first .finishes { margin-top: 1.3rem; }
-.finishHint { margin-top: .75rem; line-height: 1.45; text-wrap: pretty; }
+.finishes:has(:last-child[aria-pressed=true])::after { transform: translateX(calc(100% + 1.5rem)); }
+.compare::after {
+  width: calc((100% - 1rem) / 3); left: .5rem; bottom: .48rem;
+  clip-path: inset(0 22%);
+}
+.compare:has(:nth-child(2)[aria-pressed=true])::after { transform: translateX(100%); }
+.compare:has(:nth-child(3)[aria-pressed=true])::after { transform: translateX(200%); }
+.finishHint { margin-top: .2rem; font-size: .9rem; color: var(--muted); line-height: 1.42; text-wrap: pretty; }
 .form { grid-area: form; }
 .monitor { grid-area: monitor; }
 .toggle { gap: 1.45rem; margin-bottom: .55rem; }
@@ -131,6 +141,7 @@
 .steps li::before { content: counter(step, decimal-leading-zero); display: block; margin-bottom: 2.25rem; font-size: 1rem; font-weight: 700; }
 @media (min-width: 801px) { .hotel { grid-area: 1 / 1 / 3; } }
 @media (max-width: 1050px) {
+  .hero .compare button { font-size: .8125rem; padding-inline: .42rem; }
   .planner { gap: 1.5rem 2rem; grid-template-columns: 1.1fr 1fr; }
   .zoom label { width: 100%; }
   .sizes button { font-size: .9rem; }
@@ -141,7 +152,6 @@
   .steps p { max-width: 52ch; }
   .steps li::before { margin-bottom: 1rem; }
   .first { padding-top: 0; }
-  .hero .compare { margin: .45rem; padding: 0 .75rem; font-size: .78rem; }
   .hero button, .toggle button { font-size: .9rem; }
   .rooms { gap: .95rem; }
   .toggle { gap: 1rem; }
@@ -157,8 +167,7 @@
   :global(.product-opening):has(.hero) + :global(.product-index) { display: grid; grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 479px) {
-  .finishes button { font-size: .875rem; gap: .35rem; }
-  .finishes svg { width: 20px; }
+  .finishes button { font-size: .9rem; }
   .hero button, .toggle span, .planner label { font-size: .875rem; }
   .hero .rooms { gap: .7rem; }
   .resize { gap: .25rem; }
@@ -171,12 +180,13 @@
   .picker .upload { font-size: .9rem; padding-inline: .85rem; }
   .planner .zoom button { font-size: .815rem; }
 }
-@media (max-width: 365px) {
-  .finishes svg { display: none; }
+@media (max-width: 360px) {
+  .hero .compare button { padding-inline: .22rem; }
 }
 @media (prefers-reduced-motion:no-preference) {
   .picture::before { transition: scale .62s var(--ease-out), opacity .4s var(--ease-out); }
-  .finishes button { transition: background-color .35s, border-color .35s; }
+  .finishes button, .compare button { transition: color .25s; }
+  .finishes::after, .compare::after { transition: transform .45s var(--ease-out); }
   .room { transition: opacity .65s var(--ease-out); }
   .room[data-shown=true] { z-index: 0; }
   .picture {
