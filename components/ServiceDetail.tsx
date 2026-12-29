@@ -23,11 +23,12 @@ type DetailProps = {
   crumbs: LinkItem[];
   quote: LinkItem;
   aside?: ReactNode;
+  wide?: ReactNode;
   children: ReactNode;
 };
 
 /** Společný rám detailu. Mezi úvod a otázky patří výběr, praktická ukázka a zakázky. */
-export function ServiceDetail({ page, crumbs, quote, aside, children }: DetailProps) {
+export function ServiceDetail({ page, crumbs, quote, aside, wide, children }: DetailProps) {
   const film = page.heroMedia;
   const mark = "heightMark" in page ? page.heightMark : undefined;
   const collection = "printLayout" in page && page.printLayout === "objects";
@@ -61,7 +62,7 @@ export function ServiceDetail({ page, crumbs, quote, aside, children }: DetailPr
               <Link className="arrow-link" href={mark.href}><LinkLabel arrow="↓">{film.label}</LinkLabel></Link>
             </figcaption>
           </figure>
-        ) : (
+        ) : wide ?? (
           <div data-product={page.slug} className={`${styles.film} ${collection ? styles.collection : ""}`} data-pilot-enter>
             {film.src?.endsWith(".mp4")
               ? <LazyVideo src={film.src} webm={film.webm} poster={film.poster} label={film.alt} toggle />

@@ -1,0 +1,25 @@
+{
+  "generator": "ImageGen",
+  "prompt": "Use case: product-mockup\nAsset type: square 1:1 single editorial photograph for a Czech print studio.\nSubject: A full freestanding premium citylight (CLV) sidewalk advertising lightbox. It has a narrow black powder-coated metal frame, a discreet black base fixed to a dry stone-paved sidewalk and a single vertical rectangular blank poster under glass. The entire tall inner white poster is perfectly EMPTY, unprinted clean pale gray-white paper, width:height exactly 118.5:175 or 0.677. Subtle glass sheen near the edge only. The poster must be a clean four-corner rectangle, no rounded inner corners, with an unbroken black border. We will precisely apply artwork to the blank panel later.\nComposition: Centered in frame, close enough that this single lightbox fills 80 to 85 percent of the photograph height. Show its entire black frame, all four edges, base and the sidewalk below. Level professional eye-height camera, nearly straight-on head-on with only a sliver of the right side visible to show frame depth, architectural straight verticals. Sharp focus on the lightbox. Clear air on both sides.\nScene: Atmospheric, elegant Czech town centre tram stop at blue hour just after sunset, slightly out of focus ornate period facades, subtle soft golden lit windows, tram wires, cobalt blue sky and a few small glints of streetlight bokeh. Blue light in the surroundings and quiet warmth from the storefronts. Dry paving stones and believable contact shadows. High-end real architectural photography with a 50mm lens, natural textures and restrained colors.\nConstraints: One photograph only. Day-to-night light simulation will be added in code. No text anywhere on the panel, no poster design or logos, no readable signage or typography, no watermark, no people, no bench, no foreground car, no signpost or object obstructing the lightbox, no excessive glow or reflections.",
+  "image": "/images/billboardy/citylight.webp",
+  "width": 1254,
+  "height": 1254,
+  "posterCorners": {
+    "topLeft": [
+      331,
+      127
+    ],
+    "topRight": [
+      916,
+      125
+    ],
+    "bottomRight": [
+      918,
+      1047
+    ],
+    "bottomLeft": [
+      333,
+      1049
+    ]
+  }
+}

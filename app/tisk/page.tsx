@@ -114,8 +114,9 @@ const products = [
     slug: "billboardy-a-citylighty",
     text: "Pošlete nám rozměry od provozovatele plochy. Na billboard vytiskneme plakát na výlep, do citylightu zvolíme materiál pro prosvětlení.",
     label: "Nacenit tisk",
-    src: "/images/technologie/prehled-stroj.webp",
-    alt: "Detail barevného tisku ve velkoformátové tiskárně",
+    src: "/images/billboardy/detail.webp",
+    alt: "Detail barevného peří na plakátu s modrou rubovou stranou",
+    more: { label: "Vyzkoušet čitelnost", href: "/tisk/billboardy-a-citylighty#citelnost" },
   },
   {
     title: "POS materiály",

@@ -6,6 +6,8 @@ import { PosSections } from "./PosSections";
 import { StationerySections } from "./StationerySections";
 import { StickerSheet } from "./StickerSheet";
 import { ServiceDetail } from "./ServiceDetail";
+import { OutdoorSections } from "@/app/tisk/billboardy-a-citylighty/OutdoorSections";
+import { Roadside } from "@/app/tisk/billboardy-a-citylighty/Roadside";
 import { WallpaperSections } from "@/app/tisk/tapety/WallpaperSections";
 import { WallpaperHero, WallpaperProvider } from "@/app/tisk/tapety/Wallpaper";
 import { RollupHero } from "@/app/tisk/roll-upy/RollupHero";
@@ -81,10 +83,12 @@ export function ServicePageTemplate({ page }: { page: ServicePage }) {
       pos: PosSections,
       rollups: RollupSections,
       wallpaper: WallpaperSections,
+      outdoor: OutdoorSections,
       stickers: StickerSections,
     }[page.printLayout];
     const detail = (
       <ServiceDetail page={page} crumbs={crumbs} quote={quote}
+        wide={page.printLayout === "outdoor" ? <Roadside /> : undefined}
         aside={page.printLayout === "wallpaper" ? <WallpaperHero /> : page.printLayout === "rollups" ? <RollupHero /> : page.printLayout === "stickers" ? <StickerSheet media={page.heroMedia} /> : undefined}>
         <PrintSections quote={quote} />
       </ServiceDetail>
