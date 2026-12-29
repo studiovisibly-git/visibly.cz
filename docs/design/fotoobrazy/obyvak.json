@@ -1,0 +1,12 @@
+{
+  "generator": "ImageGen",
+  "image": "/images/fotoobrazy/obyvak.webp",
+  "width": 1536,
+  "height": 1024,
+  "prompt": "Use case: editorial architectural photography, clean background plate for web print studio. Generate a single HORIZONTAL LANDSCAPE 3:2 photograph. Elegant modern central European apartment, staged for a high-end furniture editorial. The most beautiful understated Scandinavian modern living room. A generous low wide sculptural two-piece contemporary sofa upholstered in delicious caramel cognac camel brown velvet, with a single soft ivory pillow. Thin chrome reading lamp with a white opaline sphere at FAR LEFT. At far right a tall airy delicate olive tree in a clay pot. Small dark walnut coffee table with a couple of books, warm oak floor, textured off-white rug. Warm side light from tall window out of frame grazes the wall and creates a few angled diffused luminous shadows to the side. Absolutely beautiful photographic lighting, warm bright fresh spring day, tactile, subtle film grain, real lived-in home. \nCRUCIAL FRAMING: architectural elevation exactly FRONT-ON facing FLAT plain light cream plaster wall, eye-level centered symmetrical composition, no vanishing points, no angled shot, no fisheye. Camera centered at middle of sofa, perfectly horizontal. The centered sofa is about 215 cm wide, covering 64 percent of photograph WIDTH, and placed in BOTTOM THIRD of image. Leave the entire upper 59 percent of image in the middle COMPLETELY BLANK pale neutral wall space with subtle texture. Need room to overlay a large photograph digitally later. No objects overlapping the CENTER 60 percent of image above the sofa. No artwork, no picture frame, no wall decorations, no molding, no text, no humans, no logos or watermarks, no ceiling, no shelves. One harmonious photorealistic 3:2 photograph. ",
+  "sceneWidthCm": 280,
+  "centerPercent": [
+    50,
+    31
+  ]
+}

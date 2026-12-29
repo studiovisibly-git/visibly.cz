@@ -1,0 +1,18 @@
+{
+  "generator": "ImageGen",
+  "prompt": "Use case: photorealistic-natural\nAsset type: single landscape 3:2 premium architectural photograph for trying a print on an empty wall.\nPrimary request: The star of this shot is the broad completely blank, luminous plaster wall above a bed in a quietly striking modern Czech apartment. Camera perfectly centered, dead straight-on from the foot of the bed toward the wall. Photograph only the wall and the top part of the bed below. Single image.\nComposition: The top SIXTY PERCENT OF THE ENTIRE IMAGE is an uninterrupted pale warm blush clay plaster wall. No ceiling, no moulding. All furniture and objects in the LOWER forty percent, with the bottom edge cropping through the duvet. A low centered double bed with a narrow solid walnut headboard (180cm wide occupying 60 percent of the photograph's width), flanked by delicate small floating walnut side tables. On left table a lacquered cherry red mushroom lamp with a softly rounded shade. On right a book and a little asymmetrical white ceramic vessel. Warm white linen pillows, tactile crumpled ivory quilt caught by the morning sun and the corner of a rust throw. A narrow edge of sheer white floor-length curtain only along the extreme left edge. Expansive clean wall above.\nMood: A real editorial photograph by a design magazine photographer, refined European interiors, tactile handmade details. Light bouncing from the left, gently sunlit folds, authentic soft contact shadows and glowing warm tones. Quiet natural imperfections and film-like contrast. Accurate verticals, no wide-angle distortion.\nConstraints: wall completely empty, no artwork, no prints, no frames, no mirrors, no wall fixtures, no lettering, no humans, no logos, no watermark, no graphic overlays. No horizontal lines above the low headboard. Do not show any floor or ceiling.",
+  "image": "/images/fotoobrazy/loznice.webp",
+  "width": 1536,
+  "height": 1024,
+  "headboard": {
+    "leftPx": 323,
+    "rightPx": 1211,
+    "topPx": 754,
+    "assumedWidthCm": 180
+  },
+  "sceneWidthCm": 311.35,
+  "centerPercent": [
+    50,
+    36.8
+  ]
+}

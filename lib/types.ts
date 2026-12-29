@@ -98,7 +98,7 @@ type DetailPageBase = ServicePageBase & {
 export type AgencyDetailPage = DetailPageBase & { hub: null; slug: "pro-agentury" };
 
 export type PrintDetailPage = DetailPageBase & {
-  printLayout: "large-format" | "banners" | "stickers" | "objects" | "posters" | "flyers" | "stationery" | "pos" | "rollups" | "wallpaper" | "outdoor";
+  printLayout: "large-format" | "banners" | "stickers" | "objects" | "posters" | "flyers" | "stationery" | "pos" | "rollups" | "wallpaper" | "outdoor" | "photo";
   heightMark?: { value: string; href: string };
 };
 

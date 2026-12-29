@@ -1,0 +1,20 @@
+{
+  "generator": "ImageGen",
+  "prompt": "Use case: photorealistic-natural\nAsset type: single landscape 3:2 photograph of an intimate European boutique hotel reception for a fine-art printing studio’s interactive wall mockup.\nPrimary request: A pristine, uninterrupted empty deep jade-green plaster wall above a stunning bespoke travertine hotel reception desk. The entire upper 58 percent of the photograph should be the BLANK wall. This large negative space is essential for the website to place its own artwork later. Do not generate any artwork on the wall.\nComposition: perfectly front-on, optical axis perpendicular to the wall, symmetrical straight verticals and horizontals, 50mm tilt shift editorial interior photograph. Show the complete front of the centered 280cm-wide, 105cm-high reception desk, from about 17 to 83 percent of image width, its counter top at about 59 percent of image height, plinth close to bottom edge, very little floor visible. No ceiling visible. Desk is a monolithic slab of warm ivory vein-cut travertine with curved vertical corners, sculptural horizontal veining and a slender recessed satin-brass toe kick. On the counter near the extreme right end, an exquisite low sculptural aged brass dome table lamp giving warm light, tiny vintage check-in bell near center. Lower left edge of composition only, suggestion of a low oxblood leather club chair. A touch of vertical smoked oak joinery limited to the outermost edges.\nMood: award-winning contemporary European interior architecture magazine, timeless and quietly luxurious. Lateral natural daylight from out-of-frame left, rich deep forest-green limewash with faint natural texture and restrained tonal gradation, soft luminous shadows. Natural surface imperfections and tactile materials with immaculate editorial styling. Crisp realistic detail without HDR.\nKeep the central 84 percent of the wall fully empty at all times. No decorations, hanging lights, doors, logos, frames, artwork, lettering, signage, watermarks, people, computer screens, or clutter. One single real-looking photograph, full bleed.",
+  "image": "/images/fotoobrazy/hotel.webp",
+  "width": 1536,
+  "height": 1024,
+  "desk": {
+    "leftPx": 115,
+    "rightPx": 1421,
+    "topPx": 618,
+    "assumedHeightCm": 105,
+    "assumedWidthCm": 360
+  },
+  "lampTopPx": 469,
+  "sceneWidthCm": 450,
+  "centerPercent": [
+    50,
+    26
+  ]
+}

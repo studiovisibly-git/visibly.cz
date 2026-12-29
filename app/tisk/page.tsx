@@ -130,8 +130,9 @@ const products = [
   {
     title: "Tisk fotoobrazů",
     slug: "tisk-fotoobrazu",
-    text: "Pošlete nám původní fotku a napište, jak velký obraz chcete. Ověříme, jestli bude snímek po zvětšení dost ostrý.",
+    text: "Podívejte se, jak bude vaše fotka vypadat nad pohovkou. Změňte velikost obrazu a zkontrolujte výřez i rozlišení.",
     label: "Nacenit fotoobraz",
+    more: { label: "Vyzkoušet vlastní fotku", href: "/tisk/tisk-fotoobrazu#zadani" },
     src: "/images/realizace-andante-fotoobrazy-optimized.jpg",
     alt: "Dva fotoobrazy nad postelí v pokoji hotelu Andante",
   },
