@@ -254,9 +254,34 @@ const homeFaq = [
   },
 ];
 
+// Při obnovení může prohlížeč vrátit původní pozici až po pageshow.
+// Nové gesto musí mít přednost i před načtením Reactu. Bez gesta, u kotev
+// i při návratu historií necháváme obnovu na prohlížeči.
+const preserveSwipeOnReload = `(() => {
+  if (location.hash || performance.getEntriesByType("navigation")[0]?.type !== "reload" ||
+      history.scrollRestoration !== "auto") return;
+
+  let swiped = false;
+  function onSwipe() {
+    swiped = true;
+    history.scrollRestoration = "manual";
+  }
+  function finish() {
+    removeEventListener("touchmove", onSwipe, true);
+    removeEventListener("pagehide", finish);
+    if (swiped) history.scrollRestoration = "auto";
+    swiped = false;
+  }
+
+  addEventListener("touchmove", onSwipe, { capture: true, passive: true, once: true });
+  addEventListener("pageshow", () => requestAnimationFrame(finish), { once: true });
+  addEventListener("pagehide", finish, { once: true });
+})();`;
+
 export default function HomePage() {
   return (
     <>
+      <script dangerouslySetInnerHTML={{ __html: preserveSwipeOnReload }} />
       <CircleMotion className={styles.homeBody}>
         <Hero
           variant="home"
@@ -265,12 +290,15 @@ export default function HomePage() {
           title="Tiskneme a vyrábíme reklamu, která je vidět v Opavě i dál."
           titleLines={["Tiskneme ", "a vyrábíme reklamu, ", "která je vidět ", "v Opavě i dál."]}
           sub={<>
-            <Link href="/tisk/velkoformatovy-tisk">Velkoformátový tisk</Link>, <Link href="/tisk/tiskoviny">tiskoviny</Link> a <Link href="/polepy">polepy</Link>. Potiskneme <Link href="/reklama/reklamni-textil">textil</Link> pro celý tým i <Link href="/tisk/potisk-predmetu">reklamní předměty</Link> od jednoho kusu.
+            <Link prefetch={false} href="/tisk/velkoformatovy-tisk">Velkoformátový tisk</Link>,{" "}
+            <Link prefetch={false} href="/tisk/tiskoviny">tiskoviny</Link> a <Link prefetch={false} href="/polepy">polepy</Link>. Potiskneme{" "}
+            <Link prefetch={false} href="/reklama/reklamni-textil">textil</Link> pro celý tým i{" "}
+            <Link prefetch={false} href="/tisk/potisk-predmetu">reklamní předměty</Link> od jednoho kusu.
           </>}
           primary={{ label: "Poptat výrobu", href: INQUIRY_URL }}
           scroll={{ label: "Naše služby", href: "#rozcestnik" }}
         >
-          <ScrollScale className={`hero__media ${styles.swatches}`} to={1.09}>
+          <ScrollScale className={`hero__media ${styles.swatches}`} to={1.09} finePointerOnly>
             <Swatches />
           </ScrollScale>
         </Hero>

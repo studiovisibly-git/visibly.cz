@@ -7,6 +7,7 @@
   container-type: inline-size;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
+  touch-action: manipulation;
 }
 
 .fan {
@@ -133,9 +134,21 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .leaf, .cover, .fan, .label img { transition: transform 1.35s cubic-bezier(.22, .72, .12, 1); }
+  .sample[aria-expanded="true"] :is(.leaf, .cover) {
+    transition-duration: 1.75s;
+    transition-timing-function: cubic-bezier(.26, .56, .18, 1);
+  }
   /* Vzorník se otevírá už při prvním vykreslení, nezávisle na načtení JS. */
   @starting-style {
     .leaf, .cover { transform: rotate(-152deg); }
   }
-  .sample[aria-expanded="true"]:is(:hover, :focus-visible) .fan { transform: rotate(4deg) scale(1.025); }
+  .sample[aria-expanded="true"]:focus-visible .fan { transform: rotate(4deg) scale(1.025); }
+  @media (hover: hover) and (pointer: fine) {
+    .sample[aria-expanded="true"]:hover .fan { transform: rotate(4deg) scale(1.025); }
+  }
+}
+
+/* Při posunu prstem stačí stíny jednotlivých listů. Nepřekreslujeme filtr celé palety. */
+@media (pointer: coarse) {
+  .fan { filter: none; }
 }

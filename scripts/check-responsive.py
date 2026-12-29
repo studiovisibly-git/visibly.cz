@@ -2,13 +2,11 @@
 
 import sys
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 
-def check(page, base):
-    page.add_init_script('localStorage.setItem("visibly-cookies", JSON.stringify({v:1, analytics:false, embeds:false}))')
+def check_early_scroll(page, base, position, *, reload=False):
     page.set_viewport_size({"width": 390, "height": 780})
-
     # Uživatel začne číst dřív, než dorazí písmo a JavaScript.
     pending = []
 
@@ -19,20 +17,49 @@ def check(page, base):
             route.fallback()
 
     page.route("**/*", delay)
-    page.goto(base + "/", wait_until="commit")
+    if reload:
+        page.reload(wait_until="commit")
+    else:
+        page.goto(base + "/", wait_until="commit")
     page.locator("#rozcestnik").wait_for(state="attached")
     page.wait_for_function("document.body.scrollHeight > 2000")
-    page.evaluate("window.scrollTo({top: 480, behavior: 'instant'})")
+    # Playwright pro WebKit nemá gesto tažení. Napodobíme událost a nativní posun.
+    page.evaluate("window.dispatchEvent(new Event('touchmove'))")
+    page.evaluate("y => window.scrollTo({top: y, behavior: 'instant'})", position)
     top = page.locator("#rozcestnik").evaluate("el => el.offsetTop")
+    # Při prvním tahu se schová lišta Safari ještě před dokončením načítání.
+    page.set_viewport_size({"width": 390, "height": 844})
     page.unroute("**/*", delay)
     for route in pending:
         route.fallback()
     page.wait_for_load_state("load")
     page.locator(".header .nav[data-ready]").wait_for(state="attached")
     page.evaluate("document.fonts.ready")
-    page.set_viewport_size({"width": 390, "height": 844})
+    page.locator(".hero--home").evaluate("""el => Promise.all(
+        el.getAnimations({subtree: true}).filter(a => a.effect.getTiming().iterations !== Infinity)
+            .map(a => a.finished.catch(() => {}))
+    )""")
     assert abs(page.locator("#rozcestnik").evaluate("el => el.offsetTop") - top) <= 4
-    assert abs(page.evaluate("scrollY") - 480) <= 4
+    page.wait_for_function("history.scrollRestoration === 'auto'")
+    actual = page.evaluate("scrollY")
+    assert abs(actual - position) <= 4, (reload, position, actual)
+
+
+def check(page, base):
+    page.add_init_script('localStorage.setItem("visibly-cookies", JSON.stringify({v:1, analytics:false, embeds:false}))')
+
+    check_early_scroll(page, base, 480)
+    page.evaluate("window.scrollTo({top: 0, behavior: 'instant'})")
+    check_early_scroll(page, base, 210, reload=True)
+
+    palette = page.get_by_role("button", name="Barevný vzorník")
+    page.evaluate("window.scrollTo({top: 480, behavior: 'instant'})")
+    for expanded in ("false", "true"):
+        box = palette.bounding_box()
+        page.touchscreen.tap(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+        expect(palette).to_have_attribute("aria-expanded", expanded)
+        palette.evaluate("el => Promise.all(el.getAnimations({subtree: true}).map(a => a.finished.catch(() => {})))")
+        assert abs(page.evaluate("scrollY") - 480) <= 4
 
     page.evaluate("window.scrollTo({top: 0, behavior: 'instant'})")
     for w, h in [(320, 568), (600, 960), (768, 1024), (1024, 768), (1366, 768), (1920, 1080), (2560, 1440)]:

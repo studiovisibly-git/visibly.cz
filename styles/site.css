@@ -1064,6 +1064,8 @@ main {
   .hero__copy > .eyebrow { animation: pilot-title-in 1s cubic-bezier(.165,.84,.44,1) backwards; }
 }
 
+/* Kotva posunu nesmí sledovat pohyb řádků ani listů vzorníku při načítání. */
+.hero--home { overflow-anchor: none; }
 .hero--home .hero__sub { text-wrap: balance; }
 
 .hero--home .hero__sub a {

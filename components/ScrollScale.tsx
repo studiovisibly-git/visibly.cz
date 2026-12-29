@@ -17,12 +17,14 @@ export function ScrollScale({
   children,
   className,
   enter = false,
+  finePointerOnly = false,
   from = 1,
   to = 1.2,
 }: {
   children: React.ReactNode;
   className?: string;
   enter?: boolean;
+  finePointerOnly?: boolean;
   from?: number;
   to?: number;
 }) {
@@ -31,7 +33,8 @@ export function ScrollScale({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (prefersReducedMotion()) return;
+    if (finePointerOnly && !window.matchMedia("(pointer: fine)").matches) return;
 
     // Měříme dopředu, ne uvnitř scroll snímku — v něm se pak jen počítá
     // a nastavuje transform (kompozitní, bez přepočtu layoutu).
@@ -83,7 +86,7 @@ export function ScrollScale({
       stopLayout();
       stopScroll();
     };
-  }, [from, to]);
+  }, [from, to, finePointerOnly]);
 
   return (
     <div ref={ref} className={className} data-pilot-enter={enter || undefined}>

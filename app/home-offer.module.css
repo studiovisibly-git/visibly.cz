@@ -20,6 +20,9 @@
 @media (width < 560px) {
   .swatches { width: min(80%, 21rem); margin: 1.75rem auto 0; }
 }
+@media (pointer: coarse) {
+  .swatches > button { transform: none; will-change: auto; }
+}
 /* Text stoupá po skupinách v rytmu pilotu technologií. Vodorovný
    posun řádků a pohyb obrysů kruhů zůstávají na samostatné vrstvě. */
 @media screen and (prefers-reduced-motion: no-preference) {
