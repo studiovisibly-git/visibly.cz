@@ -79,9 +79,25 @@ def check(page, base):
     expect(image).to_have_css("opacity", "1")
     expect(image.locator(".media__parallax")).to_have_css("transform", "none")
 
-    # Rychlý přejezd přes celý vzorník a zpět nesmí změnit odsazení dokumentu.
+    # Zpomalíme nové otevření, aby během testu nemohlo doběhnout samo.
+    # Ani rychlý přejezd přes vzorník nesmí změnit odsazení dokumentu.
+    if page.evaluate("matchMedia('(prefers-reduced-motion: no-preference)').matches"):
+        palette.evaluate("el => el.click()")
+        expect(palette).to_have_attribute("aria-expanded", "false")
+        palette.evaluate("el => Promise.all(el.getAnimations({subtree: true}).map(a => a.finished))")
+        palette.evaluate("el => el.click()")
+        expect(palette).to_have_attribute("aria-expanded", "true")
+        palette.evaluate("""el => {
+          const opening = el.getAnimations({subtree: true})
+            .filter(a => a.effect.target.parentElement === el.firstElementChild);
+          if (!opening.length) throw Error('Vzorník se nerozevírá');
+          for (const a of opening) a.playbackRate = .05;
+        }""")
+        expect(palette).to_have_attribute("data-moving", "")
     page.evaluate("window.scrollTo({top: 1350, behavior: 'instant'})")
     page.locator(".mobile-cta:not([inert])").wait_for()
+    expect(leaf).to_have_css("will-change", "auto", timeout=2500)
+    expect(palette).to_have_attribute("aria-expanded", "true")
     assert page.evaluate("getComputedStyle(document.documentElement).scrollPaddingBottom") == padding
     assert page.evaluate("parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom) > 0")
     page.evaluate("window.scrollTo({top: 0, behavior: 'instant'})")
@@ -132,6 +148,13 @@ def check(page, base):
     flashes = page.evaluate("() => { cancelAnimationFrame(window.sampleId); return window.flashes; }")
     assert flashes == [], flashes
     assert page.evaluate("scrollY < 4")
+    # I po výměně úvodního odkazu za regionální patří lišta až pod úvod.
+    bar = page.locator(".mobile-cta")
+    expect(bar).to_have_attribute("inert", "")
+    page.evaluate("window.scrollTo({top: 1550, behavior: 'instant'})")
+    expect(bar).not_to_have_attribute("inert", "")
+    page.evaluate("window.scrollTo({top: 0, behavior: 'instant'})")
+    expect(bar).to_have_attribute("inert", "")
 
 
 if __name__ == "__main__":

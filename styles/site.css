@@ -1062,6 +1062,12 @@ main {
 }
 @media screen and (prefers-reduced-motion: no-preference) {
   .hero__copy > .eyebrow { animation: pilot-title-in 1s cubic-bezier(.165,.84,.44,1) backwards; }
+  /* Vodorovný posun při čtení mění transform. Svislý nástup má vlastní osu. */
+  .hero--home h1 > .tline { animation-name: home-title-in; }
+}
+@keyframes home-title-in {
+  from { opacity: 0; translate: 0 .52em; }
+  to { opacity: 1; translate: 0 0; }
 }
 
 /* Kotva posunu nesmí sledovat pohyb řádků ani listů vzorníku při načítání. */
@@ -3694,18 +3700,11 @@ body:has(.mobile-menu[open]) .mobile-cta {
   transition: opacity .16s, visibility 0s .16s;
 }
 
-/* Na dotykové homepage neměníme při přejezdu přes vzorník styl celého
+/* Na homepage neměníme při přejezdu přes vzorník styl celého
    dokumentu. Rezerva pro posun na odkaz je stejná před i po nástupu lišty. */
-@media (pointer: coarse) {
-  :root:not([data-consent="ask"]):has(.hero--home),
-  :root:not([data-consent="ask"]):not(:has(.hero--home)):has(.mobile-cta:not([inert])) {
-    scroll-padding-bottom: calc(7rem + env(safe-area-inset-bottom));
-  }
-}
-@media not (pointer: coarse) {
-  :root:not([data-consent="ask"]):has(.mobile-cta:not([inert])) {
-    scroll-padding-bottom: calc(7rem + env(safe-area-inset-bottom));
-  }
+:root:not([data-consent="ask"]):has(.hero--home),
+:root:not([data-consent="ask"]):not(:has(.hero--home)):has(.mobile-cta:not([inert])) {
+  scroll-padding-bottom: calc(7rem + env(safe-area-inset-bottom));
 }
 
 .mobile-cta__inquiry {

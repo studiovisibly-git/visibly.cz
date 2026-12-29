@@ -18,10 +18,14 @@ function animateCircle(root: HTMLElement, fullViewport: boolean, dynamic: boolea
     position: NaN,
   }));
   const opening = root.querySelector("[data-pilot-opening]");
+  const home = opening?.classList.contains("hero--home");
   const observers: IntersectionObserver[] = [];
   const visible = new Map<HTMLElement, number>();
   let nextStart = new WeakMap<Element, number>();
   let lastScroll = window.scrollY;
+  let previousY = lastScroll;
+  let previousTime = performance.now();
+  let fastUntil = home && lastScroll > 0 ? previousTime + 150 : 0;
   let frame = 0;
   const touch = window.matchMedia("(pointer: coarse)");
   let observedWidth = 0;
@@ -34,7 +38,16 @@ function animateCircle(root: HTMLElement, fullViewport: boolean, dynamic: boolea
     }
   }
 
-  const stopScrolling = headings.length ? onScrollFrame((scrollY, viewport) => {
+  const stopScrolling = headings.length || home ? onScrollFrame((scrollY, viewport) => {
+    // Při průjezdu přes dvě obrazovky za sekundu by se obsah teprve
+    // objevoval ve chvíli, kdy už mizí z okna. Využijeme stávající snímky.
+    if (home) {
+      const now = performance.now();
+      const elapsed = Math.max(8, Math.min(100, now - previousTime));
+      if (Math.abs(scrollY - previousY) > viewport * 2 * elapsed / 1000) fastUntil = now + 150;
+      previousY = scrollY;
+      previousTime = now;
+    }
     let moving = false;
     for (const heading of headings) {
       const progress = heading.hero ? Math.max(0, scrollY / viewport)
@@ -88,6 +101,10 @@ function animateCircle(root: HTMLElement, fullViewport: boolean, dynamic: boolea
     for (const element of elements) {
       const top = visible.get(element);
       if (top === undefined) continue;
+      if (now < fastUntil) {
+        settle(element);
+        continue;
+      }
       for (const observer of observers) observer.unobserve(element);
       const group = element.closest<HTMLElement>("[data-pilot-sequence]");
       if (group) {

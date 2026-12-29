@@ -19,7 +19,19 @@ export function Swatches() {
   useEffect(() => {
     const cover = coverRef.current;
     const button = cover?.closest("button");
-    if (!cover || !button || !window.matchMedia("(pointer: coarse)").matches) return;
+    if (!cover || !button) return;
+
+    // Po rychlém přejetí dokončíme rozevření až za horní hranou okna.
+    // Pod ohybem může být vzorník už při načtení na malém telefonu.
+    const view = typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver(entries => {
+      const entry = entries[entries.length - 1];
+      if (entry.isIntersecting || entry.boundingClientRect.bottom > 0) return;
+      for (const animation of button.getAnimations({ subtree: true })) {
+        const effect = animation.effect;
+        if (effect instanceof KeyframeEffect && effect.target?.parentElement === cover.parentElement &&
+            "transitionProperty" in animation && animation.transitionProperty === "transform") animation.finish();
+      }
+    });
 
     // Kryt se otáčí po celou dobu rozevírání i zavírání. Po dojezdu animace
     // a posunu už jednotlivé listy vlastní vrstvy nepotřebují ani při návratu.
@@ -37,9 +49,12 @@ export function Swatches() {
     };
     const sync = () => {
       if (cover.getAnimations().some(animation => animation.playState === "running")) {
+        view?.observe(button);
         cancelRelease();
         button.setAttribute("data-moving", "");
-      } else if (button.hasAttribute("data-moving")) {
+      } else {
+        view?.unobserve(button);
+        if (!button.hasAttribute("data-moving")) return;
         window.addEventListener("scroll", scheduleRelease, { passive: true });
         scheduleRelease();
       }
@@ -48,6 +63,7 @@ export function Swatches() {
     events.forEach(event => cover.addEventListener(event, sync));
     sync(); // První rozevření může začít ještě před načtením skriptů.
     return () => {
+      view?.disconnect();
       events.forEach(event => cover.removeEventListener(event, sync));
       cancelRelease();
     };

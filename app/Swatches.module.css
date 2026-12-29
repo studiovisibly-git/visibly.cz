@@ -15,7 +15,6 @@
   inset: 0;
   pointer-events: none;
   transform: rotate(12deg);
-  filter: drop-shadow(.8cqw 2cqw 1.8cqw rgb(37 25 12 / .16));
 }
 
 .leaf, .cover {
@@ -144,9 +143,7 @@
     .leaf, .cover { transform: rotate(-152deg); }
   }
   .sample[aria-expanded="true"]:focus-visible .fan { transform: rotate(4deg) scale(1.025); }
-  @media (pointer: coarse) {
-    .sample[data-moving] :is(.leaf, .cover) { will-change: transform; }
-  }
+  .sample[data-moving] :is(.leaf, .cover) { will-change: transform; }
   @media (hover: hover) and (pointer: fine) {
     .sample[aria-expanded="true"]:hover .fan { transform: rotate(4deg) scale(1.025); }
   }
@@ -155,7 +152,6 @@
 /* Při posunu prstem vystačí každý list s přechodem na překryté hraně.
    WebKit tak nepočítá rozostření a míchání textur na 27 otočených listech. */
 @media (pointer: coarse) {
-  .fan { filter: none; }
   .leaf, .cover { box-shadow: none; }
   .leaf {
     background:

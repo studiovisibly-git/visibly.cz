@@ -5,7 +5,6 @@ import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
 import { LinkLabel } from "@/components/LinkLabel";
 import { LazyVideo } from "@/components/LazyVideo";
-import { ScrollScale } from "@/components/ScrollScale";
 import { Swatches } from "./Swatches";
 import { VYROBCI, ZnackaVyrobce } from "@/components/TechStrip";
 import { poptavkaUrl } from "@/lib/poptavka";
@@ -298,9 +297,9 @@ export default function HomePage() {
           primary={{ label: "Poptat výrobu", href: INQUIRY_URL }}
           scroll={{ label: "Naše služby", href: "#rozcestnik" }}
         >
-          <ScrollScale className={`hero__media ${styles.swatches}`} to={1.09} finePointerOnly>
+          <div className={`hero__media ${styles.swatches}`}>
             <Swatches />
-          </ScrollScale>
+          </div>
         </Hero>
 
         <section id="rozcestnik" aria-labelledby="sluzby-title" className={`container ${styles.services}`}>

@@ -32,24 +32,29 @@ export function CursorDot() {
     let raf = 0;
 
     const loop = () => {
-      x += (tx - x) * 0.2;
-      y += (ty - y) * 0.2;
+      const settled = Math.abs(tx - x) < .05 && Math.abs(ty - y) < .05;
+      x = settled ? tx : x + (tx - x) * .2;
+      y = settled ? ty : y + (ty - y) * .2;
       dot.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
-      raf = requestAnimationFrame(loop);
+      raf = settled ? 0 : requestAnimationFrame(loop);
     };
 
     const onMove = (e: PointerEvent) => {
       tx = e.clientX;
       ty = e.clientY;
+      if (!raf) raf = requestAnimationFrame(loop);
       dot.classList.add("is-visible");
       const target = e.target as Element | null;
       dot.classList.toggle("is-active", !!target?.closest?.(CLICKABLE));
     };
-    const onLeave = () => dot.classList.remove("is-visible");
+    const onLeave = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      dot.classList.remove("is-visible");
+    };
 
     window.addEventListener("pointermove", onMove, { passive: true });
     document.addEventListener("pointerleave", onLeave);
-    raf = requestAnimationFrame(loop);
 
     return () => {
       window.removeEventListener("pointermove", onMove);

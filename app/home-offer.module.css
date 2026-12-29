@@ -1,5 +1,5 @@
 .homeBody { --home-inset: 150px; }
-/* Výřez vzorníku sleduje rozložení úvodu, i když se při posunu zvětšuje. */
+/* Pevné měřítko vzorníku i při rychlém posunu přes úvod. */
 @media (width > 1080px) {
   .swatches {
     position: absolute;
@@ -20,9 +20,8 @@
 @media (width < 560px) {
   .swatches { width: min(80%, 21rem); margin: 1.75rem auto 0; }
 }
+.swatches > button { transform: translateZ(0); will-change: auto; }
 @media (pointer: coarse) {
-  /* Otevřený vzorník se při posunu skládá jako jeden celek. */
-  .swatches > button { transform: translateZ(0); will-change: auto; }
   .services :global(.media__parallax) { transform: none; will-change: auto; }
 }
 /* Text stoupá po skupinách v rytmu pilotu technologií. Vodorovný
