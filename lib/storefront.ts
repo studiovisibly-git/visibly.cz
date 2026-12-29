@@ -1,4 +1,5 @@
 export type Film = "rezana" | "mlecna" | "tistena" | "perforovana";
+export type OstravaFilm = Exclude<Film, "perforovana">;
 export const filmLabels: Record<Film, string> = {
   rezana: "Řezaná grafika",
   mlecna: "Mléčná fólie",
@@ -12,6 +13,10 @@ export const MAX_PANE_GROUPS = groupIds.length;
 
 function isFilm(value: string | null): value is Film {
   return value !== null && Object.hasOwn(filmLabels, value);
+}
+
+function isOstravaFilm(value: string | null): value is OstravaFilm {
+  return value === "rezana" || value === "mlecna" || value === "tistena";
 }
 
 function side(value: string) {
@@ -28,6 +33,15 @@ function parsePane(input: PaneInput) {
 }
 
 export function storefrontInquiry(film: Film | null, panes: PaneInput[]) {
+  return windowInquiry(film, panes, new URLSearchParams({ sluzba: "polepy-vyloh" }));
+}
+
+export function ostravaWindowInquiry(film: OstravaFilm | null, panes: PaneInput[] = []) {
+  const query = new URLSearchParams({ sluzba: "polepy-ostrava", polep: "vyloha" });
+  return windowInquiry(isOstravaFilm(film) ? film : null, panes, query);
+}
+
+function windowInquiry(film: Film | null, panes: PaneInput[], query: URLSearchParams) {
   const invalid: number[] = [];
   const groups: string[] = [];
   let count = 0;
@@ -46,7 +60,6 @@ export function storefrontInquiry(film: Film | null, panes: PaneInput[]) {
     squareMillimetres += Math.round(width * 10) * Math.round(height * 10) * pieces;
   });
 
-  const query = new URLSearchParams({ sluzba: "polepy-vyloh" });
   if (isFilm(film)) query.set("folie", film);
   const complete = groups.length > 0 && !invalid.length;
   if (complete) query.set("skla", groups.join("_"));
@@ -59,25 +72,38 @@ export function storefrontInquiry(film: Film | null, panes: PaneInput[]) {
   };
 }
 
-/** Rozměry a počty musí vždy patřit k sobě. Neúplný rozpis proto nepřebíráme ani zčásti. */
 export function storefrontFields(params: Pick<URLSearchParams, "get" | "getAll" | "has">) {
-  if (params.get("sluzba") !== "polepy-vyloh" || params.getAll("sluzba").length !== 1 ||
-      params.has("produkt") || params.has("realizace")) return null;
+  if (params.getAll("sluzba").length !== 1 || params.has("produkt") || params.has("realizace")) return null;
 
   const film = params.get("folie");
+  const raw = params.get("skla");
+  if (params.get("sluzba") === "polepy-ostrava") {
+    // Samotnou volbu „Výloha“ bez fólie a rozměrů už vyplňuje regionFields.
+    if ((film === null && raw === null) || params.get("polep") !== "vyloha" ||
+        ["polep", "folie", "skla"].some(key => params.getAll(key).length > 1) ||
+        ["vyber", "misto", "rozsah", "kalkulacka"].some(key => params.has(key)) ||
+        (film !== null && !isOstravaFilm(film))) return null;
+    const description = "Polep výlohy v Ostravě\n" + (film ? `${filmLabels[film]}\n` : "");
+    return raw === null ? { description, rozmer: "", pocet: "" } : paneFields(raw, description);
+  }
+  if (params.get("sluzba") !== "polepy-vyloh") return null;
   const description = isFilm(film) && params.getAll("folie").length === 1 ? `${filmLabels[film]}\n` : "";
   const empty = { description, rozmer: "", pocet: "" };
-  const raw = params.get("skla");
   if (!raw || params.getAll("skla").length !== 1) return empty;
+  return paneFields(raw, description) ?? empty;
+}
+
+/** Rozměry a počty musí vždy patřit k sobě. Neúplný rozpis proto nepřebíráme ani zčásti. */
+function paneFields(raw: string, description: string) {
   const rows = raw.split("_", MAX_PANE_GROUPS + 1);
-  if (rows.length > MAX_PANE_GROUPS) return empty;
+  if (rows.length > MAX_PANE_GROUPS) return null;
   const dimensions: string[] = [];
   const counts: string[] = [];
   for (const row of rows) {
     const fields = row.split("x", 4);
-    if (fields.length !== 3) return empty;
+    if (fields.length !== 3) return null;
     const pane = parsePane({ width: fields[0], height: fields[1], count: fields[2] });
-    if (!pane) return empty;
+    if (!pane) return null;
     const width = String(pane.width).replace(".", ",");
     const height = String(pane.height).replace(".", ",");
     if (rows.length === 1) {

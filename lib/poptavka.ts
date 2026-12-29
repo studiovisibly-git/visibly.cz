@@ -228,7 +228,7 @@ const STRANKY: Record<string, Stranka> = {
   },
   "/polepy-ostrava": {
     label: "Nacenit polep pro Ostravu", hint: "Co chcete polepit?",
-    photo: "/images/realizace-witwit-hero-optimized.jpg",
+    photo: "/images/vylohy-ostrava/montaz.webp",
   },
   "/polepy": {
     label: "Poptat polep", hint: "Pomůže nám fotka plochy.",
@@ -396,7 +396,12 @@ export function temaListy(pathname: string, selection: string | null) {
     return { ...topic, href: selection, hint: "Místo už máte vyplněné." };
   }
   if (pathname === "/polepy-ostrava" && selection?.startsWith("/kontakt?sluzba=polepy-ostrava&polep=")) {
-    return { ...topic, href: selection, hint: "Výběr přeneseme do zadání." };
+    const wrap = new URLSearchParams(selection.split("?")[1].split("#")[0]).get("polep");
+    const photo = wrap === "auto" ? pageTopic("/polepy/polepy-aut").photo
+      : wrap === "dodavka" ? pageTopic("/polepy/polepy-dodavek").photo
+      : wrap === "interier" ? pageTopic("/polepy/interierove-polepy").photo
+      : topic.photo;
+    return { ...topic, photo, href: selection, hint: "Výběr přeneseme do zadání." };
   }
   if ((pathname === "/polepy/polepy-aut" || pathname === "/polepy/polepy-dodavek") &&
       selection?.startsWith(`/kontakt?sluzba=${topic.slug}&rozsah=`)) {

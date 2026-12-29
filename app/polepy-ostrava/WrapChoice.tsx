@@ -9,48 +9,47 @@ import { regionInquiryUrl } from "@/lib/region-order";
 import type { VehicleScope } from "@/lib/poptavka";
 import { wrapOptions } from "@/lib/vehicle-wrap";
 import { VehicleProfile } from "../polepy/VehicleProfile";
+import { WindowStudy } from "./WindowStudy";
 import styles from "./WrapChoice.module.css";
 
 const places = {
+  vyloha: "Výloha",
   auto: "Auto",
   dodavka: "Dodávka",
-  vyloha: "Výloha",
   interier: "Interiér",
 };
 type Place = keyof typeof places;
-const installations = {
-  vyloha: {
-    title: "Jak moc má být vidět dovnitř?",
-    src: "/images/realizace-reformlab-polep-optimized.jpg",
-    alt: "Černá grafika přes prosklenou výlohu studia pilates",
-    credit: "ReformLab · Brno",
-    href: "/realizace/reformlab",
-    text: "Pro otevírací dobu vyřežeme jen písmena. Mléčná fólie přidá soukromí, velký tištěný motiv schová i regály za sklem.",
-    brief: "Vyfoťte z ulice celou výlohu. Připište šířku a výšku každého skla, adresu a čas, kdy nás pustíte ke dveřím.",
-  },
-  interier: {
-    title: "Sklo, stěna, nebo pult?",
-    src: "/images/realizace-andante-recepce-optimized.jpg",
-    alt: "Logo hotelu na čelní straně recepčního pultu",
-    credit: "Hotel Andante · Praha",
-    href: "/realizace/hotel-andante",
-    text: "Na sklo zasedačky dáme matný pás do výšky očí. Na recepci usadíme logo tak, aby ho host viděl už ode dveří.",
-    brief: "Pošlete jeden snímek od vchodu a druhý zblízka. Přidejte rozměr a adresu. U hrubé stěny domluvíme zkoušku přilnavosti.",
-  },
+const interior = {
+  title: "Sklo, stěna, nebo pult?",
+  src: "/images/realizace-andante-recepce-optimized.jpg",
+  alt: "Logo hotelu na čelní straně recepčního pultu",
+  credit: "Hotel Andante · Praha",
+  href: "/realizace/hotel-andante",
+  text: "Na sklo zasedačky dáme matný pás do výšky očí. Na recepci usadíme logo tak, aby ho host viděl už ode dveří.",
+  brief: "Pošlete jeden snímek od vchodu a druhý zblízka. Přidejte rozměr a adresu. U hrubé stěny domluvíme zkoušku přilnavosti.",
 };
 
 export function WrapChoice() {
-  const [place, setPlace] = useState<Place>("auto");
+  const [place, setPlace] = useState<Place>("vyloha");
   const [scope, setScope] = useState<VehicleScope>("castecny");
   const [chosen, setChosen] = useState(false);
+  useEffect(() => {
+    const trigger = document.querySelector<HTMLAnchorElement>('.hero a[href="#vylohy"]');
+    function showWindow() {
+      setPlace("vyloha");
+      requestAnimationFrame(() => document.getElementById("vylohy")?.scrollIntoView());
+    }
+    trigger?.addEventListener("click", showWindow);
+    return () => trigger?.removeEventListener("click", showWindow);
+  }, []);
   const van = place === "dodavka";
-  const installation = place === "vyloha" || place === "interier" ? installations[place] : null;
+  const installation = place === "interier" ? interior : null;
   const options = wrapOptions(van);
   const current = options.find(option => option.id === scope)!;
   const href = regionInquiryUrl("polepy-ostrava", place, scope);
   useEffect(() => {
-    if (chosen) return registerProductInquiry(href);
-  }, [chosen, href]);
+    if (chosen && place !== "vyloha") return registerProductInquiry(href);
+  }, [chosen, href, place]);
 
   return (
     <div className={styles.guide} data-pilot-enter data-pilot-controls="" data-inquiry-clearance="">
@@ -63,7 +62,8 @@ export function WrapChoice() {
           </button>
         ))}
       </div>
-      <div className={styles.grid}>
+      <WindowStudy active={place === "vyloha"} chosen={chosen} onChoose={() => setChosen(true)} />
+      {place !== "vyloha" && <div className={styles.grid}>
         <figure className={styles.preview} key={place}>
           {installation ? (
             <Link href={installation.href}>
@@ -112,10 +112,10 @@ export function WrapChoice() {
             </>
           )}
           <div data-inline-inquiry="">
-            <Link className="btn btn--solid" href={href}>Nacenit {place === "auto" ? "polep auta" : place === "dodavka" ? "polep dodávky" : place === "vyloha" ? "polep výlohy" : "polep interiéru"}</Link>
+            <Link className="btn btn--solid" href={href}>Nacenit {place === "auto" ? "polep auta" : place === "dodavka" ? "polep dodávky" : "polep interiéru"}</Link>
           </div>
         </div>
-      </div>
+      </div>}
     </div>
   );
 }
