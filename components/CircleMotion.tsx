@@ -23,6 +23,8 @@ function animateCircle(root: HTMLElement, fullViewport: boolean, dynamic: boolea
   let nextStart = new WeakMap<Element, number>();
   let lastScroll = window.scrollY;
   let frame = 0;
+  const touch = window.matchMedia("(pointer: coarse)");
+  let observedWidth = 0;
   let observedHeight = 0;
 
   function measure() {
@@ -123,8 +125,13 @@ function animateCircle(root: HTMLElement, fullViewport: boolean, dynamic: boolea
   }
 
   function observe() {
-    if (window.innerHeight === observedHeight && observers.length) return;
-    observedHeight = window.innerHeight;
+    const { innerWidth: width, innerHeight: height } = window;
+    // Observer sám sleduje viditelnou oblast. Při zasouvání lišty prohlížeče
+    // stačí ponechat jeho spodní odsazení a nepřeregistrovat celou stránku.
+    if (observers.length && width === observedWidth &&
+        (height === observedHeight || (touch.matches && Math.abs(height - observedHeight) < observedHeight * .2))) return;
+    observedWidth = width;
+    observedHeight = height;
     for (const observer of observers) observer.disconnect();
     observers.length = 0;
     const footer = root.classList.contains("footer__grid");

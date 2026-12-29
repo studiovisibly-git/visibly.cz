@@ -22,8 +22,8 @@ export function Media({
   className?: string;
   sizes?: string;
   priority?: boolean;
-  /** Vypnout tam, kde fotky stojí v těsném pásu vedle sebe. */
-  parallax?: boolean;
+  /** V pásu fotek vypnout, u rozcestníku služeb ponechat jen pro přesný ukazatel. */
+  parallax?: boolean | "fine-pointer";
 }) {
   const cls = `media media--${media.variant}${media.blend ? " media--blend" : ""}${className ? ` ${className}` : ""}`;
   const sParallaxem = parallax && media.variant !== "circle";
@@ -45,7 +45,7 @@ export function Media({
         {sParallaxem ? (
           /* Rám ořezává (`.media` má overflow: hidden), hýbe se až vrstva
              uvnitř — ta je zároveň pozicovaným rodičem pro `fill`. */
-          <ScrollScale className="media__parallax" from={1} to={1.1}>
+          <ScrollScale className="media__parallax" from={1} to={1.1} finePointerOnly={parallax === "fine-pointer"}>
             {obrazek}
           </ScrollScale>
         ) : (

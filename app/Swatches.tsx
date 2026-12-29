@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import s from "./Swatches.module.css";
 
 // Každý lístek se otáčí kolem stejného knihařského šroubu.
@@ -14,9 +14,45 @@ const colours = [
 
 export function Swatches() {
   const [closed, setClosed] = useState(false);
+  const ref = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const button = ref.current;
+    if (!button || !("IntersectionObserver" in window) || !window.matchMedia("(pointer: coarse)").matches) return;
+
+    // Neskládat všechny listy do jedné vrstvy uprostřed tahu. Uvolnění
+    // naplánujeme až mimo výřez a po zastavení setrvačného posunu.
+    let timer = 0;
+    const scheduleRelease = () => {
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        button.removeAttribute("data-near");
+        window.removeEventListener("scroll", scheduleRelease);
+      }, 200);
+    };
+    const cancelRelease = () => {
+      clearTimeout(timer);
+      window.removeEventListener("scroll", scheduleRelease);
+    };
+    const observer = new IntersectionObserver(entries => {
+      // Při otočení a posunu může přijít několik změn pro stejný vzorník.
+      if (entries[entries.length - 1].isIntersecting) {
+        cancelRelease();
+        button.setAttribute("data-near", "");
+      } else if (button.hasAttribute("data-near")) {
+        window.addEventListener("scroll", scheduleRelease, { passive: true });
+        scheduleRelease();
+      }
+    }, { rootMargin: "100px 0px" });
+    observer.observe(button);
+    return () => {
+      observer.disconnect();
+      cancelRelease();
+    };
+  }, []);
 
   return (
-    <button className={s.sample} type="button" aria-label="Barevný vzorník" aria-expanded={!closed}
+    <button ref={ref} className={s.sample} type="button" aria-label="Barevný vzorník" aria-expanded={!closed}
       data-inquiry-clearance=""
       onClick={() => setClosed(!closed)}>
       <span className={s.fan} aria-hidden="true">

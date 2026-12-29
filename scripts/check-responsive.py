@@ -61,6 +61,18 @@ def check(page, base):
         palette.evaluate("el => Promise.all(el.getAnimations({subtree: true}).map(a => a.finished.catch(() => {})))")
         assert abs(page.evaluate("scrollY") - 480) <= 4
 
+    # Schování lišty během dalšího tahu nesmí znovu nastartovat paletu
+    # ani měnit měřítko fotek ve chvíli, kdy se objevují služby.
+    for y, h in [(520, 780), (600, 805), (680, 844)]:
+        page.evaluate("y => window.scrollTo({top: y, behavior: 'instant'})", y)
+        page.set_viewport_size({"width": 390, "height": h})
+        page.evaluate("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+        assert abs(page.evaluate("scrollY") - y) <= 4
+        assert palette.evaluate("el => !el.getAnimations({subtree: true}).some(a => a.playState === 'running')")
+    image = page.locator(".showcase__media").first
+    expect(image).to_have_css("opacity", "1")
+    expect(image.locator(".media__parallax")).to_have_css("transform", "none")
+
     page.evaluate("window.scrollTo({top: 0, behavior: 'instant'})")
     for w, h in [(320, 568), (600, 960), (768, 1024), (1024, 768), (1366, 768), (1920, 1080), (2560, 1440)]:
         page.set_viewport_size({"width": w, "height": h})
@@ -73,6 +85,8 @@ def check(page, base):
     page.set_viewport_size({"width": 390, "height": 844})
     page.evaluate("window.scrollTo({top: 1650, behavior: 'instant'})")
     page.locator(".mobile-cta:not([inert])").wait_for()
+    # Po změně rozměrů a dokončení posunu už skryté listy nepotřebují vlastní vrstvy.
+    expect(palette.locator("[style]").first).to_have_css("will-change", "auto")
     menu = page.locator("#mobile-menu")
 
     def tap_toggle():

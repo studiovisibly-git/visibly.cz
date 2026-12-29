@@ -13,6 +13,7 @@
 .fan {
   position: absolute;
   inset: 0;
+  pointer-events: none;
   transform: rotate(12deg);
   filter: drop-shadow(.8cqw 2cqw 1.8cqw rgb(37 25 12 / .16));
 }
@@ -143,12 +144,40 @@
     .leaf, .cover { transform: rotate(-152deg); }
   }
   .sample[aria-expanded="true"]:focus-visible .fan { transform: rotate(4deg) scale(1.025); }
+  @media (pointer: coarse) {
+    .sample[data-near] :is(.leaf, .cover) { will-change: transform; }
+  }
   @media (hover: hover) and (pointer: fine) {
     .sample[aria-expanded="true"]:hover .fan { transform: rotate(4deg) scale(1.025); }
   }
 }
 
-/* Při posunu prstem stačí stíny jednotlivých listů. Nepřekreslujeme filtr celé palety. */
+/* Při posunu prstem vystačí každý list s přechodem na překryté hraně.
+   WebKit tak nepočítá rozostření a míchání textur na 27 otočených listech. */
 @media (pointer: coarse) {
   .fan { filter: none; }
+  .leaf, .cover { box-shadow: none; }
+  .leaf {
+    background:
+      linear-gradient(98deg, #fff2, #52250009 26%, #1506021d 85%, #1108052b),
+      linear-gradient(to bottom, transparent 18%, #f5f0e729 18% 33%, #f5f0e755 33% 48%,
+        #f5f0e785 48% 63%, #f5f0e7bf 63% 78%, #ece7df 78%),
+      var(--ink-sample);
+    background-blend-mode: normal;
+  }
+  .leaf::before, .cover::before {
+    content: "";
+    position: absolute;
+    top: .55cqw;
+    bottom: .1cqw;
+    right: calc(100% - .2cqw);
+    width: 1.9cqw;
+    border-top-left-radius: 100% 1.5cqw;
+    background: linear-gradient(90deg, #26160900, #26160913 45%, #26160952 85%, #e8dfd3 89%, #fff8);
+  }
+  .cover::before {
+    top: 0;
+    width: 2.45cqw;
+    background: linear-gradient(90deg, #1a100800, #1a10081e 50%, #1a100880 89%, #ffffff38 93%);
+  }
 }

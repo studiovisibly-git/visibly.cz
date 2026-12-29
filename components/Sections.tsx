@@ -322,9 +322,9 @@ export function ServiceShowcase({
     <div className="showcase">
       {items.map((item) => (
         <article className="showcase__item" key={item.href} data-pilot-sequence="reading">
-          <Link className="showcase__hub" href={item.href} aria-label={item.title}>
+          <Link className="showcase__hub" prefetch={false} href={item.href} aria-label={item.title}>
             <div className="showcase__media" data-pilot-enter>
-              <Media media={item.media} sizes="(max-width: 720px) 92vw, (max-width: 1360px) 42vw, 544px" />
+              <Media media={item.media} parallax="fine-pointer" sizes="(max-width: 720px) 92vw, (max-width: 1360px) 42vw, 544px" />
             </div>
             <h3 className="showcase__title" data-pilot-enter="heading">
               <LinkLabel>{item.title}</LinkLabel>
@@ -333,7 +333,7 @@ export function ServiceShowcase({
           <p className="showcase__text" data-pilot-enter>{item.text}</p>
           <div className="showcase__links" data-pilot-enter>
             {item.shortcuts.map(({ href, label }) => (
-              <Link key={href} href={href} className="arrow-link showcase__shortcut">
+              <Link key={href} href={href} prefetch={false} className="arrow-link showcase__shortcut">
                 <LinkLabel>{label}</LinkLabel>
               </Link>
             ))}
