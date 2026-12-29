@@ -1,5 +1,6 @@
 "use client";
 
+import { CorrectInquiry } from "@/components/CorrectInquiry";
 import Link from "next/link";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { registerProductInquiry } from "@/lib/product-inquiry";
@@ -178,24 +179,24 @@ export function Planner() {
     <Monitor />
     <div className={s.form} data-pilot-enter>
       <div className={s.dimensions}>
-        <label>Šířka v cm<input inputMode="numeric" name="width" value={values.width} aria-invalid={!width} onChange={e => edit({width:e.target.value})} /></label>
+        <label>Šířka v cm<input inputMode="numeric" name="width" value={values.width} aria-invalid={!width} aria-describedby={!width ? "chyba-rozmeru" : undefined} onChange={e => edit({width:e.target.value})} /></label>
         <button type="button" aria-label="Prohodit šířku a výšku" onClick={() => edit({width:values.height, height:values.width})}>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M3 8h17l-5-5M21 16H4l5 5"/></svg>
         </button>
-        <label>Výška v cm<input inputMode="numeric" name="height" value={values.height} aria-invalid={!height} onChange={e => edit({height:e.target.value})} /></label>
-        <label>Počet kusů<input inputMode="numeric" name="count" value={values.count} aria-invalid={!count} onChange={e => edit({count:e.target.value})} /></label>
+        <label>Výška v cm<input inputMode="numeric" name="height" value={values.height} aria-invalid={!height} aria-describedby={!height ? "chyba-rozmeru" : undefined} onChange={e => edit({height:e.target.value})} /></label>
+        <label>Počet kusů<input inputMode="numeric" name="count" value={values.count} aria-invalid={!count} aria-describedby={!count ? "chyba-poctu" : undefined} onChange={e => edit({count:e.target.value})} /></label>
       </div>
-      {(!width || !height) && <p role="alert">Do náhledu zadejte celé centimetry od 10 do 200. Jiné rozměry s vámi domluvíme <Link href={photoInquiryUrl(null)}>v poptávce</Link>.</p>}
-      {!count && <p role="alert">Zadejte počet od 1 do 9 999 kusů.</p>}
+      {(!width || !height) && <p role="alert" id="chyba-rozmeru">Do náhledu zadejte celé centimetry od 10 do 200. Jiné rozměry s vámi domluvíme <Link href={photoInquiryUrl(null)}>v poptávce</Link>.</p>}
+      {!count && <p role="alert" id="chyba-poctu">Zadejte počet od 1 do 9 999 kusů.</p>}
       <div className={s.toggle} role="group" aria-label="Rozsah tisku">
         <button type="button" aria-pressed={count === 1} onClick={() => edit({count:"1"})}>Jeden obraz</button>
         <button type="button" aria-pressed={series} onClick={() => { if (!series) edit({count:"2"}); show("wall"); }}>Série</button>
       </div>
       <p>{series ? "Počítáme s obrazy stejné velikosti. Do poptávky připište, kolik různých motivů chcete a kam přijdou." : "Pro fotku nad pohovkou změřte volnou plochu od opěradla. U dárku nám připište datum předání."}</p>
-      {href && <>
+      {href ? <>
         <Link prefetch={false} href={href} className="btn btn--solid btn--lg">{series ? "Nacenit sérii fotoobrazů" : "Posoudit fotku pro tisk obrazu"}</Link>
         <p className={s.small}>{own ? "Do poptávky přeneseme provedení, rozměry, počet i nastavení výřezu. Odkaz na originál doplníte v dalším kroku." : "Přeneseme provedení, rozměry a počet kusů. Odkaz na fotku můžete doplnit později."}</p>
-      </>}
+      </> : <CorrectInquiry sectionId="zadani" describedBy={!width || !height ? "chyba-rozmeru" : "chyba-poctu"} />}
     </div>
   </div>;
 }

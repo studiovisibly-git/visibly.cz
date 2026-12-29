@@ -1,8 +1,12 @@
 "use client";
 
+import { CorrectInquiry } from "@/components/CorrectInquiry";
 import Link from "next/link";
+import { RegionalLink } from "@/components/RegionalLink";
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
-import { largeFormat, rollMaterials, type RollMaterial } from "@/lib/large-format";
+import { EMAIL, EMAIL_HREF } from "@/lib/site";
+import { printDimension } from "@/lib/print-size";
+import { largeFormat, largeFormatCount, rollMaterials, type RollMaterial } from "@/lib/large-format";
 import { registerProductInquiry } from "@/lib/product-inquiry";
 import { LinkLabel } from "./LinkLabel";
 import styles from "./SizeStudy.module.css";
@@ -59,17 +63,23 @@ function Panels({ panels, vertical, material }: NonNullable<ReturnType<typeof la
   );
 }
 
-function explanation(order: NonNullable<ReturnType<typeof largeFormat>>) {
-  if (order.panels > 1) {
-    const n = order.panels;
-    const seam = n === 2 ? "spoj" : "spoje";
-    const direction = order.vertical ? (n === 2 ? "svislý" : "svislé") : (n === 2 ? "vodorovný" : "vodorovné");
-    return `Na roli široké 3,2 m vychází jeden kus nejméně na ${n} ${n < 5 ? "díly" : "dílů"}. ` +
-      (n > 8 ? "Ukázka zachycuje jen část dělení. " : `Náhled ukazuje ${direction} ${seam}. `) +
-      "Podle materiálu a přesahů navrhneme dělení mimo text a logo.";
+function explanation({ roll, material, panels, short, vertical, atLimit }: NonNullable<ReturnType<typeof largeFormat>>) {
+  const model = roll.machine === "Agfa"
+    ? "Počítáme s tiskem na stroji Agfa do šířky 3,2 m."
+    : "Počítáme s tiskem na Epsonu z role široké až 162,6 cm.";
+  const reserve = material === "folie" ? "přesahy pásů" : material === "papir" ? "ořez" : "zakončení okrajů";
+  if (panels === 1) {
+    return `${model} Napříč rolí potřebujeme ${String(short).replace(".", ",")} cm. ` +
+      (atLimit ? `Na ${reserve} už nezbývá rezerva. Ověříme možnosti v dílně.`
+        : `Před tiskem ověříme šířku materiálu a rezervu na ${reserve}.`);
   }
-  if (order.atLimit) return "Kratší strana měří přesně 3,2 m. Ověříme, jestli zbývá místo i na dokončení okrajů.";
-  return `Napříč rolí potřebujeme ${String(order.short).replace(".", ",")} cm. Ověříme dostupnou šířku materiálu a rezervu na okraje.`;
+  const seam = vertical ? (panels === 2 ? "Svislý spoj" : "Svislé spoje")
+    : (panels === 2 ? "Vodorovný spoj" : "Vodorovné spoje");
+  const check = roll.machine === "Epson"
+    ? "Prověříme i možnost tisku na širší roli."
+    : "Počet dílů upřesníme podle materiálu a přesahů.";
+  return `${model} ` + (panels > 8 ? "Pro přehlednost ukazujeme jen osm dílů. "
+    : `${seam} umístíme podle grafiky. `) + check;
 }
 
 export function SizeStudy() {
@@ -79,6 +89,12 @@ export function SizeStudy() {
   const [material, setMaterial] = useState<RollMaterial>("plna");
   const [edited, setEdited] = useState(false);
   const order = largeFormat(width, height, quantity, material);
+  const errors = [
+    !printDimension(width) && "Šířku",
+    !printDimension(height) && "Výšku",
+    !largeFormatCount(quantity) && "Počet kusů",
+  ];
+  const invalid = errors.findIndex(Boolean);
   const selected = edited && order?.href;
   useEffect(() => {
     if (selected) return registerProductInquiry(selected);
@@ -93,13 +109,14 @@ export function SizeStudy() {
   return (
     <section className={`container ${styles.section}`} id="rozmer" aria-labelledby="format-title" data-pilot-sequence="reading">
       <h2 className="h2" id="format-title" data-pilot-enter="heading">Půjde to bez spoje?</h2>
-      <div className={styles.layout} data-pilot-controls="" data-inquiry-clearance="">
+      <noscript><p>Pro výpočet zapněte JavaScript nebo nám na <a href={EMAIL_HREF}>{EMAIL}</a> napište rozměry, materiál a počet kusů. Ověříme, jestli se tisk vejde na jednu roli bez spoje.</p></noscript>
+      <div className={`${styles.layout} ${s.calculator}`} data-pilot-controls="" data-inquiry-clearance="">
         <div className={styles.diagram} data-invalid={!order || undefined} data-pilot-enter>
           <PrintProof w={order?.w ?? 400} h={order?.h ?? 200}>
             {order && <Panels {...order} />}
           </PrintProof>
           <div className={s.samples} role="group" aria-label="Příklady rozměrů">
-            <button type="button" onClick={() => sample("400", "200")} aria-pressed={order?.w === 400 && order.h === 200}>Vcelku 4 × 2 m</button>
+            <button type="button" onClick={() => sample("400", "200")} aria-pressed={order?.w === 400 && order.h === 200}>4 × 2 m</button>
             <button type="button" onClick={() => sample("900", "720")} aria-pressed={order?.w === 900 && order.h === 720}>Po dílech 9 × 7,2 m</button>
           </div>
         </div>
@@ -119,25 +136,32 @@ export function SizeStudy() {
             ] as const).map(([label, value, set], i) =>
               <label key={label}>{label}
                 <input inputMode={i === 2 ? "numeric" : "decimal"} value={value}
-                  autoComplete="off" maxLength={i === 2 ? 6 : 7} onFocus={e => e.target.select()}
+                  autoComplete="off" aria-invalid={Boolean(errors[i])} aria-describedby={invalid === i ? "chyba-rozmeru" : undefined}
+                  onFocus={e => e.target.select()}
                   onChange={e => { set(e.target.value); setEdited(true); }} />
               </label>)}
           </div>
+          {invalid >= 0 && <p className={s.error} id="chyba-rozmeru" role="alert">
+            {errors[invalid]} {invalid === 2 ? "zadejte celým číslem od 1 do 999 999." :
+              "zadejte v cm od 0,1 do 99 999,9 s nejvýš jedním desetinným místem."}
+          </p>}
         </div>
         <div className={styles.result} data-pilot-enter>
           <div aria-live="polite" aria-atomic="true">
-            {order ? <>
-              <h3>{order.total} m²{order.count > 1 && " celkem"} · {order.panels > 1 ? "Tisk po dílech" : order.atLimit ? "Na hranici šířky" : "Vejde se na roli do 3,2 m"}</h3>
+            {order && <>
+              <h3>{order.total} m²{order.count > 1 && " celkem"} · {order.panels > 1
+                ? `Minimálně ${order.panels} ${order.panels < 5 ? "díly" : "dílů"} na kus`
+                : order.atLimit ? "Na hranici šířky role" : "V náhledu bez spoje"}</h3>
               <p>{explanation(order)}</p>
               {!order.product && <p>Tento rozsah naceníme individuálně. Rozměr i počet přeneseme do poptávky.</p>}
-            </> : <p>Zadejte oba rozměry v cm s nejvýš jedním desetinným místem a počet od 1 do 999 999 kusů.</p>}
+            </>}
           </div>
-          {order && <div className={s.actions}>
-            <Link className="btn btn--solid" prefetch={false} href={order.href}>Nacenit tisk</Link>
-            {order.product && <Link className="arrow-link" prefetch={false} href={order.product.href}>
+          {order ? <div className={s.actions}>
+            <RegionalLink className="btn btn--solid" prefetch={false} href={order.href}>Nacenit tisk</RegionalLink>
+            {order.product && <RegionalLink className="arrow-link" prefetch={false} href={order.product.href}>
               <LinkLabel>{order.product.label}</LinkLabel>
-            </Link>}
-          </div>}
+            </RegionalLink>}
+          </div> : <div className={s.actions}><CorrectInquiry sectionId="rozmer" describedBy="chyba-rozmeru" /></div>}
         </div>
       </div>
       <div className={styles.methods} data-pilot-sequence="reading">

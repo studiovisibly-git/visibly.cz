@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MapLink } from "@/components/RegionalLink";
 import { CircleMotion } from "@/components/CircleMotion";
 import { KrajDelivery } from "@/components/KrajDelivery";
 import { LinkLabel } from "@/components/LinkLabel";
@@ -112,21 +113,21 @@ export default function MoravskoslezskyKraj() {
           <div data-pilot-enter>
             <h3>Každé pobočce vlastní sadu</h3>
             <p>Máte 2 000 letáků pro tři prodejny? Zabalíme třeba 1 000 kusů pro Ostravu, 600 pro Opavu a 400 pro Havířov. Do každé sady přidáme plakát do výlohy, stojánek na pult i vizitky místního týmu.</p>
-            <Link href="/tisk/letaky" className="arrow-link"><LinkLabel>Tisk a skládání letáků</LinkLabel></Link>
-            <Link href="/tisk/plakaty" className="arrow-link"><LinkLabel>Formáty a papíry na plakáty</LinkLabel></Link>
-            <Link href="/tisk/pos-materialy" className="arrow-link"><LinkLabel>Počet stojánků pro pobočky</LinkLabel></Link>
-            <Link href="/tisk/roll-upy" className="arrow-link"><LinkLabel>Roll-upy ke vchodu</LinkLabel></Link>
-            <Link href="/tisk/tiskoviny" className="arrow-link"><LinkLabel>Vizitky pro více jmen</LinkLabel></Link>
+            <MapLink href="/tisk/letaky" className="arrow-link"><LinkLabel>Tisk a skládání letáků</LinkLabel></MapLink>
+            <MapLink href="/tisk/plakaty" className="arrow-link"><LinkLabel>Formáty a papíry na plakáty</LinkLabel></MapLink>
+            <MapLink href="/tisk/pos-materialy" className="arrow-link"><LinkLabel>Počet stojánků pro pobočky</LinkLabel></MapLink>
+            <MapLink href="/tisk/roll-upy" className="arrow-link"><LinkLabel>Roll-upy ke vchodu</LinkLabel></MapLink>
+            <MapLink href="/tisk/tiskoviny" className="arrow-link"><LinkLabel>Vizitky pro více jmen</LinkLabel></MapLink>
           </div>
           <div data-pilot-enter>
             <h3>Od plachty po montáž</h3>
             <p>Plachtu na plot v Krnově a na fasádu v Havířově můžeme vytisknout se stejnou grafikou. Pro každé místo nám pošlete rozměr a fotku. Navrhneme materiál i uchycení.</p>
-            <Link href="/tisk/velkoformatovy-tisk#rozmer" className="arrow-link"><LinkLabel>Velkoplošný tisk a dělení na díly</LinkLabel></Link>
-            <Link href="/tisk/bannery-a-plachty#cena" className="arrow-link"><LinkLabel>Plachty včetně uchycení</LinkLabel></Link>
-            <Link href="/polepy/polepy-vyloh" className="arrow-link"><LinkLabel>Polepy výloh na místě</LinkLabel></Link>
-            <Link href="/reklama/reklamni-cedule" className="arrow-link"><LinkLabel>Cedule včetně montáže</LinkLabel></Link>
-            <Link href="/polepy/polepy-aut" className="arrow-link"><LinkLabel>Polepy osobních aut</LinkLabel></Link>
-            <Link href="/polepy/polepy-dodavek" className="arrow-link"><LinkLabel>Polepy dodávek</LinkLabel></Link>
+            <MapLink href="/tisk/velkoformatovy-tisk#rozmer" className="arrow-link"><LinkLabel>Velkoplošný tisk a dělení na díly</LinkLabel></MapLink>
+            <MapLink href="/tisk/bannery-a-plachty#cena" className="arrow-link"><LinkLabel>Plachty včetně uchycení</LinkLabel></MapLink>
+            <MapLink href="/polepy/polepy-vyloh" className="arrow-link"><LinkLabel>Polepy výloh na místě</LinkLabel></MapLink>
+            <MapLink href="/reklama/reklamni-cedule" className="arrow-link"><LinkLabel>Cedule včetně montáže</LinkLabel></MapLink>
+            <MapLink href="/polepy/polepy-aut" className="arrow-link"><LinkLabel>Polepy osobních aut</LinkLabel></MapLink>
+            <MapLink href="/polepy/polepy-dodavek" className="arrow-link"><LinkLabel>Polepy dodávek</LinkLabel></MapLink>
           </div>
         </div>
       </section>

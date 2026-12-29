@@ -6,7 +6,7 @@ type Values = { width: string; height: string; pieces: string; compare: string }
 
 /** Vstupy pro zakázky na jednotlivých listech. Formát se vždy týká rozloženého archu. */
 export function SheetFields<Paper extends string>({
-  values, update, w, h, count, other, formats, legend, status, paper, papers, onSelect, children,
+  values, update, w, h, count, other, formats, legend, status, sizeError, paper, papers, onSelect, children,
 }: {
   values: Values;
   update: (fields: Partial<Values>) => void;
@@ -17,13 +17,14 @@ export function SheetFields<Paper extends string>({
   formats: Record<string, readonly [number, number]>;
   legend: string;
   status: string;
+  sizeError?: boolean;
   paper?: Paper;
   papers: Record<Paper, string>;
   onSelect: (paper?: Paper) => void;
   children?: ReactNode;
 }) {
   const { compare } = values;
-  const invalid = { width: !w, height: !h, pieces: !count, compare: !!compare && (!other || count === other) };
+  const invalid = { width: !w || sizeError, height: !h || sizeError, pieces: !count, compare: !!compare && (!other || count === other) };
 
   function field(key: keyof typeof values, title: string) {
     return (

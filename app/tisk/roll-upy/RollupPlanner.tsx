@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useDateValidity } from "@/components/useDateValidity";
+import { CorrectInquiry } from "@/components/CorrectInquiry";
+import { EMAIL, EMAIL_HREF } from "@/lib/site";
 import { InquiryButton } from "@/components/FinalCta";
 import { SectionHead } from "@/components/Sections";
 import hub from "@/components/ServiceHub.module.css";
 import { registerProductInquiry } from "@/lib/product-inquiry";
-import { rollupExampleOrder, rollupCount, rollupDate, rollupInquiryUrl, rollupSidesAllowed, type RollupOrder } from "@/lib/rollup-order";
+import { rollupExampleOrder, rollupPlan, rollupInquiryUrl, rollupSidesAllowed, type RollupOrder } from "@/lib/rollup-order";
 import { ProductView } from "./ProductView";
 import s from "./Rollup.module.css";
 
@@ -41,22 +44,29 @@ function SizedPreview({ width, twoSided }: { width: number; twoSided: boolean })
 export function RollupPlanner() {
   const [order, setOrder] = useState(empty);
   const [today, setToday] = useState("");
+  const { incompleteDate, resetDate, dateProps, dateKey } = useDateValidity();
   useEffect(() => {
-    setToday(prague.format(new Date()));
+    const refresh = () => setToday(prague.format(new Date()));
+    refresh();
+    window.addEventListener("focus", refresh);
     const selection = rollupExampleOrder(new URLSearchParams(window.location.search));
     if (selection) setOrder(current => ({ ...current, ...selection }));
+    return () => window.removeEventListener("focus", refresh);
   }, []);
 
   const { variant, width, sides, quantity, artwork, date, delivery } = order;
-  const count = rollupCount(quantity);
-  const invalidCount = quantity !== "" && !count;
-  const invalidDate = date !== "" && (!rollupDate(date) || date < today);
-  const link = rollupInquiryUrl(invalidDate ? { ...order, date: "" } : order);
+  const { count, invalidCount, invalidDate, link } = rollupPlan(order, today, incompleteDate);
   useEffect(() => {
-    if (link !== rollupInquiryUrl(null)) return registerProductInquiry(link);
+    if (link && link !== rollupInquiryUrl(null)) return registerProductInquiry(link);
   }, [link]);
 
+  function clear() {
+    setOrder(empty);
+    resetDate();
+  }
+
   function edit(changes: Partial<RollupOrder>) {
+    setToday(prague.format(new Date()));
     setOrder(prev => {
       const next = { ...prev, ...changes };
       if (!rollupSidesAllowed(next.variant, next.width, next.sides)) next.sides = null;
@@ -90,6 +100,7 @@ export function RollupPlanner() {
   return (
     <section id="vyber" className={`container ${hub.handover}`} data-pilot-sequence="reading" data-pilot-controls="" data-inquiry-clearance="">
       <SectionHead title="Celý roll-up, nebo jen nový tisk?" circleMotion />
+      <noscript><p>Pro výběr zapněte JavaScript nebo nám na <a href={EMAIL_HREF}>{EMAIL}</a> napište, kolik stojanů potřebujete a jestli už máte vlastní kazetu.</p></noscript>
       <div className={s.planner}>
         <div className={s.start} data-pilot-enter>
           {options("variant", "varianta", "Co potřebujete?", { nova: "Novou sestavu", vymena: "Vyměnit grafiku" })}
@@ -134,21 +145,23 @@ export function RollupPlanner() {
           </div>
           <div className={s.pair}>
             <label htmlFor="akce">Datum akce
-              <input id="akce" type="date" min={today} value={date} aria-invalid={invalidDate} aria-describedby="datum-info"
+              <input key={dateKey} id="akce" type="date" min={today} value={date} aria-invalid={invalidDate} aria-describedby="datum-info"
+                {...dateProps}
                 onChange={e => edit({ date: e.target.value })} />
             </label>
             <p className={s.note} id="datum-info" aria-live="polite">{invalidDate
-              ? "Zvolte dnešní nebo pozdější den. Minulé datum nepřeneseme."
+              ? "Zadejte dnešní nebo pozdější datum, případně pole vymažte."
               : "Dřívější termín předání můžete upřesnit v poptávce."}</p>
           </div>
           <output id="vysledek" className={s.result} htmlFor="pocet">
-            {invalidCount ? "Počet zadejte celým číslem od 1 do 999 999." : panels ?
+            {invalidCount ? "Počet stojanů zadejte celým číslem od 1 do 999 999 nebo nechte pole prázdné." : panels ?
               <>Stojany {count} ks <span>Potištěné pásy {panels} ks</span></> :
               "Stačí vyplnit, co víte. Cenu a termín potvrdíme v nabídce."}
           </output>
           <div className={s.actions} data-inline-inquiry="">
-            <InquiryButton label="Poptat roll-up" href={link} />
-            <button type="button" data-reset="" onClick={() => setOrder(empty)}>Smazat výběr</button>
+            {link ? <InquiryButton label="Poptat roll-up" href={link} />
+              : <CorrectInquiry sectionId="vyber" describedBy={invalidCount ? "vysledek" : "datum-info"} />}
+            <button type="button" data-reset="" onClick={clear}>Smazat výběr</button>
           </div>
         </div>
       </div>

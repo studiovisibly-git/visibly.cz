@@ -1,5 +1,6 @@
 "use client";
 
+import { CorrectInquiry } from "@/components/CorrectInquiry";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { SectionHead } from "@/components/Sections";
@@ -22,9 +23,6 @@ export function CutPlanner({ quote }: { quote: LinkItem }) {
   const [order, setOrder] = useState(empty);
   const preview = useRef<HTMLDivElement>(null);
   const href = cutInquiryUrl(order);
-  useEffect(() => {
-    if (href !== quote.href) return registerProductInquiry(href);
-  }, [href, quote.href]);
 
   const invalid = {
     width: order.width !== "" && !cutSize(order.width),
@@ -33,6 +31,10 @@ export function CutPlanner({ quote }: { quote: LinkItem }) {
   };
   const error = invalid.width || invalid.height || invalid.count;
   const changed = href !== quote.href || error;
+
+  useEffect(() => {
+    if (!error && href !== quote.href) return registerProductInquiry(href);
+  }, [href, quote.href, error]);
 
   function options<K extends "motif" | "surface" | "color" | "install">(
     key: K, legend: string, labels: Record<NonNullable<CutOrder[K]>, string>,
@@ -93,7 +95,7 @@ export function CutPlanner({ quote }: { quote: LinkItem }) {
               {error ? <>
                 {invalid.width || invalid.height ? "Rozměr zadejte od 0,1 do 9 999 cm s nejvýš jedním desetinným místem. " : ""}
                 {invalid.count ? "Zadejte celý počet od 1 do 999 999. " : ""}
-                Chybné údaje do poptávky nepřeneseme.
+                Pokud rozměry neznáte, nechte příslušná pole prázdná.
               </> : "Stačí i jeden rozměr celého motivu. Druhý dopočítáme podle grafiky."}
             </p>
           </div>
@@ -107,7 +109,8 @@ export function CutPlanner({ quote }: { quote: LinkItem }) {
           <div data-inline-inquiry="">
             <p className={s.transfer}>Do poptávky přeneseme jen to, co vyberete a vyplníte.</p>
             <div className={s.actions}>
-              <Link className="btn btn--solid btn--lg" href={href} prefetch={false}>{quote.label}</Link>
+              {error ? <CorrectInquiry sectionId="cena" describedBy="rozmery-rady" />
+                : <Link className="btn btn--solid btn--lg" href={href} prefetch={false}>{quote.label}</Link>}
               {changed && <button type="button" onClick={() => setOrder(empty)}>Zrušit výběr</button>}
             </div>
           </div>

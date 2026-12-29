@@ -1,6 +1,8 @@
 "use client";
 
+import { CorrectInquiry } from "@/components/CorrectInquiry";
 import Link from "next/link";
+import { RegionalLink } from "@/components/RegionalLink";
 import { finishingHref, readFinishing } from "@/lib/finishing-order";
 import { FinishingChoice, useFinishingChoice } from "./FinishingChoice";
 import { useEffect, useRef, useState } from "react";
@@ -166,7 +168,7 @@ export function PosterStudy({ label }: { label: string }) {
               {multiple ? `Upravujete formát ${active + 1} z ${rows.length}` : "Vyberte formát nebo zadejte vlastní rozměry."}
             </p>
             <SheetFields values={values} update={update} w={w} h={h} count={count} other={other}
-              formats={posterFormats} legend="Formát plakátu" status="plakat-stav"
+              formats={posterFormats} legend="Formát plakátu" status="plakat-stav" sizeError={!!order && problem === active}
               paper={paper} papers={posterPapers} onSelect={paper => update({ paper })} />
             {multiple && (
               <ol className={styles.items} aria-label="Plakáty v poptávce">
@@ -217,7 +219,10 @@ export function PosterStudy({ label }: { label: string }) {
                 : count && count === other ? "Pro porovnání zadejte dvě různá množství nebo druhé pole nechte prázdné."
                 : "Zadejte celý počet kusů od 1 do 999 999. Druhé množství je volitelné."}</p>}
             </div>
-            {href && <Link className="btn btn--solid btn--lg" href={href} prefetch={false}>{label}</Link>}
+            {href ? <RegionalLink className="btn btn--solid btn--lg" href={href} prefetch={false}>{label}</RegionalLink>
+              : problem >= 0 && problem !== active
+              ? <button type="button" className="btn btn--solid btn--lg" onClick={() => edit(problem)}>Opravit {problem + 1}. formát</button>
+              : <CorrectInquiry sectionId="formaty" describedBy="plakat-stav" />}
           </div>
         </div>
       </section>

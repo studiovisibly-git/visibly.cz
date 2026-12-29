@@ -1,5 +1,6 @@
 "use client";
 
+import { CorrectInquiry } from "@/components/CorrectInquiry";
 import { useEffect, useState } from "react";
 import { FinalCta, InquiryButton } from "@/components/FinalCta";
 import { ScrollCta } from "@/components/ScrollCta";
@@ -114,7 +115,7 @@ export function WrapCalculator() {
           onChange={event => update({ removal: event.target.checked })} />Odstranění starého polepu</label>
       </fieldset>
       <div className={s.actions} data-pilot-enter data-inquiry-intro="" data-inline-inquiry="">
-        {total ? <InquiryButton href={href} label={quote} /> : <button className="btn btn--solid btn--lg" disabled>{quote}</button>}
+        {total ? <InquiryButton href={href} label={quote} /> : <CorrectInquiry sectionId="kalkulacka" describedBy="chyba-poctu" />}
         <ScrollCta href="#cenik">Celý ceník</ScrollCta>
       </div>
       <div className={s.tools} data-pilot-enter>

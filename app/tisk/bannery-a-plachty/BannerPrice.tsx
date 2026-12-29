@@ -1,12 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import { RegionalLink } from "@/components/RegionalLink";
 import { useEffect, useState } from "react";
 import { LinkLabel } from "@/components/LinkLabel";
 import hub from "@/components/ServiceHub.module.css";
 import sizes from "@/components/SizeStudy.module.css";
 import { bannerOrder, defaultBanner, readBannerConfig, type BannerConfig } from "@/lib/banner-order";
 import { registerProductInquiry } from "@/lib/product-inquiry";
+import { CorrectInquiry } from "@/components/CorrectInquiry";
+import { bannerCount, printDimension } from "@/lib/print-size";
 import { BannerPreview } from "./BannerPreview";
 import s from "./Planner.module.css";
 
@@ -39,6 +42,11 @@ export function BannerPrice({ label }: { label: string }) {
   const [fromOstrava, setFromOstrava] = useState(false);
   const order = bannerOrder(config);
   const selected = edited && order?.href;
+  const errors = {
+    width: !printDimension(config.width), height: !printDimension(config.height),
+    quantity: !bannerCount(config.quantity),
+  };
+  const invalid = fields.find(([name]) => errors[name])?.[0];
 
   const change = (patch: Partial<BannerConfig>) => {
     setConfig(prev => ({ ...prev, ...patch }));
@@ -75,10 +83,15 @@ export function BannerPrice({ label }: { label: string }) {
             {fields.map(([name, title]) =>
               <label key={name}>{title}
                 <input inputMode={name === "quantity" ? "numeric" : "decimal"} value={config[name]} autoComplete="off"
-                  maxLength={name === "quantity" ? 4 : 7} onFocus={e => e.target.select()}
+                  aria-invalid={errors[name]} aria-describedby={invalid === name ? "chyba-plachty" : undefined}
+                  onFocus={e => e.target.select()}
                   onChange={e => change({ [name]: e.target.value })} />
               </label>)}
           </div>
+          {invalid && <p className={s.error} id="chyba-plachty" role="alert">
+            {invalid === "quantity" ? "Počet kusů zadejte celým číslem od 1 do 9 999."
+              : (invalid === "width" ? "Šířku" : "Výšku") + " zadejte od 0,1 do 99 999,9 cm s nejvýš jedním desetinným místem."}
+          </p>}
           {config.distance && <div className={s.distance}>
             Čitelnost ze vzdálenosti {config.distance} m
             <button type="button" onClick={() => change({ distance: undefined })}>Odebrat vzdálenost</button>
@@ -115,9 +128,10 @@ export function BannerPrice({ label }: { label: string }) {
                   {order.short > 320 ? "Před tiskem vám ukážeme, kudy povedou spoje." :
                     order.short === 320 ? "U šířky 3,2 m ověříme rezervu na zakončení." : ""}
                 </p>
-              </> : <p>Vyplňte šířku a výšku od 0,1 do 99 999,9 cm s nejvýš jedním desetinným místem a celý počet kusů od 1 do 9 999.</p>}
+              </> : null}
             </div>
-            {order && <Link className="btn btn--solid btn--lg" prefetch={false} href={order.href}>{label}</Link>}
+            {order ? <RegionalLink className="btn btn--solid btn--lg" prefetch={false} href={order.href}>{label}</RegionalLink>
+              : <CorrectInquiry sectionId="cena" describedBy="chyba-plachty" />}
           </div>
         </div>
       </div>

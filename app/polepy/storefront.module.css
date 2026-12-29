@@ -86,7 +86,7 @@
 .fields:has(.remove) { grid-template-columns: 1fr 1fr .75fr auto; }
 .fields input { font-size: clamp(1.375rem, 2.3vw, 2rem); scroll-margin-block: 8rem; }
 .fields input::placeholder { color: var(--muted); opacity: .8; }
-.fields[aria-describedby] input { border-bottom-style: dashed; }
+.fields input[aria-invalid=true] { border-bottom-style: dashed; }
 .remove { min-height: 44px; width: 44px; font-size: 1.6rem; }
 .edit { margin-top: .6rem; flex-wrap: wrap; }
 .result { margin-top: 1.5rem; }

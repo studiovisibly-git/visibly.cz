@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { RegionalLink } from "@/components/RegionalLink";
 import { LinkLabel } from "./LinkLabel";
 import { ParallaxHeading } from "./ParallaxHeading";
 import { useProductInquiry } from "@/lib/product-inquiry";
@@ -54,5 +55,5 @@ export function InquiryButton({ href, label }: LinkItem) {
   const sameService = href.startsWith("/kontakt?sluzba=") && selected?.startsWith(href.split("#")[0] + "&");
   const sameRegion = href === "/kontakt#poptavka" && selected?.startsWith("/kontakt?misto=");
   const target = selected && (sameService || sameRegion) ? selected : href;
-  return <Link href={target} className="btn btn--solid btn--lg">{label}</Link>;
+  return <RegionalLink href={target} className="btn btn--solid btn--lg">{label}</RegionalLink>;
 }

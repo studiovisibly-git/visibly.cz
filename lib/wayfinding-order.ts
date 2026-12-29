@@ -29,6 +29,13 @@ export function wayCount(name: WayCount, value: string): string | null {
   return name === "podlazi" && (count === 0 || count > 999) ? null : String(count);
 }
 
+export function wayfindingPlan(order: WayOrder) {
+  const invalid = (Object.keys(quantities) as WayCount[]).filter(id =>
+    !(id === "smerovky" && order.poradit) && order[id] !== "" && wayCount(id, order[id]) === null,
+  );
+  return { invalid, href: invalid.length ? null : wayfindingInquiryUrl(order) };
+}
+
 function selectedSymbols(values: WaySymbol[]) {
   return (Object.keys(symbols) as WaySymbol[]).filter(id => Array.isArray(values) && values.includes(id));
 }

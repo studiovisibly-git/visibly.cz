@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useDateValidity } from "@/components/useDateValidity";
+import { CorrectInquiry } from "@/components/CorrectInquiry";
 import Link from "next/link";
 import { LinkLabel } from "@/components/LinkLabel";
 import { SectionHead } from "@/components/Sections";
@@ -75,21 +77,23 @@ function Choice<T extends string>({ name, label, options, value, placeholder, on
   );
 }
 
-function issues(order: AgencyOrder, today: string) {
+function issues(order: AgencyOrder, today: string, incompleteDate: boolean) {
   const { width, height, quantity, motifs, date } = order;
-  if ((width && !agencyDimension(width)) || (height && !agencyDimension(height))) {
-    return { fields: ["width", "height"], text: "Zadejte celé milimetry v rozmezí 1 až 999 999." };
+  const dimensions: string[] = (["width", "height"] as const).filter(key => order[key] && !agencyDimension(order[key]));
+  if (dimensions.length) {
+    return { fields: dimensions, text: "Zadejte celé milimetry v rozmezí 1 až 999 999." };
   }
   if (Boolean(width) !== Boolean(height)) {
     return { fields: [width ? "height" : "width"], text: "Doplňte oba rozměry, nebo je zatím nechte prázdné." };
   }
-  if ((quantity && !agencyCount(quantity)) || (motifs && !agencyCount(motifs))) {
-    return { fields: ["quantity", "motifs"], text: "Počty zadávejte v celých číslech od 1 do 9 999 999." };
+  const counts: string[] = (["quantity", "motifs"] as const).filter(key => order[key] && !agencyCount(order[key]));
+  if (counts.length) {
+    return { fields: counts, text: "Počty zadávejte v celých číslech od 1 do 9 999 999." };
   }
   if (quantity && Number(motifs) > Number(quantity)) {
     return { fields: ["motifs"], text: "Motivů může být nejvýš tolik, kolik je kusů." };
   }
-  if (date && (!agencyDate(date) || date < today)) {
+  if (incompleteDate || (date && (!agencyDate(date) || date < today))) {
     return { fields: ["date"], text: "Vyberte dnešní nebo budoucí datum, případně nechte termín otevřený." };
   }
   return null;
@@ -139,16 +143,17 @@ export function AgencyPrint({ children, scene }: { children: ReactNode; scene: R
   const heading = useRef<HTMLElement>(null);
   const { product } = order;
   const help = product && preparation[product];
-  const error = issues(order, today);
-  const href = agencyInquiryUrl(error?.fields.includes("date") ? { ...order, date: "" } : order);
-  const active = Object.values(order).some(Boolean);
+  const { incompleteDate, resetDate, dateProps, dateKey } = useDateValidity();
+  const error = issues(order, today, incompleteDate);
+  const href = error ? null : agencyInquiryUrl(order);
+  const active = incompleteDate || Object.values(order).some(Boolean);
 
   useEffect(() => {
     const date = new Date();
     setToday(new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 10));
   }, []);
   useEffect(() => {
-    if (active) return registerProductInquiry(href);
+    if (active && href) return registerProductInquiry(href);
   }, [active, href]);
 
   function update(patch: Partial<AgencyOrder>) {
@@ -196,13 +201,13 @@ export function AgencyPrint({ children, scene }: { children: ReactNode; scene: R
               value={order.delivery} onChange={delivery => update({ delivery })} />
             <label className="field">
               <span>Kdy má být tisk u příjemce?</span>
-              <input type="date" name="termin" value={order.date} min={today}
+              <input key={dateKey} {...dateProps} type="date" name="termin" value={order.date} min={today}
                 aria-invalid={Boolean(error?.fields.includes("date"))}
                 aria-describedby={error?.fields.includes("date") ? "chyba-zadani" : undefined}
                 onChange={event => update({ date: event.target.value })} />
             </label>
             <div className={s.end}>
-              <button type="button" className="underline-slide" onClick={() => setOrder(active ? emptyAgencyOrder : example)}>
+              <button type="button" className="underline-slide" onClick={() => { resetDate(); setOrder(active ? emptyAgencyOrder : example); }}>
                 {active ? "Vymazat zadání" : "Vyzkoušet vzor se šesti bannery"}
               </button>
             </div>
@@ -210,8 +215,7 @@ export function AgencyPrint({ children, scene }: { children: ReactNode; scene: R
           </div>
           <div data-pilot-enter className={s.summary} data-inline-inquiry="">
             <Proof order={order} />
-            {error ? <button className="btn btn--solid btn--lg" type="button"
-              onClick={() => heading.current?.querySelector<HTMLInputElement>('[aria-invalid="true"]')?.focus()}>Opravit zadání</button> :
+            {!href ? <CorrectInquiry sectionId="zadani" describedBy="chyba-zadani" /> :
               <Link className="btn btn--solid btn--lg" href={href}>Nacenit zakázku pro klienta</Link>}
             {help && <div className={s.help}>
               <h4>Co připsat k datům</h4>

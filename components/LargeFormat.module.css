@@ -47,3 +47,9 @@
 @media (forced-colors: active) {
   .options input { appearance: auto; }
 }
+
+.dimensions input[aria-invalid=true] { border-bottom-style: dashed; }
+p.error.error { margin-top: .75rem; font-size: 1rem; line-height: 1.4; }
+@media (scripting: none) {
+  .calculator.calculator { display: none; }
+}

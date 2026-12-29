@@ -47,13 +47,13 @@
 }
 .note { margin-top: .6rem; }
 .start .note { min-height: 2.8em; }
-.advice, .actions button { min-height: 44px; margin-bottom: .45rem; text-align: left; }
+.advice, .actions button[data-reset] { min-height: 44px; margin-bottom: .45rem; text-align: left; }
 .advice:disabled { cursor: auto; opacity: 1; }
-.advice:enabled, .actions button {
+.advice:enabled, .actions button[data-reset] {
   color: var(--ink); text-decoration: underline; text-underline-offset: .23em;
 }
 .actions { display: flex; gap: .35rem 1.65rem; align-items: center; flex-wrap: wrap; margin-top: 1.55rem; }
-.actions button { margin: 0; font-size: var(--fs-small); }
+.actions button[data-reset] { margin: 0; font-size: var(--fs-small); }
 .own { margin-top: 1.8rem; min-height: 44px; max-width: 100%; align-items: center; }
 .work { max-width: 65rem; margin-inline: auto; }
 .work p { max-width: 41ch; text-wrap: pretty; }

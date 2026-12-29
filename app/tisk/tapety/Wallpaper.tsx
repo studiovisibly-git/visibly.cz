@@ -252,7 +252,7 @@ export function WallpaperPlanner() {
           {dimensions.map(([key, id, label, max]) =>
             <label key={id} htmlFor={id}>{label} stěny
               <span>
-                <input type="text" inputMode="numeric" disabled={!ready} id={id} value={values[key]} maxLength={5}
+                <input type="text" inputMode="numeric" disabled={!ready} id={id} value={values[key]}
                   aria-invalid={!valid(values[key], max)} aria-describedby={invalid?.[0] === key ? "chyba-rozmeru" : undefined}
                   onChange={e => {
                     const value = e.target.value;

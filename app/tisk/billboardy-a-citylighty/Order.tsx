@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties } from "react";
+import { useDateValidity } from "@/components/useDateValidity";
+import { CorrectInquiry } from "@/components/CorrectInquiry";
 import { InquiryButton } from "@/components/FinalCta";
 import { outdoorCm, outdoorCount, outdoorDate, outdoorUrl, type OutdoorOrder } from "@/lib/outdoor-order";
 import { registerProductInquiry } from "@/lib/product-inquiry";
@@ -55,6 +57,7 @@ export function Order() {
   const [order, setOrder] = useState<OutdoorOrder>({
     ...presets[0], count: "1", date: "", delivery: "nevim",
   });
+  const { incompleteDate, dateProps } = useDateValidity();
   const [changed, setChanged] = useState(false);
   const [today, setToday] = useState("");
   useEffect(() => {
@@ -71,7 +74,7 @@ export function Order() {
   const badWidth = !!order.width && !width;
   const badHeight = !!order.height && !height;
   const badCount = !!order.count && !outdoorCount(order.count);
-  const badDate = !!order.date && (!outdoorDate(order.date) || order.date < today);
+  const badDate = incompleteDate || (!!order.date && (!outdoorDate(order.date) || order.date < today));
   const invalid = badWidth || badHeight || badCount || badDate;
   const href = outdoorUrl({ ...order, date: badDate ? "" : order.date });
   useEffect(() => changed && !invalid ? registerProductInquiry(href) : undefined, [changed, href, invalid]);
@@ -88,14 +91,14 @@ export function Order() {
       <div className={s.fields}>
         <div className={s.pair} data-pilot-enter>
           <label>Šířka v cm
-            <input name="width" inputMode="decimal" value={order.width} aria-invalid={badWidth}
+            <input name="width" inputMode="decimal" value={order.width} aria-invalid={badWidth} aria-describedby={badWidth ? "chyba-rozmeru" : undefined}
               onChange={event => update({ width: event.target.value })} />
           </label>
           <label>Výška v cm
-            <input name="height" inputMode="decimal" value={order.height} aria-invalid={badHeight}
+            <input name="height" inputMode="decimal" value={order.height} aria-invalid={badHeight} aria-describedby={badHeight ? "chyba-rozmeru" : undefined}
               onChange={event => update({ height: event.target.value })} />
           </label>
-          {(badWidth || badHeight) && <p role="alert">Zadejte kladný rozměr do 99 999,9 cm s nejvýše jedním desetinným místem.</p>}
+          {(badWidth || badHeight) && <p role="alert" id="chyba-rozmeru">Zadejte kladný rozměr do 99 999,9 cm s nejvýše jedním desetinným místem.</p>}
         </div>
         <label data-pilot-enter>Materiál
           <select name="material" value={order.material} onChange={event => update({ material: event.target.value as OutdoorOrder["material"] })}>
@@ -106,15 +109,16 @@ export function Order() {
         </label>
         <div className={`${s.pair} ${s.when}`} data-pilot-enter>
           <label>Počet kusů
-            <input name="count" inputMode="numeric" value={order.count} aria-invalid={badCount}
+            <input name="count" inputMode="numeric" value={order.count} aria-invalid={badCount} aria-describedby={badCount ? "chyba-poctu" : undefined}
               onChange={event => update({ count: event.target.value })} />
           </label>
           <label>Datum výlepu
             <input type="date" name="date" value={order.date} min={today} aria-invalid={badDate}
+              aria-describedby={badDate ? "chyba-vylep" : undefined} {...dateProps}
               onChange={event => update({ date: event.target.value })} />
           </label>
-          {badCount && <p role="alert">Zadejte počet od 1 do 999 999 kusů.</p>}
-          {badDate && <p role="alert">Zvolte dnešní nebo budoucí datum výlepu.</p>}
+          {badCount && <p role="alert" id="chyba-poctu">Zadejte počet od 1 do 999 999 kusů.</p>}
+          {badDate && <p id="chyba-vylep" role="alert">Vyplňte celé dnešní nebo budoucí datum výlepu, nebo nechte termín prázdný.</p>}
         </div>
         <label data-pilot-enter>Předání tisku
           <select name="delivery" value={order.delivery} onChange={event => update({ delivery: event.target.value as OutdoorOrder["delivery"] })}>
@@ -125,7 +129,7 @@ export function Order() {
         </label>
         <p data-pilot-enter>Co zatím nevíte, nechte prázdné. V dalším kroku přidejte odkaz na požadavky provozovatele a tisková data.</p>
         <div data-pilot-enter>
-          {invalid ? <button className="btn btn--solid btn--lg" disabled>Opravte označené údaje</button>
+          {invalid ? <CorrectInquiry sectionId="zadani" />
             : <InquiryButton label="Poptat tisk na reklamní plochu" href={href} />}
         </div>
       </div>

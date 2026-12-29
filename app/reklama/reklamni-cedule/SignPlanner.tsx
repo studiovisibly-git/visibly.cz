@@ -3,8 +3,9 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { InquiryButton } from "@/components/FinalCta";
 import hub from "@/components/ServiceHub.module.css";
+import { CorrectInquiry } from "@/components/CorrectInquiry";
 import { registerProductInquiry } from "@/lib/product-inquiry";
-import { signGraphic, signInquiryUrl, signSize, type SignOrder } from "@/lib/sign-order";
+import { signGraphic, signInquiryUrl, signPlan, type SignOrder } from "@/lib/sign-order";
 import { SignStudy } from "./SignStudy";
 import s from "./Sign.module.css";
 
@@ -17,13 +18,10 @@ export function SignPlanner({ street, children }: { street: ReactNode; children:
     const graphic = signGraphic(new URLSearchParams(window.location.search));
     if (graphic) setOrder(current => ({ ...current, graphic }));
   }, []);
-  const [dirtySize, setDirtySize] = useState(false);
   const update = (patch: Partial<SignOrder>) => setOrder(current => ({ ...current, ...patch }));
-  const size = signSize(order.width, order.height);
-  const partial = !size && Boolean(order.width || order.height);
-  const href = signInquiryUrl(order);
+  const { size, invalidWidth, invalidHeight, href } = signPlan(order);
   useEffect(() => {
-    if (href !== signInquiryUrl(null)) return registerProductInquiry(href);
+    if (href && href !== signInquiryUrl(null)) return registerProductInquiry(href);
   }, [href]);
 
   return (
@@ -49,16 +47,14 @@ export function SignPlanner({ street, children }: { street: ReactNode; children:
         <div className={s.brief} data-pilot-enter data-inquiry-clearance="">
           <h3>Vaše cedule</h3>
           <p>Vyplňte jen to, co už víte. Zbytek domluvíme podle fotky.</p>
-          <div className={s.dimensions} onBlur={event => {
-            if (!event.currentTarget.contains(event.relatedTarget)) setDirtySize(true);
-          }}>
+          <div className={s.dimensions}>
             {(["width", "height"] as const).map(key => {
               const width = key === "width";
               const id = width ? "sirka" : "vyska";
               return (
                 <label key={key} htmlFor={id}>{width ? "Šířka" : "Výška"} v cm
-                  <input id={id} type="text" inputMode="numeric" autoComplete="off" maxLength={4}
-                    aria-invalid={dirtySize && partial} aria-describedby="plocha-cedule"
+                  <input id={id} type="text" inputMode="numeric" autoComplete="off"
+                    aria-invalid={width ? invalidWidth : invalidHeight} aria-describedby="plocha-cedule"
                     value={order[key]} onChange={event => update({ [key]: event.target.value })} />
                 </label>
               );
@@ -66,7 +62,7 @@ export function SignPlanner({ street, children }: { street: ReactNode; children:
           </div>
           <p id="plocha-cedule" className={s.note} aria-live="polite">
             {size ? `Plocha jedné desky ${area.format(size.w * size.h / 10000)} m²`
-              : partial && dirtySize ? "Doplňte oba rozměry od 1 do 9 999 cm. Jinak poptávku připravíme bez rozměrů."
+              : !href ? "Zadejte oba rozměry v celých centimetrech od 1 do 9 999, nebo obě pole nechte prázdná."
               : "Rozměry jedné desky v celých centimetrech."}
           </p>
           <fieldset>
@@ -111,9 +107,10 @@ export function SignPlanner({ street, children }: { street: ReactNode; children:
               : <>Čitelnost z {order.distance} m <button type="button" onClick={() => update({ distance: null })}>Odebrat</button></>}
           </div>
           <div className={s.actions} data-inline-inquiry="">
-            <InquiryButton href={href} label={order.mount === "ano" ? "Nacenit ceduli s montáží"
+            {href ? <InquiryButton href={href} label={order.mount === "ano" ? "Nacenit ceduli s montáží"
               : order.mount === "ne" ? "Nacenit výrobu cedule" : "Nacenit ceduli"} />
-            <button type="button" data-reset="" onClick={() => { setOrder(empty); setDirtySize(false); }}>
+              : <CorrectInquiry sectionId="zadani" describedBy="plocha-cedule" />}
+            <button type="button" data-reset="" onClick={() => setOrder(empty)}>
               Smazat výběr
             </button>
           </div>

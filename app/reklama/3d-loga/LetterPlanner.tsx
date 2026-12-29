@@ -5,8 +5,9 @@ import { InquiryButton } from "@/components/FinalCta";
 import { LinkLabel } from "@/components/LinkLabel";
 import { SectionHead } from "@/components/Sections";
 import hub from "@/components/ServiceHub.module.css";
+import { CorrectInquiry } from "@/components/CorrectInquiry";
 import { registerProductInquiry } from "@/lib/product-inquiry";
-import { letterInquiryUrl, letterSize, type LetterOrder } from "@/lib/letter-order";
+import { letterInquiryUrl, letterPlan, type LetterOrder } from "@/lib/letter-order";
 import type { Finish } from "./letter-scene";
 import { LetterView } from "./LetterView";
 import s from "./Letter.module.css";
@@ -25,20 +26,18 @@ const swatches = {
 export function LetterPlanner() {
   const [text, setText] = useState("FORMA");
   const [order, setOrder] = useState(empty);
-  const [blurred, setBlurred] = useState(false);
   const brief = useRef<HTMLElement>(null);
   const edit = (values: Partial<LetterOrder>) => setOrder(previous => ({ ...previous, ...values }));
-  const { material, surface, depth, light, location, width, height } = order;
+  const { material, surface, depth, light, location } = order;
   const finish = useMemo<Finish>(() => ({
     material: material ?? "hlinik", surface: surface ?? "stena", depth: depth ?? 40, light: light ?? "ne",
   }), [material, surface, depth, light]);
 
-  const href = letterInquiryUrl(order);
+  const { href, invalidWidth, invalidHeight } = letterPlan(order);
   useEffect(() => {
-    if (href !== letterInquiryUrl(null)) return registerProductInquiry(href);
+    if (href && href !== letterInquiryUrl(null)) return registerProductInquiry(href);
   }, [href]);
 
-  const invalid = blurred && Boolean(width || height) && !letterSize(width, height);
   const picked = [
     material && materials[material],
     surface && ({ stena: "hladká stěna", lamely: "dřevěné lamely", fasada: "fasáda" })[surface],
@@ -115,28 +114,26 @@ export function LetterPlanner() {
                 </label>)}
             </div>
           </fieldset>
-          <div className={s.dimensions} onBlur={event => {
-            if (!event.currentTarget.contains(event.relatedTarget)) setBlurred(true);
-          }}>
+          <div className={s.dimensions}>
             {(["width","height"] as const).map(key => {
               const id = key === "width" ? "sirka" : "vyska";
               return (
                 <label htmlFor={id} key={key}>{key === "width" ? "Šířka" : "Výška"} v cm
-                  <input type="text" id={id} inputMode="numeric" autoComplete="off" maxLength={4}
-                    value={order[key]} aria-invalid={invalid} aria-describedby="kontrola-rozmeru"
+                  <input type="text" id={id} inputMode="numeric" autoComplete="off"
+                    value={order[key]} aria-invalid={key === "width" ? invalidWidth : invalidHeight} aria-describedby="kontrola-rozmeru"
                     onChange={event => edit({ [key]: event.target.value })} />
                 </label>
               );
             })}
           </div>
-          <p className={s.note} id="kontrola-rozmeru" aria-live="polite">{invalid
-            ? "Zadejte šířku samotnou nebo oba rozměry v celých cm od 1 do 9 999. Jinak poptávku připravíme bez rozměrů."
+          <p className={s.note} id="kontrola-rozmeru" aria-live="polite">{!href
+            ? "Zadejte šířku, případně i výšku, v celých centimetrech od 1 do 9 999. Obě pole můžete nechat prázdná."
             : "Rozměry jsou nepovinné. Výběr můžete v poptávce ještě upravit."}</p>
           <div className={s.actions} data-inline-inquiry="">
-            <InquiryButton href={href} label="Nacenit 3D logo" />
+            {href ? <InquiryButton href={href} label="Nacenit 3D logo" />
+              : <CorrectInquiry sectionId="zadani" describedBy="kontrola-rozmeru" />}
             <button type="button" data-reset="" onClick={() => {
               setOrder(empty);
-              setBlurred(false);
               setText("FORMA");
             }}>Smazat výběr</button>
           </div>

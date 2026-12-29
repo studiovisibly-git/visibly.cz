@@ -1,6 +1,7 @@
 "use client";
 
-import Link from "next/link";
+import { CorrectInquiry } from "@/components/CorrectInquiry";
+import { RegionalLink } from "@/components/RegionalLink";
 import { useEffect, useState } from "react";
 import {
   flyerCount, flyerFormats, flyerMm, flyerOrder, flyerPaperHref, flyerPapers,
@@ -121,7 +122,8 @@ export function FlyerStudy({ label }: { label: string }) {
                 : count && count === other ? "Zadejte dva různé počty nebo druhé pole nechte prázdné."
                 : "Zadejte celý počet kusů od 1 do 999 999. Druhé množství je volitelné."}</p>}
             </div>
-            {order && <Link className="btn btn--solid btn--lg" href={order.href} prefetch={false}>{label}</Link>}
+            {order ? <RegionalLink className="btn btn--solid btn--lg" href={order.href} prefetch={false}>{label}</RegionalLink>
+              : <CorrectInquiry sectionId="skladani" describedBy="letak-stav" />}
           </div>
         </div>
       </div>

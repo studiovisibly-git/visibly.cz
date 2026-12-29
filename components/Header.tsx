@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { RegionalLink } from "@/components/RegionalLink";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { DesktopNav } from "./DesktopNav";
@@ -177,9 +178,9 @@ export function Header({ guideServices }: { guideServices: Record<string, string
 
           <div className="header__actions">
             <ThemeToggle />
-            <Link href={poptat} className="btn header__cta" aria-label={`Poptat ${inquirySubject}`}>
+            <RegionalLink href={poptat} className="btn header__cta" aria-label={`Poptat ${inquirySubject}`}>
               <span>Poptat<span className="header__cta-detail"> {inquirySubject}</span></span>
-            </Link>
+            </RegionalLink>
           </div>
 
           <button

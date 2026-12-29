@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { RegionalLink } from "@/components/RegionalLink";
 import { memo, type MouseEvent } from "react";
 import { groupedNav, studioLinks } from "@/lib/nav";
 import type { LinkItem } from "@/lib/types";
@@ -84,7 +85,7 @@ export const MobileNav = memo(function MobileNav({ pathname, poptat, inquirySubj
         <div className="mobile-nav__pages">{pages.map(link)}</div>
         <div className="mobile-nav__extra">{extra.map(link)}</div>
         <div className="mobile-nav__actions">
-          <Link href={poptat} prefetch={false} className="btn btn--solid"><LinkLabel>Poptat {inquirySubject}</LinkLabel></Link>
+          <RegionalLink href={poptat} prefetch={false} className="btn btn--solid"><LinkLabel>Poptat {inquirySubject}</LinkLabel></RegionalLink>
           <PhoneLink />
         </div>
       </div>

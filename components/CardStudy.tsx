@@ -1,7 +1,8 @@
 "use client";
 
-import Link from "next/link";
-import { finishingHref, readFinishing } from "@/lib/finishing-order";
+import { CorrectInquiry } from "@/components/CorrectInquiry";
+import { RegionalLink } from "@/components/RegionalLink";
+import { finishingHref, guideCardDefaults, readFinishing } from "@/lib/finishing-order";
 import { FinishingChoice, useFinishingChoice } from "./FinishingChoice";
 import { useEffect, useState } from "react";
 import { registerProductInquiry } from "@/lib/product-inquiry";
@@ -51,7 +52,9 @@ export function CardStudy() {
   const selected = (edited || choice) && href;
 
   useEffect(() => {
-    setChoice(readFinishing(new URLSearchParams(window.location.search), "vizitka"));
+    const finishing = readFinishing(new URLSearchParams(window.location.search), "vizitka");
+    if (finishing) setValues(current => ({ ...current, ...guideCardDefaults }));
+    setChoice(finishing);
   }, [setChoice]);
 
   useEffect(() => {
@@ -64,10 +67,11 @@ export function CardStudy() {
   }
 
   function field(key: keyof typeof valid, title: string) {
+    const invalid = !valid[key] || (!!order && !href && (key === "width" || key === "height"));
     return (
       <label>{title}
         <input value={values[key]} inputMode="numeric" autoComplete="off"
-          aria-invalid={!valid[key] || undefined} aria-describedby={valid[key] ? undefined : "vizitky-stav"}
+          aria-invalid={invalid || undefined} aria-describedby={invalid ? "vizitky-stav" : undefined}
           onFocus={e => e.currentTarget.select()} onChange={e => update({ [key]: e.target.value })} />
       </label>
     );
@@ -94,7 +98,8 @@ export function CardStudy() {
         </div>
         <div className={styles.order}>
           <div className={`${shared.fields} ${sheet.fields}`} data-pilot-enter>
-            <FinishingChoice choice={choice} remove={remove} />
+            <FinishingChoice choice={choice} remove={remove}
+              hint="Doplňte počet osob a kusů na osobu. Vyberte si povrch i počet potištěných stran." />
             <p>Rozměr vizitky v mm</p>
             <SheetDimensions values={values} update={update} w={w} h={h} field={field} formats={cardFormats} legend="Rozměr vizitky" />
             <fieldset className={styles.sides}>
@@ -120,7 +125,8 @@ export function CardStudy() {
               </> : <p>{!w || !h ? "Oba rozměry zadejte v celých milimetrech od 1 do 99 999."
                 : "Počet osob i kusů na osobu musí být celé číslo od 1 do 999 999."}</p>}
             </div>
-            {href && <Link className="btn btn--solid btn--lg" href={href} prefetch={false}>Nacenit vizitky</Link>}
+            {href ? <RegionalLink className="btn btn--solid btn--lg" href={href} prefetch={false}>Nacenit vizitky</RegionalLink>
+              : <CorrectInquiry sectionId="vizitky" describedBy="vizitky-stav" />}
           </div>
         </div>
       </div>

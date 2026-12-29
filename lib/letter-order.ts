@@ -14,9 +14,19 @@ export type LetterOrder = {
   height: string;
 };
 
+function cm(value: string) {
+  return /^\d{1,4}$/.test(value) && Number(value) > 0;
+}
+
+export function letterPlan(order: LetterOrder) {
+  const { width, height } = order;
+  const invalidWidth = Boolean(width || height) && !cm(width);
+  const invalidHeight = height !== "" && !cm(height);
+  return { invalidWidth, invalidHeight, href: invalidWidth || invalidHeight ? null : letterInquiryUrl(order) };
+}
+
 /** Šířka stačí i sama o sobě. Výšku lze dopočítat z poměru stran dodaného loga. */
 export function letterSize(width: string, height: string): string {
-  const cm = (value: string) => /^\d{1,4}$/.test(value) && Number(value) > 0;
   if (!cm(width) || (height !== "" && !cm(height))) return "";
   return height ? `${Number(width)} × ${Number(height)} cm` : `šířka ${Number(width)} cm`;
 }

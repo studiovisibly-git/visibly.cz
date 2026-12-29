@@ -45,6 +45,7 @@
   font-size: 1rem; font-weight: 500; color: inherit; background: var(--paper); border: 1px solid var(--line);
 }
 .sizes input:focus { border-color: var(--ink); }
+.sizes input[aria-invalid=true] { border-bottom-style: dashed; }
 .remove, .edit button { min-height: 44px; }
 .remove { min-width: 2rem; font-size: 1.6rem; }
 .edit, .inquiry { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.15rem; }

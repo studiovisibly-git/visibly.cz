@@ -19,16 +19,17 @@ function isOstravaFilm(value: string | null): value is OstravaFilm {
   return value === "rezana" || value === "mlecna" || value === "tistena";
 }
 
-function side(value: string) {
+export function paneValue(field: keyof PaneInput, value: string) {
+  if (field === "count") return /^\d{1,3}$/.test(value) ? Number(value) : 0;
   if (!/^\d{1,3}([.,]\d)?$/.test(value)) return 0;
   const cm = Number(value.replace(",", "."));
   return cm >= 1 && cm <= 999 ? cm : 0;
 }
 
 function parsePane(input: PaneInput) {
-  const width = side(input.width);
-  const height = side(input.height);
-  const count = /^\d{1,3}$/.test(input.count) ? Number(input.count) : 0;
+  const width = paneValue("width", input.width);
+  const height = paneValue("height", input.height);
+  const count = paneValue("count", input.count);
   return width && height && count ? { width, height, count } : null;
 }
 

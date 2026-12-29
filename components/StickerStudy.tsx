@@ -1,7 +1,9 @@
 "use client";
 
+import { CorrectInquiry } from "@/components/CorrectInquiry";
 import Link from "next/link";
-import { finishingHref, readFinishing, sampleLabelSize } from "@/lib/finishing-order";
+import { RegionalLink } from "@/components/RegionalLink";
+import { finishingHref, guideStickerDefaults, readFinishing, sampleLabelSize } from "@/lib/finishing-order";
 import { FinishingChoice, useFinishingChoice } from "./FinishingChoice";
 import { useEffect, useState } from "react";
 import { labelFromQuery } from "@/lib/label-measure";
@@ -96,19 +98,22 @@ function HoneyLabel({ shape }: { shape: StickerShape }) {
 export function StickerStudy({ label }: { label: string }) {
   const [shape, setShape] = useState<StickerShape>("kruh");
   const [values, setValues] = useState({ width: "40", height: "30", pieces: "100", designs: "3" });
+  const [fromGuide, setFromGuide] = useState(false);
   const [separate, setSeparate] = useState(false);
   const [byDesign, setByDesign] = useState<Record<number, string>>({});
   const [edited, setEdited] = useState(false);
   const { choice, setChoice, remove } = useFinishingChoice();
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const dimensions = stickerFromQuery(params) ?? labelFromQuery(params);
+    const largeFormat = stickerFromQuery(params);
+    const dimensions = largeFormat ?? labelFromQuery(params);
     const finishing = readFinishing(params, "etiketa");
     if (!dimensions && !finishing) return;
     setChoice(finishing);
     setShape(finishing?.key === "vyrez" ? "obrys" : "obdelnik");
     const size = dimensions ?? (finishing?.key === "qr" ? sampleLabelSize(finishing.value) : null);
-    if (size) setValues(current => ({ ...current, ...size }));
+    setFromGuide(!largeFormat);
+    setValues(current => ({ ...current, ...(largeFormat ? {} : guideStickerDefaults), ...size }));
     setEdited(true);
   }, [setChoice]);
 
@@ -176,6 +181,7 @@ export function StickerStudy({ label }: { label: string }) {
               {field("width", "Šířka v mm")}{field("height", "Výška v mm")}
             </>}
           </div>
+          {fromGuide && <p>Zadejte počet motivů a kolik kusů od každého chcete vytisknout.</p>}
           <label className={s.perDesign}>
             <input type="checkbox" checked={separate} onChange={e => {
               setSeparate(e.target.checked);
@@ -205,7 +211,8 @@ export function StickerStudy({ label }: { label: string }) {
                 : "Zadejte celý počet motivů od 1 do 999."
               : "Zadejte celý počet kusů od 1 do 999 999 pro každý motiv."}</p>}
           </div>
-          {href && <Link className="btn btn--solid" prefetch={false} href={href}>{label}</Link>}
+          {href ? <RegionalLink className="btn btn--solid" prefetch={false} href={href}>{label}</RegionalLink>
+              : <CorrectInquiry sectionId="serie" describedBy="serie-status" />}
         </div>
       </div>
       <div className={styles.methods} data-pilot-sequence="reading">

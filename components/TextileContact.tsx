@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { CircleMotion } from "./CircleMotion";
 import { LeadForm } from "./LeadForm";
 import { LinkLabel } from "./LinkLabel";
-import { selectedModels } from "./textile-order";
+import { invalidTextileQuantity, selectedModels, textileQuantityPattern } from "./textile-order";
 import { CATALOG_PATH, productImage } from "@/lib/malfini";
 import {
   clearTextileSelection, MAX_TEXTILES, removeTextileItem, updateTextileItem,
@@ -14,6 +14,21 @@ import {
 import { EMAIL, EMAIL_HREF, PHONE_DISPLAY, PHONE_HREF } from "@/lib/site";
 import { poptavkaUrl, type PoptavkaSluzba } from "@/lib/poptavka";
 import styles from "./TextileContact.module.css";
+
+function TextileCount({ item }: { item: TextileItem }) {
+  const invalid = invalidTextileQuantity(item.quantity);
+  const errorId = `pocet-${item.code}-${item.color}-chyba`;
+  return (
+    <label className="field">
+      <span>Počet kusů</span>
+      <input inputMode="numeric" pattern={textileQuantityPattern} title="Celé číslo od 1 do 99 999"
+        value={item.quantity} placeholder="12" autoComplete="off"
+        aria-invalid={invalid} aria-describedby={invalid ? errorId : undefined}
+        onChange={event => updateTextileItem(item, { quantity: event.currentTarget.value })} />
+      {invalid && <small id={errorId} role="alert">Zadejte celé číslo od 1 do 99 999, nebo pole nechte prázdné.</small>}
+    </label>
+  );
+}
 
 function SelectionEditor({ items }: { items: readonly TextileItem[] }) {
   if (!items.length) return (
@@ -43,12 +58,7 @@ function SelectionEditor({ items }: { items: readonly TextileItem[] }) {
               onClick={() => removeTextileItem(item)}>Odebrat</button>
           </div>
           <div className={styles.breakdown}>
-            <label className="field">
-              <span>Počet kusů</span>
-              <input inputMode="numeric" pattern="[1-9][0-9]{0,4}" title="Celé číslo od 1 do 99 999"
-                maxLength={5} value={item.quantity} placeholder="12" autoComplete="off"
-                onChange={event => updateTextileItem(item, { quantity: event.currentTarget.value })} />
-            </label>
+            <TextileCount item={item} />
             <label className="field">
               <span>Velikosti a počty</span>
               <input maxLength={120} value={item.sizes} placeholder="S 2×, M 6×, L 4×" autoComplete="off"

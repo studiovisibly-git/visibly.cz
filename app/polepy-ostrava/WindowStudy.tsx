@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { registerProductInquiry } from "@/lib/product-inquiry";
-import { MAX_PANE_GROUPS, filmLabels, ostravaWindowInquiry, type OstravaFilm, type PaneInput } from "@/lib/storefront";
+import { MAX_PANE_GROUPS, filmLabels, ostravaWindowInquiry, paneValue, type OstravaFilm, type PaneInput } from "@/lib/storefront";
 import { WindowScene } from "./WindowScene";
 import s from "./WindowStudy.module.css";
 
@@ -63,7 +63,8 @@ export function WindowStudy({ active, chosen, onChoose }: {
               {fields.map(({ key, name, label, hint }) => (
                 <label key={name}>{label}
                   <input name={name} value={row[key]} inputMode={key === "count" ? "numeric" : "decimal"}
-                    autoFocus={row.id > 0 && key === "width"} autoComplete="off" maxLength={7}
+                    autoFocus={row.id > 0 && key === "width"} autoComplete="off"
+                    aria-invalid={invalid.includes(i) && !paneValue(key, row[key])}
                     onChange={event => update(row.id, key, event.currentTarget.value)}
                     onFocus={event => event.currentTarget.select()} placeholder={hint} />
                 </label>
@@ -79,13 +80,15 @@ export function WindowStudy({ active, chosen, onChoose }: {
               <button type="button" onClick={() => setPanes([{ ...blank, id: 0 }])}>Smazat rozměry</button>}
           </div>
           <p aria-live="polite" id="chyba-rozmeru">
-            {invalid.length ? "Zadejte šířku a výšku od 1 do 999 cm a celý počet od 1 do 999. Zatím předáme jen volbu fólie."
+            {invalid.length ? "Šířku a výšku zadejte od 1 do 999 cm s nejvýš jedním desetinným místem a počet od 1 do 999 v celých kusech. Zatím předáme jen volbu fólie."
               : area ? `Skla celkem ${count} ks · ${area} m². Plocha samotného polepu může být menší.`
               : "Rozměry neznáte? Pošlete v poptávce fotku výlohy a adresu. Domluvíme zaměření."}
           </p>
         </details>
         <div className={s.inquiry} data-inline-inquiry="">
-          <Link prefetch={false} href={href} className="btn btn--solid">Nacenit polep výlohy</Link>
+          <Link prefetch={false} href={href} className="btn btn--solid">
+            {invalid.length ? "Poptat bez rozměrů" : "Nacenit polep výlohy"}
+          </Link>
           <span aria-live="polite">Do poptávky přeneseme výběr{area ? " i rozměry" : ""}.</span>
         </div>
       </div>

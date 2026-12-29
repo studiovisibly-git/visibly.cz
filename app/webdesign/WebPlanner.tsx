@@ -1,5 +1,6 @@
 "use client";
 
+import { CorrectInquiry } from "@/components/CorrectInquiry";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -98,7 +99,7 @@ export function WebPlanner() {
   const invalid = size !== "" && !/^[1-9]\d?$/.test(size);
   const pages = kind === "vizitka" ? 1 : size && !invalid ? Number(size) : null;
   const href = webInquiryUrl({ kind, pages, options });
-  const active = Boolean(kind || pages || options.length);
+  const active = !invalid && Boolean(kind || pages || options.length);
 
   useEffect(() => {
     if (active) return registerProductInquiry(href);
@@ -128,7 +129,7 @@ export function WebPlanner() {
               aria-invalid={invalid} aria-describedby="napoveda" onChange={event => setSize(event.target.value.trim())} />
           </label>
           <p key={kind} className={s.advice} id="napoveda" aria-live="polite">
-            {invalid ? "Zadejte celé číslo od 1 do 99. U většího webu nechte pole volné a rozsah připište do zprávy. Neplatný počet nepřeneseme." :
+            {invalid ? "Zadejte celé číslo od 1 do 99. U většího webu nechte pole volné a rozsah připište do zprávy." :
               scope?.tip ?? "Pokud počet ještě neznáte, nechte pole volné. Strukturu webu navrhneme podle toho, co mají zákazníci najít."}
           </p>
         </div>
@@ -152,7 +153,8 @@ export function WebPlanner() {
           {(active || size) && <button type="button" className="underline-slide"
             onClick={() => { choose(null); setSize(""); setOptions([]); }}>Zrušit výběr</button>}
         </div>
-        <Link className="btn btn--solid btn--lg" href={href}>Poptat web</Link>
+        {invalid ? <CorrectInquiry sectionId="rozsah" describedBy="napoveda" />
+          : <Link className="btn btn--solid btn--lg" href={href}>Poptat web</Link>}
       </div>
     </section>
   );

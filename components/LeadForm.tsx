@@ -79,6 +79,11 @@ const FIELD_LABELS = {
   telefon: "Telefon",
 };
 
+type ServiceDraft = Pick<typeof EMPTY_FIELDS, "rozmer" | "pocet" | "termin" | "odkaz"> & {
+  popis: string | null;
+  termEdited: boolean;
+};
+
 type FieldName = keyof typeof FIELD_LABELS;
 type FormError = { message: string; field?: FieldName; fallback?: boolean };
 type Attempt = { body: string; key: string };
@@ -166,6 +171,8 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   /* Oblast a popis se předvyplňují z URL, a proto nejsou v `data`: drží se
      jako „null = zatím nesaháno". Hodnota do pole se pak skládá až při
      vykreslení z toho, co víme z odkazu. */
+  const drafts = useRef(new Map<string, ServiceDraft>());
+  const [draftHint, setDraftHint] = useState("");
   const [oblastRucne, setOblastRucne] = useState<string | null>(null);
   const [manualServices, setManualServices] = useState<Oblast[] | null>(null);
   const [termEdited, setTermEdited] = useState(false);
@@ -246,6 +253,26 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
     : { oblast: bundle ? MULTIPLE : sluzba?.oblast ?? "", popis: "", zdroj: sourceLabel };
 
   const oblast = oblastRucne ?? predvyplneno.oblast;
+  // Sdílíme kontakt, ale ne parametry zakázky. Při prvním výběru
+  // z prázdné nabídky ponecháme vše, co zákazník už stihl napsat.
+  function changeArea(next: string) {
+    if (oblast) {
+      const { rozmer, pocet, termin, odkaz } = data;
+      drafts.current.set(oblast, { rozmer, pocet, termin, odkaz, popis: popisRucne, termEdited });
+      const draft = drafts.current.get(next);
+      setData(fields => ({
+        ...fields, rozmer: draft?.rozmer ?? "", pocet: draft?.pocet ?? "",
+        termin: draft?.termin ?? "", odkaz: draft?.odkaz ?? "",
+      }));
+      setPopisRucne(draft?.popis ?? null);
+      setTermEdited(draft?.termEdited ?? false);
+      setDraftHint(draft ? "Obnovili jsme zadání pro tuto službu."
+        : popis.trim() || rozmer || pocet || termin || odkaz ? "Původní zadání najdete po návratu k předchozí službě." : "");
+    }
+    setError(null);
+    setOblastRucne(next);
+  }
+
   const isTextile = textile || oblast === OBLASTI.textil;
   const studio = !isTextile && !produkt && oblast === OBLASTI.studio ? identityFields(params) ?? webFields(params) : null;
   const web = studio && slug === WEB_SLUG;
@@ -268,6 +295,8 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const termin = rental && !termEdited ? rental.termin : data.termin;
   const itemFields = !studio && !spaceBrief && !rental;
   const brief = agency ?? studio ?? spaceBrief ?? rental ?? signage ?? gifts ?? bannerBrief ?? rollup ?? photo ?? wallpaper ?? cut ?? interior ?? outdoor;
+  const isBoardPrint = !project && slug === "uv-tisk-na-desky" && oblast === OBLASTI.tisk;
+  const isRollPrint = !project && slug === "solventni-tisk" && oblast === OBLASTI.tisk;
   const isBanner = !project && slug === "bannery-a-plachty" && oblast === OBLASTI.tisk && !isTextile;
   const isObjectPrint = !project && slug === "potisk-predmetu" && oblast === OBLASTI.tisk && !isTextile;
   const isSticker = !project && slug === "samolepky-a-folie" && oblast === OBLASTI.tisk && !isTextile;
@@ -285,7 +314,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const isStorefront = (storefront !== null || region?.kind === "vyloha") && oblast === OBLASTI.polep;
   const objects = isObjectPrint ? objectDescription(params.get("predmety")) : "";
   const selection = oblast === OBLASTI.tisk ? large ?? sticker ?? poster ?? flyer ?? stationery ?? pos : isStorefront ? storefront : null;
-  const localBrief = region && (localWrap || region.kind === "misto") ? region.description : "";
+  const localBrief = region && (localWrap || (localSign && region.kind === "oznaceni") || region.kind === "misto") ? region.description : "";
   const finishing = isPoster || printItem === "vizitky" || (isSticker && sticker) ? finishingBrief(params) : "";
   const initialBrief = objects || vehicle?.description || selection?.description || brief?.description || predvyplneno.popis;
   const popis = popisRucne ?? (localBrief + initialBrief + finishing);
@@ -299,10 +328,14 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const description = isTextile
     ? textileInquiryDescription({ produkt, umisteni, velikosti: textileSelection ? "" : velikosti, popis })
     : serviceList + (popis.trimStart().startsWith(priceRequest.trim()) ? "" : priceRequest) + popis.trim();
+  const reviewName = oblast === predvyplneno.oblast && !isCombined && sourceLabel
+    ? sourceLabel : guidance[oblast]?.label;
+  const quantity = data.pocet.trim();
+  const reviewCount = /^\d+$/.test(quantity) ? quantity + " ks" : quantity;
   const formClass = `form-card ${styles.card}`;
 
   const zdroj = project ? `Realizace ${project.name} · ${sourceLabel}`
-    : region?.kind === "misto" ? "Moravskoslezský kraj" : budget?.source ?? predvyplneno.zdroj;
+    : !slug && region?.kind === "misto" ? "Moravskoslezský kraj" : budget?.source ?? predvyplneno.zdroj;
 
   function startForm() {
     if (started.current) return;
@@ -454,9 +487,16 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
     started.current = false;
     firstStepCompleted.current = false;
     focusHeading.current = true;
+    drafts.current.clear();
+    setDraftHint("");
+    setError(null);
+    if (!textile && !textileSelection && window.location.pathname === "/kontakt") {
+      // Další zakázka začíná bez parametrů už odeslané kalkulace.
+      window.history.replaceState(null, "", "/kontakt#poptavka");
+    }
     setOblastRucne(null);
     setManualServices(null);
-    setPopisRucne(agency && !agency.priceList ? "" : null);
+    setPopisRucne(null);
     setTermEdited(false);
     setData(EMPTY_FIELDS);
     setUmisteni("");
@@ -536,14 +576,15 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
                   name="oblast"
                   required
                   value={oblast}
-                  onChange={(e) => setOblastRucne(e.target.value)}
+                  onChange={(e) => changeArea(e.target.value)}
                   {...fieldError("oblast")}
                 >
-                  <option value="">Vyberte oblast…</option>
+                  <option value="" disabled>Vyberte oblast…</option>
                   {[...services, MULTIPLE, OBLASTI.poradit].map((value) => <option key={value} value={value}>{guidance[value].label}</option>)}
                 </select>
               </label>}
 
+              {draftHint && <p role="status" className="form-prefill">{draftHint}</p>}
               {isCombined && (
                 <fieldset className={styles.services}>
                   <legend>Vyberte alespoň dvě služby *</legend>
@@ -582,6 +623,8 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
                 {textileSelection ? "Co máme na textil vytisknout? *" :
                   isTextile ? "Jaký textil a potisk potřebujete? *" :
                   brief ? `${brief.question} *` :
+                  isBoardPrint ? "Co chcete vytisknout na desku? *" :
+                  isRollPrint ? "Co potřebujete vytisknout z role? *" :
                   isBanner ? "Kam banner pověsíte? *" :
                   isPoster ? "Kde budou plakáty viset? *" :
                   isFlyer ? "Jaké letáky potřebujete a kam je dodáme? *" :
@@ -602,6 +645,8 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
                   isCombined && bundle && manualServices ? "Ke každé vybrané položce napište, co potřebujete a v jakém množství." :
                   project && oblast === predvyplneno.oblast ? project.hint :
                   brief ? brief.hint :
+                  isBoardPrint ? "Napište, kam deska přijde. Pokud víte, z čeho má být a jak má být silná, připište to. Jinak materiál doporučíme." :
+                  isRollPrint ? "Na co budeme tisknout a kde tisk použijete? Pomůže nám i informace, jestli potřebujete laminaci nebo výřez." :
                   localSign ? "Napište městskou část, výšku umístění a zda máme zajistit montáž. U světelné reklamy pomůže i informace o přívodu elektřiny." :
                   localWrap && isStorefront ? "Napište adresu v Ostravě, počet skel a jejich šířku a výšku. Máme výlohu zaměřit nebo sundat starý polep?" :
                   localWrap && region?.kind === "interier" ? "Napište adresu a přibližné rozměry plochy. Půjde o sklo, stěnu, nebo nábytek?" :
@@ -747,6 +792,17 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
               </label>
             </div>
 
+            {!textileSelection && (
+              <details className={styles.review} data-pilot-enter>
+                <summary>
+                  Zkontrolovat zadání
+                  <span>{[reviewName, itemFields && data.rozmer.trim(), itemFields && reviewCount].filter(Boolean).join(" · ")}</span>
+                </summary>
+                <p>{description}</p>
+                {termin.trim() && <p>Termín – {termin.trim()}</p>}
+                {data.odkaz.trim() && <p>Podklady – {data.odkaz.trim()}</p>}
+              </details>
+            )}
             {textileSelection && (
               <dl className={styles.summary} data-pilot-enter>
                 <dt>Vaše zadání</dt><dd>{description}</dd>

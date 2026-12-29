@@ -5,15 +5,15 @@ import styles from "./OstravaFacade.module.css";
 
 const signs = [
   {
-    id: "board", label: "Cedule", href: "/reklama/reklamni-cedule", detail: "Reklamní cedule",
+    id: "board", inquiry: "Poptat ceduli", label: "Cedule", href: "/reklama/reklamni-cedule", detail: "Reklamní cedule",
     text: "Zavíráte odpoledne? Pro čtení za dne stačí kontrastní nápis na desce. Nad vchodem se obejdete bez přívodu elektřiny.",
   },
   {
-    id: "box", label: "Světelný box", href: "/reklama/svetelna-reklama", detail: "Světelná reklama",
+    id: "box", inquiry: "Poptat světelný box", label: "Světelný box", href: "/reklama/svetelna-reklama", detail: "Světelná reklama",
     text: "Máte otevřeno dlouho do večera? U boxu svítí celá čelní plocha. Velikost písmen zvolíme podle toho, jak daleko je protější chodník.",
   },
   {
-    id: "letters", label: "3D písmena", href: "/reklama/3d-loga", detail: "3D loga a písmena",
+    id: "letters", inquiry: "Poptat 3D písmena", label: "3D písmena", href: "/reklama/3d-loga", detail: "3D loga a písmena",
     text: "Chcete nechat vyniknout fasádu? Samostatná písmena na ni ve dne vrhají stín. Večer podsvit vykreslí kolem každého z nich světelný obrys.",
   },
 ];
@@ -215,10 +215,13 @@ export function OstravaFacade() {
           </fieldset>
         </div>
         <div className={styles.details} aria-live="polite">
-          {signs.map(({ id, text, href, detail }) => (
+          {signs.map(({ id, text, href, detail, inquiry }) => (
             <div className={styles[id]} key={id}>
               <p>{text}</p>
-              <Link className="arrow-link" href={href}><LinkLabel>{detail}</LinkLabel></Link>
+              <div className={styles.actions}>
+                <Link className="btn btn--solid" href={`/kontakt?sluzba=reklama-ostrava&oznaceni=${id}#poptavka`}>{inquiry}</Link>
+                <Link className="arrow-link" href={href}><LinkLabel>{detail}</LinkLabel></Link>
+              </div>
             </div>
           ))}
         </div>

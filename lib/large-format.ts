@@ -9,8 +9,16 @@ export const rollMaterials = {
 } as const;
 export type RollMaterial = keyof typeof rollMaterials;
 
-// Technické maximum stroje. Užitná šířka konkrétní role, přesahy a dokončení se ověří v dílně.
-const rollWidth = 320;
+// Modelové stroje podle /technologie/rolovy-uv-tisk a /technologie/solventni-tisk.
+// Šířka role ještě neurčuje využitelnou šířku ani dostupnost konkrétního materiálu.
+const agfa = { machine: "Agfa", widthMm: 3200 } as const;
+const epson = { machine: "Epson", widthMm: 1626 } as const;
+const rolls = { plna: agfa, sitovina: agfa, folie: epson, papir: epson } as const;
+
+export function largeFormatCount(quantity: string) {
+  return /^\d{1,6}$/.test(quantity) ? Number(quantity) : 0;
+}
+
 function materialKey(key: string | null): key is RollMaterial {
   return key !== null && Object.hasOwn(rollMaterials, key);
 }
@@ -36,16 +44,20 @@ function productLink(material: RollMaterial, w: number, h: number, count: number
 
 export function largeFormat(width: string, height: string, quantity: string, material: string | null) {
   const size = printSize(width, height);
-  if (!size || !materialKey(material) || !/^\d{1,6}$/.test(quantity) || !Number(quantity)) return null;
-  const { w, h, short } = size;
-  const count = Number(quantity);
-  // Celou sérii počítáme z mm, ne ze zaokrouhlené plochy jednoho kusu.
-  const sqm = Math.round(w * 10) * Math.round(h * 10) * count / 1e6;
-  const panels = Math.ceil(short / rollWidth);
-  // Při stejném počtu dílů volíme kratší spoj.
-  const vertical = Math.ceil(w / rollWidth) === panels && (Math.ceil(h / rollWidth) > panels || w >= h);
+  const count = largeFormatCount(quantity);
+  if (!size || !materialKey(material) || !count) return null;
+  const { w, h } = size;
+  const roll = rolls[material];
+  // Počítáme v celých mm, aby např. 3 × 162,6 cm nevyžadovalo čtvrtý díl.
+  const widthMm = Math.round(w * 10), heightMm = Math.round(h * 10);
+  const sqm = widthMm * heightMm * count / 1e6;
+  const columns = Math.ceil(widthMm / roll.widthMm), rows = Math.ceil(heightMm / roll.widthMm);
+  const panels = Math.min(columns, rows);
+  // Při stejném počtu dílů volíme kratší spoj, jediný kus otočíme užší stranou napříč.
+  const vertical = panels === 1 ? w <= h : columns < rows || (columns === rows && w >= h);
+  const acrossMm = vertical ? widthMm : heightMm;
   return {
-    ...size, count, material, panels, vertical, atLimit: short % rollWidth === 0,
+    ...size, count, material, roll, panels, vertical, atLimit: acrossMm === panels * roll.widthMm,
     total: sqm < .01 ? "< 0,01" : sqm.toLocaleString("cs-CZ", { maximumFractionDigits: 2 }),
     href: size.href.replace("#poptavka", `&pocet=${count}&material=${material}#poptavka`),
     product: productLink(material, w, h, count),

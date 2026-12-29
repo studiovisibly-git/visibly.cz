@@ -1,3 +1,4 @@
+import { withRegion } from "@/lib/region-order";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ServiceGuides } from "@/components/ServiceGuides";
@@ -37,7 +38,7 @@ const products = [
     title: "Bannery a plachty",
     text: "Na stroji Agfa tiskneme z role až do šířky 3,2 m. Na plot připravíme plachtu s kovovými oky, na tyč ji zakončíme tunelem.",
     href: "/tisk/bannery-a-plachty",
-    cta: { label: "Nacenit banner", href: poptavkaUrl("bannery-a-plachty") },
+    cta: { label: "Nacenit banner", href: withRegion(poptavkaUrl("bannery-a-plachty"), "Ostrava") },
     more: { label: "Jak vybrat uchycení", href: "/tisk/bannery-a-plachty#uchyceni" },
     src: "/images/realizace-ribenhouse-hero-optimized.jpg",
     alt: "Svislý zelený banner Riben House na držáku nad pražskou ulicí",
@@ -46,7 +47,7 @@ const products = [
     title: "Samolepky a fólie",
     text: "Na dveře vyřízneme logo podle obrysu. U polepu celé výlohy rozvrhneme grafiku podle rozměrů skel, aby rámy nepřekrývaly písmo.",
     href: "/tisk/samolepky-a-folie",
-    cta: { label: "Nacenit fólii", href: poptavkaUrl("samolepky-a-folie") },
+    cta: { label: "Nacenit fólii", href: withRegion(poptavkaUrl("samolepky-a-folie"), "Ostrava") },
     more: { label: "Polepy v Ostravě", href: "/polepy-ostrava" },
     src: "/images/technologie/polep-na-stribrne-folii.webp",
     alt: "Černé logo opavského bistra BBQ ART s bílým obrysem na stříbrné fólii",
@@ -55,7 +56,7 @@ const products = [
     title: "Reklamní cedule",
     text: "Čísla na dveře i ceduli nad vchod vytiskneme přímo na desku. Pro nacenění montáže nám napište, z čeho je zeď a jak vysoko má cedule viset.",
     href: "/reklama/reklamni-cedule",
-    cta: { label: "Nacenit ceduli", href: poptavkaUrl("reklamni-cedule") },
+    cta: { label: "Nacenit ceduli", href: withRegion(poptavkaUrl("reklamni-cedule"), "Ostrava") },
     more: { label: "Výroba reklamy pro Ostravu", href: "/reklama-ostrava" },
     src: "/images/realizace-ribenhouse-cedulky-optimized.jpg",
     alt: "Směrová cedule s čísly apartmánů v pražském Riben House",

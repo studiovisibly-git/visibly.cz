@@ -89,6 +89,8 @@ export const OSTATNI_STRANKY: Record<string, PoptavkaSluzba> = {
   tisk: { oblast: OBLASTI.tisk, label: "Tisk" },
   polepy: { oblast: OBLASTI.polep, label: "Polepy" },
   reklama: { oblast: OBLASTI.reklama, label: "Reklama" },
+  "uv-tisk-na-desky": { oblast: OBLASTI.tisk, label: "UV tisk na desky" },
+  "solventni-tisk": { oblast: OBLASTI.tisk, label: "Solventní tisk z role" },
   "tiskarna-ostrava": { oblast: OBLASTI.tisk, label: "Tisk — Ostrava" },
   "polepy-ostrava": { oblast: OBLASTI.polep, label: "Polepy — Ostrava" },
   "reklama-ostrava": { oblast: OBLASTI.reklama, label: "Reklama — Ostrava" },
@@ -294,11 +296,11 @@ const STRANKY: Record<string, Stranka> = {
   },
 
   "/technologie/solventni-tisk": {
-    label: "Poptat tisk z role", slug: "tisk", hint: "Na fólii, papír, nebo plachtu?",
+    label: "Poptat tisk z role", slug: "solventni-tisk", hint: "Na fólii, papír, nebo plachtu?",
     photo: "/images/technologie/solvent-pohled-ze-stroje.webp",
   },
   "/technologie/uv-tisk-na-desky": {
-    label: "Poptat tisk na desku", slug: "tisk", hint: "Jak silná je deska?",
+    label: "Poptat tisk na desku", slug: "uv-tisk-na-desky", hint: "Jak silná je deska?",
     photo: "/images/realizace-ribenhouse-cedulky-optimized.jpg",
   },
   "/technologie/rolovy-uv-tisk": {

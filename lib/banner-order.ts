@@ -102,7 +102,7 @@ export function readBannerConfig(params: Params): BannerConfig | null {
   if (params.has("sluzba")) return null;
   if (!optionKeys.some(key => params.has(key)) && !params.has("pocet")) {
     const example = readBannerExample(params);
-    return example ? { ...defaultBanner, ...example, place: example.width === "400" ? "fasada" : "plot" } : null;
+    return example ? { ...defaultBanner, ...example } : null;
   }
   const config = readSelection(params);
   return config && bannerSize(config.width, config.height, config.quantity) ? config : null;

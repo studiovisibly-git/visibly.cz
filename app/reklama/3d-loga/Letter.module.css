@@ -96,7 +96,9 @@
 .brief p.choice { font-weight: 700; }
 .dimensions { grid-template-columns: repeat(2, minmax(0,1fr)); gap: .7rem; margin-top: 1.6rem; }
 .actions { justify-content: flex-start; margin-top: 1.65rem; gap: .25rem 1.5rem; }
-.actions button { min-height: 44px; text-decoration: underline; text-underline-offset: .27em; font-size: .95rem; }
+.dimensions input[aria-invalid=true] { border-style: dashed; border-color: var(--ink); }
+.dimensions:has([aria-invalid=true]) + .note { color: var(--ink); font-weight: 700; }
+.actions button[data-reset] { min-height: 44px; text-decoration: underline; text-underline-offset: .27em; font-size: .95rem; }
 @media (min-width: 801px) {
   .mount figure { grid-area: 1 / 2 / 3; min-width: 0; }
 }

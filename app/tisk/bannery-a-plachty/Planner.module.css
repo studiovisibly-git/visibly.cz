@@ -31,6 +31,8 @@
 .fields { grid-area: fields; min-width: 0; }
 .dimensions { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.2rem; }
 .dimensions label { display: block; font-size: var(--fs-small); }
+.dimensions input[aria-invalid="true"] { border-bottom: 2px solid currentColor; }
+.error { margin: .8rem 0 0; font-size: var(--fs-small); line-height: 1.4; font-weight: 600; }
 .dimensions input {
   display: block; width: 100%; height: 3.25rem; padding: 0;
   border: none; background: transparent; color: var(--ink); border-bottom: 1px solid currentColor;
@@ -86,7 +88,7 @@
   font-weight: 500;
   text-wrap: pretty;
 }
-.total a { width: 100%; padding-inline: .85rem; text-align: center; white-space: normal; line-height: 1.2; }
+.total :is(a, button) { width: 100%; padding-inline: .85rem; text-align: center; white-space: normal; line-height: 1.2; }
 
 @media (min-width: 801px) and (min-height: 691px) {
   .display { position: sticky; top: 6rem; }
@@ -198,11 +200,11 @@
 
   .total { scroll-margin-block-start: 50svh; padding-top: 1rem; }
   .fields input { scroll-margin-block: 48svh 12svh; }
-  .options, .dimensions, .total a { scroll-margin-top: 50svh; }
+  .options, .dimensions, .total :is(a, button) { scroll-margin-top: 50svh; }
 }
 @media (max-height: 690px), (max-width: 350px) {
   .display { position: static; }
-  .fields input, .options, .dimensions, .total, .total a { scroll-margin-top: 85px; }
+  .fields input, .options, .dimensions, .total, .total :is(a, button) { scroll-margin-top: 85px; }
   .preview { width: 100%; }
 }
 @media (max-width: 365px) {

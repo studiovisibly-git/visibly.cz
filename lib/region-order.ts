@@ -11,6 +11,34 @@ export const citiesByRegion = [
 ];
 
 const cities = new Set(citiesByRegion.flatMap(region => region.cities));
+const signs = { box: "Světelný box", board: "Cedule", letters: "3D písmena" };
+
+// Předáváme pouze město z mapy. Adresu ani způsob předání z něj neodvozujeme.
+const products = new Set([
+  "/tisk/velkoformatovy-tisk", "/tisk/bannery-a-plachty", "/tisk/samolepky-a-folie",
+  "/tisk/letaky", "/tisk/plakaty", "/tisk/pos-materialy", "/tisk/roll-upy", "/tisk/tiskoviny",
+  "/polepy/polepy-vyloh", "/reklama/reklamni-cedule", "/polepy/polepy-aut", "/polepy/polepy-dodavek",
+]);
+const services = new Set(Array.from(products, path => path.split("/")[2]));
+
+type Params = Pick<URLSearchParams, "get" | "getAll" | "has">;
+
+export function cityForOrder(params: Params) {
+  const values = params.getAll("lokalita");
+  return values.length === 1 && cities.has(values[0]) ? values[0] : null;
+}
+
+export function withRegion(href: string, city: string | null) {
+  if (!city || !cities.has(city)) return href;
+  const [beforeHash, hash] = href.split("#");
+  const [path, search] = beforeHash.split("?");
+  const params = new URLSearchParams(search);
+  if (params.has("lokalita") || params.has("mesto") || params.has("misto") || params.has("realizace")) return href;
+  if (path === "/kontakt" ? !services.has(params.get("sluzba") ?? "") : !products.has(path)) return href;
+  params.set("lokalita", city);
+  return path + "?" + params + (hash ? "#" + hash : "");
+}
+
 const wraps = {
   auto: "Polep osobního auta",
   dodavka: "Polep dodávky",
@@ -46,9 +74,21 @@ export function regionInquiryUrl(
 }
 
 /** Město neurčuje službu. U polepů zachováme místní zdroj i po volbě typu vozu. */
-export function regionFields(params: Pick<URLSearchParams, "get" | "getAll" | "has">) {
+export function regionFields(params: Params) {
+  if (params.has("lokalita")) {
+    const city = cityForOrder(params);
+    if (!city || params.getAll("sluzba").length !== 1 || !services.has(params.get("sluzba")!) ||
+        ["misto", "mesto", "produkt", "vyber", "realizace", "oznaceni"].some(k => params.has(k))) return null;
+    return { kind: "misto" as const, description: `Místo zakázky – ${city}\n` };
+  }
   if (["produkt", "vyber", "realizace", "folie", "skla"].some(key => params.has(key))) return null;
   if (["sluzba", "misto", "polep", "rozsah"].some(key => params.getAll(key).length > 1)) return null;
+  if (params.has("oznaceni")) {
+    const id = params.get("oznaceni");
+    if (params.get("sluzba") !== "reklama-ostrava" || params.getAll("oznaceni").length !== 1 ||
+        params.has("polep") || params.has("misto") || params.has("rozsah") || !id || !Object.hasOwn(signs, id)) return null;
+    return { kind: "oznaceni" as const, description: `${signs[id as keyof typeof signs]} v Ostravě\n` };
+  }
   const city = params.get("misto");
   if (city !== null) {
     if (params.has("sluzba") || params.has("polep") || params.has("rozsah") || !cities.has(city)) return null;

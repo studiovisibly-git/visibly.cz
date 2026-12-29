@@ -3,11 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useDateValidity } from "@/components/useDateValidity";
 import { InquiryButton } from "@/components/FinalCta";
 import { LinkLabel } from "@/components/LinkLabel";
 import { SectionHead } from "@/components/Sections";
 import hub from "@/components/ServiceHub.module.css";
-import { giftBudget, giftCount, giftDate, giftInquiryUrl, type GiftOrder } from "@/lib/gift-order";
+import { giftPlan, giftInquiryUrl, type GiftOrder } from "@/lib/gift-order";
+import { CorrectInquiry } from "@/components/CorrectInquiry";
 import { registerProductInquiry } from "@/lib/product-inquiry";
 import s from "./Gift.module.css";
 
@@ -56,22 +58,17 @@ export function GiftPlanner() {
   useEffect(() => { setToday(prague.format(new Date())); }, []);
   const edit = (values: Partial<GiftOrder>) => setOrder(previous => ({ ...previous, ...values }));
   const { occasion, product, quantity, budget, date, delivery } = order;
-  const count = giftCount(quantity), limit = giftBudget(budget);
-  const wrongCount = quantity !== "" && !count;
-  const wrongBudget = budget !== "" && !limit;
-  const wrongDate = date !== "" && (!giftDate(date) || date < today);
-  const href = giftInquiryUrl(wrongDate ? { ...order, date: "" } : order);
+  const { incompleteDate, resetDate, dateProps, dateKey } = useDateValidity();
+  const { wrongCount, wrongBudget, wrongDate, href, each } = giftPlan(order, today, incompleteDate);
   useEffect(() => {
-    if (href !== giftInquiryUrl(null)) return registerProductInquiry(href);
+    if (href && href !== giftInquiryUrl(null)) return registerProductInquiry(href);
   }, [href]);
 
-  const each = limit && count ? Math.floor(100 * limit / count) / 100 : null;
   // Tip je námět pro výběr. Pouhé zobrazení obrázku nic do poptávky nepřidá.
   const idea = occasion === "akce" ? "propiska" : occasion === "tym" ? "lahev"
     : occasion === "klienti" ? "sada" : "zapisnik";
   const current = product ?? idea;
   const gift = gifts[current];
-  const clean = (value: string) => value.replace(/\s/g, "");
 
   return (
     <section className={`container ${hub.handover}`} id="vyber" data-pilot-sequence="reading" data-pilot-controls="" data-inquiry-clearance="">
@@ -93,12 +90,12 @@ export function GiftPlanner() {
           <div className={s.pair}>
             <label htmlFor="pocet">Počet dárků
               <input id="pocet" type="text" inputMode="numeric" placeholder="např. 50" value={quantity}
-                aria-invalid={wrongCount} aria-describedby="vypocet" onChange={event => edit({ quantity: clean(event.target.value) })} />
+                aria-invalid={wrongCount} aria-describedby="vypocet" onChange={event => edit({ quantity: event.target.value })} />
             </label>
             <label htmlFor="rozpocet">Rozpočet celkem
               <span className={s.currency}>
                 <input id="rozpocet" type="text" inputMode="numeric" placeholder="15 000" value={budget}
-                  aria-invalid={wrongBudget} aria-describedby="vypocet" onChange={event => edit({ budget: clean(event.target.value) })} />
+                  aria-invalid={wrongBudget} aria-describedby="vypocet" onChange={event => edit({ budget: event.target.value })} />
                 <span>Kč</span>
               </span>
             </label>
@@ -110,8 +107,8 @@ export function GiftPlanner() {
             </output>
           </div>
           <p id="vypocet" className={s.note} aria-live="polite">
-            {wrongCount ? "Počet zadejte jako celé číslo od 1 do 999 999. Jinak ho do poptávky nepřeneseme."
-              : wrongBudget ? "Rozpočet zadejte v celých korunách od 1 do 999 999 999. Jinak ho do poptávky nepřeneseme."
+            {wrongCount ? "Zadejte celý počet dárků od 1 do 999 999, nebo pole nechte prázdné."
+              : wrongBudget ? "Zadejte rozpočet v celých korunách od 1 do 999 999 999, nebo pole nechte prázdné."
               : each !== null ? "Z této částky má vyjít předmět, potisk i balení. Skutečnou cenu ověříme v nabídce."
               : "Zadejte počet a celkový rozpočet bez DPH. Spočítáme, kolik můžete dát za jeden dárek."}
           </p>
@@ -145,8 +142,10 @@ export function GiftPlanner() {
           </button>
           <div className={s.pair}>
             <label htmlFor="termin">Datum předání
-              <input id="termin" type="date" min={today} max="9999-12-31" value={date}
-                onChange={event => edit({ date: event.target.value })} aria-invalid={wrongDate} aria-describedby="termin-info" />
+              <input key={dateKey} id="termin" type="date" min={today} max="9999-12-31" value={date}
+                {...dateProps}
+                onChange={event => edit({ date: event.target.value })}
+                aria-invalid={wrongDate} aria-describedby="termin-info" />
             </label>
             <label htmlFor="predani">Místo předání
               <select id="predani" value={delivery ?? ""} onChange={event => edit({ delivery: event.target.value as GiftOrder["delivery"] || null })}>
@@ -159,11 +158,15 @@ export function GiftPlanner() {
             </label>
           </div>
           <p id="termin-info" className={s.note} aria-live="polite">{wrongDate
-            ? "Vyberte dnešní nebo pozdější datum. Minulý termín do poptávky nepřeneseme."
+            ? "Vyberte dnešní nebo pozdější datum, nebo nechte termín prázdný."
             : "Vše je volitelné. Dostupnost i termín vám potvrdíme."}</p>
           <div className={s.actions} data-inline-inquiry="">
-            <InquiryButton href={href} label="Poptat dárky" />
-            <button type="button" data-reset="" onClick={() => setOrder(empty)}>Smazat výběr</button>
+            {href ? <InquiryButton href={href} label="Poptat dárky" />
+              : <CorrectInquiry sectionId="vyber" describedBy={wrongCount || wrongBudget ? "vypocet" : "termin-info"} />}
+            <button type="button" data-reset="" onClick={() => {
+              setOrder(empty);
+              resetDate();
+            }}>Smazat výběr</button>
           </div>
         </div>
       </div>

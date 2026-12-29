@@ -22,10 +22,21 @@ function isMaterial(value: string | null): value is keyof typeof materials {
   return value !== null && Object.hasOwn(materials, value);
 }
 
+function signCm(value: string) {
+  return /^\d{1,4}$/.test(value) ? Number(value) : 0;
+}
+
+export function signPlan(order: SignOrder) {
+  const size = signSize(order.width, order.height);
+  const started = Boolean(order.width || order.height);
+  const invalidWidth = started && !signCm(order.width);
+  const invalidHeight = started && !signCm(order.height);
+  return { size, invalidWidth, invalidHeight, href: started && !size ? null : signInquiryUrl(order) };
+}
+
 /** Šířku a výšku v celých centimetrech přenášíme vždy jako pár. */
 export function signSize(width: string, height: string) {
-  const cm = (value: string) => /^\d{1,4}$/.test(value) ? Number(value) : 0;
-  const w = cm(width), h = cm(height);
+  const w = signCm(width), h = signCm(height);
   return w && h ? { w, h, size: `${w} × ${h} cm` } : null;
 }
 

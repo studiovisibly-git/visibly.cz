@@ -47,3 +47,7 @@
   .controls button { font-size: .8125rem; }
 }
 @media (forced-colors: active) { .range { appearance: auto; } }
+
+@media (scripting: none) {
+  .controls { display: none; }
+}

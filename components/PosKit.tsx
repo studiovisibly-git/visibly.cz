@@ -1,6 +1,7 @@
 "use client";
 
-import Link from "next/link";
+import { CorrectInquiry } from "@/components/CorrectInquiry";
+import { RegionalLink } from "@/components/RegionalLink";
 import { useEffect, useState } from "react";
 import { posOrder, type PosValues } from "@/lib/pos-order";
 import { registerProductInquiry } from "@/lib/product-inquiry";
@@ -100,10 +101,11 @@ export function PosKit() {
               : products.some(invalidCount) ? "Počty kusů zadejte jako celá čísla od 0 do 9 999."
               : "Do sady přidejte alespoň jeden kus."}</p>}
           </div>
-          {order && <>
+          {order ? <>
             <p>Do poptávky přeneseme celý rozpis. Pokud se pobočky liší, počty v ní můžete upravit.</p>
-            <Link className="btn btn--solid btn--lg" href={order.href} prefetch={false}>Nacenit materiály do prodejny</Link>
-          </>}
+            <RegionalLink className="btn btn--solid btn--lg" href={order.href} prefetch={false}>Nacenit materiály do prodejny</RegionalLink>
+          </> : (invalidStores || products.some(invalidCount)) &&
+            <CorrectInquiry sectionId="sada" describedBy="sada-stav" />}
         </div>
       </div>
     </section>

@@ -30,6 +30,10 @@ export function readFinishing(params: Params, product: Product): Finishing | nul
   return { key: "vyrez", value, description: cuts[value] };
 }
 
+// Z Průvodce přichází rozměr nebo zpracování. Ukázková série patří jen samostatnému konfigurátoru.
+export const guideStickerDefaults = { designs: "1", pieces: "1" } as const;
+export const guideCardDefaults = { people: "1", perPerson: "1", sides: "1", finish: "bez" } as const;
+
 export function sampleLabelSize(side: number) {
   return { width: String(side + 20), height: String(side + 10) };
 }

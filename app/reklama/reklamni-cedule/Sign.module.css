@@ -124,9 +124,11 @@ figure figcaption.caption { position: static; }
   font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line);
 }
 .note { font-size: .89rem; margin-top: .5rem; }
+.dimensions input[aria-invalid=true] { border-style: dashed; border-color: var(--ink); }
+.dimensions:has([aria-invalid=true]) + .note { color: var(--ink); font-weight: 700; }
 .actions, .chosen { justify-content: flex-start; flex-wrap: wrap; gap: 0 1.45rem; }
 .chosen { margin-block: .9rem 1rem; }
-.chosen a, .actions button, .chosen button {
+.chosen a, .actions button[data-reset], .chosen button {
   display: inline-flex; align-items: center; font-size: .95rem; min-height: 44px; text-decoration: underline;
   text-decoration-thickness: 1px; text-underline-offset: .27em;
 }

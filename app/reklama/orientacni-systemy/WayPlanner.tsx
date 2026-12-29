@@ -5,9 +5,10 @@ import { useEffect, useState } from "react";
 import { SectionHead } from "@/components/Sections";
 import hub from "@/components/ServiceHub.module.css";
 import sizes from "@/components/SizeStudy.module.css";
+import { CorrectInquiry } from "@/components/CorrectInquiry";
 import { registerProductInquiry } from "@/lib/product-inquiry";
 import {
-  buildings, design, installation, plaques, quantities, symbols, wayCount, wayfindingInquiryUrl,
+  buildings, design, installation, plaques, quantities, symbols, wayCount, wayfindingInquiryUrl, wayfindingPlan,
   type WayCount, type WayOrder, type WaySymbol,
 } from "@/lib/wayfinding-order";
 import s from "./WayPlanner.module.css";
@@ -90,13 +91,11 @@ function Building({ order }: { order: WayOrder }) {
 export function WayPlanner() {
   const [order, setOrder] = useState(empty);
   const update = (patch: Partial<WayOrder>) => setOrder(current => ({ ...current, ...patch }));
-  const href = wayfindingInquiryUrl(order);
+  const { href, invalid } = wayfindingPlan(order);
   const hasSelection = href !== wayfindingInquiryUrl(null);
-  const invalid = (id: WayCount) => !(id === "smerovky" && order.poradit) && !!order[id] && wayCount(id, order[id]) === null;
-  const error = counts.some(invalid);
 
   useEffect(() => {
-    if (hasSelection) return registerProductInquiry(href);
+    if (href && hasSelection) return registerProductInquiry(href);
   }, [hasSelection, href]);
   useEffect(() => {
     function choose(event: Event) {
@@ -139,7 +138,7 @@ export function WayPlanner() {
                   <input inputMode="numeric" name={id} autoComplete="off" placeholder={placeholders[id]}
                     disabled={id === "smerovky" && order.poradit}
                     value={id === "smerovky" && order.poradit ? "" : order[id]}
-                    aria-invalid={invalid(id)} aria-describedby="way-counts"
+                    aria-invalid={invalid.includes(id)} aria-describedby="way-counts"
                     onChange={event => update({ [id]: event.currentTarget.value })}/>
                 </label>
               ))}
@@ -149,8 +148,8 @@ export function WayPlanner() {
               Potřebuji poradit s počtem směrovek
             </label>
             <p className={s.note} id="way-counts" aria-live="polite">
-              {error
-                ? "Podlaží zadejte od 1 do 999, ostatní počty od 0 do 99 999. Použijte celá čísla. Chybné hodnoty nepřeneseme."
+              {!href
+                ? "Podlaží zadejte od 1 do 999, ostatní počty od 0 do 99 999. Použijte celá čísla nebo nechte pole prázdné."
                 : "Přízemí počítejte jako jedno podlaží. Zahrňte jen dveře, které se mají označit."}
             </p>
           </div>
@@ -190,10 +189,13 @@ export function WayPlanner() {
           {options("instalace", "Co máme nacenit?", installation)}
           {options("navrh", "Grafický návrh", design)}
           <div data-inline-inquiry="">
-            <p className={s.note}>Výběr přeneseme do poptávky. Tam ho můžete upravit a přidat místo i termín.</p>
+            <p className={s.note}>{href
+              ? "Výběr přeneseme do poptávky. Tam ho můžete upravit a přidat místo i termín."
+              : "Před naceněním prosím opravte označené počty."}</p>
             <div className={s.actions}>
-              <Link href={href} className="btn btn--solid btn--lg" prefetch={false}>Nacenit značení budovy</Link>
-              {(hasSelection || error) && <button type="button" onClick={() => setOrder(empty)}>Zrušit výběr</button>}
+              {href ? <Link href={href} className="btn btn--solid btn--lg" prefetch={false}>Nacenit značení budovy</Link>
+                : <CorrectInquiry sectionId="zadani" describedBy="way-counts" />}
+              {hasSelection && <button type="button" data-reset="" onClick={() => setOrder(empty)}>Zrušit výběr</button>}
             </div>
           </div>
         </div>

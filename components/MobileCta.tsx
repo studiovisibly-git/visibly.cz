@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import { RegionalLink } from "@/components/RegionalLink";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { openConsent } from "@/lib/consent";
@@ -126,9 +126,9 @@ export function MobileCta({ guideServices, workPhotos }: {
       {pathname === "/cookies" ? (
         <button type="button" className={primary} onClick={openConsent}>{action}</button>
       ) : (
-        <Link href={topic.href} className={primary} data-contact-action="inquiry" data-contact-placement="floating_bar">
+        <RegionalLink href={topic.href} className={primary} data-contact-action="inquiry" data-contact-placement="floating_bar">
           {action}
-        </Link>
+        </RegionalLink>
       )}
       <PhoneLink className="mobile-cta__call" placement="floating_bar" />
     </nav>

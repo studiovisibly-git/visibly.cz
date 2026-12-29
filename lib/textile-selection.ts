@@ -24,7 +24,7 @@ function isItem(value: unknown): value is TextileItem {
   return typeof item.code === "string" && /^[a-z0-9-]{1,20}$/i.test(item.code)
     && typeof item.color === "string" && /^[a-z0-9]{1,6}$/i.test(item.color)
     && typeof item.name === "string" && typeof item.colorName === "string"
-    && typeof item.quantity === "string" && item.quantity.length <= 5
+    && typeof item.quantity === "string"
     && typeof item.sizes === "string" && item.sizes.length <= 120;
 }
 

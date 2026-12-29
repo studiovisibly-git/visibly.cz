@@ -38,6 +38,23 @@ export function giftDate(value: string): string | null {
   return `${day}. ${month}. ${year}`;
 }
 
+// Český zápis tisíců přijímáme jen v celých trojicích. „2 5“ není 25 kusů.
+function wholeNumber(input: string) {
+  const value = input.trim();
+  return /^\d{1,3}(?:[ \u00a0\u202f]\d{3})+$/.test(value) ? value.replace(/\s/g, "") : value;
+}
+
+export function giftPlan(order: GiftOrder, today: string, incompleteDate = false) {
+  const quantity = wholeNumber(order.quantity), budget = wholeNumber(order.budget);
+  const count = giftCount(quantity), limit = giftBudget(budget);
+  const wrongCount = quantity !== "" && !count;
+  const wrongBudget = budget !== "" && !limit;
+  const wrongDate = incompleteDate || (order.date !== "" && (!giftDate(order.date) || order.date < today));
+  const each = limit && count ? Math.floor(100 * limit / count) / 100 : null;
+  const href = wrongCount || wrongBudget || wrongDate ? null : giftInquiryUrl({ ...order, quantity, budget });
+  return { href, wrongCount, wrongBudget, wrongDate, each };
+}
+
 export function giftInquiryUrl(order: GiftOrder | null) {
   const query = new URLSearchParams({ sluzba: GIFT_SLUG });
   if (order) {

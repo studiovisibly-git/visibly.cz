@@ -1,5 +1,6 @@
 "use client";
 
+import { CorrectInquiry } from "@/components/CorrectInquiry";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { InquiryButton } from "@/components/FinalCta";
 import { SectionHead } from "@/components/Sections";
@@ -114,20 +115,20 @@ export function Planner({ quote, children }: { quote: LinkItem; children: ReactN
                 <legend>Rozměry jednoho polepu</legend>
                 <div className={s.trio}>
                   <label>Šířka v cm
-                    <input name="width" value={width} inputMode="decimal" placeholder="např. 120" aria-invalid={badWidth}
+                    <input name="width" value={width} inputMode="decimal" placeholder="např. 120" aria-invalid={badWidth} aria-describedby={badWidth ? "chyba-rozmeru" : undefined}
                       onChange={event => update({ width: event.target.value })} />
                   </label>
                   <label>Výška v cm
-                    <input name="height" value={height} inputMode="decimal" placeholder="např. 80" aria-invalid={badHeight}
+                    <input name="height" value={height} inputMode="decimal" placeholder="např. 80" aria-invalid={badHeight} aria-describedby={badHeight ? "chyba-rozmeru" : undefined}
                       onChange={event => update({ height: event.target.value })} />
                   </label>
                   <label>Počet kusů
-                    <input name="count" value={count} inputMode="numeric" aria-invalid={badCount}
+                    <input name="count" value={count} inputMode="numeric" aria-invalid={badCount} aria-describedby={badCount ? "chyba-poctu" : undefined}
                       onChange={event => update({ count: event.target.value })} />
                   </label>
                 </div>
-                {(badHeight || badWidth) && <p role="alert">Zadejte rozměr od 0,1 do 9 999,9 cm s nejvýše jedním desetinným místem.</p>}
-                {badCount && <p role="alert">Zadejte celý počet od 1 do 999 kusů.</p>}
+                {(badHeight || badWidth) && <p role="alert" id="chyba-rozmeru">Zadejte rozměr od 0,1 do 9 999,9 cm s nejvýše jedním desetinným místem.</p>}
+                {badCount && <p role="alert" id="chyba-poctu">Zadejte celý počet od 1 do 999 kusů.</p>}
               </fieldset>
               <div className={s.total}>
                 <span>Celková plocha</span>
@@ -147,7 +148,7 @@ export function Planner({ quote, children }: { quote: LinkItem; children: ReactN
             </div>
             <div data-pilot-enter>
               <p>{order.rented ? "Připište, kdy budete polep sundávat a v jakém stavu musíte prostor vrátit." : "Neznáte přesné míry? Stačí odhad. Cenu ovlivní i členitost grafiky a přístup na místo."} V dalším kroku můžete přidat odkaz na fotky.</p>
-              {invalid ? <button className="btn btn--solid btn--lg" disabled>Opravte označené údaje</button>
+              {invalid ? <CorrectInquiry sectionId="zadani" describedBy={badWidth || badHeight ? "chyba-rozmeru" : "chyba-poctu"} />
                 : <InquiryButton label={quote.label} href={href} />}
             </div>
           </div>

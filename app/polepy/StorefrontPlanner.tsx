@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { RegionalLink } from "@/components/RegionalLink";
 import { useEffect, useRef, useState } from "react";
 import { LinkLabel } from "@/components/LinkLabel";
 import { SectionHead } from "@/components/Sections";
 import hub from "@/components/ServiceHub.module.css";
 import sizes from "@/components/SizeStudy.module.css";
 import { registerProductInquiry } from "@/lib/product-inquiry";
-import { filmLabels, MAX_PANE_GROUPS, storefrontInquiry, type Film, type PaneInput } from "@/lib/storefront";
+import { filmLabels, MAX_PANE_GROUPS, paneValue, storefrontInquiry, type Film, type PaneInput } from "@/lib/storefront";
 import type { LinkItem } from "@/lib/types";
 import { StorefrontPreview } from "./StorefrontPreview";
 import styles from "./storefront.module.css";
@@ -61,7 +62,7 @@ function FilmSelection({ film, onChange, href }: {
         </p>
         <div>
           <Link className="arrow-link" href="#cena"><LinkLabel arrow="↓">Zadat rozměry</LinkLabel></Link>
-          <Link className="btn btn--solid" prefetch={false} href={href}>Poptat polep</Link>
+          <RegionalLink className="btn btn--solid" prefetch={false} href={href}>Poptat polep</RegionalLink>
         </div>
       </div>
     </section>
@@ -112,7 +113,8 @@ export function StorefrontPlanner({ quote }: { quote: LinkItem }) {
                   <label key={name}>{label}
                     <input inputMode={name === "count" ? "numeric" : "decimal"} autoComplete="off"
                       autoFocus={pane.key > 0 && name === "width"}
-                      maxLength={7} placeholder={example} value={pane[name]}
+                      aria-invalid={order.invalid.includes(index) && !paneValue(name, pane[name])}
+                      placeholder={example} value={pane[name]}
                       onFocus={event => event.currentTarget.select()}
                       onChange={event => update(pane.key, name, event.currentTarget.value)} />
                   </label>
@@ -135,9 +137,9 @@ export function StorefrontPlanner({ quote }: { quote: LinkItem }) {
                     : <p>Neznáte rozměry? Stačí poslat fotku.</p>}
                 {film && <p>Vybraná varianta · {filmLabels[film]}</p>}
               </div>
-              <Link className="btn btn--solid btn--lg" href={order.href} prefetch={false}>
+              <RegionalLink className="btn btn--solid btn--lg" href={order.href} prefetch={false}>
                 {order.invalid.length ? "Poptat bez rozměrů" : quote.label}
-              </Link>
+              </RegionalLink>
             </div>
           </div>
         </div>

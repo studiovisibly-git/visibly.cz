@@ -61,6 +61,14 @@ export function rollupInquiryUrl(order: RollupOrder | null) {
   return `/kontakt?${query}#poptavka`;
 }
 
+/** Prázdné pole necháváme k doplnění, chybně zadanou hodnotu nesmíme při přechodu zahodit. */
+export function rollupPlan(order: RollupOrder, today: string, incompleteDate = false) {
+  const count = rollupCount(order.quantity);
+  const invalidCount = order.quantity !== "" && !count;
+  const invalidDate = incompleteDate || (order.date !== "" && (!rollupDate(order.date) || order.date < today));
+  return { count, invalidCount, invalidDate, link: invalidCount || invalidDate ? null : rollupInquiryUrl(order) };
+}
+
 export function rollupFields(params: Pick<URLSearchParams, "getAll" | "has">) {
   const single = (key: string) => {
     const values = params.getAll(key);
