@@ -148,6 +148,7 @@ export default function ReklamaPage() {
             <p>V dílně v Komárovské ulici s vámi vybereme materiál a povrch. Ceduli si můžete vyzvednout, nebo přijedeme zaměřit místo a hotovou ceduli připevníme.</p>
             <a className="arrow-link" href={MAPS_URL} target="_blank" rel="noopener"><LinkLabel>{ADDRESS_FULL}</LinkLabel></a>
             <Link className="arrow-link" href="/realizace/rezani-betonu"><LinkLabel>Označení firmy v Opavě</LinkLabel></Link>
+            <Link className="arrow-link" href="/reklamni-plochy-opava"><LinkLabel>Pronájem reklamních ploch v Opavě</LinkLabel></Link>
           </div>
           <div data-pilot-enter>
             <h3>Ostrava a další města v kraji</h3>

@@ -41,7 +41,7 @@ function toggleCategory(event: MouseEvent<HTMLElement>) {
   });
 }
 
-export const MobileNav = memo(function MobileNav({ pathname, poptat }: { pathname: string; poptat: string }) {
+export const MobileNav = memo(function MobileNav({ pathname, poptat, inquirySubject }: { pathname: string; poptat: string; inquirySubject: string }) {
   function link({ label, href }: LinkItem) {
     return (
       <Link key={href} href={href} prefetch={false} aria-current={pathname === href ? "page" : undefined}>
@@ -84,7 +84,7 @@ export const MobileNav = memo(function MobileNav({ pathname, poptat }: { pathnam
         <div className="mobile-nav__pages">{pages.map(link)}</div>
         <div className="mobile-nav__extra">{extra.map(link)}</div>
         <div className="mobile-nav__actions">
-          <Link href={poptat} prefetch={false} className="btn btn--solid"><LinkLabel>Poptat výrobu</LinkLabel></Link>
+          <Link href={poptat} prefetch={false} className="btn btn--solid"><LinkLabel>Poptat {inquirySubject}</LinkLabel></Link>
           <PhoneLink />
         </div>
       </div>

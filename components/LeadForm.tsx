@@ -21,6 +21,7 @@ import { posterFields } from "@/lib/poster-order";
 import { objectDescription } from "@/lib/print-objects";
 import { bannerSize, printSize } from "@/lib/print-size";
 import { regionFields } from "@/lib/region-order";
+import { rentalFields } from "@/lib/rental-order";
 import { rollupFields } from "@/lib/rollup-order";
 import { photoFields } from "@/lib/photo-order";
 import { wallpaperFields } from "@/lib/wallpaper";
@@ -164,6 +165,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
      vykreslení z toho, co víme z odkazu. */
   const [oblastRucne, setOblastRucne] = useState<string | null>(null);
   const [manualServices, setManualServices] = useState<Oblast[] | null>(null);
+  const [termEdited, setTermEdited] = useState(false);
   const [popisRucne, setPopisRucne] = useState<string | null>(null);
   const params = useSearchParams();
   const agency = textile || textileSelection ? null : agencyFields(params);
@@ -174,6 +176,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const flyer = textile || textileSelection ? null : flyerFields(params);
   const stationery = textile || textileSelection ? null : stationeryFields(params);
   const pos = textile || textileSelection ? null : posFields(params);
+  const rentalOrder = textile || textileSelection ? null : rentalFields(params);
   const region = textile || textileSelection ? null : regionFields(params);
   const signOrder = textile || textileSelection ? null : signFields(params);
   const exteriorOrder = textile || textileSelection ? null : exteriorFields(params);
@@ -212,6 +215,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
     value: data[name],
     onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
       const { value } = e.currentTarget;
+      if (name === "termin") setTermEdited(true);
       setData((fields) => ({ ...fields, [name]: value }));
     },
     ...fieldError(name),
@@ -262,8 +266,10 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const outdoor = oblast === OBLASTI.tisk ? outdoorOrder : null;
   const spaceBrief = !project && !isTextile && !produkt && oblast === OBLASTI.reklama
     ? wayfindingFields(params) ?? brandingFields(params) : null;
-  const itemFields = !studio && !spaceBrief;
-  const brief = agency ?? studio ?? spaceBrief ?? signage ?? gifts ?? rollup ?? photo ?? wallpaper ?? cut ?? interior ?? outdoor;
+  const rental = oblast === OBLASTI.reklama ? rentalOrder : null;
+  const termin = rental && !termEdited ? rental.termin : data.termin;
+  const itemFields = !studio && !spaceBrief && !rental;
+  const brief = agency ?? studio ?? spaceBrief ?? rental ?? signage ?? gifts ?? rollup ?? photo ?? wallpaper ?? cut ?? interior ?? outdoor;
   const isBanner = !project && slug === "bannery-a-plachty" && oblast === OBLASTI.tisk && !isTextile;
   const isObjectPrint = !project && slug === "potisk-predmetu" && oblast === OBLASTI.tisk && !isTextile;
   const isSticker = !project && slug === "samolepky-a-folie" && oblast === OBLASTI.tisk && !isTextile;
@@ -363,7 +369,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
       popis: description,
       rozmer: itemFields ? data.rozmer.trim() : "",
       pocet: itemFields ? data.pocet.trim() : "",
-      termin: data.termin.trim(),
+      termin: termin.trim(),
       odkaz: data.odkaz.trim(),
       jmeno: data.jmeno.trim(),
       firma: data.firma.trim(),
@@ -451,6 +457,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
     setOblastRucne(null);
     setManualServices(null);
     setPopisRucne(agency && !agency.priceList ? "" : null);
+    setTermEdited(false);
     setData(EMPTY_FIELDS);
     setUmisteni("");
     setVelikosti("");
@@ -678,13 +685,15 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
               </label>}
               <label data-pilot-enter className="field">
                 <span>
-                  {agency ? "Kdy má být zakázka u příjemce?" : spaceBrief ? "Kdy má být značení hotové?" : web ? "Kdy chcete web spustit?" : interior ? "Kdy potřebujete polep namontovat?" : photo ? "Kdy potřebujete mít obrazy u sebe?" : outdoor ? "Kdy má být tisk připravený k předání?" : rollup ? "Kdy už potřebujete mít roll-up u sebe?" : gifts ? "Kdy už potřebujete mít dárky u sebe?" : isPoster ? "Termín předání plakátů" : isFlyer ? "Termín předání letáků" : isStationery ? "Termín předání tiskovin" : <>Termín <small>— kdy výsledek potřebujete</small></>}
+                  {rental ? <>Období pronájmu <small>— stačí přibližně</small></> :
+                    agency ? "Kdy má být zakázka u příjemce?" : spaceBrief ? "Kdy má být značení hotové?" : web ? "Kdy chcete web spustit?" : interior ? "Kdy potřebujete polep namontovat?" : photo ? "Kdy potřebujete mít obrazy u sebe?" : outdoor ? "Kdy má být tisk připravený k předání?" : rollup ? "Kdy už potřebujete mít roll-up u sebe?" : gifts ? "Kdy už potřebujete mít dárky u sebe?" : isPoster ? "Termín předání plakátů" : isFlyer ? "Termín předání letáků" : isStationery ? "Termín předání tiskovin" : <>Termín <small>— kdy výsledek potřebujete</small></>}
                 </span>
-                <input {...inputProps("termin")} placeholder="např. do konce měsíce" />
+                <input {...inputProps("termin")} value={termin} placeholder={rental ? "Např. od dubna na dva měsíce" : "např. do konce měsíce"} />
               </label>
               <label data-pilot-enter className="field">
                 <span>
-                  {spaceBrief ? "Odkaz na půdorys nebo fotky" : web ? "Odkaz na web nebo podklady" : interior ? "Odkaz na fotky plochy" : outdoor ? "Odkaz na specifikaci plochy nebo grafiku" : photo ? "Odkaz na originál nebo složku s fotkami" : wallpaper ? "Odkaz na fotku stěny nebo motiv" : rollup ? "Odkaz na fotku kazety nebo grafiku" : studio || gifts ? "Odkaz na logo nebo podklady" : agency || isPaperPrint ? "Odkaz na podklady k tisku" : isStorefront ? "Odkaz na fotku výlohy" : vehicle ? "Odkaz na fotky vozu" : isTextile ? "Odkaz na logo" : isBanner || isPos || localSign || localWrap || signage || cut ? "Odkaz na fotku místa nebo grafiku" : isSticker ? "Odkaz na motiv nebo fotku" : isObjectPrint ? "Odkaz na fotku nebo logo" : "Odkaz na data"} <small>— volitelné</small>
+                  {rental ? "Odkaz na grafiku" :
+                    spaceBrief ? "Odkaz na půdorys nebo fotky" : web ? "Odkaz na web nebo podklady" : interior ? "Odkaz na fotky plochy" : outdoor ? "Odkaz na specifikaci plochy nebo grafiku" : photo ? "Odkaz na originál nebo složku s fotkami" : wallpaper ? "Odkaz na fotku stěny nebo motiv" : rollup ? "Odkaz na fotku kazety nebo grafiku" : studio || gifts ? "Odkaz na logo nebo podklady" : agency || isPaperPrint ? "Odkaz na podklady k tisku" : isStorefront ? "Odkaz na fotku výlohy" : vehicle ? "Odkaz na fotky vozu" : isTextile ? "Odkaz na logo" : isBanner || isPos || localSign || localWrap || signage || cut ? "Odkaz na fotku místa nebo grafiku" : isSticker ? "Odkaz na motiv nebo fotku" : isObjectPrint ? "Odkaz na fotku nebo logo" : "Odkaz na data"} <small>— volitelné</small>
                 </span>
                 <input {...inputProps("odkaz")} type="url" placeholder="https://…" />
               </label>

@@ -1,0 +1,90 @@
+.campaign {
+  width: min(100%, 66svh);
+  justify-self: end;
+  margin: 0;
+}
+.poster { position: relative; }
+.poster img, .poster svg { display: block; width: 100%; height: auto; }
+.poster svg { position: absolute; inset: 0; }
+.campaign figcaption { margin-top: .6rem; font-size: .85rem; color: var(--muted); }
+.jump { display: inline-flex; gap: .45rem; align-items: center; min-height: 2rem; }
+.jump :global(.link-label), .actions button { text-decoration: underline; text-underline-offset: .26em; }
+
+.planner, .pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 3.75vw, 3.5rem) var(--page-grid-gap);
+}
+.planner h3, .pair h3 { font-size: var(--fs-project); line-height: 1.15; letter-spacing: -.025em; }
+.planner h3 { min-height: 44px; display: flex; align-items: center; }
+.planner p, .pair p { line-height: 1.42; font-weight: 500; text-wrap: pretty; }
+.planner p { margin: .5rem 0 1.25rem; }
+.planner button { cursor: pointer; min-height: 44px; }
+.planner :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; z-index: 1; }
+.period, .summary, .actions, .period > div { display: flex; align-items: center; }
+.period, .summary { justify-content: space-between; gap: 1rem; }
+.period button { width: 44px; border-radius: 50%; font-size: 1.5rem; }
+.period button:disabled { opacity: .3; cursor: default; }
+.period button:enabled:hover, .months button:hover { background: var(--surface); }
+.months {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(3, clamp(4.5rem, 6.4vw, 6rem));
+  border-top: 1px solid var(--line);
+}
+.months button {
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(.95rem, 1.3vw, 1.2rem);
+  transition: background-color .22s, color .22s;
+}
+.months small, .extras small { display: block; margin-top: .2rem; line-height: 1.35; font-weight: 500; }
+.months small { font-size: .825rem; color: var(--muted); }
+.months button[aria-pressed=true] { color: #14110f; background: #ffb6d2; }
+.months button[data-edge] { color: var(--paper); background: var(--ink); }
+.months button[aria-pressed=true] small { color: inherit; }
+.months button:focus-visible { outline-offset: -5px; outline-color: currentColor; }
+.extras { border-top: 1px solid var(--line); }
+.extras label {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1rem;
+  min-height: clamp(4.5rem, 6.4vw, 6rem);
+  border-bottom: 1px solid var(--line);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.extras input { width: 1.3rem; height: 1.3rem; margin: 0; flex: none; accent-color: var(--ink); cursor: pointer; }
+.extras small { color: var(--muted); font-size: var(--fs-small); }
+.summary { grid-column: 1 / -1; border-block: 1px solid var(--line); padding-block: 1.5rem; }
+.summary h3 { display: block; min-height: auto; text-wrap: balance; }
+.summary p { max-width: 63ch; margin-block: .35rem; }
+.summary > div > :global(.arrow-link) { min-height: 44px; align-items: center; font-size: var(--fs-small); }
+.actions { gap: 1.5rem; flex-shrink: 0; }
+.actions button { font-size: var(--fs-small); }
+
+.production { scroll-margin-top: 7rem; }
+.pair article > a { display: block; margin-bottom: 1.65rem; }
+.pair :global(.media) { aspect-ratio: 1.55; }
+.pair p { margin: 1rem 0 1.5rem; max-width: 33em; }
+
+@media (min-width: 971px) and (max-width: 1120px) {
+  .planner > div:not(.summary) > p { min-height: 2lh; }
+}
+@media (max-width: 970px) {
+  .months { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, 4.5rem); }
+  .summary { align-items: flex-start; flex-direction: column; }
+  .actions { flex-direction: row-reverse; flex-wrap: wrap; gap: .65rem 1.5rem; }
+}
+@media (max-width: 760px) {
+  .planner, .pair { grid-template-columns: minmax(0, 1fr); }
+  .planner h3, .pair h3 { font-size: 1.45rem; }
+  .planner p { margin: .25rem 0 1rem; }
+  .pair { row-gap: 3.5rem; }
+  .pair article > a { margin-bottom: 1.25rem; }
+  .actions { justify-content: flex-end; }
+  .campaign { width: 100%; }
+}
+@media (forced-colors: active) {
+  .months button[aria-pressed=true] { border: 2px solid Highlight; }
+}

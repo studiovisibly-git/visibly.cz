@@ -59,7 +59,7 @@ export function OutdoorSections() {
       <section className={`container ${hub.handover} ${s.rent}`} id="pronajem" data-pilot-sequence="reading">
         <h2 className="h2" data-pilot-enter="heading">Hledáte plochu v Opavě?</h2>
         <div>
-          <p data-pilot-enter>Prohlédněte si místa v Opavě a pošlete nám termín kampaně. U vybrané plochy ověříme dostupnost a cenu pronájmu.</p>
+          <p data-pilot-enter>Na Těšínské naproti zimnímu stadionu pronajímáme několik reklamních ploch. Pošlete nám termín kampaně a ověříme dostupnost i cenu.</p>
           <Link className="arrow-link" href="/reklamni-plochy-opava" data-pilot-enter><LinkLabel>Prověřit pronájem plochy v Opavě</LinkLabel></Link>
         </div>
       </section>

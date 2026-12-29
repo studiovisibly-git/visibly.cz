@@ -18,6 +18,7 @@ type LocalPage = {
   name: string;
   description: string;
   offers: LinkItem[];
+  area?: typeof areaServed;
   faq: { q: string; a: string }[];
 };
 
@@ -47,8 +48,8 @@ export function LocalOpening({ path, crumb, project, image, alt, ...opening }: O
   );
 }
 
-export function RegionalQuestions({ path, name, description, offers, faq, title }: LocalPage & { title: string }) {
-  const area = path === "/moravskoslezsky-kraj"
+export function RegionalQuestions({ path, name, description, offers, faq, title, area }: LocalPage & { title: string }) {
+  const region = path === "/moravskoslezsky-kraj"
     ? areaServed.filter(entry => entry["@type"] !== "Country") : ostravaAreaServed;
   return (
     <>
@@ -57,7 +58,7 @@ export function RegionalQuestions({ path, name, description, offers, faq, title 
         <CircleFaq items={faq} name={path.slice(1)} inSequence />
       </section>
       <JsonLd data={{
-        ...serviceSchema({ name, description, url: `${SITE_URL}${path}`, area }),
+        ...serviceSchema({ name, description, url: `${SITE_URL}${path}`, area: area ?? region }),
         hasOfferCatalog: {
           "@type": "OfferCatalog", name,
           itemListElement: offers.map(({ label, href }) => ({

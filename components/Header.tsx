@@ -52,6 +52,7 @@ export function Header({ guideServices }: { guideServices: Record<string, string
   /* I tlačítko v hlavičce nese, na které stránce se kliklo. */
   const productInquiry = useProductInquiry();
   const poptat = projectFromPath(pathname)?.href ?? temaListy(guideServices[pathname] ?? pathname, productInquiry).href;
+  const inquirySubject = pathname === "/reklamni-plochy-opava" ? "pronájem" : "výrobu";
   const headerRef = useRef<HTMLElement>(null);
 
   const menuRef = useRef<HTMLDialogElement>(null);
@@ -174,8 +175,8 @@ export function Header({ guideServices }: { guideServices: Record<string, string
 
           <div className="header__actions">
             <ThemeToggle />
-            <Link href={poptat} className="btn header__cta" aria-label="Poptat výrobu">
-              <span>Poptat<span className="header__cta-detail"> výrobu</span></span>
+            <Link href={poptat} className="btn header__cta" aria-label={`Poptat ${inquirySubject}`}>
+              <span>Poptat<span className="header__cta-detail"> {inquirySubject}</span></span>
             </Link>
           </div>
 
@@ -246,7 +247,7 @@ export function Header({ guideServices }: { guideServices: Record<string, string
           <ScrollCta onClick={scrollToMore}>Další položky</ScrollCta>
         </div>
 
-        <MobileNav pathname={pathname} poptat={poptat} />
+        <MobileNav pathname={pathname} poptat={poptat} inquirySubject={inquirySubject} />
       </dialog>
     </>
   );

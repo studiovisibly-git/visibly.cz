@@ -86,7 +86,7 @@ export function OutdoorDetail({ page, crumbs }: { page: OutdoorDetailPage; crumb
           { title: "Označit budovu", text: "Na fasádu nebo ke dveřím vyberte desku podle povrchu a velikosti nápisu.", href: "/reklama/reklamni-cedule", cta: "Reklamní cedule" },
           { title: "Navést zákazníky", text: "Propojte příjezd k firmě se směrovkami k parkování, recepci a výdeji zboží.", href: "/reklama/orientacni-systemy", cta: "Orientační systémy" },
           { title: "Upozornit na akci", text: "Pro sezónní kampaň zvolte banner na plot. Spočítejte si plochu a vyberte způsob uchycení.", href: "/tisk/bannery-a-plachty", cta: "Bannery a plachty" },
-          { title: "Pronajmout plochu", text: "Chcete oslovit lidi i mimo svou provozovnu? Projděte si konkrétní místa v Opavě.", href: "/reklamni-plochy-opava", cta: "Reklamní plochy v Opavě" },
+          { title: "Pronajmout plochu", text: "V Opavě pronajímáme plochy na Těšínské naproti zimnímu stadionu. Ověříme vám termín a cenu.", href: "/reklamni-plochy-opava", cta: "Reklamní plochy v Opavě" },
         ]} />
       </section>
     </ServiceDetail>
