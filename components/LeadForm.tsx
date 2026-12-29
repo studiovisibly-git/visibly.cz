@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 import { projectForForm } from "@/lib/workInquiries";
 import { useSearchParams } from "next/navigation";
 import { trackAcceptedLead, trackLeadStep } from "@/lib/contact-analytics";
+import { agencyFields } from "@/lib/agency-order";
 import { flyerFields } from "@/lib/flyer-order";
 import { cutFields } from "@/lib/cut-order";
 import { WEB_SLUG, webFields } from "@/lib/web-order";
@@ -163,6 +164,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const [manualServices, setManualServices] = useState<Oblast[] | null>(null);
   const [popisRucne, setPopisRucne] = useState<string | null>(null);
   const params = useSearchParams();
+  const agency = textile || textileSelection ? null : agencyFields(params);
   const cutOrder = textile || textileSelection ? null : cutFields(params);
   const interiorOrder = textile || textileSelection ? null : interiorWrapFields(params);
   const storefront = textile || textileSelection ? null : storefrontFields(params);
@@ -181,6 +183,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const budget = textile || textileSelection ? null : wrapBudgetFields(params);
   const [data, setData] = useState(() => {
     if (params.has("produkt")) return EMPTY_FIELDS;
+    if (agency) return { ...EMPTY_FIELDS, rozmer: agency.rozmer, pocet: agency.pocet, termin: agency.termin };
     if (giftOrder) return { ...EMPTY_FIELDS, pocet: giftOrder.pocet, termin: giftOrder.termin };
     const initial = cutOrder ?? interiorOrder ?? storefront ?? poster ?? flyer ?? stationery ?? pos ?? budget ?? signOrder ?? exteriorOrder ?? letterOrder ?? rollupOrder ?? wallpaperOrder ?? outdoorOrder;
     if (initial) return { ...EMPTY_FIELDS, rozmer: initial.rozmer, pocet: initial.pocet };
@@ -255,7 +258,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const outdoor = oblast === OBLASTI.tisk ? outdoorOrder : null;
   const wayfinding = !project && !isTextile && !produkt && oblast === OBLASTI.reklama ? wayfindingFields(params) : null;
   const itemFields = !studio && !wayfinding;
-  const brief = studio ?? wayfinding ?? signage ?? gifts ?? rollup ?? wallpaper ?? cut ?? interior ?? outdoor;
+  const brief = agency ?? studio ?? wayfinding ?? signage ?? gifts ?? rollup ?? wallpaper ?? cut ?? interior ?? outdoor;
   const isBanner = !project && slug === "bannery-a-plachty" && oblast === OBLASTI.tisk && !isTextile;
   const isObjectPrint = !project && slug === "potisk-predmetu" && oblast === OBLASTI.tisk && !isTextile;
   const isSticker = !project && slug === "samolepky-a-folie" && oblast === OBLASTI.tisk && !isTextile;
@@ -280,9 +283,11 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const serviceList = isCombined
     ? `Více služeb najednou: ${selectedServices.map(serviceLabel).join(" + ")}\n\n`
     : "";
+  // Záměr zůstává čitelný i po přepsání vzorového textu vlastními údaji.
+  const priceRequest = agency?.priceList ? agency.description : "";
   const description = isTextile
     ? textileInquiryDescription({ produkt, umisteni, velikosti: textileSelection ? "" : velikosti, popis })
-    : serviceList + popis.trim();
+    : serviceList + (popis.trimStart().startsWith(priceRequest.trim()) ? "" : priceRequest) + popis.trim();
   const formClass = `form-card ${styles.card}`;
 
   const zdroj = project ? `Realizace ${project.name} · ${sourceLabel}`
@@ -440,7 +445,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
     focusHeading.current = true;
     setOblastRucne(null);
     setManualServices(null);
-    setPopisRucne(null);
+    setPopisRucne(agency && !agency.priceList ? "" : null);
     setData(EMPTY_FIELDS);
     setUmisteni("");
     setVelikosti("");
@@ -504,11 +509,16 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
         </div>
         {step === 1 ? (
           <CircleMotion dynamic key={step} className={styles.step} sequence="reading">
-            <p data-pilot-enter className="form-step-note">Krok 1 ze 2 · Zakázka a podklady</p>
-            <Heading data-pilot-enter="heading" className={textile ? undefined : "h2"} id="poptavka-nadpis" ref={heading} tabIndex={-1}>{isTextile ? "Co potřebujete potisknout?" : "Nezávazná poptávka"}</Heading>
+            <p data-pilot-enter className="form-step-note">Krok 1 ze 2 · {agency ? zdroj : "Zakázka a podklady"}</p>
+            <Heading data-pilot-enter="heading" className={textile ? undefined : "h2"} id="poptavka-nadpis" ref={heading} tabIndex={-1}>
+              {agency ? agency.priceList ? "Partnerský ceník" : "Zakázka pro klienta"
+                : isTextile ? "Co potřebujete potisknout?" : "Nezávazná poptávka"}
+            </Heading>
 
             <div data-pilot-enter>
-              {textileSelection ? textileSelection.editor : textile ? <p className={styles.area}>Oblast poptávky <strong>Reklamní textil</strong></p> : <label className="field">
+              {agency ? (
+                <p className={styles.area}>Nabídku pošleme přímo vám. S klientem jednáte vy.</p>
+              ) : textileSelection ? textileSelection.editor : textile ? <p className={styles.area}>Oblast poptávky <strong>Reklamní textil</strong></p> : <label className="field">
                 <span>Co řešíte? *</span>
                 <select
                   name="oblast"
@@ -548,7 +558,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
               {project && (
                 <p className="form-prefill">Podle realizace <strong>{project.name}</strong>{oblast === predvyplneno.oblast && !textile ? ` · ${sourceLabel}` : ""}</p>
               )}
-              {!project && zdroj && !textile && oblast && oblast === predvyplneno.oblast && (
+              {!agency && !project && zdroj && !textile && oblast && oblast === predvyplneno.oblast && (
                 <p className="form-prefill">
                   Výběr ze stránky „<strong>{zdroj}</strong>“. Oblast můžete změnit.
                 </p>
@@ -602,14 +612,14 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
               <textarea
                 name="popis"
                 required
-                maxLength={isTextile ? TEXTILE_DESCRIPTION_LIMIT : LIMITS.popis - serviceList.length}
+                maxLength={isTextile ? TEXTILE_DESCRIPTION_LIMIT : LIMITS.popis - serviceList.length - priceRequest.length}
                 value={popis}
                 onChange={(e) => setPopisRucne(e.target.value)}
                 {...fieldError("popis")}
               />
             </label>
 
-            <div className="form-grid-2">
+            {!agency?.priceList && <div className="form-grid-2">
               {isTextile && <label data-pilot-enter className="field">
                 <span>Umístění potisku</span>
                 <input name="umisteni" maxLength={TEXTILE_FIELD_LIMITS.umisteni} value={umisteni} onChange={(e) => setUmisteni(e.currentTarget.value)} placeholder="Např. levá hruď a záda" />
@@ -618,7 +628,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
                 <span>
                   {isTextile || gifts ? <>Velikost potisku <small>— pokud ji znáte</small></> :
                     interior ? "Šířka × výška jednoho polepu" :
-                    outdoor ? "Šířka × výška tisku" :
+                    agency || outdoor ? "Šířka × výška tisku" :
                     wallpaper ? "Šířka × výška stěny" :
                     rollup ? <>Šířka roll-upu <small>— pokud ji znáte</small></> :
                     cut ? <>Velikost motivu <small>— stačí šířka nebo výška</small></> :
@@ -633,7 +643,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
                     vehicle ? <>Rozměr polepu <small>— pokud ho znáte</small></> :
                     isObjectPrint ? "Rozměry předmětu a motivu" : <>Rozměr <small>— stačí orientačně</small></>}
                 </span>
-                <input {...inputProps("rozmer")} placeholder={interior ? "Např. 120 × 200 cm" : outdoor ? "Podle specifikace plochy v cm" : wallpaper ? "Např. 360 × 250 cm" : rollup ? "Např. 85 cm" : gifts ? "Např. logo 40 × 15 mm" : letters ? "Např. šířka 200 cm" : sign ? "Např. 200 × 100 cm" : isPos ? "Např. krabička 8 × 5 × 12 cm" : isPoster ? "Např. A2 nebo 50 × 70 cm" : isFlyer ? "Např. A5 nebo 99 × 210 mm" : isStationery ? "Např. 90 × 50 mm nebo A5" : isStorefront ? "Např. 120 × 200 cm" : vehicle || cut ? "Např. logo 40 × 20 cm" : isTextile ? "Např. logo na hrudi 8 cm" : isSticker ? "Např. kruh, Ø 40 mm" : isObjectPrint ? "Např. štítek 8 × 3 cm" : "např. 3 × 1 m"} />
+                <input {...inputProps("rozmer")} placeholder={agency ? "Např. 3000 × 1000 mm" : interior ? "Např. 120 × 200 cm" : outdoor ? "Podle specifikace plochy v cm" : wallpaper ? "Např. 360 × 250 cm" : rollup ? "Např. 85 cm" : gifts ? "Např. logo 40 × 15 mm" : letters ? "Např. šířka 200 cm" : sign ? "Např. 200 × 100 cm" : isPos ? "Např. krabička 8 × 5 × 12 cm" : isPoster ? "Např. A2 nebo 50 × 70 cm" : isFlyer ? "Např. A5 nebo 99 × 210 mm" : isStationery ? "Např. 90 × 50 mm nebo A5" : isStorefront ? "Např. 120 × 200 cm" : vehicle || cut ? "Např. logo 40 × 20 cm" : isTextile ? "Např. logo na hrudi 8 cm" : isSticker ? "Např. kruh, Ø 40 mm" : isObjectPrint ? "Např. štítek 8 × 3 cm" : "např. 3 × 1 m"} />
               </label>}
               {!textileSelection && itemFields && <label data-pilot-enter className="field">
                 <span>
@@ -648,7 +658,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
                     isSticker ? "Počet kusů a motivů" :
                     isPoster ? "Počet plakátů" :
                     isFlyer ? "Počet letáků" :
-                    isStationery || isPos ? "Celkový počet kusů" :
+                    agency || isStationery || isPos ? "Celkový počet kusů" :
                     isStorefront ? "Počet skel" :
                     vehicle ? "Počet vozů" :
                     isTextile || isObjectPrint || isBanner || cut ? "Počet kusů" : <>Počet <small>— kusy, plocha, rozsah</small></>}
@@ -661,17 +671,17 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
               </label>}
               <label data-pilot-enter className="field">
                 <span>
-                  {wayfinding ? "Kdy má být značení hotové?" : web ? "Kdy chcete web spustit?" : interior ? "Kdy potřebujete polep namontovat?" : outdoor ? "Kdy má být tisk připravený k předání?" : rollup ? "Kdy už potřebujete mít roll-up u sebe?" : gifts ? "Kdy už potřebujete mít dárky u sebe?" : isPoster ? "Termín předání plakátů" : isFlyer ? "Termín předání letáků" : isStationery ? "Termín předání tiskovin" : <>Termín <small>— kdy výsledek potřebujete</small></>}
+                  {agency ? "Kdy má být zakázka u příjemce?" : wayfinding ? "Kdy má být značení hotové?" : web ? "Kdy chcete web spustit?" : interior ? "Kdy potřebujete polep namontovat?" : outdoor ? "Kdy má být tisk připravený k předání?" : rollup ? "Kdy už potřebujete mít roll-up u sebe?" : gifts ? "Kdy už potřebujete mít dárky u sebe?" : isPoster ? "Termín předání plakátů" : isFlyer ? "Termín předání letáků" : isStationery ? "Termín předání tiskovin" : <>Termín <small>— kdy výsledek potřebujete</small></>}
                 </span>
                 <input {...inputProps("termin")} placeholder="např. do konce měsíce" />
               </label>
               <label data-pilot-enter className="field">
                 <span>
-                  {wayfinding ? "Odkaz na půdorys nebo fotky" : web ? "Odkaz na web nebo podklady" : interior ? "Odkaz na fotky plochy" : outdoor ? "Odkaz na specifikaci plochy nebo grafiku" : wallpaper ? "Odkaz na fotku stěny nebo motiv" : rollup ? "Odkaz na fotku kazety nebo grafiku" : studio || gifts ? "Odkaz na logo nebo podklady" : isPaperPrint ? "Odkaz na podklady k tisku" : isStorefront ? "Odkaz na fotku výlohy" : vehicle ? "Odkaz na fotky vozu" : isTextile ? "Odkaz na logo" : isBanner || isPos || localSign || localWrap || signage || cut ? "Odkaz na fotku místa nebo grafiku" : isSticker ? "Odkaz na motiv nebo fotku" : isObjectPrint ? "Odkaz na fotku nebo logo" : "Odkaz na data"} <small>— volitelné</small>
+                  {wayfinding ? "Odkaz na půdorys nebo fotky" : web ? "Odkaz na web nebo podklady" : interior ? "Odkaz na fotky plochy" : outdoor ? "Odkaz na specifikaci plochy nebo grafiku" : wallpaper ? "Odkaz na fotku stěny nebo motiv" : rollup ? "Odkaz na fotku kazety nebo grafiku" : studio || gifts ? "Odkaz na logo nebo podklady" : agency || isPaperPrint ? "Odkaz na podklady k tisku" : isStorefront ? "Odkaz na fotku výlohy" : vehicle ? "Odkaz na fotky vozu" : isTextile ? "Odkaz na logo" : isBanner || isPos || localSign || localWrap || signage || cut ? "Odkaz na fotku místa nebo grafiku" : isSticker ? "Odkaz na motiv nebo fotku" : isObjectPrint ? "Odkaz na fotku nebo logo" : "Odkaz na data"} <small>— volitelné</small>
                 </span>
                 <input {...inputProps("odkaz")} type="url" placeholder="https://…" />
               </label>
-            </div>
+            </div>}
 
             <p data-pilot-enter className={styles.files}>
               {brief
@@ -698,7 +708,9 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
         ) : (
           <CircleMotion key={step} className={styles.step} sequence="reading">
             <p data-pilot-enter className="form-step-note">Krok 2 ze 2 · Kontakt</p>
-            <Heading data-pilot-enter="heading" className={textile ? undefined : "h2"} id="poptavka-nadpis" ref={heading} tabIndex={-1}>Kam se vám máme ozvat?</Heading>
+            <Heading data-pilot-enter="heading" className={textile ? undefined : "h2"} id="poptavka-nadpis" ref={heading} tabIndex={-1}>
+              {agency?.priceList ? "Komu pošleme ceník?" : agency ? "Komu pošleme nabídku?" : "Kam se vám máme ozvat?"}
+            </Heading>
 
             <div className="form-grid-2">
               <label data-pilot-enter className="field">
@@ -706,7 +718,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
                 <input {...inputProps("jmeno")} required autoComplete="name" />
               </label>
               <label data-pilot-enter className="field">
-                <span>Firma</span>
+                <span>{agency ? "Agentura nebo grafické studio" : "Firma"}</span>
                 <input {...inputProps("firma")} autoComplete="organization" />
               </label>
               <label data-pilot-enter className="field">
@@ -727,7 +739,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
             )}
             <div data-pilot-enter className="form-actions">
               <button type="submit" className="btn btn--solid">
-                {sending ? "Odesíláme…" : "Odeslat nezávaznou poptávku"}
+                {sending ? "Odesíláme…" : agency?.priceList ? "Požádat o partnerský ceník" : "Odeslat nezávaznou poptávku"}
                 <span aria-hidden="true">↗</span>
               </button>
               <button

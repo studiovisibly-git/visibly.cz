@@ -289,7 +289,7 @@ const STRANKY: Record<string, Stranka> = {
     photo: "/images/realizace-ps-green-optimized.jpg",
   },
   "/pro-agentury": {
-    label: "Chci partnerský ceník", hint: "Co tisknete pro klienty?",
+    label: "Nacenit zakázku pro klienta", hint: "Co pro vás vytiskneme?",
     photo: "/images/technologie/solvent-pohled-ze-stroje.webp",
   },
 
@@ -388,7 +388,7 @@ export function temaListy(pathname: string, selection: string | null) {
   if (pathname === "/reklama/svetelna-reklama" && selection?.startsWith(`/kontakt?sluzba=${topic.slug}&svetlo=`)) {
     return { ...topic, href: selection, hint: "Provedení přeneseme do zadání." };
   }
-  if (["/navrh-loga-a-vizualni-identity", "/webdesign", "/reklama/reklamni-cedule", "/reklama/venkovni-reklama", "/reklama/orientacni-systemy", "/reklama/3d-loga", "/reklama/reklamni-predmety", "/tisk/roll-upy", "/tisk/tapety", "/tisk/billboardy-a-citylighty", "/polepy/rezana-grafika", "/polepy/interierove-polepy"].includes(pathname) &&
+  if (["/navrh-loga-a-vizualni-identity", "/webdesign", "/pro-agentury", "/reklama/reklamni-cedule", "/reklama/venkovni-reklama", "/reklama/orientacni-systemy", "/reklama/3d-loga", "/reklama/reklamni-predmety", "/tisk/roll-upy", "/tisk/tapety", "/tisk/billboardy-a-citylighty", "/polepy/rezana-grafika", "/polepy/interierove-polepy"].includes(pathname) &&
       selection?.startsWith(`/kontakt?sluzba=${topic.slug}&`)) {
     return { ...topic, href: selection, hint: "Výběr přeneseme do zadání." };
   }

@@ -12,14 +12,14 @@ import { ScrollCta } from "./ScrollCta";
 import { FinalCta, SectionHead } from "./Sections";
 import { serviceSchema } from "@/lib/schema";
 import { EMAIL, EMAIL_HREF, SITE_URL } from "@/lib/site";
-import type { CutDetailPage, InteriorWrapDetailPage, GiftDetailPage, IdentityDetailPage, LetterDetailPage, LightDetailPage, WayfindingDetailPage, OutdoorDetailPage, SignDetailPage, LinkItem, PrintDetailPage, StorefrontDetailPage, VehicleDetailPage, WebDetailPage } from "@/lib/types";
+import type { AgencyDetailPage, CutDetailPage, InteriorWrapDetailPage, GiftDetailPage, IdentityDetailPage, LetterDetailPage, LightDetailPage, WayfindingDetailPage, OutdoorDetailPage, SignDetailPage, LinkItem, PrintDetailPage, StorefrontDetailPage, VehicleDetailPage, WebDetailPage } from "@/lib/types";
 import hub from "./ServiceHub.module.css";
 import styles from "./ServiceDetail.module.css";
 
 export type TextileDetailPage = Omit<PrintDetailPage, "printLayout"> & { printLayout: "textile" };
 
 type DetailProps = {
-  page: CutDetailPage | InteriorWrapDetailPage | GiftDetailPage | IdentityDetailPage | LetterDetailPage | LightDetailPage | WayfindingDetailPage | OutdoorDetailPage | SignDetailPage | PrintDetailPage | VehicleDetailPage | StorefrontDetailPage | TextileDetailPage | WebDetailPage;
+  page: AgencyDetailPage | CutDetailPage | InteriorWrapDetailPage | GiftDetailPage | IdentityDetailPage | LetterDetailPage | LightDetailPage | WayfindingDetailPage | OutdoorDetailPage | SignDetailPage | PrintDetailPage | VehicleDetailPage | StorefrontDetailPage | TextileDetailPage | WebDetailPage;
   crumbs: LinkItem[];
   quote: LinkItem;
   aside?: ReactNode;
@@ -100,6 +100,7 @@ export function ServiceDetail({ page, crumbs, quote, aside, wide, children }: De
 }
 
 type ProductChoiceProps = {
+  id?: string;
   title: string;
 } & ({
   items: (LinkItem & { src: string; alt: string; note: string })[];
@@ -108,7 +109,7 @@ type ProductChoiceProps = {
 
 export function ProductChoices(props: ProductChoiceProps) {
   return (
-    <section id="varianty" className={`container ${hub.handover}`}>
+    <section id={props.id ?? "varianty"} className={`container ${hub.handover}`}>
       <SectionHead circleMotion title={props.title} text={"text" in props ? props.text : undefined} />
       {"children" in props ? props.children : <>
         <div className={styles.choices} data-pilot-sequence>

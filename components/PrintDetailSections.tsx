@@ -6,7 +6,7 @@ import { ObjectPicker } from "./ObjectPicker";
 import { PhotoViews } from "./PhotoViews";
 import { PrintPair, ProductChoices, ProductIndex } from "./ServiceDetail";
 import { SizeStudy } from "./SizeStudy";
-import { poptavkaUrl } from "@/lib/poptavka";
+import { agencyPriceUrl } from "@/lib/agency-order";
 import hub from "./ServiceHub.module.css";
 import type { LinkItem } from "@/lib/types";
 import styles from "./PrintDetailSections.module.css";
@@ -69,7 +69,7 @@ export function LargeFormatSections({ quote }: { quote: LinkItem }) {
             <p>Pošlete nám tisková data. Hotovou zakázku můžeme doručit přímo vašemu klientovi v neutrálním balení s vaším dodacím listem.</p>
           </div>
           <div className={hub.actions} data-pilot-enter>
-            <Link className="btn" href={poptavkaUrl("pro-agentury")}>Chci partnerský ceník</Link>
+            <Link className="btn" href={agencyPriceUrl}>Chci partnerský ceník</Link>
             <Link className="arrow-link" href="/pro-agentury"><LinkLabel>Jak spolupráce funguje</LinkLabel></Link>
           </div>
         </aside>

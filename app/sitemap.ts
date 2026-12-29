@@ -37,7 +37,7 @@ const contentChanges: Record<string, string> = {
   "/reklama/svetelna-reklama": "2026-12-26",
   "/kontakt": "2026-12-29",
   "/o-nas": "2026-12-28",
-  "/pro-agentury": "2026-12-28",
+  "/pro-agentury": "2026-12-29",
   "/pruvodce": "2026-12-28",
   "/realizace/ps-green": "2026-12-28",
   "/webdesign": "2026-12-29",
