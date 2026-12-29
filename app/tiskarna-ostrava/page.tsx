@@ -10,7 +10,8 @@ import { LinkLabel } from "@/components/LinkLabel";
 import { FinalCta, SectionHead, WorkStrip } from "@/components/Sections";
 import { ServiceGuide, ServiceOpening } from "@/components/ServiceHub";
 import styles from "@/components/ServiceHub.module.css";
-import { ostravaBannerHref } from "@/lib/banner-order";
+import { PrintExamples } from "./PrintExamples";
+import local from "./PrintExamples.module.css";
 import { portfolioShots } from "@/lib/portfolio";
 import { poptavkaUrl } from "@/lib/poptavka";
 import { ostravaAreaServed, serviceSchema } from "@/lib/schema";
@@ -21,10 +22,10 @@ import print from "../tisk/tisk-overview.module.css";
 
 const path = "/tiskarna-ostrava";
 const description =
-  "Velkoformátový tisk s dodáním do Ostravy. Bannery, fólie, plakáty a cedule vyrábíme v Opavě. Pošlete rozměr a místo dodání. Naceníme i montáž.";
+  "Velkoformátový tisk pro Ostravu. V Opavě tiskneme bannery, fólie do výloh i série plakátů. Zakázku rozdělíme po pobočkách a domluvíme dopravu i montáž.";
 const inquiry = { label: "Poptat tisk", href: poptavkaUrl("tiskarna-ostrava") };
 const press = "/images/technologie/prehled-stroj.webp";
-const largeFormat = "/tisk/velkoformatovy-tisk";
+const largeFormat = withRegion("/tisk/velkoformatovy-tisk", "Ostrava");
 
 export const metadata = buildMetadata({
   title: "Tiskárna pro Ostravu – velkoplošný tisk a bannery | Visibly",
@@ -39,7 +40,7 @@ const products = [
     text: "Na stroji Agfa tiskneme z role až do šířky 3,2 m. Na plot připravíme plachtu s kovovými oky, na tyč ji zakončíme tunelem.",
     href: "/tisk/bannery-a-plachty",
     cta: { label: "Nacenit banner", href: withRegion(poptavkaUrl("bannery-a-plachty"), "Ostrava") },
-    more: { label: "Jak vybrat uchycení", href: "/tisk/bannery-a-plachty#uchyceni" },
+    more: { label: "Jak vybrat uchycení", href: withRegion("/tisk/bannery-a-plachty#uchyceni", "Ostrava") },
     src: "/images/realizace-ribenhouse-hero-optimized.jpg",
     alt: "Svislý zelený banner Riben House na držáku nad pražskou ulicí",
   },
@@ -93,12 +94,16 @@ const references = [
 
 const faq = [
   {
-    q: "Musím kvůli tisku jezdit do Opavy?",
-    a: `Nemusíte. Podklady pošlete online a náhled schválíte e-mailem. Pro osobní odběr si s námi domluvte čas ve studiu na adrese ${ADDRESS_FULL}.`,
+    q: "Máte v Ostravě výdejní místo?",
+    a: `V Ostravě vám tisk doručíme na domluvenou adresu. Osobní odběr je po domluvě v naší dílně v Opavě na adrese ${ADDRESS_FULL}. Data i schválení náhledu zvládneme online.`,
   },
   {
     q: "Půjde vytisknout plachta 5 × 3 m bez spoje?",
     a: "Na dostatečně široké roli ano. Tři metry půjdou napříč rolí a pět metrů odvineme po délce. U vybraného materiálu ověříme, jestli zbývá rezerva na dokončení okrajů.",
+  },
+  {
+    q: "Co když má každá prodejna jinak velkou výlohu?",
+    a: "Ke každé pobočce připište šířku a výšku jednotlivých skel. Pomůže fotka zepředu s očíslenými tabulemi. Motiv přizpůsobíme každému sklu a stejnými čísly označíme i hotové díly.",
   },
   {
     q: "Kdy bude tisk v Ostravě?",
@@ -121,10 +126,10 @@ export default function TiskarnaOstravaPage() {
       <ServiceOpening
         eyebrow="Velkoformátový tisk"
         lines={["Tiskárna ", "pro Ostravu"]}
-        lead="Bannery, fólie, plakáty i firemní tiskoviny vyrábíme v Opavě. Do Ostravy vám je přivezeme. Po domluvě zavěsíme plachtu nebo polepíme výlohu."
+        lead="Jednu plachtu na plot i celou kampaň pro síť prodejen vytiskneme v Opavě. Do Ostravy tisk přivezeme, po domluvě zavěsíme bannery nebo polepíme výlohy."
         inquiry={inquiry}
         scrollLabel="Vybrat výrobek"
-        hint="Pro odhad ceny stačí rozměr, počet kusů a místo dodání."
+        hint="Pro nacenění stačí rozměr, počet kusů a místo dodání."
       >
         <div data-pilot-enter className={`hero__example ${styles.example}`}>
           <div className={styles.sticker}>
@@ -138,18 +143,20 @@ export default function TiskarnaOstravaPage() {
               />
             </div>
           </div>
-          <Link className={`arrow-link ${styles.caption}`} href={`${largeFormat}#rozmer`}><LinkLabel>Ověřit rozměr</LinkLabel></Link>
+          <Link className={`arrow-link ${styles.caption} ${local.dimension}`} href={`${largeFormat}#rozmer`}><LinkLabel>Ověřit rozměr pro Ostravu</LinkLabel></Link>
         </div>
       </ServiceOpening>
+
+      <PrintExamples />
 
       <div id="sluzby">
         <ServiceGuide
           title="Velkoplošný tisk pro Ostravu"
-          items={products}
-          shortcuts={otherProducts}
-          advice={<>Příklad poptávky<br /><span className={print.sample}>„Na plot v Ostravě-Porubě potřebujeme do pátku dvě plachty 3 × 1 m. Máme logo a fotku plotu. Kolik zaplatíme i s dopravou a zavěšením?“</span></>}
+          items={products.map(item => ({ ...item, href: withRegion(item.href, "Ostrava") }))}
+          shortcuts={otherProducts.map(item => ({ ...item, href: withRegion(item.href, "Ostrava") }))}
+          advice={<>Měníte akci každý měsíc?<br /><span className={print.sample}>Pošlete nám rozpis první série a termíny dalších výměn. Napište, které rozměry zůstávají stejné a kde se mění i počet kusů.</span></>}
           inquiry={inquiry}
-          secondary={{ label: "Velkoformátový tisk", href: largeFormat }}
+          secondary={{ label: "Ověřit rozměr", href: `${largeFormat}#rozmer` }}
         />
       </div>
 
@@ -166,7 +173,7 @@ export default function TiskarnaOstravaPage() {
           <div data-pilot-enter>
             <h3>Montáž u vás</h3>
             <p>Vyfoťte celou fasádu i prostor před ní. Podle snímku posoudíme přístup k místu montáže a domluvíme se, jestli bude potřeba přijet do Ostravy na zaměření.</p>
-            <Link className="arrow-link" href="/polepy/polepy-vyloh"><LinkLabel>Polep výlohy na místě</LinkLabel></Link>
+            <Link className="arrow-link" href={withRegion("/polepy/polepy-vyloh", "Ostrava")}><LinkLabel>Polep výlohy na místě</LinkLabel></Link>
           </div>
         </div>
       </section>
@@ -174,8 +181,8 @@ export default function TiskarnaOstravaPage() {
       <section className={`container ${styles.questions}`} data-pilot-sequence="reading">
         <div className={print.files}>
           <SectionHead circleMotion title="Jak naceníme velkoformátový tisk?" />
-          <p data-pilot-enter>U dvou plachet 3 × 1 m na plot počítáme 6 m² tisku a 16 metrů lemu po obvodu. Počet ok závisí na způsobu zavěšení. Dopravu a montáž v nabídce vyčíslíme zvlášť.</p>
-          <Link className="arrow-link" data-pilot-enter href={ostravaBannerHref}><LinkLabel>Spočítat plochu a lem</LinkLabel></Link>
+          <p data-pilot-enter>U plachty počítáme potištěnou plochu, délku lemu a počet ok. U fólie záleží i na tom, jestli ji řežeme na obdélníky, nebo po obrysu loga. Dopravu a montáž v nabídce vyčíslíme zvlášť.</p>
+          <Link className="arrow-link" data-pilot-enter href={`${largeFormat}#rozmer`}><LinkLabel>Spočítat plochu a počet dílů</LinkLabel></Link>
           <ServiceGuides items={[
             { label: "Jak připravit data pro tisk", href: "/pruvodce/jak-pripravit-data-pro-tisk" },
             { label: "Jak vybrat reklamní banner", href: "/pruvodce/jak-vybrat-reklamni-banner" },

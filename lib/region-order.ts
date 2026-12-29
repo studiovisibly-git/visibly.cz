@@ -28,7 +28,14 @@ export function cityForOrder(params: Params) {
   return values.length === 1 && cities.has(values[0]) ? values[0] : null;
 }
 
-export function withRegion(href: string, city: string | null) {
+// Účel se přenáší jen z konkrétní ukázky, město samo žádné použití neurčuje.
+export function printPurpose(params: Params) {
+  const values = params.getAll("ucel");
+  if (values.length !== 1 || !cityForOrder(params)) return null;
+  return values[0] === "vyloha" || values[0] === "vylep" ? values[0] : null;
+}
+
+export function withRegion(href: string, city: string | null, purpose?: ReturnType<typeof printPurpose>) {
   if (!city || !cities.has(city)) return href;
   const [beforeHash, hash] = href.split("#");
   const [path, search] = beforeHash.split("?");
@@ -36,6 +43,9 @@ export function withRegion(href: string, city: string | null) {
   if (params.has("lokalita") || params.has("mesto") || params.has("misto") || params.has("realizace")) return href;
   if (path === "/kontakt" ? !services.has(params.get("sluzba") ?? "") : !products.has(path)) return href;
   params.set("lokalita", city);
+  const service = path === "/kontakt" ? params.get("sluzba") : path.split("/")[2];
+  if ((purpose === "vyloha" && service === "samolepky-a-folie") ||
+      (purpose === "vylep" && service === "plakaty")) params.set("ucel", purpose);
   return path + "?" + params + (hash ? "#" + hash : "");
 }
 

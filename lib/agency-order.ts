@@ -67,6 +67,18 @@ export const emptyAgencyOrder: AgencyOrder = {
   finish: null, artwork: null, date: "", delivery: null,
 };
 
+export const agencyExample: AgencyOrder = {
+  product: "bannery", material: "plny", width: "3000", height: "1000", quantity: "6",
+  motifs: "2", finish: "lem-oka", artwork: "pdf", date: "", delivery: "pobocky",
+};
+const exampleSplit = "Motiv 1 – Ostrava 4 ks, motiv 2 – Opava 2 ks.";
+export function outdatedSplit(description: string, quantity: string) {
+  const count = quantity.trim().match(/^(\d+)\s*(?:ks|kusů|kusy)?$/i);
+  return !!count && Number(count[1]) !== Number(agencyExample.quantity) && description.includes(exampleSplit);
+}
+
+export const splitAgencyHref = `/kontakt?sluzba=${AGENCY_SLUG}&ukazka=ostrava-opava#poptavka`;
+
 export function agencyCount(value: string) {
   return typeof value === "string" && /^[1-9]\d{0,6}$/.test(value) ? Number(value) : null;
 }
@@ -87,7 +99,7 @@ function choice<K extends string>(labels: Record<K, string>, value: unknown): K 
 }
 
 /** Do odkazu patří pouze zvolené parametry výroby. Kontakty a odkaz na data přijdou až do formuláře. */
-export function agencyInquiryUrl(order: AgencyOrder | null) {
+function agencyParams(order: AgencyOrder | null) {
   const params = new URLSearchParams({ sluzba: AGENCY_SLUG });
   if (order) {
     const { width, height, quantity, motifs, date } = order;
@@ -110,17 +122,25 @@ export function agencyInquiryUrl(order: AgencyOrder | null) {
     if (agencyDate(date)) params.set("termin", date);
     if (delivery) params.set("predani", delivery);
   }
-  return `/kontakt?${params}#poptavka`;
+  return params;
+}
+
+export function agencyInquiryUrl(order: AgencyOrder | null) {
+  return `/kontakt?${agencyParams(order)}#poptavka`;
 }
 
 const printKeys = ["tisk", "material", "sirka", "vyska", "pocet", "motivy", "dokonceni", "data", "termin", "predani"];
 
 export function agencyFields(params: Pick<URLSearchParams, "get" | "getAll" | "keys" | "has">) {
   if (params.get("sluzba") !== AGENCY_SLUG) return null;
+  const example = params.get("ukazka") === "ostrava-opava";
+  const allowed = example ? ["sluzba", "ukazka"] : ["sluzba", "rezim", ...printKeys];
   for (const key of params.keys()) {
     if (/^(utm_|gclid$|fbclid$)/.test(key)) continue;
-    if (params.getAll(key).length !== 1 || !["sluzba", "rezim", ...printKeys].includes(key)) return null;
+    if (params.getAll(key).length !== 1 || !allowed.includes(key)) return null;
   }
+  // Jen výslovná volba ukázky přenese i rozpis zásilek. Vlastní objednávka ho nikdy nezdědí.
+  if (example) params = agencyParams(agencyExample);
   if (params.has("rezim")) {
     if (params.get("rezim") !== "cenik" || printKeys.some(key => params.has(key))) return null;
     return {
@@ -148,6 +168,7 @@ export function agencyFields(params: Pick<URLSearchParams, "get" | "getAll" | "k
   if (product && finish) description += `Dokončení – ${agencyFinishes[product][finish]}\n`;
   if (artwork) description += agencyArtwork[artwork] + "\n";
   if (delivery) description += `Předání – ${agencyDelivery[delivery]}\n`;
+  if (example) description += exampleSplit + " Prosím o neutrální balení.\n";
 
   return {
     priceList: false, description,
@@ -155,7 +176,8 @@ export function agencyFields(params: Pick<URLSearchParams, "get" | "getAll" | "k
     pocet: quantity ? String(quantity) : "",
     termin: agencyDate(params.get("termin") ?? "") ?? "",
     question: "Co máme pro vašeho klienta vytisknout?",
-    hint: delivery === "pobocky"
+    hint: example ? "Rozpis upravte podle svých poboček. Přesné adresy stačí dodat později."
+      : delivery === "pobocky"
       ? "Připište počty kusů pro jednotlivé pobočky. Přesné adresy stačí dodat později."
       : material ? "U více motivů připište počty kusů od každého. Klienta nemusíte jmenovat."
       : "Připište, kam tisk přijde. Podle toho doporučíme materiál. Klienta nemusíte jmenovat.",

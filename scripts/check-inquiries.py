@@ -83,6 +83,36 @@ def check(page, base):
     assert all(not el.input_value() for el in fields)
 
 
+def check_ostrava(page, base):
+    # Stejné zachycení požadavků jako při kontrole krajské stránky.
+    page.goto(base + "/tiskarna-ostrava#zakazky")
+    page.locator(".header .nav[data-ready]").wait_for(state="attached")
+    expect(page.get_by_role("link", name="Ověřit rozměr pro Ostravu", exact=True)).to_have_attribute(
+        "href", "/tisk/velkoformatovy-tisk?lokalita=Ostrava#rozmer")
+    example = page.locator("#zakazky")
+    example.get_by_role("button", name="Prodejny").click()
+    example.locator("a.btn:visible").click()
+    page.locator('#serie a.btn[href*="pocet=8"][href*="ucel=vyloha"]').click()
+    form = page.locator("form")
+    description = form.locator('[name="popis"]')
+    expect(form.locator('[name="rozmer"]')).to_have_value("Obdélník, 900 × 1200 mm")
+    assert "Ostrava" in description.input_value() and "do výlohy" in description.input_value()
+    page.goto(base + "/tiskarna-ostrava#zakazky")
+    page.locator(".header .nav[data-ready]").wait_for(state="attached")
+    example.get_by_role("button", name="Agentura").click()
+    example.locator("a.btn:visible").click()
+    count = form.locator('[name="pocet"]')
+    expect(count).to_have_value("6")
+    count.fill("10")
+    submit = form.locator('button[type="submit"]')
+    submit.click()
+    expect(description).to_be_focused()
+    assert "rozpis" in description.evaluate("el => el.validationMessage")
+    description.fill(description.input_value().replace("4 ks", "8 ks"))
+    submit.click()
+    expect(form.locator('[name="jmeno"]')).to_be_visible()
+
+
 if __name__ == "__main__":
     url = sys.argv[1].rstrip("/") if len(sys.argv) > 1 else "http://localhost:3000"
     if urlparse(url).hostname not in ("localhost", "127.0.0.1", "::1"):
@@ -93,6 +123,7 @@ if __name__ == "__main__":
             page = browser.new_page(viewport={"width": width, "height": 864}, is_mobile=width < 500,
                                     has_touch=width < 500, locale="cs-CZ", service_workers="block")
             check(page, url)
+            check_ostrava(page, url)
             print(width, "OK")
             page.close()
         browser.close()

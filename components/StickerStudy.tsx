@@ -1,5 +1,7 @@
 "use client";
 
+import { CoffeePrint } from "@/components/CoffeePrint";
+import { printPurpose } from "@/lib/region-order";
 import { CorrectInquiry } from "@/components/CorrectInquiry";
 import Link from "next/link";
 import { RegionalLink } from "@/components/RegionalLink";
@@ -98,6 +100,7 @@ function HoneyLabel({ shape }: { shape: StickerShape }) {
 export function StickerStudy({ label }: { label: string }) {
   const [shape, setShape] = useState<StickerShape>("kruh");
   const [values, setValues] = useState({ width: "40", height: "30", pieces: "100", designs: "3" });
+  const [windowFilm, setWindowFilm] = useState(false);
   const [fromGuide, setFromGuide] = useState(false);
   const [separate, setSeparate] = useState(false);
   const [byDesign, setByDesign] = useState<Record<number, string>>({});
@@ -112,6 +115,7 @@ export function StickerStudy({ label }: { label: string }) {
     setChoice(finishing);
     setShape(finishing?.key === "vyrez" ? "obrys" : "obdelnik");
     const size = dimensions ?? (finishing?.key === "qr" ? sampleLabelSize(finishing.value) : null);
+    setWindowFilm(!!largeFormat && printPurpose(params) === "vyloha");
     setFromGuide(!largeFormat);
     setValues(current => ({ ...current, ...(largeFormat ? {} : guideStickerDefaults), ...size }));
     setEdited(true);
@@ -154,9 +158,9 @@ export function StickerStudy({ label }: { label: string }) {
       <h2 className="h2" id="serie-title" data-pilot-enter="heading">Jak bude vypadat vaše série?</h2>
       <div className={styles.layout} data-pilot-controls="">
         <figure className={`${styles.diagram} ${s.preview}`} data-pilot-enter>
-          {w && h ? <PrintProof w={w} h={h} unit="mm"><HoneyLabel shape={shape} /></PrintProof> :
+          {w && h ? <PrintProof w={w} h={h} unit="mm">{windowFilm && shape === "obdelnik" ? <CoffeePrint /> : <HoneyLabel shape={shape} />}</PrintProof> :
             <div className={s.empty}>Doplňte rozměr etikety.</div>}
-          <figcaption>Ukázková etiketa na med{shape === "obrys" ? " · Řez povede podle vaší grafiky." : ""}</figcaption>
+          <figcaption>{windowFilm && shape === "obdelnik" ? "Ukázka fólie do výlohy" : "Ukázková etiketa na med"}{shape === "obrys" ? " · Řez povede podle vaší grafiky." : ""}</figcaption>
         </figure>
 
         <div className={styles.fields} data-pilot-enter>

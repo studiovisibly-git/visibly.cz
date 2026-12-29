@@ -10,16 +10,12 @@ import { PrintProof } from "@/components/SizeStudy";
 import hub from "@/components/ServiceHub.module.css";
 import { registerProductInquiry } from "@/lib/product-inquiry";
 import {
-  agencyArtwork, agencyCount, agencyDate, agencyDelivery, agencyDimension, agencyFinishes,
+  agencyExample as example, agencyArtwork, agencyCount, agencyDate, agencyDelivery, agencyDimension, agencyFinishes,
   agencyInquiryUrl, agencyMaterials, agencyProducts, emptyAgencyOrder, type AgencyOrder,
 } from "@/lib/agency-order";
 import { PrintJourney } from "./PrintJourney";
 import s from "./AgencyPrint.module.css";
 
-const example: AgencyOrder = {
-  product: "bannery", material: "plny", width: "3000", height: "1000", quantity: "6",
-  motifs: "2", finish: "lem-oka", artwork: "pdf", date: "", delivery: "pobocky",
-};
 const preparation = {
   bannery: {
     text: "Připište měřítko PDF a způsob zavěšení. U plachty s oky nechte kolem textu a loga místo na lem. Přesný odstup vám potvrdíme podle uchycení.",

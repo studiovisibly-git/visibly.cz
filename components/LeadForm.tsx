@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 import { projectForForm } from "@/lib/workInquiries";
 import { useSearchParams } from "next/navigation";
 import { trackAcceptedLead, trackLeadStep } from "@/lib/contact-analytics";
-import { agencyFields } from "@/lib/agency-order";
+import { agencyFields, outdatedSplit } from "@/lib/agency-order";
 import { finishingBrief } from "@/lib/finishing-order";
 import { flyerFields } from "@/lib/flyer-order";
 import { cutFields } from "@/lib/cut-order";
@@ -22,7 +22,7 @@ import { posterFields } from "@/lib/poster-order";
 import { objectDescription } from "@/lib/print-objects";
 import { bannerFields } from "@/lib/banner-order";
 import { largeFormatFields } from "@/lib/large-format";
-import { regionFields } from "@/lib/region-order";
+import { printPurpose, regionFields } from "@/lib/region-order";
 import { rentalFields } from "@/lib/rental-order";
 import { rollupFields } from "@/lib/rollup-order";
 import { photoFields } from "@/lib/photo-order";
@@ -317,7 +317,10 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const localBrief = region && (localWrap || (localSign && region.kind === "oznaceni") || region.kind === "misto") ? region.description : "";
   const finishing = isPoster || printItem === "vizitky" || (isSticker && sticker) ? finishingBrief(params) : "";
   const initialBrief = objects || vehicle?.description || selection?.description || brief?.description || predvyplneno.popis;
-  const popis = popisRucne ?? (localBrief + initialBrief + finishing);
+  const purpose = region && oblast === OBLASTI.tisk ? printPurpose(params) : null;
+  const printUse = sticker && purpose === "vyloha" ? "Samolepicí fólie do výlohy.\n"
+    : poster && purpose === "vylep" ? "Plakáty na výlep.\n" : "";
+  const popis = popisRucne ?? (localBrief + printUse + initialBrief + finishing);
   const isCombined = oblast === MULTIPLE;
   // Příjem eviduje jedinou oblast. První výběr určí zařazení, celý seznam patří do zadání.
   const serviceList = isCombined
@@ -348,7 +351,9 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
     if (requiredText instanceof HTMLInputElement || requiredText instanceof HTMLTextAreaElement) {
       const value = requiredText.value.trim();
       const onlyPlace = step === 1 && region?.kind === "misto" && value === region.description.trim();
-      requiredText.setCustomValidity(onlyPlace ? "K místu připište, co pro vás máme vyrobit."
+      const splitChanged = step === 1 && agency && outdatedSplit(value, data.pocet);
+      requiredText.setCustomValidity(splitChanged ? "Změnili jste počet kusů. Upravte prosím také rozpis pro Ostravu a Opavu, nebo ho odstraňte."
+        : onlyPlace ? "K místu připište, co pro vás máme vyrobit."
         : value ? "" : "Vyplňte prosím toto pole.");
     }
     if (isCombined && step === 1) {

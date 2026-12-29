@@ -1,0 +1,111 @@
+.examples {
+  scroll-margin-top: 6rem;
+  margin-bottom: var(--space);
+}
+@media (min-width: 992px) {
+  .examples > :global(.section-head) { margin-inline: min(12.5%, 150px); }
+}
+.scene img { object-fit: cover; }
+.scene .result, .glass::after {
+  position: absolute;
+  inset: 0;
+}
+.scene .sheet { width: 79.5%; height: 39.75%; }
+.sheet .vinyl { background: #ff6424; }
+.scene svg { display: block; width: 100%; }
+.glass {
+  position: absolute;
+  left: 21%;
+  top: 17%;
+  width: 33%;
+  box-shadow: .06cqw .1cqw .35cqw #1f120a66;
+}
+/* Odraz ve výloze sleduje stejné sklo i po nalepení fólie. */
+.glass::after {
+  content: "";
+  background: url("/images/vylohy-ostrava/ulice.webp") 31.34% 50% / 303.03% auto;
+  mix-blend-mode: screen;
+  opacity: .21;
+}
+.frames.frames { margin-bottom: 0; }
+.frames dl { margin-block: 1.4rem; }
+.frames dd { text-align: right; font-variant-numeric: tabular-nums; }
+.controls button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (forced-colors:active) {
+  .controls button[aria-pressed=true] { text-decoration: underline; }
+}
+@media (max-width: 670px), (min-width: 881px) and (max-width: 1130px) {
+  .controls > div { gap: clamp(.6rem, 3vw, 1.6rem); }
+  .controls button span { display: none; }
+}
+@media (max-width: 380px) {
+  .controls.controls { gap: .75rem; }
+  .controls > div { flex: 1; justify-content: space-between; gap: .2rem; }
+  .controls button { font-size: .85rem; }
+  .frames dl { font-size: .9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .controls .replay { display: none; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .scene.scene > img { animation: none; }
+  .scene .sheet { animation: hang 1.3s .15s var(--ease-out) both; }
+  .sheet .vinyl::before { animation: hem .5s .95s both; }
+  .sheet i { animation: fix .32s 1.12s both; }
+  .sheet i:last-child { animation-delay: 1.32s; }
+  .glass { animation: apply 1.35s .12s var(--ease-out) both; }
+  .glass::before, .sheet::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    right: 0;
+    height: 3.1cqw;
+    background: linear-gradient(transparent, #fff5 26%, #17120a63 80%, #17120a25);
+    animation: edge 1.35s .12s var(--ease-out) both;
+  }
+  .sheet::after { animation-duration: 1.3s; animation-delay: .15s; }
+  .scene[data-place="baliky"] .result { animation: ship 1.05s .88s var(--ease-out) both; }
+  .scene[data-place="plakaty"] .result { animation: paste 1.35s .7s var(--ease-out) both; }
+  /* Zastavený první snímek čeká na vstup do záběru a načtení fotografie. */
+  .scene.scene[data-start=false] *,
+  .scene.scene[data-start=false] *::before,
+  .scene.scene[data-start=false] *::after { animation-play-state: paused; }
+}
+
+@keyframes hang {
+  from { clip-path: inset(-8% -4% 100%); }
+  to { clip-path: inset(-8% -4% -8%); }
+}
+@keyframes hem { from { opacity: 0; } }
+@keyframes fix { from { opacity: 0; scale: .5; } }
+@keyframes apply {
+  from { clip-path: inset(0 0 100%); }
+  to { clip-path: inset(0 0 0); }
+}
+@keyframes edge {
+  from { top: 0; transform: translateY(-100%); }
+  75% { opacity: 1; }
+  to { top: 100%; transform: translateY(-100%); opacity: 0; }
+}
+@keyframes ship {
+  from { clip-path: polygon(0 0, 0 0, -22% 100%, 0 100%); }
+  to { clip-path: polygon(0 0, 122% 0, 100% 100%, 0 100%); }
+}
+@keyframes paste {
+  from { clip-path: inset(0 100% 0 0); }
+  42% { clip-path: inset(0 50% 0 0); }
+  57% { clip-path: inset(0 50% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+/* U užšího kruhu musí celý odkaz zůstat mimo obraz, včetně šipky. */
+@media (max-width: 1250px), (max-height: 830px) {
+  .dimension.dimension {
+    position: static;
+    display: inline-flex;
+    margin-top: .5rem;
+    min-height: 2.75rem;
+    align-items: center;
+  }
+}

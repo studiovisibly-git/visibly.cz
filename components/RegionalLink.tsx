@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, type ComponentProps } from "react";
 import { useProductInquiry } from "@/lib/product-inquiry";
-import { cityForOrder, withRegion } from "@/lib/region-order";
+import { cityForOrder, printPurpose, withRegion } from "@/lib/region-order";
 
 type Props = Omit<ComponentProps<typeof Link>, "href"> & { href: string };
 
@@ -24,5 +24,5 @@ export function RegionalLink(props: Props) {
 
 function OrderLink(props: Props) {
   const params = useSearchParams();
-  return <Link {...props} href={withRegion(props.href, cityForOrder(params))} />;
+  return <Link {...props} href={withRegion(props.href, cityForOrder(params), printPurpose(params))} />;
 }
