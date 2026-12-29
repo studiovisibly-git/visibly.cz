@@ -1,0 +1,61 @@
+{
+  "generator": "ImageGen",
+  "prompt": "Use case: photorealistic-natural\nAsset type: single square 1:1 architectural photograph for an interactive privacy glass simulator.\nScene: an elegant small, contemporary Czech conference room seen FROM THE CORRIDOR through ONE totally transparent floor-to-ceiling fixed glass partition. The room has warm light European oak, calm ivory walls and a small leafy plant in one corner. A striking saturated cobalt blue modern upholstered office chair is prominent next to a simple oak conference table. Bright soft natural light from a tall side window.\nMain subjects: two adult Czech office colleagues in pale cream and light beige professional casual clothes seated in profile across from each other at the table having a calm, engaged conversation over a paper. One woman with short chestnut hair on the left looking at one man on the right. Their faces and upper bodies are distinctly visible and sharply in focus in the central area of the image. Their relaxed forearms rest naturally on the table with simple separate hands mostly hidden beyond the near edge of the tabletop. Natural human anatomy, correct fingers, life-like, real skin, completely believable faces.\nFraming: centered, perfectly symmetrical architectural elevation from the hallway through glass, optically straight-on eye-level shot perpendicular to the pane, minimal lens distortion. Shoot up close. The glass occupies almost the entire square frame. Make the black perimeter frame narrow, straight and visible close to all four outer edges, including the floor and ceiling. No door, handle, grid, mullion or central divider anywhere, one large uninterrupted glass pane. Show a small amount of real floor below the glass. Faces at 37-45 percent of full image height, table top at 56 percent. Together the two seated subjects span roughly two-thirds of photo width. The clear clean sheet of glass has faint natural reflections at the edges only.\nArt direction: crisp, quiet contemporary Prague design studio, editorial photography in an architecture magazine, subtle realistic material texture, well-composed, natural soft shadows, no HDR or artificial rendering.\nKeep the entire glass crystal clear from floor to ceiling with NO privacy film, frosting, decorative markings, stickers, seams, graphics or text. No legible letters, logos, watermarks or signs. No clutter, screens, laptops, central foreground objects or people outside the room. One photograph, no labels, no layout.",
+  "image": "/images/interierove-polepy/sklo.webp",
+  "width": 1254,
+  "height": 1254,
+  "percent": {
+    "glassCorners": [
+      [
+        3.03,
+        3.59
+      ],
+      [
+        97.61,
+        3.43
+      ],
+      [
+        97.69,
+        95.77
+      ],
+      [
+        2.87,
+        95.85
+      ]
+    ],
+    "glassInset": [
+      3.59,
+      2.39,
+      4.23,
+      3.03
+    ],
+    "faceBoundsLTRB": {
+      "left": [
+        28.87,
+        42.11,
+        35.33,
+        49.12
+      ],
+      "right": [
+        59.97,
+        40.83,
+        66.83,
+        49.12
+      ]
+    },
+    "eyeCoordinates": {
+      "left": [
+        33.49,
+        45.06
+      ],
+      "right": [
+        61.48,
+        44.26
+      ]
+    },
+    "tableTopY": [
+      58.37,
+      65.87
+    ]
+  }
+}

@@ -20,6 +20,7 @@ import { SignDetail } from "@/app/reklama/reklamni-cedule/SignDetail";
 import { LightDetail } from "@/app/reklama/svetelna-reklama/LightDetail";
 import { IdentityDetail } from "@/app/navrh-loga-a-vizualni-identity/IdentityDetail";
 import { VehicleDetail } from "@/app/polepy/VehicleDetail";
+import { InteriorDetail } from "@/app/polepy/interierove-polepy/InteriorDetail";
 import { CutDetail } from "@/app/polepy/rezana-grafika/CutDetail";
 import { StorefrontDetail } from "@/app/polepy/StorefrontDetail";
 import { LargeFormatSections, ObjectPrintSections } from "./PrintDetailSections";
@@ -70,6 +71,7 @@ export function ServicePageTemplate({ page }: { page: ServicePage }) {
   if ("lightProject" in page) return <LightDetail page={page} crumbs={crumbs} />;
   if ("identityProject" in page) return <IdentityDetail page={page} crumbs={crumbs} />;
   if ("vehicleProject" in page) return <VehicleDetail page={page} crumbs={crumbs} />;
+  if ("interiorProjects" in page) return <InteriorDetail page={page} crumbs={crumbs} />;
   if ("cutProject" in page) return <CutDetail page={page} crumbs={crumbs} />;
   if ("storefrontProject" in page) return <StorefrontDetail page={page} crumbs={crumbs} />;
 

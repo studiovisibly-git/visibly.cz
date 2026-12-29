@@ -1,0 +1,167 @@
+.privacy { row-gap: 1.8rem; }
+.privacy h2 { max-width: 9em; }
+.sample { grid-area: 1 / 1 / 3; min-width: 0; }
+.meeting, .glazing, .pane, .band, .diffusion { overflow: hidden; }
+.meeting { background: var(--surface); aspect-ratio: 1; }
+.glazing { position: relative; }
+.glazing img { width: 100%; height: auto; }
+.pane, .band, .diffusion, .diffusion::before, .diffusion::after { position: absolute; inset: 0; }
+.pane { inset: 3.59% 2.39% 4.23% 3.03%; }
+.band {
+  clip-path: inset(var(--margin) 0);
+  transition: opacity .48s;
+}
+.glazing[data-clear=true] .band { opacity: 0; }
+.diffusion::before {
+  content: "";
+  inset: -3.895% -2.53% -4.59% -3.203%;
+  background: url("/images/interierove-polepy/sklo.webp") center / cover no-repeat;
+  filter: blur(clamp(7px, 1.1vw, 15px)) saturate(.55);
+}
+.diffusion::after {
+  content: "";
+  background:
+    linear-gradient(114deg, #ffffff35, transparent 25% 63%, #ffffff12 63.1%, transparent 85%),
+    linear-gradient(90deg, #e1e3df75, #eef2ef88 48%, #f5f6f677);
+}
+.glazing[data-pattern=pruhy] .diffusion {
+  mask: repeating-linear-gradient(#000 0% 6%, transparent 6% 8%);
+}
+.glazing[data-pattern=motiv] .diffusion {
+  mask: url("/images/interierove-polepy/vzor.svg") center / 16.66667% auto repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .meeting:global(.pilot-entered) .band { animation: cover .95s var(--ease-out) .38s backwards; }
+}
+@keyframes cover {
+  from { clip-path: inset(50% 0); }
+  to { clip-path: inset(var(--margin) 0); }
+}
+.height, .total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.height { margin-top: 1.25rem; }
+.range {
+  appearance: none;
+  border: none;
+  padding: 0;
+  color: var(--ink);
+  height: 44px;
+  width: 100%;
+  display: block;
+  margin: 0;
+  background: linear-gradient(currentColor,currentColor) center / 100% 2px no-repeat;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.range::-webkit-slider-thumb {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 3px var(--paper);
+  transition: scale .35s var(--ease-out);
+}
+.range::-moz-range-thumb { width: 24px; height: 24px; border: 0; background: currentColor; border-radius: 50%; }
+.range:active::-webkit-slider-thumb { scale: 1.2; }
+.shortName { display: none; }
+.options { align-self: start; display: grid; gap: 1.4rem; }
+.options p, .install p, .fields p, .tip p { line-height: 1.45; max-width: 32em; text-wrap: pretty; }
+.options a, .install a { min-height: 44px; align-items: center; }
+.pills { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+.pills button {
+  min-height: 46px;
+  padding: .65rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: var(--fs-small);
+  transition: background .3s, color .3s, border-color .3s;
+}
+.pills [aria-pressed=true] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+@media (hover: hover) {
+  .pills button:hover { border-color: var(--ink); }
+  .range:hover::-webkit-slider-thumb { scale: 1.2; }
+}
+.order, .install {
+  display: grid;
+  grid-template-columns: minmax(0, 1.07fr) minmax(0, 1fr);
+  column-gap: var(--page-grid-gap);
+  row-gap: 1.75rem;
+  align-items: start;
+}
+.order { grid-template-rows: auto 1fr; }
+.order .pills { grid-column: 2; }
+.order .pills button { padding-inline: clamp(1.25rem,2.4vw,2.3rem); }
+.tip { margin-top: 1.55rem; max-width: 32rem; }
+.tip p { margin-top: .75rem; }
+.fields, .inputs, .inputs label, .trio { display: grid; min-width: 0; gap: 1.3rem; }
+.inputs { gap: 1.2rem; }
+.inputs fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.inputs legend { font-size: 1.12rem; margin-bottom: .95rem; padding: 0; }
+.trio { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.3rem; }
+.inputs label { gap: .25rem; font-size: var(--fs-small); }
+.inputs input:not([type=checkbox]), .inputs select {
+  width: 100%;
+  height: 2.9rem;
+  min-width: 0;
+  border-radius: 0;
+  background: var(--paper);
+  border: 0;
+  border-bottom: 1px solid var(--muted);
+  color: var(--ink);
+  font: inherit;
+  font-size: max(16px, var(--fs-body));
+  padding: 0 .1rem;
+}
+.inputs input[aria-invalid=true]:not([type=checkbox]) { border-width: 3px; }
+.inputs input::placeholder { color: var(--muted); opacity: 1; }
+.fields p { margin-bottom: 1.4rem; }
+.inputs [role=alert] { font-size: var(--fs-small); margin: .7rem 0 0; }
+.total output { font-size: var(--fs-h3); letter-spacing: -.025em; }
+.inputs .check { display: flex; min-height: 44px; align-items: center; gap: .75rem; cursor: pointer; }
+.check input { margin: 0; accent-color: var(--ink); width: 21px; height: 21px; cursor: pointer; }
+.fields [disabled] { opacity: .63; cursor: default; }
+.install { padding-top: var(--page-grid-gap); border-top: 1px solid var(--line); }
+.install h2 { max-width: 11em; }
+.install p { margin-bottom: 1.25rem; }
+
+@media (max-width: 1150px) {
+  .privacy .pills { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .privacy .pills button { padding-inline: .5rem; }
+  .trio { gap: .9rem; }
+}
+@media (max-width: 800px) {
+  .privacy .pills {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: .35rem;
+  }
+  .privacy .pills button { flex: 1; padding-inline: .2rem; }
+  .sample, .order .pills { grid-area: auto; }
+  .order, .install { grid-template-columns: minmax(0,1fr); grid-template-rows: auto; max-width: 40rem; }
+  .privacy { row-gap: 1.1rem; }
+  .options { gap: 1rem; }
+  .height { margin-top: .7rem; }
+  .range { margin-bottom: -.8rem; }
+  .tip { margin-top: 1.15rem; }
+}
+@media (max-width: 540px) {
+  .fullName { display: none; }
+  .shortName { display: inline; }
+  .privacy .pills button { min-height: 44px; }
+  .order .pills { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .order .pills button { padding-inline: .3rem; }
+}
+@media (max-width: 400px) {
+  .trio { gap: .6rem; }
+  .privacy .pills button, .inputs label { font-size: .865rem; }
+  .total output { font-size: 1.3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pills button, .band, .range::-webkit-slider-thumb { transition: none; }
+}

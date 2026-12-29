@@ -39,6 +39,7 @@ const surfaces = [
     src: "/images/realizace-andante-recepce-optimized.jpg",
     alt: "Bílé logo hotelu Andante na tmavém recepčním pultu",
     crop: "translateY(-19%) scale(1.48)",
+    more: { label: "Vyzkoušet fólie na skle", href: "/polepy/interierove-polepy#soukromi" },
   },
   {
     title: "Řezaná grafika",

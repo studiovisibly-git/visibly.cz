@@ -219,8 +219,8 @@ const STRANKY: Record<string, Stranka> = {
     photo: "/images/realizace-reformlab-polep-optimized.jpg",
   },
   "/polepy/interierove-polepy": {
-    label: "Poptat interiérový polep", hint: "Na sklo, stěnu, nebo nábytek?",
-    photo: "/images/realizace-andante-recepce-optimized.jpg",
+    label: "Poptat polep interiéru", hint: "Na sklo, stěnu, nebo dveře?",
+    photo: "/images/realizace-andante-dvere-optimized.jpg",
   },
   "/polepy/rezana-grafika": {
     label: "Nacenit řezaný nápis", hint: "Kam přijde nápis nebo logo?",
@@ -388,7 +388,7 @@ export function temaListy(pathname: string, selection: string | null) {
   if (pathname === "/reklama/svetelna-reklama" && selection?.startsWith(`/kontakt?sluzba=${topic.slug}&svetlo=`)) {
     return { ...topic, href: selection, hint: "Provedení přeneseme do zadání." };
   }
-  if (["/navrh-loga-a-vizualni-identity", "/webdesign", "/reklama/reklamni-cedule", "/reklama/venkovni-reklama", "/reklama/3d-loga", "/reklama/reklamni-predmety", "/tisk/roll-upy", "/tisk/tapety", "/tisk/billboardy-a-citylighty", "/polepy/rezana-grafika"].includes(pathname) &&
+  if (["/navrh-loga-a-vizualni-identity", "/webdesign", "/reklama/reklamni-cedule", "/reklama/venkovni-reklama", "/reklama/3d-loga", "/reklama/reklamni-predmety", "/tisk/roll-upy", "/tisk/tapety", "/tisk/billboardy-a-citylighty", "/polepy/rezana-grafika", "/polepy/interierove-polepy"].includes(pathname) &&
       selection?.startsWith(`/kontakt?sluzba=${topic.slug}&`)) {
     return { ...topic, href: selection, hint: "Výběr přeneseme do zadání." };
   }

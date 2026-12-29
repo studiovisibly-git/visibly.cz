@@ -10,7 +10,7 @@ import { works } from "@/lib/works";
 const contentChanges: Record<string, string> = {
   "": "2026-12-17",
   "/tisk": "2026-12-29",
-  "/polepy": "2026-12-15",
+  "/polepy": "2026-12-29",
   "/reklama": "2026-12-17",
   "/tiskarna-ostrava": "2026-12-24",
   "/polepy-ostrava": "2026-12-29",
@@ -42,7 +42,7 @@ const contentChanges: Record<string, string> = {
   "/realizace/ps-green": "2026-12-28",
   "/webdesign": "2026-12-29",
   "/tisk/tisk-fotoobrazu": "2026-12-28",
-  "/polepy/interierove-polepy": "2026-12-28",
+  "/polepy/interierove-polepy": "2026-12-29",
   "/polepy/rezana-grafika": "2026-12-29",
   "/reklama/venkovni-reklama": "2026-12-29",
   "/reklama/interierova-reklama": "2026-12-28",

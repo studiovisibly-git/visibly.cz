@@ -107,6 +107,13 @@ export type VehicleDetailPage = DetailPageBase & {
   heroMedia: MediaSpec & { src: string; alt: string };
 };
 
+export type InteriorWrapDetailPage = DetailPageBase & {
+  hub: "polepy";
+  slug: "interierove-polepy";
+  interiorProjects: [string, string];
+  heroMedia: MediaSpec & { src: string; alt: string };
+};
+
 export type CutDetailPage = DetailPageBase & {
   hub: "polepy";
   slug: "rezana-grafika";
@@ -172,7 +179,7 @@ export type WebDetailPage = DetailPageBase & {
 
 export type StudioPage = IdentityDetailPage | WebDetailPage;
 
-export type ServicePage = StandardServicePage | GiftDetailPage | LetterDetailPage | OutdoorDetailPage | SignDetailPage | LightDetailPage | IdentityDetailPage | PrintDetailPage | VehicleDetailPage | StorefrontDetailPage | CutDetailPage;
+export type ServicePage = StandardServicePage | GiftDetailPage | LetterDetailPage | OutdoorDetailPage | SignDetailPage | LightDetailPage | IdentityDetailPage | PrintDetailPage | VehicleDetailPage | StorefrontDetailPage | CutDetailPage | InteriorWrapDetailPage;
 
 export type GuideBlock =
   | { study: "bleed" | "vector" | "laminate" | "crop" | "brief" | "hem" }
