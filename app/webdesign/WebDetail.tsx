@@ -14,6 +14,18 @@ import { WebPlanner } from "./WebPlanner";
 import { BuildStudy } from "./BuildStudy";
 import s from "./WebDetail.module.css";
 
+type Technology = "astro" | "react" | "nextjs" | "github" | "vercel" | "cloudflare";
+
+function Marks({ brands }: { brands: Technology[] }) {
+  return (
+    <span className={s.marks} aria-hidden="true">
+      {brands.map(brand => (
+        <img key={brand} src={`/logos/webdesign/${brand}.svg`} alt="" className={s[brand]} width="48" height="48" loading="lazy" />
+      ))}
+    </span>
+  );
+}
+
 export function WebDetail({ page, crumbs }: { page: WebDetailPage; crumbs: LinkItem[] }) {
   const quote = { label: page.finalCta, href: poptavkaUrl(page.slug) };
   return (
@@ -62,21 +74,21 @@ export function WebDetail({ page, crumbs }: { page: WebDetailPage; crumbs: LinkI
             <p>Doménu, hosting, licence a správu rozepíšeme zvlášť. Provozní náklady držíme co nejníž. Kvůli dvěma změnám otevírací doby ročně se vám třeba víc vyplatí objednat dvě drobné úpravy než platit za redakční systém.</p>
           </div>
         </div>
-        <dl className={s.stack}>
+        <dl className={s.stack} id="technologie">
           <div data-pilot-enter>
-            <dt>Astro</dt>
+            <dt><Marks brands={["astro"]} />Astro</dt>
             <dd>Pro rychlý web se službami a fotkami připravíme stránky předem. Prohlížeč dostane jen tolik kódu, kolik potřebuje třeba k ovládání galerie.</dd>
           </div>
           <div data-pilot-enter>
-            <dt>React a Next.js</dt>
+            <dt><Marks brands={["react", "nextjs"]} />React a Next.js</dt>
             <dd>Když si má zákazník spočítat cenu nebo sestavit zakázku, použijeme React. Pro rozsáhlejší web s propojenými funkcemi můžeme zvolit Next.js. Příkladem je i tenhle web Visibly.</dd>
           </div>
           <div data-pilot-enter>
-            <dt>GitHub</dt>
+            <dt><Marks brands={["github"]} />GitHub</dt>
             <dd>U kódu uchováváme historii úprav. Když měníme třeba výpočet v kalkulačce, dokážeme porovnat obě verze a v případě potřeby vrátit tu předchozí.</dd>
           </div>
           <div data-pilot-enter>
-            <dt>Vercel a Cloudflare</dt>
+            <dt><Marks brands={["vercel", "cloudflare"]} />Vercel a Cloudflare</dt>
             <dd>Hosting vybereme podle provozu a funkcí. Pro statickou prezentaci se hodí Cloudflare Pages. Na Vercelu vám můžeme poslat odkaz na novou verzi. Ceník si tak zkontrolujete na telefonu ještě před zveřejněním.</dd>
           </div>
         </dl>
@@ -105,13 +117,13 @@ export function WebDetail({ page, crumbs }: { page: WebDetailPage; crumbs: LinkI
         <SectionHead title="Tvorba webů v Opavě a Ostravě" />
         <div className={hub.places}>
           <div data-pilot-enter>
-            <h3>První schůzka v Opavě</h3>
-            <p>Vezměte s sebou poslední nabídku, kterou jste poslali zákazníkovi. Co všechno jste mu museli vysvětlit po telefonu? Právě tam začneme s obsahem nového webu.</p>
+            <h3>První schůzka v Opavě nebo online</h3>
+            <p>Potkáme se u nás ve studiu nebo přes videohovor. Ukažte nám třeba poslední nabídku, kterou jste poslali zákazníkovi. Na co se pak ještě ptal? Právě tím začneme při psaní webu.</p>
             <a className="arrow-link" href={MAPS_URL}><LinkLabel>{ADDRESS_FULL}</LinkLabel></a>
           </div>
           <div data-pilot-enter>
             <h3>Pracovní náhled na vašem telefonu</h3>
-            <p>Pro firmy z Ostravy a celého Moravskoslezského kraje můžeme návrh projít i na dálku. Na odkazu si sami zkusíte najít službu, otevřít fotky a poslat zkušební poptávku. Před spuštěním se domluvíme, kdo bude web dál spravovat.</p>
+            <p>Klientům z Ostravy i celého Moravskoslezského kraje pošleme odkaz na pracovní verzi. Na vlastním telefonu si zkusíte najít službu, otevřít fotky a poslat zkušební poptávku. Před spuštěním se domluvíme, kdo bude web dál spravovat.</p>
             <Link href="/moravskoslezsky-kraj" className="arrow-link"><LinkLabel>Naše služby v kraji</LinkLabel></Link>
           </div>
         </div>

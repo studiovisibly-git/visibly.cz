@@ -1,8 +1,8 @@
 # Tvorba webových stránek v Opavě a Ostravě
 
-[Úvod na počítači](uvod.webp) · [Na telefonu](telefon.webp) · [Staveris](staveris.webp) · [Výběr realizace](galerie.webp) · [Zadání redesignu](zadani.webp) · [SEO a AI](seo.webp) · [Poptávka na mobilu](poptavka.webp)
+[Úvod na počítači](uvod.webp) · [Na telefonu](telefon.webp) · [Staveris](staveris.webp) · [Výběr realizace](galerie.webp) · [Výběr typu webu](vyber.webp) · [Zadání redesignu](zadani.webp) · [Loga technologií](technologie.webp) · [SEO a AI](seo.webp) · [Poptávka na mobilu](poptavka.webp)
 
-Adresa zůstává `/webdesign`. Zadání OB-06 doplňuje samostatná ukázka dostupnosti služby v Opavě, předání webu na dálku pro Ostravu a Moravskoslezský kraj, samostatný rozpis provozu a konkrétní příklad obsahového a technického SEO. Ceny zůstávají orientační a bez DPH. Pořadí ve výsledcích vyhledávání ani zařazení do odpovědi AI web neslibuje.
+Adresa zůstává `/webdesign`. Zadání OB-06 doplňuje samostatná ukázka dostupnosti služby v Opavě, možnost první schůzky přes videohovor i předání webu na dálku pro Ostravu a Moravskoslezský kraj, samostatný rozpis provozu a konkrétní příklad obsahového a technického SEO. Orientační cena bez DPH patří ke středně velkému prezentačnímu webu. Pro jednostránkovou vizitku FAQ nabízí úspornější řešení bez pevné částky. Viditelná odpověď i FAQPage používají stejný text. Pořadí ve výsledcích vyhledávání ani zařazení do odpovědi AI web neslibuje.
 
 ## Vzhled a ovládání
 
@@ -13,6 +13,10 @@ Adresa zůstává `/webdesign`. Zadání OB-06 doplňuje samostatná ukázka dos
 - [Dvě možné otázky zákazníka](../../../app/webdesign/SearchStudy.tsx) vycházejí z [popisu štěpkování](https://www.psgreen.cz/#technika). Jde o příklady formulace dotazu. Nezobrazují naměřená hledání ani generované odpovědi.
 
 ## Podklady
+
+[Kruhové ukázky](../../../app/webdesign/WebPlanner.tsx) ve výběru rozsahu spojují snímky LineaLux, PS GREEN, Staveris a svatebního webu s drobnou animací. Fungují při najetí, výběru i ovládání klávesnicí. V režimu omezeného pohybu je vybraná volba označená obrysem a vyplněným přepínačem.
+
+[Šest značek technologií](../../../public/logos/webdesign) pochází ze sady [SVG Logos od Gila Barbary](https://icon-sets.iconify.design/logos/). Podklady jsou místní SVG. U značky Astro se v tmavém režimu mění jen písmeno. Viditelný text vedle loga nese celý název technologie.
 
 [Snímky realizací](../../../public/images/webdesign) pocházejí z veřejných webů dne 29. 12. 2026. Jsou uložené místně ve WebP. Cizí weby se otevírají až na žádost návštěvníka. Při změnách na straně klientů je potřeba snímky obnovit.
 

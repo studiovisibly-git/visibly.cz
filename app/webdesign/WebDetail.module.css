@@ -1,12 +1,32 @@
-.stack { margin: clamp(2.2rem,4vw,4.1rem) 0 0; border-top: 1px solid var(--ink); }
+.stack { scroll-margin-top: 7rem; margin: clamp(2.2rem,4vw,4.1rem) 0 0; border-top: 1px solid var(--ink); }
 .stack > div {
   display: grid;
   grid-template-columns: var(--spread);
+  align-items: center;
   gap: .75rem var(--page-grid-gap);
   padding-block: clamp(1.4rem,2.4vw,2.15rem);
   border-bottom: 1px solid var(--line);
 }
 .stack dt, .steps h3 { font-size: clamp(1.32rem,2vw,1.8rem); line-height: 1.15; letter-spacing: -.025em; }
+.stack dt {
+  display: grid;
+  grid-template-columns: clamp(5.5rem,8vw,7.25rem) 1fr;
+  gap: clamp(.85rem,2vw,2.2rem);
+  align-items: center;
+}
+.marks { display: flex; align-items: center; justify-content: center; gap: 12%; }
+.marks img { width: 42%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.marks .cloudflare { width: 49%; }
+.marks .vercel { width: 37%; }
+.marks .github { width: 44%; }
+/* V tmavém režimu zesvětlíme jen A. Barevný plamen zůstává na podkladu. */
+.marks:has(.astro) { background: url("/logos/webdesign/astro.svg") center / auto 100% no-repeat; }
+.marks .astro { width: 47%; filter: var(--logo-filter); clip-path: inset(0 0 34.8%); }
+.github, .nextjs, .vercel { filter: var(--logo-filter); }
+.react { flex-shrink: 0; }
+@media (max-width: 720px) {
+  .stack dt { grid-template-columns: 4.65rem 1fr; gap: .8rem; }
+}
 .stack dd, .search p { margin: 0; max-width: 62ch; font-weight: 500; line-height: 1.5; text-wrap: pretty; }
 .steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.75rem min(5vw,5rem); }
 .steps h3 { margin-bottom: .85rem; }

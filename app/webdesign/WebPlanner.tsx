@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { SectionHead } from "@/components/Sections";
 import { registerProductInquiry } from "@/lib/product-inquiry";
 import { webInquiryUrl, webKinds, webOptions, type WebKind, type WebOption } from "@/lib/web-order";
@@ -31,34 +32,61 @@ const scopes: Record<WebKind, { intro: string; tip: string; example: string }> =
   },
 };
 
-function Sketch({ kind }: { kind: WebKind }) {
+// Stejné snímky jako v galerii a ukázkách zařízení. Volbu popisuje text u rádia.
+function SiteSample({ kind }: { kind: WebKind }) {
   return (
-    <svg viewBox="0 0 160 160" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinejoin="round" strokeLinecap="round">
-      <circle cx="80" cy="80" r="80" stroke="none" fill="var(--surface)" />
-      {kind === "udalost" ?
-        <g transform="rotate(-16 80 80)">
-          <path d="M29 52h102v21a7 7 0 0 0 0 14v21H29V87a7 7 0 0 0 0-14Z" fill="var(--paper)" />
-          <path d="M102 54v52" strokeDasharray="3 5" />
-          <path d="M111 67h12m-12 5h12m-12 4h12m-12 3h12m-12 7h12m-12 6h12" />
-          <path className={s.plane} d="M82 76q12 4 0 8H70L58 98h-5l7-14-12-1-5 5h-3l2-8-2-8h3l5 5 12-1-7-14h5l12 14Z" fill="currentColor" />
-        </g> :
-        <g transform={kind === "firemni" ? "translate(-6 7)" : undefined}>
-          {kind === "firemni" && <g className={s.stack}><path d="M49 40h89v65M42 47h89v65" /></g>}
-          <rect x="35" y="54" width="89" height="65" rx="4" fill="var(--paper)" />
-          <path d="M35 65h89M42 59.5h.3m4.7 0h.3m4.7 0h.3" />
-          <path d="M45 79h27m-27 6h21m-21 6h15" />
-          <path d="M45 103h14" strokeWidth="5" />
-          <g className={s.picture}>
-            <circle cx="97" cy="91" r="16" />
-            <path d="m83 97 12-11 13 14" />
-            <circle cx="101" cy="84" r="1" />
-          </g>
-          {kind === "redesign" && <g className={s.redraw}>
-            <circle cx="98" cy="92" r="24" fill="var(--paper)" stroke="none" />
-            <path d="M83 91a15 15 0 0 1 28-6m-7 0h8v-8m1 16a15 15 0 0 1-28 6m7 0h-8v8" />
-          </g>}
-        </g>}
-    </svg>
+    <span className={`${s.sample} ${s[kind]}`} aria-hidden="true">
+      {kind === "udalost" ? (
+        <>
+          <svg className={s.route} viewBox="0 0 200 200" fill="none">
+            <path d="M-5 111Q35 28 79 53C112 70 54 89 68 51C80 20 130 23 156 39"
+              stroke="#b04634" strokeWidth="1.7" strokeDasharray="4 5" strokeLinecap="round" />
+          </svg>
+          <span className={s.ticket}>
+            <span className={s.paper}>
+              <span className={s.pair}><Image src="/images/webdesign/letenka.webp" alt="" width={236} height={154} quality={88} /></span>
+              <span className={s.pass}>M &amp; P</span>
+              <span className={s.tear} />
+            </span>
+          </span>
+          <svg className={s.plane} viewBox="0 0 70 62" fill="currentColor">
+            <path d="M67 31c0-3-7-6-13-6H43L24 3h-8l11 22-16 1-6-7H1l3 12-3 12h4l6-7 16 1-11 22h8l19-22h11c6 0 13-3 13-6Z" />
+          </svg>
+        </>
+      ) : (
+        <>
+          <span className={s.window}>
+            <span className={s.bar}><i /><i /><i /></span>
+            <span className={s.canvas}>
+              {kind === "vizitka" && <Image src="/images/webdesign/linealux.webp" alt="" width={236} height={154} quality={88} />}
+              {kind === "firemni" && <Image src="/images/webdesign/psgreen-desktop.webp" alt="" width={236} height={154} quality={88} />}
+              {kind === "redesign" && <>
+                <Image src="/images/webdesign/staveris-desktop.webp" alt="" width={236} height={154} quality={88} />
+                <svg className={s.wire} viewBox="0 0 160 104">
+                  <path fill="#f3f6ff" d="M0 0h160v104H0z" />
+                  <path stroke="#64718a" strokeWidth="4" d="M9 10h26m60 0h55" />
+                  <path stroke="#8795af" strokeWidth="7" d="M9 30h53M9 42h40M9 54h32" />
+                  <path stroke="#b3bfd4" strokeWidth="2" d="M9 66h47M9 71h37" />
+                  <rect x="9" y="81" width="21" height="8" rx="2" fill="#7789aa" />
+                  <path d="M77 23h74v67H77zM77 23l74 67m0-67L77 90" fill="none" stroke="#90a0bc" strokeWidth="1.3" />
+                </svg>
+              </>}
+            </span>
+            {kind === "redesign" && <span className={s.handle}>
+              <svg viewBox="0 0 32 32" fill="none" stroke="white" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 11l-5 5 5 5m8-10 5 5-5 5" />
+              </svg>
+            </span>}
+          </span>
+          {kind === "vizitka" && <svg className={s.cursor} viewBox="0 0 48 52">
+            <path d="M6 4l36 23-15 2 9 15-8 4-9-15-10 11Z" fill="#24221f" stroke="#fff" strokeWidth="3" strokeLinejoin="round" />
+          </svg>}
+          {kind === "firemni" && <span className={s.mobile}>
+            <Image src="/images/webdesign/psgreen-mobil.webp" alt="" width={64} height={139} quality={88} />
+          </span>}
+        </>
+      )}
+    </span>
   );
 }
 
@@ -85,7 +113,7 @@ export function WebPlanner() {
           <label key={id} data-pilot-enter="circle">
             <input className="sr-only" type="radio" name="druh" value={id} checked={id === kind}
               onChange={() => { choose(id); if (id === "vizitka") setSize(""); }} />
-            <Sketch kind={id} />
+            <SiteSample kind={id} />
             <span className={s.name}><i aria-hidden="true" />{webKinds[id]}</span>
             <span className={s.intro}>{scopes[id].intro}</span>
           </label>

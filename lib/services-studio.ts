@@ -79,7 +79,7 @@ export const studioServices: StudioPage[] = [
     faq: [
       {
         q: "Kolik stojí vytvoření webových stránek?",
-        a: "U jednoduché webové vizitky počítejte orientačně s nižšími desítkami tisíc korun bez DPH. U firemního webu záleží hlavně na počtu různých typů stránek, přípravě textů a funkcích, jako je kalkulačka nebo rezervace. Po upřesnění zadání dostanete pevnou cenu za domluvený rozsah.",
+        a: "Záleží na tom, co má web umět a jaké podklady už máte. Středně velký prezentační web s několika službami, referencemi a poptávkovým formulářem může vyjít na nižší desítky tisíc korun bez DPH. Pokud vám stačí jednoduchá vizitka, navrhneme úspornější řešení na jedné stránce. Po krátké konzultaci vám dáme pevnou cenu za domluvený rozsah.",
       },
       {
         q: "Kolik budu platit po spuštění?",
