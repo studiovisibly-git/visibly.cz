@@ -47,6 +47,14 @@ export function FlyerStudy({ label }: { label: string }) {
   });
   const [paper, setPaper] = useState<FlyerPaper>();
   const [edited, setEdited] = useState(false);
+  useEffect(() => {
+    // Návod v Průvodci pracuje s oboustrannou A5 bez přehybu.
+    const formats = new URLSearchParams(window.location.search).getAll("format");
+    if (formats.length !== 1 || formats[0] !== "A5") return;
+    const [w, h] = flyerFormats.A5;
+    setValues(current => ({ ...current, width: String(w), height: String(h), fold: "bez" }));
+    setEdited(true);
+  }, []);
   const { width, height, pieces, compare, fold, sides } = values;
   const w = flyerMm(width), h = flyerMm(height);
   const count = flyerCount(pieces), other = flyerCount(compare);

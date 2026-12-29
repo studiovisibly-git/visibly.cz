@@ -1,0 +1,9 @@
+.sheet { font-size: clamp(.94rem, 3cqi, var(--fs-body)); }
+.sheet svg {
+  display: block;
+  width: 100%;
+  margin-bottom: .8rem;
+  background: linear-gradient(130deg, #f8f2e7, #dfd7ca 75%, #ebe3d5);
+  forced-color-adjust: none;
+}
+.files { display: flex; flex-wrap: wrap; column-gap: 1.65rem; }

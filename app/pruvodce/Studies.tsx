@@ -1,4 +1,7 @@
 import { Media } from "@/components/Media";
+import { CanvaProof } from "./CanvaProof";
+import { PosterResolution } from "./PosterResolution";
+import { LabelMeasure } from "./LabelMeasure";
 import { BleedStudy } from "./BleedStudy";
 import { LaminateStudy } from "./LaminateStudy";
 import { VectorStudy } from "./VectorStudy";
@@ -50,6 +53,7 @@ function HemStudy() {
 }
 
 export const studies = {
+  canvaProof: CanvaProof, posterResolution: PosterResolution, labelMeasure: LabelMeasure,
   bleed: BleedStudy, laminate: LaminateStudy, vector: VectorStudy,
   crop: CropStudy, brief: CopyBrief, hem: HemStudy,
 };

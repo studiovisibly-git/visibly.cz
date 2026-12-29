@@ -46,6 +46,7 @@ export const tiskServices: ServicePage[] = [
       },
     ],
     guides: [
+      { label: "Rozměry plakátů A3 až A0 v pixelech", href: "/pruvodce/rozmery-plakatu-a-rozliseni-pro-tisk" },
       { label: "Jak připravit data pro tisk", href: "/pruvodce/jak-pripravit-data-pro-tisk" },
     ],
     finalTitle: "Kam přijde váš tisk?",
@@ -146,6 +147,7 @@ export const tiskServices: ServicePage[] = [
       },
     ],
     guides: [
+      { label: "Změřit etiketu na lahev nebo sklenici", href: "/pruvodce/jak-zmerit-etiketu-na-lahev-nebo-sklenici" },
       { label: "Jak připravit data pro tisk", href: "/pruvodce/jak-pripravit-data-pro-tisk" },
       { label: "Velkoformátový tisk", href: "/tisk/velkoformatovy-tisk" },
       { label: "Tisk pro agentury", href: "/pro-agentury" },
@@ -419,6 +421,7 @@ export const tiskServices: ServicePage[] = [
       },
     ],
     guides: [
+      { label: "Spočítat rozlišení fotky na plakát", href: "/pruvodce/rozmery-plakatu-a-rozliseni-pro-tisk" },
       { label: "Jak připravit data pro tisk", href: "/pruvodce/jak-pripravit-data-pro-tisk" },
       { label: "Velkoformátový tisk", href: "/tisk/velkoformatovy-tisk" },
     ],
@@ -477,6 +480,7 @@ export const tiskServices: ServicePage[] = [
       },
     ],
     guides: [
+      { label: "Připravit leták v Canvě", href: "/pruvodce/jak-pripravit-pdf-pro-tisk-z-canvy" },
       { label: "Jak připravit data pro tisk", href: "/pruvodce/jak-pripravit-data-pro-tisk" },
       { label: "Vizitky, brožury a další tiskoviny", href: "/tisk/tiskoviny" },
       { label: "Plakáty ke stejné akci", href: "/tisk/plakaty" },
@@ -536,6 +540,7 @@ export const tiskServices: ServicePage[] = [
       },
     ],
     guides: [
+      { label: "Jak stáhnout PDF z Canvy", href: "/pruvodce/jak-pripravit-pdf-pro-tisk-z-canvy" },
       { label: "Příprava dat pro tisk", href: "/pruvodce/jak-pripravit-data-pro-tisk" },
       { label: "Matná nebo lesklá laminace", href: "/pruvodce/matna-nebo-leskla-laminace" },
       { label: "Návrh loga a vizuální identity", href: "/navrh-loga-a-vizualni-identity" },

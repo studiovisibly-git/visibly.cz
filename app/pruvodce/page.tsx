@@ -11,7 +11,7 @@ import { editorialItem } from "./editorial";
 import s from "./Guide.module.css";
 
 const title = "Průvodce tiskem a reklamou";
-const description = "Jak připravit PDF pro tisk, vybrat banner nebo spočítat cenu polepu auta? Projděte si ukázky z výroby, srovnání materiálů a návody z dílny Visibly v Opavě.";
+const description = "Připravte PDF z Canvy, spočítejte rozlišení plakátu, změřte etiketu nebo zjistěte cenu polepu auta. Vyzkoušejte kalkulačky a šablony Visibly v Opavě.";
 
 export const metadata = buildMetadata({
   title: title + " — praktické rady | Visibly Opava",

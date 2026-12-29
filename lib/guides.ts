@@ -1,8 +1,9 @@
+import { printTools } from "./guides-print-tools";
 import { guidesPolepyReklama } from "./guides-polepy-reklama";
 import { guidesPripravaTisk } from "./guides-priprava-tisk";
 import type { Guide } from "./types";
 
-export const allGuides: Guide[] = [...guidesPripravaTisk, ...guidesPolepyReklama];
+export const allGuides: Guide[] = [...printTools, ...guidesPripravaTisk, ...guidesPolepyReklama];
 
 export function getGuide(slug: string): Guide | undefined {
   return allGuides.find((g) => g.slug === slug);

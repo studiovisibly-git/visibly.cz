@@ -112,7 +112,7 @@ function Opening({ guide }: { guide: Extract<Guide, { layout?: undefined }> }) {
         </div>
       </div>
       <ProjectGallery pictures={pictures} label="Fotografie k článku">
-        <div className={s.pictures} data-inquiry-intro="">
+        <div className={s.pictures} data-focus={guide.pictureFocus} data-inquiry-intro="">
           {pictures.map(photo => (
             <a key={photo.src} href={photo.src} data-picture="" data-pilot-enter aria-haspopup="dialog"
               aria-label={`Zvětšit snímek – ${photo.alt}`}>

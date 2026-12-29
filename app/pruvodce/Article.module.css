@@ -32,6 +32,8 @@
   cursor: zoom-in;
 }
 .pictures :global(.media) { width: 100%; aspect-ratio: 1.56; }
+/* Při širokém výřezu dvojice snímků ponechat titulky tiskovin v záběru. */
+.pictures[data-focus="top"] img { object-position: center 12%; }
 .pictures a:only-child :global(.media) { aspect-ratio: 2.85; }
 .zoom {
   position: absolute;

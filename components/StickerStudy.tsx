@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { labelFromQuery } from "@/lib/label-measure";
 import { registerProductInquiry } from "@/lib/product-inquiry";
 import { millimetres, stickerCount, stickerOrder, type StickerShape } from "@/lib/sticker-order";
 import { LinkLabel } from "./LinkLabel";
@@ -92,6 +93,14 @@ export function StickerStudy({ label }: { label: string }) {
   const [shape, setShape] = useState<StickerShape>("kruh");
   const [values, setValues] = useState({ width: "40", height: "30", pieces: "100", designs: "3" });
   const [edited, setEdited] = useState(false);
+  useEffect(() => {
+    const dimensions = labelFromQuery(new URLSearchParams(window.location.search));
+    if (!dimensions) return;
+    setShape("obdelnik");
+    setValues(current => ({ ...current, ...dimensions }));
+    setEdited(true);
+  }, []);
+
   const order = stickerOrder(shape, values.width, values.height, values.pieces, values.designs);
   const w = millimetres(values.width);
   const h = shape === "kruh" ? w : millimetres(values.height);

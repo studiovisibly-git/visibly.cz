@@ -351,6 +351,11 @@ const STRANKY: Record<string, Stranka> = {
 
 const TEXTILE = "/reklama/reklamni-textil";
 const CATALOG = TEXTILE + "/katalog-malfini";
+const printGuideServices: Record<string, string> = {
+  "/pruvodce/jak-pripravit-pdf-pro-tisk-z-canvy": "/tisk/letaky",
+  "/pruvodce/rozmery-plakatu-a-rozliseni-pro-tisk": "/tisk/plakaty",
+  "/pruvodce/jak-zmerit-etiketu-na-lahev-nebo-sklenici": "/tisk/samolepky-a-folie",
+};
 const WRAP_GUIDE = "/pruvodce/kolik-stoji-polep-auta";
 
 function pageTopic(pathname: string) {
@@ -358,7 +363,7 @@ function pageTopic(pathname: string) {
   const path = pathname === CATALOG || pathname.startsWith(CATALOG + "/") ? TEXTILE
     : pathname.startsWith("/realizace/") ? "/realizace"
     : pathname === WRAP_GUIDE ? "/polepy/polepy-aut"
-    : pathname.startsWith("/pruvodce/") ? "/pruvodce"
+    : pathname.startsWith("/pruvodce/") ? printGuideServices[pathname] ?? "/pruvodce"
     : pathname;
   const topic = STRANKY[path] ?? STRANKY["/"];
   return { ...topic, slug: topic.slug === null ? undefined : topic.slug ?? slugZCesty(path) };

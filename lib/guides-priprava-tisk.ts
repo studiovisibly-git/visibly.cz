@@ -6,7 +6,7 @@ export const guidesPripravaTisk: Guide[] = [
     slug: "jak-pripravit-data-pro-tisk",
     searchTerms: "spadávka ořez vizitky letáky plakáty PDF DPI PPI",
     breakAfter: 2,
-    modified: "2026-12-28",
+    modified: "2026-12-29",
     cover: { src: "/images/letaky/hero.webp", alt: "Růžové a žluté letáky s ilustracemi rajčat a ředkviček pro trhy v Opavě a Ostravě" },
     category: "Příprava dat",
     title: "Jak připravit data pro tisk",
@@ -28,6 +28,7 @@ export const guidesPripravaTisk: Guide[] = [
           ],
         },
       },
+      { link: { label: "Pracujete v Canvě? Projděte export oboustranného letáku", href: "/pruvodce/jak-pripravit-pdf-pro-tisk-z-canvy" } },
       { study: "bleed" },
       {
         p: "U oboustranného letáku uložte líc na první stránku PDF a rub na druhou. Skládaný leták připravte rozložený. U skladu do C se jedna část schová dovnitř a potřebuje být užší. Před sazbou si proto vyžádejte šablonu.",
@@ -40,6 +41,7 @@ export const guidesPripravaTisk: Guide[] = [
       {
         p: "U banneru napište výsledný rozměr, měřítko dat a způsob zavěšení. Prostor na lem nebo tunel závisí na uchycení. Přesah z vizitky tu nepomůže.",
       },
+      { link: { label: "Spočítat rozlišení fotky po ořezu na A3 až A0", href: "/pruvodce/rozmery-plakatu-a-rozliseni-pro-tisk" } },
       { link: { label: "Jak vybrat banner a uchycení", href: "/pruvodce/jak-vybrat-reklamni-banner" } },
       { link: { label: "Požadavky na tisk bannerů a plachet", href: "/tisk/bannery-a-plachty" } },
       { h2: "Poslední kontrola před odesláním" },
@@ -172,7 +174,7 @@ export const guidesPripravaTisk: Guide[] = [
     breakAfter: 2,
     detail: { src: "/images/realizace-bbqart-poukazka-optimized.jpg", alt: "Odlesk na hladkém povrchu stříbrného poukazu BBQ Art" },
     cover: { src: "/images/realizace-bbqart-samolepky-optimized.jpg", alt: "Kruhové etikety BBQ Art s barevnými motivy na černém podkladu" },
-    modified: "2026-12-28",
+    modified: "2026-12-29",
     category: "Tisk",
     title: "Matná nebo lesklá laminace",
     metaTitle: "Matná, lesklá, nebo žádná laminace? | Visibly",
@@ -196,6 +198,7 @@ export const guidesPripravaTisk: Guide[] = [
           ],
         },
       },
+      { link: { label: "Změřit etiketu na lahev a vyzkoušet ji na papíře", href: "/pruvodce/jak-zmerit-etiketu-na-lahev-nebo-sklenici" } },
       { link: { label: "Tištěná samolepka a nápis z řezané fólie", href: "/tisk/samolepky-a-folie" } },
       { link: { label: "Porovnat druhy polepů aut", href: "/polepy/polepy-aut" } },
       { h2: "Půjde na matný povrch psát?" },
@@ -221,7 +224,7 @@ export const guidesPripravaTisk: Guide[] = [
     breakAfter: 3,
     detail: { src: "/images/visibly-service-fotoobrazy-optimized.jpg", alt: "Barevný portrét a černobílá fotografie vytištěné na plátno" },
     cover: { src: "/images/realizace-andante-fotoobrazy-optimized.jpg", alt: "Dva fotoobrazy nad čelem postele v pokoji hotelu Andante" },
-    modified: "2026-12-28",
+    modified: "2026-12-29",
     category: "Tisk",
     title: "Jak kvalitní fotku potřebuji na fotoobraz",
     metaTitle: "Stačí fotka z mobilu na fotoobraz? Rozměry a ořez | Visibly",
@@ -249,6 +252,7 @@ export const guidesPripravaTisk: Guide[] = [
       {
         p: "Pro vlastní snímek vydělte šířku fotky po ořezu v pixelech šířkou obrazu v centimetrech a vynásobte 2,54. U obrazu nad pohovkou se na jemné detaily díváte z větší dálky než u portrétu vedle pracovního stolu.",
       },
+      { link: { label: "Vychází vám spíš plakát? Zkuste přepočet na A3 až A0", href: "/pruvodce/rozmery-plakatu-a-rozliseni-pro-tisk" } },
       { link: { label: "Vybrat rozměr fotoobrazu", href: "/tisk/tisk-fotoobrazu" } },
       { h2: "Co se ztratí na čtverci?" },
       {

@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import {
   posterCount, posterFormats, posterMm, posterOrder, posterPaperHref, posterPapers, type PosterPaper,
 } from "@/lib/poster-order";
+import { readPosterFormat } from "@/lib/poster-resolution";
 import { registerProductInquiry } from "@/lib/product-inquiry";
 import { SheetFields } from "./SheetFields";
 import { PaperChoice, type PaperView } from "./PaperChoice";
@@ -101,7 +102,16 @@ function PosterSize({ label, paper, onSelect }: {
   const count = posterCount(pieces);
   const other = posterCount(compare);
 
-  // Dokud se nezmění rozměr ani náklad, ostatní výzvy přenášejí jen vědomou volbu papíru.
+  useEffect(() => {
+    const selection = readPosterFormat(new URLSearchParams(window.location.search));
+    if (!selection) return;
+    const [a, b] = posterFormats[selection.format];
+    const [w, h] = selection.landscape ? [b, a] : [a, b];
+    setValues(current => ({ ...current, width: String(w), height: String(h) }));
+    setEdited(true);
+  }, []);
+
+  // Formát vybraný v průvodci se počítá stejně jako ručně zadaný rozměr.
   const selected = edited ? order?.href : paper && posterPaperHref(paper);
   useEffect(() => {
     if (selected) return registerProductInquiry(selected);
