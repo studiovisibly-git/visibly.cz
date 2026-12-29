@@ -20,6 +20,7 @@ export const finishingGuides: Guide[] = [
       { study: "stickerCut" },
       { p: "Bílý lem na bílé fólii vznikne tak, že mezi barvou a řezem necháte kousek nepotištěné fólie. U čiré samolepky bude tentýž proužek průhledný. Pokud má kolem loga zůstat bílá i na skle, domluvte si předem tisk bílou barvou nebo jiný materiál." },
       { link: { label: "Jak řeže plotr podle vytištěného motivu", href: "/technologie/rezaci-ploter" } },
+      { link: { label: "Poptat samostatná písmena z řezané fólie", href: "/polepy/rezana-grafika" } },
       { h2: "Jak připravit ořezovou cestu ve vektorech?" },
       { ol: [
         "Nastavte si rozměr hotové samolepky včetně lemu. Motiv a nápis umístěte do jedné vrstvy. V kopii pro tisk převeďte písmo na křivky.",
@@ -45,6 +46,11 @@ export const finishingGuides: Guide[] = [
       { h2: "Mám jen PNG. Co poslat do tiskárny?" },
       { p: "Pošlete původní obrázek v největší dostupné velikosti a napište, které části mají držet pohromadě. Přidejte jednoduchý náčrt obrysu třeba přes kopii obrázku. Podle předlohy posoudíme kvalitu tisku a přípravu křivky zahrneme do nabídky." },
       { tip: { title: "Příklad zadání", text: "Potřebuji 200 samolepek na krabičky. Celková šířka i s bílým lemem je 60 mm. Květinu a název chci sloupnout společně. Mám PNG, prosím o přípravu obrysu a náhled před výrobou. Samolepky nechte na arších." } },
+      { p: [
+        "Pokud jsou v PNG rozmazaná i samotná písmena, úprava obrysu je nezostří. V takovém případě pomůže ",
+        { label: "překreslení loga do křivek", href: "/navrh-loga-a-vizualni-identity#varianty" },
+        ".",
+      ] },
       { link: { label: "Zadat samolepky včetně přípravy obrysu", href: "/tisk/samolepky-a-folie?vyrez=pripravit#serie" } },
       { h2: "Co zkontrolovat před výřezem série?" },
       { checklist: [
@@ -54,10 +60,10 @@ export const finishingGuides: Guide[] = [
         "Mám domluveno, jestli chci samolepky na společném archu, nebo jednotlivě i s podkladovým papírem.",
       ] },
       { link: { label: "Vybrat tvar, velikost a počet samolepek", href: "/tisk/samolepky-a-folie#serie" } },
-      { link: { label: "Poptat samostatná písmena z řezané fólie", href: "/polepy/rezana-grafika" } },
     ],
     service: { label: "Tisk samolepek a fólií", href: "/tisk/samolepky-a-folie" },
     related: [
+      { label: "Řezaná grafika bez pozadí", href: "/polepy/rezana-grafika" },
       { label: "Jaký formát loga poslat do tiskárny", href: "/pruvodce/jaky-format-loga-poslat-do-tiskarny" },
       { label: "Jak velký QR kód dát na etiketu", href: "/pruvodce/velikost-qr-kodu-pro-tisk" },
       { label: "Matná nebo lesklá laminace", href: "/pruvodce/matna-nebo-leskla-laminace" },
@@ -117,6 +123,8 @@ export const finishingGuides: Guide[] = [
     ],
     service: { label: "Tisk vizitek a dalších tiskovin", href: "/tisk/tiskoviny" },
     related: [
+      { label: "Tisk etiket na lahve", href: "/tisk/samolepky-a-folie" },
+      { label: "Tisk plakátů", href: "/tisk/plakaty" },
       { label: "Jak připravit data pro tisk", href: "/pruvodce/jak-pripravit-data-pro-tisk" },
       { label: "Jak změřit etiketu na lahev", href: "/pruvodce/jak-zmerit-etiketu-na-lahev-nebo-sklenici" },
       { label: "Rozměry a rozlišení plakátů", href: "/pruvodce/rozmery-plakatu-a-rozliseni-pro-tisk" },

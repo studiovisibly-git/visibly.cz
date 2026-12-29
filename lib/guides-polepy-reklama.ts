@@ -27,7 +27,7 @@ export const guidesPolepyReklama: Guide[] = [
   },
   {
     slug: "jak-dlouho-vydrzi-polep-auta",
-    modified: "2026-12-28",
+    modified: "2026-12-29",
     searchTerms: "auto životnost fólie mytí údržba lak",
     breakAfter: 3,
     detail: { src: "/images/realizace-ps-green-polep-optimized.jpg", alt: "Částečný polep PS GREEN s motivem přes lem zadního kola" },
@@ -65,10 +65,13 @@ export const guidesPolepyReklama: Guide[] = [
       {
         p: "Ruční mytí nebo bezkontaktní myčka s odstupem trysky, žádný vosk přes tištěnou grafiku a občasná kontrola hran. Drobné odlepení rohu umíme opravit za pár minut — přijedete, přelepíme, jedete.",
       },
+      { link: { label: "Porovnat matnou a lesklou laminaci polepu", href: "/pruvodce/matna-nebo-leskla-laminace" } },
       { h2: "Kdy je čas na výměnu" },
-      {
-        p: "Vybledlé barvy, popraskaná fólie nebo změna kontaktů. Dobrá zpráva: kvalitní fólie se sundává čistě a lak pod ní bývá zachovalejší než zbytek vozu. Výměna polepu je proto i příležitost k rebrandu bez rizika.",
-      },
+      { p: [
+        "U vybledlé nebo popraskané fólie nechte nejdřív posoudit stav polepu i laku pod ním. Měníte jen telefonní číslo? Pokud je z ",
+        { label: "řezané fólie", href: "/polepy/rezana-grafika" },
+        " a leží přímo na laku, může stačit výměna jednoho řádku. U čísla vytištěného do fotografie budeme potřebovat vidět celý díl.",
+      ] },
       {
         tip: {
           title: "Nejste si jistí stavem polepu?",
@@ -78,13 +81,14 @@ export const guidesPolepyReklama: Guide[] = [
     ],
     service: { label: "Polepy aut", href: "/polepy/polepy-aut" },
     related: [
+      { label: "Polepy dodávek a flotil", href: "/polepy/polepy-dodavek" },
       { label: "Kolik stojí polep auta", href: "/pruvodce/kolik-stoji-polep-auta" },
       { label: "Matná nebo lesklá laminace", href: "/pruvodce/matna-nebo-leskla-laminace" },
     ],
   },
   {
     slug: "jak-pripravit-auto-pred-polepem",
-    modified: "2026-12-28",
+    modified: "2026-12-29",
     searchTerms: "příprava vůz vozidlo vosk myčka",
     breakAfter: 3,
     detail: { src: "/images/realizace-witwit-hero-optimized.jpg", alt: "Stejný vůz WIT WIT po polepení matnou černou fólií" },
@@ -116,6 +120,11 @@ export const guidesPolepyReklama: Guide[] = [
           "Nedávné mytí s voskem — raději přijeďte o den později, než aplikovat na vosk.",
         ],
       },
+      { p: [
+        "U ",
+        { label: "polepu dodávky", href: "/polepy/polepy-dodavek#varianty" },
+        " počítejte i s časem na odstranění staré grafiky. Pokud máte víc vozů, pošlete jejich seznam a napište, které můžete přistavit ve stejný den.",
+      ] },
       { h2: "V den aplikace" },
       {
         p: "Přijeďte s čistým suchým vozem, vyklizeným prostorem kolem polepovaných ploch (nosiče, reklamní magnety, samolepky dolů) a s trochou časové rezervy. Aplikujeme v temperované dílně — počasí venku roli nehraje.",
@@ -137,12 +146,14 @@ export const guidesPolepyReklama: Guide[] = [
     ],
     service: { label: "Polepy aut", href: "/polepy/polepy-aut" },
     related: [
+      { label: "Polepy dodávek a flotil", href: "/polepy/polepy-dodavek" },
       { label: "Kolik stojí polep auta", href: "/pruvodce/kolik-stoji-polep-auta" },
       { label: "Jak dlouho vydrží polep auta", href: "/pruvodce/jak-dlouho-vydrzi-polep-auta" },
     ],
   },
   {
     slug: "co-dat-na-vylohu-provozovny",
+    modified: "2026-12-29",
     searchTerms: "výloha výlohy sklo mléčná fólie soukromí",
     breakAfter: 2,
     detail: { src: "/images/realizace-reformlab-polep-optimized.jpg", alt: "Polep s hlavním motivem na výloze a informacemi u dveří" },
@@ -166,10 +177,15 @@ export const guidesPolepyReklama: Guide[] = [
           "Kontakt — telefon a web pro ty, kdo jdou kolem po zavíračce.",
         ],
       },
+      { link: { label: "Zadat rozměry řezaného nápisu na dveře", href: "/polepy/rezana-grafika#cena" } },
       { h2: "Druhá vrstva: nabídka a sezóna" },
-      {
-        p: "Akce, novinky a sezónní komunikace patří do vyměnitelné vrstvy — tištěné fólie nebo plakátové kapsy, které obměníte bez škrabání celého skla. Zlaté pravidlo: jedna kampaň v jednu chvíli. Tři akce vedle sebe se navzájem vyruší.",
-      },
+      { p: [
+        "Pro sezónní nabídku si na skle nechte jedno místo. Na delší kampaň se hodí ",
+        { label: "tištěná samolepicí fólie", href: "/tisk/samolepky-a-folie" },
+        ". Pokud měníte menu každý týden, stačí do kapsy zasunout ",
+        { label: "nový plakát", href: "/tisk/plakaty#formaty" },
+        ". Před tiskem změřte vnitřek kapsy i část papíru, kterou překryje rámeček.",
+      ] },
       { link: { label: "Vyzkoušet různé fólie na výloze", href: "/polepy/polepy-vyloh" } },
       { h2: "Co výlohu zabíjí" },
       {
@@ -193,12 +209,14 @@ export const guidesPolepyReklama: Guide[] = [
     ],
     service: { label: "Polepy výloh", href: "/polepy/polepy-vyloh" },
     related: [
+      { label: "Řezané nápisy na sklo", href: "/polepy/rezana-grafika" },
       { label: "Jak označit provozovnu", href: "/pruvodce/jak-oznacit-provozovnu" },
       { label: "Interiérové polepy", href: "/polepy/interierove-polepy" },
     ],
   },
   {
     slug: "jak-oznacit-provozovnu",
+    modified: "2026-12-29",
     searchTerms: "označení provozovna cedule navigace výstrč vchod",
     breakAfter: 3,
     detail: { src: "/images/realizace-ribenhouse-vstup-optimized.jpg", alt: "Označení vstupu do apartmánů Riben House nad dveřmi" },
@@ -215,23 +233,39 @@ export const guidesPolepyReklama: Guide[] = [
         p: "Nad dveřmi už máte jméno firmy, ale lidé pořád volají z parkoviště. Začněte tam, kde zabloudí poprvé. Někdy pomůže větší nápis na fasádě, jindy jediná šipka u brány.",
       },
       { h2: "1. Co uvidí lidé z ulice?" },
-      {
-        p: "Přijďte ke vchodu ze zastávky nebo od parkoviště. Kde se poprvé musíte rozhodnout, kudy dál? Odtud by měl být vidět název na fasádě. Pokud k vám lidé chodí podél domu, uvidí dřív výstrč kolmo ke zdi.",
-      },
+      { p: [
+        "Přijďte ke vchodu ze zastávky nebo od parkoviště. Kde se poprvé musíte rozhodnout, kudy dál? Odtud by měl být vidět ",
+        { label: "název na fasádě", href: "/reklama/3d-loga#model" },
+        ". Pokud k vám lidé chodí podél domu, uvidí dřív ",
+        { label: "výstrč kolmo ke zdi", href: "/reklama/venkovni-reklama#vyber" },
+        ".",
+      ] },
       { link: { label: "Vybrat ceduli pro provozovnu", href: "/reklama/reklamni-cedule" } },
       { h2: "2. Které dveře jsou vaše?" },
-      {
-        p: "Do výlohy dejte jednu hlavní službu nebo výrobek. Název ze štítu zopakujte na dveřích, zvlášť když je vedle sebe několik vchodů. Tady se lidé zastaví a mají čas přečíst si i otevírací dobu.",
-      },
+      { p: [
+        { label: "Do výlohy", href: "/polepy/polepy-vyloh#varianty" },
+        " dejte jednu hlavní službu nebo výrobek. Název ze štítu zopakujte na dveřích, zvlášť když je vedle sebe několik vchodů. Tady se lidé zastaví a mají čas přečíst si i ",
+        { label: "otevírací dobu", href: "/polepy/rezana-grafika" },
+        ".",
+      ] },
       { h2: "3. Kudy do dvora nebo do patra?" },
       {
         p: "Zkuste si projít cestu od brány až ke zvonku. U každé odbočky dejte šipku tam, kde ji návštěvník uvidí ještě před zatáčkou. Na schodišti stačí číslo patra, na konci chodby číslo dveří.",
       },
+      { p: [
+        "Na prosklené příčce lze patro nebo číslo místnosti vyznačit ",
+        { label: "polepem skla", href: "/polepy/interierove-polepy" },
+        ". V hale s několika firmami pomůže u recepce ",
+        { label: "přehledné označení interiéru", href: "/reklama/interierova-reklama#promena" },
+        ".",
+      ] },
       { link: { label: "Vybrat směrovky do budovy", href: "/reklama/orientacni-systemy" } },
       { h2: "4. Najdou vás i po setmění?" },
-      {
-        p: "Podívejte se na vchod za tmy z protějšího chodníku. Výloha může svítit naplno, zatímco nápis nad ní zůstane ve stínu. Podle místa pomůže nasvětlení cedule nebo světelný box.",
-      },
+      { p: [
+        "Podívejte se na vchod za tmy z protějšího chodníku. Výloha může svítit naplno, zatímco nápis nad ní zůstane ve stínu. Podle místa pomůže nasvětlení cedule nebo ",
+        { label: "světelný box", href: "/reklama/svetelna-reklama#ukazka" },
+        ".",
+      ] },
       { h2: "Nejčastější chyby" },
       {
         ul: [
@@ -250,6 +284,9 @@ export const guidesPolepyReklama: Guide[] = [
     ],
     service: { label: "Reklamní cedule", href: "/reklama/reklamni-cedule" },
     related: [
+      { label: "Polepy výloh a dveří", href: "/polepy/polepy-vyloh" },
+      { label: "Orientační systémy", href: "/reklama/orientacni-systemy" },
+      { label: "Světelná reklama", href: "/reklama/svetelna-reklama" },
       { label: "Co dát na výlohu provozovny", href: "/pruvodce/co-dat-na-vylohu-provozovny" },
       { label: "Světelná reklama nebo cedule", href: "/pruvodce/svetelna-reklama-nebo-cedule" },
     ],
@@ -276,18 +313,22 @@ export const guidesPolepyReklama: Guide[] = [
         table: {
           head: ["Místo", "Materiál", "Co rozhoduje"],
           rows: [
-            ["Fasáda nebo vjezd do areálu", "Dibond", "Deska s hliníkovými vrstvami drží tvar i na větší ploše."],
-            ["Stánek nebo regál v prodejně", "Pěněné PVC", "Lehkou ceduli snadno vyměníte s novou nabídkou."],
-            ["Recepce nebo dveře", "Plexisklo", "Čiré odhalí stěnu za nápisem, mléčné potlačí rušivou kresbu podkladu."],
-            ["Plot s dočasnou nabídkou", "Banner", "Pružnou plachtu lze po akci srolovat a uložit."],
+            [{ label: "Fasáda nebo vjezd do areálu", href: "/reklama/venkovni-reklama#vyber" }, "Dibond", "Deska s hliníkovými vrstvami drží tvar i na větší ploše."],
+            [{ label: "Stánek nebo regál v prodejně", href: "/tisk/pos-materialy#ukazka" }, "Pěněné PVC", "Lehkou ceduli snadno vyměníte s novou nabídkou."],
+            [{ label: "Recepce nebo dveře", href: "/reklama/interierova-reklama#promena" }, "Plexisklo", "Čiré odhalí stěnu za nápisem, mléčné potlačí rušivou kresbu podkladu."],
+            [{ label: "Plot s dočasnou nabídkou", href: "/tisk/bannery-a-plachty#uchyceni" }, "Banner", "Pružnou plachtu lze po akci srolovat a uložit."],
           ],
         },
       },
       { link: { label: "Vybrat provedení reklamní cedule", href: "/reklama/reklamni-cedule" } },
       { h2: "Kdy dává dibond smysl i uvnitř?" },
-      {
-        p: "V pražském Riben House jsme chtěli na každé směrovce zachovat stříbrný povrch kolem čísla a šipky. Cedulky jsme vyfrézovali z dibondu se zaoblenými rohy a značení vytiskli UV tiskem přímo na desku.",
-      },
+      { p: [
+        "V pražském Riben House jsme chtěli ",
+        { label: "na každé směrovce", href: "/reklama/orientacni-systemy#trasa" },
+        " zachovat stříbrný povrch kolem čísla a šipky. Cedulky jsme vyfrézovali z dibondu se zaoblenými rohy a značení vytiskli ",
+        { label: "UV tiskem přímo na desku", href: "/technologie/uv-tisk-na-desky" },
+        ".",
+      ] },
       { link: { label: "Směrovky pro apartmány Riben House", href: "/realizace/ribenhouse" } },
       { link: { label: "Porovnat přímý UV tisk a polep na stejné desce", href: "/pruvodce/uv-tisk-na-desku-nebo-polep" } },
       { h2: "Jak porovnat cenu dvou cedulí?" },
@@ -303,6 +344,8 @@ export const guidesPolepyReklama: Guide[] = [
     ],
     service: { label: "Reklamní cedule", href: "/reklama/reklamni-cedule" },
     related: [
+      { label: "Směrovky a orientační systémy", href: "/reklama/orientacni-systemy" },
+      { label: "Reklamní bannery na plot", href: "/tisk/bannery-a-plachty" },
       { label: "Cedule a banner pro Řezání betonu v Opavě", href: "/realizace/rezani-betonu" },
       { label: "Kdy zvolit světelnou reklamu", href: "/pruvodce/svetelna-reklama-nebo-cedule" },
       { label: "Jak vybrat reklamní banner", href: "/pruvodce/jak-vybrat-reklamni-banner" },
@@ -310,6 +353,7 @@ export const guidesPolepyReklama: Guide[] = [
   },
   {
     slug: "svetelna-reklama-nebo-cedule",
+    modified: "2026-12-29",
     searchTerms: "osvětlení světlo LED box reflektor",
     breakAfter: 2,
     detail: { src: "/images/realizace-rezani-betonu-hero-optimized.jpg", alt: "Nesvětelná reklamní cedule s kontrastním nápisem pro Řezání betonu" },
@@ -332,6 +376,7 @@ export const guidesPolepyReklama: Guide[] = [
       {
         p: "Na tmavé ulici zazáří i menší světelný prvek. Na třídě plné svítících výloh naopak nesvítící cedule zmizí — světlo tu není luxus, ale vstupenka do hry. Projděte si ulici večer a spočítejte, kolik konkurentů svítí.",
       },
+      { link: { label: "Porovnat světelný nápis ve dne a večer", href: "/reklama/svetelna-reklama#ukazka" } },
       { h2: "Otázka 3: Jaký je rozpočet — včetně provozu?" },
       {
         ul: [
@@ -345,6 +390,7 @@ export const guidesPolepyReklama: Guide[] = [
         p: "Provozní náklady LED jsou dnes zanedbatelné (koruny denně). Skutečný rozdíl je v pořízení a případném povolování — světelná reklama častěji zajímá úřady, zvlášť v památkových zónách.",
       },
       { link: { label: "Vybrat nesvětelnou ceduli", href: "/reklama/reklamni-cedule" } },
+      { link: { label: "Otočit 3D nápis a vyzkoušet podsvícení", href: "/reklama/3d-loga#model" } },
       { h2: "Zlatá střední cesta, na kterou se zapomíná" },
       {
         p: "Kvalitní nesvětelná cedule + dobře mířený reflektor. Za výrazně méně peněz získáte 80 % efektu — a kdykoli později můžete upgradovat na prosvětlená písmena, aniž byste měnili koncept označení.",
@@ -358,6 +404,8 @@ export const guidesPolepyReklama: Guide[] = [
     ],
     service: { label: "Světelná reklama", href: "/reklama/svetelna-reklama" },
     related: [
+      { label: "Nesvětelné reklamní cedule", href: "/reklama/reklamni-cedule" },
+      { label: "3D loga a prostorová písmena", href: "/reklama/3d-loga" },
       { label: "Jak označit provozovnu", href: "/pruvodce/jak-oznacit-provozovnu" },
       { label: "Jaký materiál na reklamní ceduli", href: "/pruvodce/jaky-material-na-reklamni-ceduli" },
     ],
@@ -369,7 +417,7 @@ export const guidesPolepyReklama: Guide[] = [
     detail: { src: "/images/realizace-ps-green-textil-tiskoviny-optimized.jpg", alt: "Světlá a tmavá varianta potisku triček PS GREEN" },
     featured: { position: 2, title: "Vybrat potisk pro tým" },
     cover: { src: "/images/realizace-bbqart-textil-optimized.jpg", alt: "Stříbrný motiv burgeru na černém tričku pro BBQ Art" },
-    modified: "2026-12-28",
+    modified: "2026-12-29",
     category: "Textil",
     title: "Jak vybrat potisk textilu pro firmu",
     metaTitle: "Potisk firemních triček a mikin | Jak vybrat motiv | Visibly",
@@ -394,10 +442,17 @@ export const guidesPolepyReklama: Guide[] = [
         p: "U opavské firmy PS GREEN jsme na tmavě zelená trička dali světlý nápis a na bílá tmavý. Červený strom zůstal stejný. Obě verze jsme na oblečení přenesli v termolisu.",
       },
       { link: { label: "Obě varianty potisku pro PS GREEN", href: "/realizace/ps-green" } },
+      { p: [
+        "Chybí vám světlá verze loga? U ",
+        { label: "přípravy loga pro tisk", href: "/navrh-loga-a-vizualni-identity#varianty" },
+        " pošlete obě barvy triček a původní soubor. Při převodu do jedné barvy zkontrolujte, jestli se neslily drobné detaily.",
+      ] },
       { h2: "Jak zadat a porovnat cenu za 12 triček?" },
-      {
-        p: "V katalogu MALFINI vidíte cenu textilu bez potisku a DPH. Pro nabídku doplňte ke kódu modelu počty kusů, šířku motivu a každé místo potisku. Takto může vypadat rozpis pro jeden tým.",
-      },
+      { p: [
+        "V ",
+        { label: "katalogu MALFINI", href: "/reklama/reklamni-textil/katalog-malfini#katalog" },
+        " vidíte cenu textilu bez potisku a DPH. Pro nabídku doplňte ke kódu modelu počty kusů, šířku motivu a každé místo potisku. Takto může vypadat rozpis pro jeden tým.",
+      ] },
       {
         table: {
           head: ["Barva", "Velikosti", "Potisk"],

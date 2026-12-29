@@ -20,6 +20,11 @@ export const largePrintGuides: Guide[] = [
       { study: "signPrint" },
       { p: "U přímého UV tisku nanášíme barvu na desku a vytvrzujeme ji UV světlem. Číslici z ní nesloupnete. Když potřebujete hodiny opravit, může je překrýt neprůsvitná fólie. Místo malé záplaty přes jednu číslici obvykle vypadá lépe nový pruh přes celý řádek." },
       { p: "U polepu tiskneme na samolepicí fólii a tu aplikujeme na desku. Samostatný pruh s hodinami jde po ověření povrchu vyměnit. Jestli ale tvoří název i čas jeden souvislý polep, sejmutím celé fólie by zmizelo obojí." },
+      { p: [
+        "Chcete nechat mezi číslicemi viditelný povrch desky? Na volný pruh můžete nalepit ",
+        { label: "číslice z řezané fólie", href: "/polepy/rezana-grafika" },
+        ". Při výměně pak stačí řešit jen samotný nápis.",
+      ] },
       { link: { label: "Jak funguje přímý UV tisk na desky", href: "/technologie/uv-tisk-na-desky" } },
       { h2: "Co tisknout napevno a co zvlášť?" },
       { table: {
@@ -49,6 +54,8 @@ export const largePrintGuides: Guide[] = [
     ],
     service: { label: "Výroba reklamních cedulí", href: "/reklama/reklamni-cedule" },
     related: [
+      { label: "Samolepicí fólie na cedule", href: "/tisk/samolepky-a-folie" },
+      { label: "Směrovky a orientační systémy", href: "/reklama/orientacni-systemy" },
       { label: "Jak vybrat desku", href: "/pruvodce/jaky-material-na-reklamni-ceduli" },
       { label: "Matná nebo lesklá laminace", href: "/pruvodce/matna-nebo-leskla-laminace" },
       { label: "Viditelnost nápisu přes ulici", href: "/pruvodce/velikost-pisma-na-banner" },
@@ -107,6 +114,7 @@ export const largePrintGuides: Guide[] = [
     ],
     service: { label: "Roll-upy s potiskem a výměna grafiky", href: "/tisk/roll-upy" },
     related: [
+      { label: "Stojánky na pult a další POS materiály", href: "/tisk/pos-materialy" },
       { label: "Tisk z role v Opavě", href: "/technologie/solventni-tisk" },
       { label: "Jak připravit data pro tisk", href: "/pruvodce/jak-pripravit-data-pro-tisk" },
       { label: "Velikost písma na banner", href: "/pruvodce/velikost-pisma-na-banner" },
@@ -153,7 +161,11 @@ export const largePrintGuides: Guide[] = [
       { p: "Při přípravě souboru v měřítku 1 ∶ 10 odpovídají 2 cm v návrhu 20 cm na plachtě. Výšku změřte na samotném písmenu. Rámeček textu může zahrnovat i prázdný prostor nad řádkem a pod ním." },
       { link: { label: "Jak připravit PDF pro velkoformátový tisk", href: "/tisk/velkoformatovy-tisk" } },
       { h2: "Co musí jít přečíst už z protějšího chodníku?" },
-      { p: "Na nároží pražského hotelu Andante jsme vedli název na jedenáctimetrovém banneru přes několik pater. Jemný podpis čeká na hosty až na skle dveří. Stejnou úvahu použijte u prodejny. Přes ulici ukažte, co prodáváte a kudy dovnitř. Rozpis hodin lidé dočtou až u vstupu." },
+      { p: [
+        "Na nároží pražského hotelu Andante jsme vedli název na jedenáctimetrovém banneru přes několik pater. Až u vstupu si hosté přečtou jemný ",
+        { label: "nápis na skleněných dveřích", href: "/polepy/polepy-vyloh#varianty" },
+        ". Stejnou úvahu použijte u prodejny. Přes ulici ukažte, co prodáváte a kudy dovnitř. Rozpis hodin lidé dočtou až u vstupu.",
+      ] },
       { link: { label: "Prohlédnout si označení hotelu Andante", href: "/realizace/hotel-andante" } },
       { p: "U síťoviny může za světlými písmeny prosvítat tmavé lešení. Počítejte i s okraji plachty. Než posunete poslední písmeno k okraji, ověřte si místo pro lem, oka nebo tunel." },
       { link: { label: "Jak tiskneme plachty z role", href: "/technologie/rolovy-uv-tisk" } },
@@ -166,6 +178,7 @@ export const largePrintGuides: Guide[] = [
     ],
     service: { label: "Tisk bannerů a reklamních plachet", href: "/tisk/bannery-a-plachty" },
     related: [
+      { label: "Velkoformátový tisk na míru", href: "/tisk/velkoformatovy-tisk" },
       { label: "Vyzkoušet vzdálenost u pevné cedule", href: "/reklama/reklamni-cedule#citelnost" },
       { label: "Jak vybrat reklamní banner", href: "/pruvodce/jak-vybrat-reklamni-banner" },
       { label: "Rozměry a rozlišení plakátů", href: "/pruvodce/rozmery-plakatu-a-rozliseni-pro-tisk" },

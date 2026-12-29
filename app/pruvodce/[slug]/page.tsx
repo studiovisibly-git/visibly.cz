@@ -13,7 +13,7 @@ import { temaListy } from "@/lib/poptavka";
 import { BUSINESS_ID } from "@/lib/schema";
 import { allServices } from "@/lib/services";
 import { SITE_URL } from "@/lib/site";
-import type { Guide, GuideBlock } from "@/lib/types";
+import type { Guide, GuideBlock, LinkItem } from "@/lib/types";
 import { ProjectGallery } from "@/app/realizace/[slug]/ProjectGallery";
 import { WrapGuide } from "../kolik-stoji-polep-auta/WrapGuide";
 import { GuideServices } from "../GuideServices";
@@ -46,6 +46,10 @@ export async function generateMetadata({ params }: Route) {
   } };
 }
 
+function Inline({ item }: { item: string | LinkItem }) {
+  return typeof item === "string" ? item : <Link className={s.inline} href={item.href}>{item.label}</Link>;
+}
+
 function Block({ block }: { block: GuideBlock }) {
   if ("study" in block) {
     const Study = studies[block.study];
@@ -53,7 +57,11 @@ function Block({ block }: { block: GuideBlock }) {
   }
   if ("link" in block) return <Link className="arrow-link" href={block.link.href} data-pilot-enter><LinkLabel>{block.link.label}</LinkLabel></Link>;
   if ("h3" in block) return <h3 className="h3" data-pilot-enter>{block.h3}</h3>;
-  if ("p" in block) return <p data-pilot-enter>{block.p}</p>;
+  if ("p" in block) return (
+    <p data-pilot-enter>
+      {typeof block.p === "string" ? block.p : block.p.map((part, i) => <Inline key={i} item={part} />)}
+    </p>
+  );
   if ("checklist" in block)
     return (
       <ul className={s.checklist}>
@@ -81,8 +89,8 @@ function Block({ block }: { block: GuideBlock }) {
         <thead><tr>{head.map(h => <th scope="col" key={h}>{h}</th>)}</tr></thead>
         <tbody>
           {rows.map(([name, ...cells]) => (
-            <tr key={name}>
-              <th scope="row">{name}</th>
+            <tr key={typeof name === "string" ? name : name.label}>
+              <th scope="row"><Inline item={name} /></th>
               {cells.map((cell, i) => <td key={head[i + 1]}>
                 <span aria-hidden="true">{head[i + 1]}</span>{cell}
               </td>)}

@@ -147,7 +147,7 @@ export function LabelMeasure() {
               Mezi konci etikety počítáme s mezerou {values.gap.replace(".", ",")} mm. Ověřte papírovým proužkem, že se celá výška vejde na rovnou část skla.
             </> : measured.error}
         </div>
-        {tapered ? <Link className="arrow-link" href="/tisk/samolepky-a-folie#serie"><LinkLabel>Vybrat vlastní obrys</LinkLabel></Link>
+        {tapered ? <Link className="arrow-link" href="/tisk/samolepky-a-folie?vyrez=pripravit#serie" prefetch={false}><LinkLabel>Zadat etiketu s přípravou obrysu</LinkLabel></Link>
           : result && <Link className="arrow-link" prefetch={false} href={result.href}><LinkLabel>Přenést rozměr do výběru samolepek</LinkLabel></Link>}
         <a className="arrow-link" href="/pruvodce/merici-pas-na-etikety.pdf" download>
           <LinkLabel arrow="↓">Stáhnout měřicí pás do 260 mm (PDF)</LinkLabel>

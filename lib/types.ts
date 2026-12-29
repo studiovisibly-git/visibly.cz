@@ -202,12 +202,12 @@ export type GuideBlock =
   | { link: LinkItem }
   | { h2: string }
   | { h3: string }
-  | { p: string }
+  | { p: string | (string | LinkItem)[] }
   | { ul: string[] }
   | { ol: string[] }
   | { checklist: string[] }
   | { tip: { title: string; text: string } }
-  | { table: { head: string[]; rows: string[][] } };
+  | { table: { head: string[]; rows: [string | LinkItem, ...string[]][] } };
 
 export type Guide = {
   slug: string;
