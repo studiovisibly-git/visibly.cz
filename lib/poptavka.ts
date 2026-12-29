@@ -256,7 +256,7 @@ const STRANKY: Record<string, Stranka> = {
     photo: "/images/realizace-andante-kavarna-optimized.jpg",
   },
   "/reklama/orientacni-systemy": {
-    label: "Poptat orientační systém", hint: "Kam mají směrovky vést?",
+    label: "Nacenit značení budovy", hint: "Kam mají směrovky vést?",
     photo: "/images/realizace-ribenhouse-cedulky-optimized.jpg",
   },
   "/reklama/reklamni-textil": {
@@ -388,7 +388,7 @@ export function temaListy(pathname: string, selection: string | null) {
   if (pathname === "/reklama/svetelna-reklama" && selection?.startsWith(`/kontakt?sluzba=${topic.slug}&svetlo=`)) {
     return { ...topic, href: selection, hint: "Provedení přeneseme do zadání." };
   }
-  if (["/navrh-loga-a-vizualni-identity", "/webdesign", "/reklama/reklamni-cedule", "/reklama/venkovni-reklama", "/reklama/3d-loga", "/reklama/reklamni-predmety", "/tisk/roll-upy", "/tisk/tapety", "/tisk/billboardy-a-citylighty", "/polepy/rezana-grafika", "/polepy/interierove-polepy"].includes(pathname) &&
+  if (["/navrh-loga-a-vizualni-identity", "/webdesign", "/reklama/reklamni-cedule", "/reklama/venkovni-reklama", "/reklama/orientacni-systemy", "/reklama/3d-loga", "/reklama/reklamni-predmety", "/tisk/roll-upy", "/tisk/tapety", "/tisk/billboardy-a-citylighty", "/polepy/rezana-grafika", "/polepy/interierove-polepy"].includes(pathname) &&
       selection?.startsWith(`/kontakt?sluzba=${topic.slug}&`)) {
     return { ...topic, href: selection, hint: "Výběr přeneseme do zadání." };
   }

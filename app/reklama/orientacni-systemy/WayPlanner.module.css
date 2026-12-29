@@ -1,0 +1,100 @@
+.planner {
+  --gap: clamp(1.25rem, 2.4vw, 2rem);
+  display: grid;
+  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas: "preview scope" "preview finish";
+  gap: var(--gap) var(--page-grid-gap);
+  max-width: 76rem;
+  margin-inline: auto;
+}
+.scope, .finish { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr); }
+.scope { grid-area: scope; }
+.finish { grid-area: finish; }
+.preview { grid-area: preview; position: sticky; top: 7rem; }
+.model { display: block; width: 100%; background: #eae7df; }
+.preview .note { margin-block: .9rem; }
+.summary { display: grid; grid-template-columns: 1fr 1fr; margin: 0; gap: 0 1.5rem; }
+.summary div {
+  display: flex;
+  gap: .5rem;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-block: .8rem;
+  border-top: 1px solid var(--line);
+}
+.summary dt { font-size: var(--fs-small); }
+.summary dd {
+  margin: 0;
+  font-size: clamp(1.4rem, 2vw, 1.9rem);
+  letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  line-height: 1;
+}
+.planner fieldset { border: 0; min-inline-size: 0; margin: 0; padding: 0; }
+.planner legend { padding: 0; margin-bottom: .65rem; }
+.buildings, .pair, .icons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.planner input, .planner button, .actions a { scroll-margin-block: 7.5rem; }
+.planner button { cursor: pointer; min-height: 46px; }
+.planner [aria-pressed] { border: 1px solid var(--line); padding: .5rem .3rem; line-height: 1.2; font-size: 1rem; }
+.planner [aria-pressed=true] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.icons button { display: grid; justify-items: center; align-content: center; gap: .4rem; }
+.icons [aria-pressed] { padding-block: .8rem; font-size: var(--fs-small); }
+.icons svg { width: 24px; height: 24px; }
+.planner :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.planner button:focus-visible { outline-color: var(--ink); }
+@media (hover: hover) { .planner [aria-pressed]:hover { border-color: var(--ink); } }
+.planner .fields { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; margin-top: 0; }
+.fields input { font-size: clamp(1.5rem, 2vw, 1.875rem); min-height: 44px; margin-top: .3rem; padding-bottom: .25rem; }
+.fields input:disabled { opacity: .38; }
+.fields input::placeholder { color: var(--muted); }
+.fields input[aria-invalid=true] { border-bottom-style: dashed; }
+.help { display: flex; align-items: center; gap: .6rem; min-height: 44px; font-size: var(--fs-small); cursor: pointer; }
+.help input { margin: 0; width: 1.05rem; height: 1.05rem; flex-shrink: 0; accent-color: var(--ink); }
+.note { color: var(--muted); font-size: var(--fs-small); font-weight: 500; line-height: 1.4; text-wrap: pretty; }
+.fields:has([aria-invalid=true]) ~ .note { color: var(--ink); font-weight: 700; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1rem; }
+.actions button { font-size: var(--fs-small); text-decoration: underline; text-underline-offset: .25em; }
+@media (max-width: 1120px) {
+  .planner { column-gap: 2.5rem; }
+  .planner .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .planner [aria-pressed] { font-size: .925rem; }
+}
+@media (max-width: 960px) {
+  .planner { column-gap: 2rem; }
+  .summary div { flex-direction: column; }
+  .summary { gap: 0 1rem; }
+}
+@media (max-height: 780px) {
+  .preview { position: static; }
+}
+@media (max-width: 800px) {
+  .planner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "scope" "preview" "finish"; max-width: 38rem; }
+  .preview { position: static; }
+  .preview .note { font-size: .855rem; }
+  .summary { gap: 0 .75rem; }
+  .summary div { padding-block: .65rem; }
+  .summary dt { font-size: .875rem; }
+}
+@media (max-width: 480px) {
+  .planner { --gap: 1.5rem; }
+  .planner [aria-pressed] { font-size: .9rem; }
+  .buildings, .pair, .icons { gap: .4rem; }
+  .icons [aria-pressed] { font-size: .83rem; }
+  .actions { justify-content: space-between; gap: .35rem .7rem; }
+}
+@media (max-width: 380px) {
+  .actions a { width: 100%; }
+  .actions button { margin-inline: auto; }
+  .icons [aria-pressed] { font-size: .76rem; padding-inline: .1rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .planner [aria-pressed] { transition: color .22s, background-color .22s, border-color .22s; }
+  .storey { animation: stack .52s var(--ease-out) backwards; }
+}
+@keyframes stack { from { opacity: 0; transform: translateY(-12px); } }
+@media (forced-colors: active) {
+  .planner [aria-pressed=true] { outline: 3px solid Highlight; outline-offset: -3px; }
+}

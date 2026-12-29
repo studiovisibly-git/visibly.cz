@@ -142,6 +142,13 @@ export type LightDetailPage = DetailPageBase & {
   heroMedia: MediaSpec & { src: string; alt: string };
 };
 
+export type WayfindingDetailPage = DetailPageBase & {
+  hub: "reklama";
+  slug: "orientacni-systemy";
+  wayfindingProject: "ribenhouse";
+  heroMedia: MediaSpec & { src: string; alt: string };
+};
+
 export type OutdoorDetailPage = DetailPageBase & {
   hub: "reklama";
   slug: "venkovni-reklama";
@@ -179,7 +186,7 @@ export type WebDetailPage = DetailPageBase & {
 
 export type StudioPage = IdentityDetailPage | WebDetailPage;
 
-export type ServicePage = StandardServicePage | GiftDetailPage | LetterDetailPage | OutdoorDetailPage | SignDetailPage | LightDetailPage | IdentityDetailPage | PrintDetailPage | VehicleDetailPage | StorefrontDetailPage | CutDetailPage | InteriorWrapDetailPage;
+export type ServicePage = StandardServicePage | GiftDetailPage | LetterDetailPage | WayfindingDetailPage | OutdoorDetailPage | SignDetailPage | LightDetailPage | IdentityDetailPage | PrintDetailPage | VehicleDetailPage | StorefrontDetailPage | CutDetailPage | InteriorWrapDetailPage;
 
 export type GuideBlock =
   | { study: "bleed" | "vector" | "laminate" | "crop" | "brief" | "hem" }

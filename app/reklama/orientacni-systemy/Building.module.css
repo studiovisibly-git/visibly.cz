@@ -1,0 +1,59 @@
+.hero { container-type: inline-size; }
+.model { position: relative; aspect-ratio: 1; background: #f3f2ed; overflow: hidden; isolation: isolate; }
+.model img, .model svg { position: absolute; width: 100%; height: auto; left: 0; }
+.model img { filter: drop-shadow(0 1.8cqw 1.6cqw #35271132); }
+.model img:nth-child(1) { top: 47.8%; }
+.model img:nth-child(2) { top: 21.9%; }
+.model img:nth-child(3) { top: -4%; }
+.model svg { top: 0; pointer-events: none; }
+.model[data-focus=true] :is(img,svg) { opacity: 0; }
+.model[data-focus=true] img[data-active=true] { top: 21.9%; opacity: 1; transform: scale(1.09); }
+.name {
+  position: absolute;
+  bottom: 11%;
+  inset-inline: 5%;
+  color: #24231f;
+  text-align: center;
+  font-size: clamp(1.125rem, 4.5cqw, 1.625rem);
+  letter-spacing: -.025em;
+}
+.controls, .controls div, .controls button { display: flex; align-items: center; }
+.controls { justify-content: space-between; gap: .75rem; margin-top: .5rem; font-size: var(--fs-small); }
+.controls button { min-height: 44px; cursor: pointer; justify-content: center; position: relative; }
+.controls button:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+.controls div button { min-width: 44px; isolation: isolate; }
+.controls div button:first-child { padding: 0 .85rem; }
+.controls div button::before { content: ""; position: absolute; height: 36px; width: 36px; border-radius: 2rem; z-index: -1; }
+.controls div button:first-child::before { width: 100%; }
+.controls div button:hover::before { background: var(--surface); }
+.controls div button[aria-pressed=true] { color: var(--paper); }
+.controls div button[aria-pressed=true]::before { background: var(--ink); }
+.play { gap: .4rem; }
+@keyframes settle { from { opacity: 0; transform: translateY(-18%); } }
+@keyframes travel { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes arrive { from { opacity: 0; transform: translateY(-15px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .model img { transition: top .65s var(--ease-out), transform .65s var(--ease-out), opacity .36s; }
+  .model[data-playing=true] img { animation: settle .95s .15s var(--ease-out) backwards; }
+  .model[data-playing=true] img:nth-child(2) { animation-delay: .4s; }
+  .model[data-playing=true] img:nth-child(3) { animation-delay: .65s; }
+  .model[data-playing=true] .line path { stroke-dasharray: 1; animation: travel .67s 1.35s ease-in-out both; }
+  .model[data-playing=true] .line:nth-child(2) path { animation-duration: 1.15s; animation-delay: 2s; }
+  .model[data-playing=true] .line:nth-child(3) path { animation-duration: 1.48s; animation-delay: 3.13s; }
+  .model[data-playing=true] .pin { animation: arrive .48s 4.25s var(--ease-out) backwards; }
+  .model[data-playing=true] svg > circle { animation: arrive .35s 1.15s backwards; }
+  .name { animation: arrive .55s .12s backwards; }
+}
+@media (prefers-reduced-motion: reduce) { .controls .play { display: none; } }
+@container (max-width: 365px) {
+  .controls { gap: .3rem; font-size: .83rem; }
+  .controls div button { min-width: 36px; }
+  .controls div button:first-child { padding-inline: .5rem; }
+  .play { gap: .2rem; }
+}
+@media (max-width: 540px) {
+  :global(#uvod):has(.hero) { padding-top: 1.4rem; gap: 1.25rem; }
+  :global(#uvod):has(.hero) :global(.hero__actions) { gap: .25rem .8rem; }
+  :global(#uvod):has(.hero) :global(.hero__actions) a { font-size: .875rem; }
+  :global(#uvod):has(.hero) :global(.btn) { padding-inline: .85rem; }
+}

@@ -12,6 +12,7 @@ import { giftFields } from "@/lib/gift-order";
 import { identityFields } from "@/lib/identity-order";
 import { letterFields } from "@/lib/letter-order";
 import { lightFields } from "@/lib/light-order";
+import { wayfindingFields } from "@/lib/wayfinding-order";
 import { exteriorFields } from "@/lib/exterior-order";
 import { posFields } from "@/lib/pos-order";
 import { posterFields } from "@/lib/poster-order";
@@ -252,7 +253,9 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const cut = oblast === OBLASTI.polep ? cutOrder : null;
   const interior = oblast === OBLASTI.polep ? interiorOrder : null;
   const outdoor = oblast === OBLASTI.tisk ? outdoorOrder : null;
-  const brief = studio ?? signage ?? gifts ?? rollup ?? wallpaper ?? cut ?? interior ?? outdoor;
+  const wayfinding = !project && !isTextile && !produkt && oblast === OBLASTI.reklama ? wayfindingFields(params) : null;
+  const itemFields = !studio && !wayfinding;
+  const brief = studio ?? wayfinding ?? signage ?? gifts ?? rollup ?? wallpaper ?? cut ?? interior ?? outdoor;
   const isBanner = !project && slug === "bannery-a-plachty" && oblast === OBLASTI.tisk && !isTextile;
   const isObjectPrint = !project && slug === "potisk-predmetu" && oblast === OBLASTI.tisk && !isTextile;
   const isSticker = !project && slug === "samolepky-a-folie" && oblast === OBLASTI.tisk && !isTextile;
@@ -348,8 +351,8 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
     const payload = {
       oblast: isCombined ? selectedServices[0] : oblast,
       popis: description,
-      rozmer: studio ? "" : data.rozmer.trim(),
-      pocet: studio ? "" : data.pocet.trim(),
+      rozmer: itemFields ? data.rozmer.trim() : "",
+      pocet: itemFields ? data.pocet.trim() : "",
       termin: data.termin.trim(),
       odkaz: data.odkaz.trim(),
       jmeno: data.jmeno.trim(),
@@ -611,7 +614,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
                 <span>Umístění potisku</span>
                 <input name="umisteni" maxLength={TEXTILE_FIELD_LIMITS.umisteni} value={umisteni} onChange={(e) => setUmisteni(e.currentTarget.value)} placeholder="Např. levá hruď a záda" />
               </label>}
-              {!studio && <label data-pilot-enter className="field">
+              {itemFields && <label data-pilot-enter className="field">
                 <span>
                   {isTextile || gifts ? <>Velikost potisku <small>— pokud ji znáte</small></> :
                     interior ? "Šířka × výška jednoho polepu" :
@@ -632,7 +635,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
                 </span>
                 <input {...inputProps("rozmer")} placeholder={interior ? "Např. 120 × 200 cm" : outdoor ? "Podle specifikace plochy v cm" : wallpaper ? "Např. 360 × 250 cm" : rollup ? "Např. 85 cm" : gifts ? "Např. logo 40 × 15 mm" : letters ? "Např. šířka 200 cm" : sign ? "Např. 200 × 100 cm" : isPos ? "Např. krabička 8 × 5 × 12 cm" : isPoster ? "Např. A2 nebo 50 × 70 cm" : isFlyer ? "Např. A5 nebo 99 × 210 mm" : isStationery ? "Např. 90 × 50 mm nebo A5" : isStorefront ? "Např. 120 × 200 cm" : vehicle || cut ? "Např. logo 40 × 20 cm" : isTextile ? "Např. logo na hrudi 8 cm" : isSticker ? "Např. kruh, Ø 40 mm" : isObjectPrint ? "Např. štítek 8 × 3 cm" : "např. 3 × 1 m"} />
               </label>}
-              {!textileSelection && !studio && <label data-pilot-enter className="field">
+              {!textileSelection && itemFields && <label data-pilot-enter className="field">
                 <span>
                   {sign ? "Počet cedulí" :
                     gifts ? "Počet dárků" :
@@ -658,13 +661,13 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
               </label>}
               <label data-pilot-enter className="field">
                 <span>
-                  {web ? "Kdy chcete web spustit?" : interior ? "Kdy potřebujete polep namontovat?" : outdoor ? "Kdy má být tisk připravený k předání?" : rollup ? "Kdy už potřebujete mít roll-up u sebe?" : gifts ? "Kdy už potřebujete mít dárky u sebe?" : isPoster ? "Termín předání plakátů" : isFlyer ? "Termín předání letáků" : isStationery ? "Termín předání tiskovin" : <>Termín <small>— kdy výsledek potřebujete</small></>}
+                  {wayfinding ? "Kdy má být značení hotové?" : web ? "Kdy chcete web spustit?" : interior ? "Kdy potřebujete polep namontovat?" : outdoor ? "Kdy má být tisk připravený k předání?" : rollup ? "Kdy už potřebujete mít roll-up u sebe?" : gifts ? "Kdy už potřebujete mít dárky u sebe?" : isPoster ? "Termín předání plakátů" : isFlyer ? "Termín předání letáků" : isStationery ? "Termín předání tiskovin" : <>Termín <small>— kdy výsledek potřebujete</small></>}
                 </span>
                 <input {...inputProps("termin")} placeholder="např. do konce měsíce" />
               </label>
               <label data-pilot-enter className="field">
                 <span>
-                  {web ? "Odkaz na web nebo podklady" : interior ? "Odkaz na fotky plochy" : outdoor ? "Odkaz na specifikaci plochy nebo grafiku" : wallpaper ? "Odkaz na fotku stěny nebo motiv" : rollup ? "Odkaz na fotku kazety nebo grafiku" : studio || gifts ? "Odkaz na logo nebo podklady" : isPaperPrint ? "Odkaz na podklady k tisku" : isStorefront ? "Odkaz na fotku výlohy" : vehicle ? "Odkaz na fotky vozu" : isTextile ? "Odkaz na logo" : isBanner || isPos || localSign || localWrap || signage || cut ? "Odkaz na fotku místa nebo grafiku" : isSticker ? "Odkaz na motiv nebo fotku" : isObjectPrint ? "Odkaz na fotku nebo logo" : "Odkaz na data"} <small>— volitelné</small>
+                  {wayfinding ? "Odkaz na půdorys nebo fotky" : web ? "Odkaz na web nebo podklady" : interior ? "Odkaz na fotky plochy" : outdoor ? "Odkaz na specifikaci plochy nebo grafiku" : wallpaper ? "Odkaz na fotku stěny nebo motiv" : rollup ? "Odkaz na fotku kazety nebo grafiku" : studio || gifts ? "Odkaz na logo nebo podklady" : isPaperPrint ? "Odkaz na podklady k tisku" : isStorefront ? "Odkaz na fotku výlohy" : vehicle ? "Odkaz na fotky vozu" : isTextile ? "Odkaz na logo" : isBanner || isPos || localSign || localWrap || signage || cut ? "Odkaz na fotku místa nebo grafiku" : isSticker ? "Odkaz na motiv nebo fotku" : isObjectPrint ? "Odkaz na fotku nebo logo" : "Odkaz na data"} <small>— volitelné</small>
                 </span>
                 <input {...inputProps("odkaz")} type="url" placeholder="https://…" />
               </label>
