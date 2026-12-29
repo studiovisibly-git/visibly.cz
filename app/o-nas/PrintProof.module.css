@@ -1,0 +1,70 @@
+.proof {
+  position: relative;
+  justify-self: center;
+  width: min(96%, 60svh, 36rem);
+  aspect-ratio: 1;
+  container-type: inline-size;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.page {
+  position: absolute;
+  width: 77%;
+  aspect-ratio: 48 / 53;
+  left: 11.5%;
+  top: 7.5%;
+  background: #faf8f3 url(/images/studio/papir.webp) center / cover;
+  border-radius: .2cqw;
+  box-shadow: .1cqw .22cqw .14cqw #bdb8ae, .28cqw .64cqw .9cqw #33200722, 1cqw 2cqw 5cqw #25180029;
+  rotate: -9deg;
+  isolation: isolate;
+}
+
+.marks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: multiply;
+}
+.print {
+  position: absolute;
+  inset: 2% 0 auto;
+  aspect-ratio: 1;
+  mix-blend-mode: multiply;
+}
+.ink, .print img {
+  position: absolute;
+  inset: 24%;
+  width: 52%;
+  height: 52%;
+  border-radius: 50%;
+  mix-blend-mode: multiply;
+}
+.ink {
+  background-image: radial-gradient(circle, #fff4 0 15%, transparent 32%);
+  background-size: .54cqw .54cqw;
+}
+.ink:nth-child(1) { transform: translate(-24%, 16%) rotate(15deg); }
+.ink:nth-child(2) { transform: translate(24%, 16%) rotate(-15deg); }
+.ink:nth-child(3) { transform: translateY(-26%); }
+.print img {
+  transform: scale(.64);
+  background: #fff;
+  mix-blend-mode: normal;
+  opacity: .97;
+}
+
+.proof[aria-pressed="true"] .page { rotate: 0deg; }
+.proof[aria-pressed="true"] .print > * { transform: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .page, .print > * { transition: transform 1.1s cubic-bezier(.22,.75,.19,1), rotate 1s cubic-bezier(.22,.75,.19,1); }
+  @starting-style {
+    .proof .print > * { transform: none; }
+  }
+  .proof[aria-pressed="false"]:is(:hover, :focus-visible) .page { rotate: -4deg; }
+}
+@media (max-width: 720px) {
+  .proof { width: min(92%, 23rem); }
+}

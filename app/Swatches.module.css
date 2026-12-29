@@ -1,0 +1,141 @@
+.sample {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  container-type: inline-size;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.fan {
+  position: absolute;
+  inset: 0;
+  transform: rotate(12deg);
+  filter: drop-shadow(.8cqw 2cqw 1.8cqw rgb(37 25 12 / .16));
+}
+
+.leaf, .cover {
+  position: absolute;
+  width: 21%;
+  height: 57%;
+  top: 3%;
+  left: 39.5%;
+  transform-origin: 50% 82.456%;
+  border-radius: .65cqw;
+}
+.leaf {
+  transform: rotate(var(--angle));
+  /* Pět polí natištěných na papíře. Každý list má vlastní výřez vláken. */
+  background:
+    linear-gradient(98deg, #fff2, transparent 26%, #15060213 85%, #11080524),
+    url(/images/studio/papir.webp) var(--grain) / 78cqw 78cqw,
+    linear-gradient(to bottom, transparent 18%, #ffffff29 18% 33%, #ffffff55 33% 48%,
+      #ffffff85 48% 63%, #ffffffbf 63% 78%, #faf9f5 78%),
+    var(--ink-sample);
+  background-blend-mode: normal, multiply, normal, normal;
+  box-shadow:
+    inset .1cqw .13cqw .1cqw #fff6,
+    inset -.06cqw -.1cqw .1cqw #261b142e,
+    -.10cqw .14cqw .07cqw #e4d9cc,
+    -.26cqw .38cqw .32cqw #24190f47,
+    -.65cqw 1cqw 1.2cqw #20120b20;
+}
+.number {
+  position: absolute;
+  top: 1.1cqw;
+  left: 1.05cqw;
+  font: 600 1.45cqw/1 monospace;
+  letter-spacing: .05em;
+  color: #141414af;
+}
+.cover {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  transform: rotate(145deg);
+  /* Zleva používáme nepotištěnou část černého kartonu. */
+  background:
+    linear-gradient(125deg, #fff1, #fff0 50%, #0004 80%, #ffffff09),
+    #171717 url(/images/studio/knizni-sroub.webp) left center / 410% auto;
+  box-shadow: inset 0 .11cqw .14cqw #ffffff4a, inset .12cqw 0 .12cqw #ffffff21,
+    -.12cqw -.2cqw .1cqw #393633, -.42cqw -.55cqw .55cqw #15100d55, -1cqw -1.5cqw 2.2cqw #08030026;
+}
+.label {
+  position: relative;
+  width: 84%;
+  margin-top: 1.05cqw;
+  border-radius: 50%;
+  background: #fff url(/images/studio/papir.webp) center / 52cqw;
+  box-shadow: -.06cqw -.1cqw .08cqw #beb8ab, -.16cqw -.19cqw .23cqw #0009;
+}
+.label img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  background: #e8e8e8;
+  filter: invert(1);
+  mix-blend-mode: multiply;
+  transform: rotate(180deg);
+}
+.label::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 .15cqw #56493e52;
+  background: linear-gradient(123deg, #1a150d0c, transparent 53%, #fff4 76%, transparent);
+}
+.registration {
+  margin-top: 4.5cqw;
+  width: 2.4cqw;
+  height: 2.4cqw;
+  border-radius: 50%;
+  border: .15cqw solid #fff9;
+  position: relative;
+}
+.registration::before, .registration::after {
+  content: "";
+  position: absolute;
+  width: 4.2cqw;
+  height: .14cqw;
+  background: #fff9;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.registration::after { transform: translate(-50%, -50%) rotate(90deg); }
+.inks {
+  width: 66%;
+  height: 3.4cqw;
+  margin-top: 6cqw;
+  background:
+    url(/images/studio/papir.webp) center / 52cqw,
+    linear-gradient(90deg, #00afec 25%, #f20075 25% 50%, #ffe013 50% 75%, #f7f5eb 75%);
+  background-blend-mode: multiply;
+}
+.pin {
+  position: absolute;
+  left: 45.4%;
+  top: 45.4%;
+  width: 9.2%;
+  height: 9.2%;
+  border-radius: 50%;
+  background: #242323 url(/images/studio/knizni-sroub.webp) 49% 49.5% / 216%;
+  box-shadow: .14cqw .42cqw .72cqw #000c;
+}
+
+.sample[aria-expanded="false"] :is(.leaf, .cover) { transform: rotate(12deg); }
+.sample[aria-expanded="false"] .fan { transform: translateY(17%) rotate(-12deg); }
+.sample[aria-expanded="false"] .label img { transform: rotate(0deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .leaf, .cover, .fan, .label img { transition: transform 1.35s cubic-bezier(.22, .72, .12, 1); }
+  /* Vzorník se otevírá už při prvním vykreslení, nezávisle na načtení JS. */
+  @starting-style {
+    .leaf, .cover { transform: rotate(-152deg); }
+  }
+  .sample[aria-expanded="true"]:is(:hover, :focus-visible) .fan { transform: rotate(4deg) scale(1.025); }
+}

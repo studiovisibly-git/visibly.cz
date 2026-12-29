@@ -1,4 +1,15 @@
 .homeBody { --home-inset: 150px; }
+/* Vějíř začíná pod dlouhým druhým řádkem nadpisu i na nízkém notebooku. */
+.homeBody :global(.hero--home) .swatches {
+  bottom: 0;
+  width: min(32vw, 45svh, 32rem);
+}
+@media (max-width: 1080px) {
+  .homeBody :global(.hero--home) .swatches {
+    width: min(84%, 24rem);
+    margin: 2rem auto 0;
+  }
+}
 /* Text stoupá po skupinách v rytmu pilotu technologií. Vodorovný
    posun řádků a pohyb obrysů kruhů zůstávají na samostatné vrstvě. */
 @media screen and (prefers-reduced-motion: no-preference) {

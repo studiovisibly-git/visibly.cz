@@ -1,0 +1,21 @@
+.about section[id] { scroll-margin-top: 7rem; }
+.about .inline {
+  display: inline;
+  padding: 0;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.about .inline:hover { text-decoration-thickness: 2px; }
+.tourTitle { margin-bottom: var(--page-title-gap); }
+.about :global(.final) { margin-top: var(--space); }
+
+@media (min-width: 721px) {
+  .about :global(.hero--service) h1 { font-size: min(6.6vw, 11.6svh, 6.15rem); }
+}
+@media (min-width: 801px) {
+  .project figure { grid-area: 1 / 2 / 3; }
+}
+@media (min-width: 992px) {
+  .tourTitle { margin: 0 min(12.5%, 150px) 60px; }
+}

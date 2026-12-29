@@ -23,6 +23,7 @@ export function Hero({
   scroll,
   secondary,
   media,
+  children,
   variant = "media",
 }: {
   eyebrow: string;
@@ -37,6 +38,7 @@ export function Hero({
   /** Alternativa ke scroll CTA — prostý odkaz se šipkou ↗. */
   secondary?: LinkItem;
   media?: MediaSpec;
+  children?: React.ReactNode;
   variant?: HeroVariant;
 }) {
   return (
@@ -64,7 +66,7 @@ export function Hero({
         </div>
       </div>
 
-      {media && (
+      {media ? (
         <ScrollScale className="hero__media" enter>
           <Media
             media={media}
@@ -72,7 +74,7 @@ export function Hero({
             priority
           />
         </ScrollScale>
-      )}
+      ) : children}
     </section>
   );
 }

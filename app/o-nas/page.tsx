@@ -1,164 +1,115 @@
 import Link from "next/link";
-import { Hero } from "@/components/Hero";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CircleMotion } from "@/components/CircleMotion";
-import { Media } from "@/components/Media";
-import { FinalCta, SectionHead, Split, WorkCard } from "@/components/Sections";
+import { JsonLd } from "@/components/JsonLd";
+import { LinkLabel } from "@/components/LinkLabel";
+import { PhotoViews } from "@/components/PhotoViews";
+import { FinalCta, SectionHead } from "@/components/Sections";
+import { ServiceOpening } from "@/components/ServiceHub";
+import hub from "@/components/ServiceHub.module.css";
+import { localBusinessSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 import {
-  ADDRESS_FULL,
-  EMAIL,
-  INQUIRY_URL,
-  PHONE_DISPLAY,
+  ADDRESS_FULL, EMAIL, EMAIL_HREF, INQUIRY_URL, MAPS_URL, PHONE_DISPLAY, PHONE_HREF, SITE_URL,
 } from "@/lib/site";
-import { works } from "@/lib/works";
+import { PrintProof } from "./PrintProof";
+import { WorkshopTour } from "./WorkshopTour";
+import s from "./About.module.css";
 
-export const metadata = buildMetadata({
-  title: "O nás — tiskárna a reklamní výroba z Opavy | Visibly",
-  description:
-    "Visibly je tiskárna a studio reklamní výroby z Opavy. Nejdřív řešíme, co má reklama udělat — teprve potom, jak ji vyrobit. Vlastní stroje, přímý kontakt.",
-  path: "/o-nas",
-});
+const title = "Grafické studio a tiskárna v Opavě | Visibly";
+const description = "Nahlédněte do grafického studia a výroby Visibly v Opavě. Navrhujeme loga a weby, tiskneme a montujeme reklamu v Opavě, Ostravě i celém Moravskoslezském kraji.";
+
+export const metadata = buildMetadata({ title, description, path: "/o-nas" });
 
 export default function ONasPage() {
   return (
-    <CircleMotion className="content-page">
+    <CircleMotion className={`${hub.page} ${s.about}`}>
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        name: title,
+        description,
+        url: `${SITE_URL}/o-nas`,
+        inLanguage: "cs",
+        mainEntity: localBusinessSchema,
+      }} />
       <Breadcrumbs items={[{ label: "O nás", href: "/o-nas" }]} />
 
-      <Hero
-        variant="media"
-        eyebrow="Kdo jsme"
-        title="Tiskárna a reklamní výroba z Opavy."
-        sub="Navrhujeme, tiskneme a vyrábíme reklamu, která obstojí na obrazovce i v reálném provozu."
-        primary={{ label: "Poptat výrobu", href: INQUIRY_URL }}
-        scroll={{ label: "Tři principy, které jsou vidět v práci", href: "#principy" }}
-        media={{ label: "Detail barevného tisku ve velkoformátové tiskárně", src: "/images/technologie/prehled-stroj.webp", variant: "circle" }}
-      />
+      <ServiceOpening
+        lines={["Grafické studio ", "a tiskárna ", "v Opavě."]}
+        lead="Jsme Visibly. Od stolu grafika je to u nás pár kroků k tiskárně. Navrhneme vám logo, vytvoříme web a vyrobíme reklamu od vizitky po polep auta."
+        inquiry={{ label: "Probrat zakázku", href: INQUIRY_URL }}
+        scrollHref="#vyroba"
+        scrollLabel="Projít výrobu"
+        hint={<a className={s.inline} href="#navsteva">{ADDRESS_FULL}</a>}
+      >
+        <PrintProof />
+      </ServiceOpening>
 
-      <section className="section section--rule container statement">
-        <div data-pilot-sequence="reading">
-          <h2 data-pilot-enter="heading">Nejdřív řešíme, co má reklama udělat. Teprve potom, jak ji vyrobit.</h2>
-          <div className="statement__cols">
-            <p data-pilot-enter>
-              Visibly je tiskárna a studio reklamní výroby z Opavy. Nejsme jen reklamka, která
-              zakázky přeposílá dál — klíčové výrobní kroky držíme u sebe.
-            </p>
-            <p data-pilot-enter>
-              Každou zakázku posuzujeme v souvislostech: kde bude výsledek fungovat, kdo se na něj
-              bude dívat a co si má zapamatovat. Doporučujeme podle skutečného použití.
-            </p>
-          </div>
-        </div>
+      <section id="vyroba" className="container" aria-labelledby="prohlidka" data-inquiry-clearance="">
+        <h2 className={`h2 ${s.tourTitle}`} id="prohlidka" data-pilot-enter="heading">Prohlídka opavské dílny</h2>
+        <WorkshopTour />
       </section>
 
-      <section className="section section--rule container">
-        <Split
-          media={{ label: "Video z výroby", variant: "circle", src: "/video/epson-tisk-mini.mp4", alt: "Velkoformátový tisk na Epson SureColor" }}
-          eyebrow="Od návrhu po předání"
-          title="Co vzniká v opavské dílně?"
-          text="Tady tiskneme na role i pevné desky, vyřezáváme grafiku a polepujeme auta. K výloze nebo na montáž nápisu přijedeme po domluvě i do Ostravy."
-          cta={{ label: "Prohlédnout výrobu", href: "/technologie" }}
-        />
-      </section>
-
-      <section className="section section--rule container">
-        <SectionHead circleMotion title="Od tisku po montáž." indent={1} />
-        <div className="case" data-pilot-sequence>
+      <section id="principy" className={`container ${hub.handover}`} data-pilot-sequence="reading">
+        <SectionHead title="Co přinést do grafického studia?" />
+        <div className={hub.places}>
           <div data-pilot-enter>
-            <Media media={{ label: "Montáž zelených písmen v hale RIBEN HOUSE podle vodováhy", src: "/images/realizace-ribenhouse-montaz-optimized.jpg", variant: "tall" }} />
+            <h3>Stačí i fotka z mobilu</h3>
+            <p>Otevíráte obchod? Vyfoťte nám výlohu z protějšího chodníku. Na fotce vám ukážeme, odkud půjde přečíst název a kolik skla můžeme polepit, aby bylo pořád vidět dovnitř. Pokud zatím máte jen jméno, navrhneme i logo.</p>
+            <Link href="/navrh-loga-a-vizualni-identity" className="arrow-link"><LinkLabel>Logo a vizuální identita</LinkLabel></Link>
           </div>
-          <div className="facts">
-            <div data-pilot-enter>
-              <span className="eyebrow">Kde jsme</span>
-              <h3><Link href="/kontakt#studio">{ADDRESS_FULL}</Link></h3>
-            </div>
-            <div data-pilot-enter>
-              <span className="eyebrow">Tisk</span>
-              <h3>Epson SureColor SC-S80610</h3>
-            </div>
-            <div data-pilot-enter>
-              <span className="eyebrow">Řezání</span>
-              <h3>Roland CAMM-1 GR2-640</h3>
-            </div>
-            <div data-pilot-enter>
-              <span className="eyebrow">Co navazuje</span>
-              <h3><Link href="/realizace/ribenhouse">Montáž písmen v RIBEN HOUSE v Praze</Link></h3>
-            </div>
-            <div data-pilot-enter>
-              <span className="eyebrow">Přímý kontakt</span>
-              <h3>
-                {PHONE_DISPLAY} · {EMAIL}
-              </h3>
-            </div>
+          <div data-pilot-enter>
+            <h3>Máte už vlastní grafiku?</h3>
+            <p>Pošlete nám soubor, který máte. Zjistíme, jak velký nápis z něj půjde vytisknout a co potřebuje grafik překreslit. Z hotového návrhu připravíme podklady pro tisk, řezání fólie i pro web.</p>
+            <Link href="/tisk" className="arrow-link"><LinkLabel>Co u nás vytisknete</LinkLabel></Link>
           </div>
         </div>
       </section>
 
-      <section className="section section--rule container" id="principy">
-        <SectionHead circleMotion title="Tři principy, které jsou vidět v práci." indent={0} />
-        <div className="editorial" data-pilot-sequence>
-          <article className="edit-card" data-pilot-enter="card">
-            <span className="eyebrow">01</span>
-            <h3>Doporučujeme podle použití</h3>
-            <p>Materiál a technologie se vybírají podle místa a účelu — ne podle marže.</p>
-          </article>
-          <article className="edit-card" data-pilot-enter="card">
-            <span className="eyebrow">02</span>
-            <h3>Mluvíme lidsky</h3>
-            <p>Žádné zkratky na obranu. Technologii překládáme do vašich rozhodnutí.</p>
-          </article>
-          <article className="edit-card" data-pilot-enter="card">
-            <span className="eyebrow">03</span>
-            <h3>Dotahujeme detail</h3>
-            <p>Hrana fólie, ořez tiskoviny, vodováha na ceduli. Detail dělá výsledek.</p>
-          </article>
+      <section className={hub.caseStudy} data-inquiry-clearance="">
+        <div className={`container ${hub.caseGrid} ${s.project}`} data-pilot-sequence="reading">
+          <h2 className="h2" data-pilot-enter="heading">Kolik lesa se vejde na vizitku?</h2>
+          <PhotoViews name="studio-ps-green" legend="Naše práce pro PS GREEN z Opavy" initial="tisk" views={[
+            { id: "tisk", label: "Trička a vizitky", src: "/images/realizace-ps-green-textil-tiskoviny-optimized.jpg", alt: "Světlý a tmavý potisk triček, vizitky s červeným stromkem a firemní tiskoviny" },
+            { id: "auto", label: "Auto", src: "/images/realizace-ps-green-polep-optimized.jpg", alt: "Bílý pick-up PS GREEN s kontaktem na dveřích a lesem přes zadní kolo" },
+            { id: "sada", label: "Celá sada", src: "/images/realizace-ps-green-optimized.jpg", alt: "Web na obrazovce notebooku, pracovní oblečení a tiskoviny před autem PS GREEN" },
+          ]} project={{ label: "PS GREEN · Opava", href: "/realizace/ps-green" }} />
+          <div className={hub.caseText}>
+            <p data-pilot-enter>Na vizitku opavské firmy PS GREEN stačil jediný červený stromek. Na korbu pick-upu se vešel celý les. Bílé dveře jsme nechali volné pro název a telefon, aby je lidé přečetli i z druhé strany ulice.</p>
+            <p data-pilot-enter>Na tmavé tričko jsme vytiskli světlý nápis, na bílé tmavý. Červený stromek zůstal na obou. Potkáte ho i na webu, který jsme pro PS GREEN vytvořili.</p>
+            <div className={hub.actions} data-pilot-enter>
+              <Link className="arrow-link" href="/webdesign"><LinkLabel>Jak navrhujeme weby</LinkLabel></Link>
+              <Link className="arrow-link" href="/realizace"><LinkLabel>Další realizace</LinkLabel></Link>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="section section--rule container">
-        <SectionHead circleMotion title="Na zakázce se potkají tři pohledy." indent={2} />
-        <div className="editorial" data-pilot-sequence>
-          <article className="edit-card" data-pilot-enter="card">
-            <h3>Co má výsledek sdělit</h3>
-            <p>Pohled značky a zákazníka.</p>
-          </article>
-          <article className="edit-card" data-pilot-enter="card">
-            <h3>Jak má výsledek vzniknout</h3>
-            <p>Pohled grafika a výroby.</p>
-          </article>
-          <article className="edit-card" data-pilot-enter="card">
-            <h3>Jak má fungovat na místě</h3>
-            <p>Pohled montáže a provozu.</p>
-          </article>
+      <section id="navsteva" className={`container ${hub.handover}`} data-pilot-sequence="reading" data-inquiry-clearance="">
+        <SectionHead title="Zastavte se u nás v Opavě." />
+        <div className={hub.places}>
+          <div data-pilot-enter>
+            <h3>{ADDRESS_FULL}</h3>
+            <p>Zavolejte předem na <a className={s.inline} href={PHONE_HREF}>{PHONE_DISPLAY}</a>. Domluvíme si čas a připravíme vzorky papírů, fólií nebo látek. Máte na vizitce přesně tu modrou, kterou chcete i na autě? Přineste ji. Odstíny porovnáme vedle sebe na denním světle.</p>
+            <a href={PHONE_HREF} className="arrow-link"><LinkLabel>Domluvit konzultaci v dílně</LinkLabel></a>
+            <Link href="/kontakt#studio" className="arrow-link"><LinkLabel>Kde nás najdete</LinkLabel></Link>
+            <a href={MAPS_URL} className="arrow-link" target="_blank" rel="noopener noreferrer"><LinkLabel>Otevřít v mapě</LinkLabel></a>
+          </div>
+          <div data-pilot-enter>
+            <h3>Do Ostravy přijedeme za vámi</h3>
+            <p>Výlohu zaměříme na místě. Návrh můžeme projít online a na polep se vrátíme v domluvený den. Z Opavy jezdíme na montáže po celém Moravskoslezském kraji. Tiskoviny posíláme po celém Česku.</p>
+            <Link href="/polepy-ostrava" className="arrow-link"><LinkLabel>Polepy v Ostravě</LinkLabel></Link>
+            <Link href="/moravskoslezsky-kraj" className="arrow-link"><LinkLabel>Kde v kraji pracujeme</LinkLabel></Link>
+          </div>
         </div>
-      </section>
-
-      <section className="section section--rule container">
-        <SectionHead circleMotion title="Výsledek je nejlepší představení." indent={0} />
-        <div className="stagger-gallery" data-pilot-sequence>
-          {works.map((work) => (
-            <WorkCard
-              circleMotion
-              key={work.slug}
-              href={`/realizace/${work.slug}`}
-              media={work.hero}
-              eyebrow={work.client}
-              title={work.title}
-            />
-          ))}
-        </div>
-        <p data-pilot-enter style={{ marginTop: "2.5rem" }}>
-          <Link href="/realizace" className="btn btn--ghost">
-            Prohlédnout všechny realizace
-          </Link>
-        </p>
       </section>
 
       <FinalCta
-        circleMotion
-        title="Pojďme udělat reklamu, která obstojí."
+        title="Co spolu vyrobíme?"
+        text="Napište nám, co chystáte a kdy to potřebujete. Když přiložíte fotku nebo návrh, můžeme rovnou probrat materiál a cenu."
         cta={{ label: "Probrat zakázku", href: INQUIRY_URL }}
-        secondary={{ label: "Zavolat 603 750 631", href: "tel:+420603750631" }}
+        secondary={{ label: EMAIL, href: EMAIL_HREF }}
       />
     </CircleMotion>
   );

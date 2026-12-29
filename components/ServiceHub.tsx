@@ -14,12 +14,13 @@ type OpeningProps = {
   lead: ReactNode;
   inquiry: LinkItem;
   scrollLabel: string;
+  scrollHref?: string;
   hint: ReactNode;
   children: ReactNode;
 };
 
 /** Stejná typografie a pořadí akcí na hlavních stránkách služeb. */
-export function ServiceOpening({ eyebrow, lines, lead, inquiry, scrollLabel, hint, children }: OpeningProps) {
+export function ServiceOpening({ eyebrow, lines, lead, inquiry, scrollLabel, scrollHref = "#rozcestnik", hint, children }: OpeningProps) {
   return (
     <section className={`container hero hero--service ${styles.opening}`} data-lines={lines.length} data-pilot-opening="">
       <div className="hero__copy" data-pilot-sequence="reading">
@@ -28,7 +29,7 @@ export function ServiceOpening({ eyebrow, lines, lead, inquiry, scrollLabel, hin
         <p className={`hero__sub ${styles.lead}`} data-pilot-enter>{lead}</p>
         <div className="hero__actions" data-pilot-enter>
           <InquiryButton {...inquiry} />
-          <ScrollCta href="#rozcestnik">{scrollLabel}</ScrollCta>
+          <ScrollCta href={scrollHref}>{scrollLabel}</ScrollCta>
         </div>
         <p className={`hero__hint ${styles.hint}`} data-pilot-enter>{hint}</p>
       </div>

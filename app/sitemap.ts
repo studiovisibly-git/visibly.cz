@@ -8,7 +8,7 @@ import { works } from "@/lib/works";
 // Datum poslední obsahové úpravy podle historie vydání. Při větší změně
 // stránky ho upravíme se změnou obsahu. Neznámé datum v XML vynecháme.
 const contentChanges: Record<string, string> = {
-  "": "2026-12-17",
+  "": "2026-12-29",
   "/tisk": "2026-12-29",
   "/tisk/velkoformatovy-tisk": "2026-12-29",
   "/tisk/letaky": "2026-12-29",
@@ -44,7 +44,7 @@ const contentChanges: Record<string, string> = {
   "/pruvodce/jak-oznacit-provozovnu": "2026-12-28",
   "/reklama/svetelna-reklama": "2026-12-26",
   "/kontakt": "2026-12-29",
-  "/o-nas": "2026-12-28",
+  "/o-nas": "2026-12-29",
   "/pro-agentury": "2026-12-29",
   "/realizace/ps-green": "2026-12-28",
   "/webdesign": "2026-12-29",

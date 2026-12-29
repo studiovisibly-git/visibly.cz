@@ -5,6 +5,8 @@ import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
 import { LinkLabel } from "@/components/LinkLabel";
 import { LazyVideo } from "@/components/LazyVideo";
+import { ScrollScale } from "@/components/ScrollScale";
+import { Swatches } from "./Swatches";
 import { VYROBCI, ZnackaVyrobce } from "@/components/TechStrip";
 import { poptavkaUrl } from "@/lib/poptavka";
 import { getTechnologie, mutohPrintWidthMm } from "@/lib/technologie";
@@ -267,13 +269,11 @@ export default function HomePage() {
           </>}
           primary={{ label: "Poptat výrobu", href: INQUIRY_URL }}
           scroll={{ label: "Naše služby", href: "#rozcestnik" }}
-          media={{
-            label: "Barevné tiskové materiály",
-            variant: "circle",
-            src: "/images/visibly-home-hero-colors.jpg",
-            alt: "Barevné tiskové materiály z výroby Visibly",
-          }}
-        />
+        >
+          <ScrollScale className={`hero__media ${styles.swatches}`} to={1.09}>
+            <Swatches />
+          </ScrollScale>
+        </Hero>
 
         <section id="rozcestnik" aria-labelledby="sluzby-title" className={`container ${styles.services}`}>
           <h2 className="h2" id="sluzby-title" data-pilot-enter="heading">Od vizitky po fasádu</h2>
