@@ -95,11 +95,32 @@ function Signs() {
         <use href="#clay-vessel" transform="translate(-109 -209) scale(.29)"/>
         <text x="-94" y="-159" fontSize="13">Po–Pá 9–18</text><text x="-94" y="-140" fontSize="13">So 9–12</text>
       </g>
-      <g data-art="vchod1">
-        <path d="M-19 -346H-75V-302H-19" fill="none" stroke="#392b20" strokeWidth="8" />
-        <g transform="translate(-99 -321) skewY(9) scale(.71 1)">
-          <circle r="66" cx="11" fill="#4a1a0e"/><circle r="66"/>
-          <use href="#clay-vessel" transform="translate(-36 -36) scale(.72)" fill="#ffebce"/>
+      <g data-art="vchod1" transform="translate(-108 -353)">
+        <defs>
+          <linearGradient id="yard-rim" x1="0" x2="0" y1="0" y2="1">
+            <stop stopColor="#d1976c"/><stop offset=".14" stopColor="#704132"/>
+            <stop offset=".6" stopColor="#572517"/><stop offset="1" stopColor="#33170f"/>
+          </linearGradient>
+          <linearGradient id="yard-face" x1="0" y1="0" x2=".8" y2="1">
+            <stop stopColor="#b04424"/><stop offset="1" stopColor="#852713"/>
+          </linearGradient>
+        </defs>
+        <g fill="#785539" opacity=".23">
+          <ellipse cx="22" cy="18" rx="43" ry="55"/>
+          <path d="M56 -14H94V-7H56ZM56 28H94V35H56ZM90 -24H99V42H90Z"/>
+        </g>
+        <rect x="83" y="-36" width="12" height="72" rx="2" fill="#47362b"/>
+        <path d="M84 34V-35H94" fill="none" stroke="#847366" strokeWidth="2"/>
+        <g fill="#c0ac90">
+          <circle cx="89" cy="-29" r="1.7"/><circle cx="89" cy="29" r="1.7"/>
+        </g>
+        <path d="M43 -21H88M43 21H88" stroke="#332c26" strokeWidth="8"/>
+        <path d="M43 -24H88M43 18H88" stroke="#766150" strokeWidth="2"/>
+        <path d="M0 -58H10A48 58 0 0 1 10 58H0Z" fill="url(#yard-rim)"/>
+        <g transform="scale(.828 1)">
+          <circle r="58" fill="url(#yard-face)" stroke="#652416" strokeWidth="1.2"/>
+          <path d="M-57 0A57 57 0 0 1 32 -47" stroke="#cd7856" strokeWidth="1.5" fill="none"/>
+          <use href="#clay-vessel" transform="translate(-31 -31) scale(.62)" fill="#ffebce"/>
         </g>
       </g>
       <g data-art="vchod2">
