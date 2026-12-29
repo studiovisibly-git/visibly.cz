@@ -61,3 +61,32 @@
   .posters .preview { width: min(100%, 41svh, 26rem); }
   .preview figcaption { margin-top: .5rem; font-size: .8125rem; }
 }
+
+.editing { scroll-margin-block-start: 7rem; }
+.items { list-style: none; padding: 0; margin: 1.25rem 0 0; border-top: 1px solid var(--line); }
+.items li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+.edit {
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: .8rem 0;
+  text-align: left;
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+}
+.edit[aria-pressed="true"] > :first-child { box-shadow: inset 2px 0 currentColor; padding-left: .65rem; }
+.edit small { display: block; margin-top: .3rem; font-size: .875rem; color: var(--muted); font-weight: 500; }
+.discard { display: grid; place-items: center; min-height: 44px; }
+.add { display: inline-flex; gap: .65rem; align-items: center; min-height: 44px; margin-top: .8rem; }
+.add > :first-child { font-size: 1.5rem; font-weight: 500; }
+.add:disabled { color: var(--muted); cursor: default; }
+@media (prefers-reduced-motion: no-preference) {
+  .discard svg, .add > :first-child { transition: rotate .4s var(--ease-out); }
+  .discard:is(:hover, :focus-visible) svg, .add:enabled:is(:hover, :focus-visible) > :first-child { rotate: 90deg; }
+}

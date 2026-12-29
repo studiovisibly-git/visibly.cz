@@ -76,15 +76,32 @@
 .cuts input:focus-visible + span { outline: 2px solid currentColor; outline-offset: 7px; }
 .series .inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1.75rem; margin-top: 1.25rem; }
 .inputs input[aria-invalid] { border-bottom-style: dashed; }
-.inputs label:first-child:nth-last-child(3) { grid-column: 1 / -1; }
+.inputs label:only-child, .counts label:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+.series .counts { margin-top: .5rem; }
+.series .counts input { font-size: clamp(1.35rem, 2.4vw, 2rem); }
+.perDesign {
+  display: flex;
+  gap: .65rem;
+  align-items: center;
+  min-height: 44px;
+  margin-top: .85rem;
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  line-height: 1.25;
+  cursor: pointer;
+}
+.perDesign input { flex: 0 0 1.15rem; width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--ink); }
 @media (prefers-reduced-motion: no-preference) {
   .cuts span::after { transition: scale .35s var(--ease-out); }
   .label { animation: apply .45s var(--ease-out); }
+  .counts label:not(:first-child) { animation: show-count .22s var(--ease-out); }
 }
+@keyframes show-count { from { opacity: 0; translate: 0 .35rem; } }
 @keyframes apply { from { scale: .93; rotate: -4deg; opacity: .4; } }
 @media (max-width: 800px) {
   .lens { --x: 65%; --y: 35.6%; --magnification: 464%; }
   .series .inputs { gap: .9rem 1.1rem; margin-top: .8rem; }
+  .perDesign { margin-top: .55rem; }
+  .series .counts { margin-top: .35rem; }
   .series .preview { width: min(100%, 38svh, 24rem); }
   .preview > div:first-child { padding-block: 2.75rem 1.25rem; }
   .cuts { column-gap: clamp(.85rem, 6vw, 1.75rem); }

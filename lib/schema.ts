@@ -1,3 +1,4 @@
+import { citiesByRegion } from "./region-order";
 import { allServices } from "./services";
 import {
   ADDRESS_CITY,
@@ -17,28 +18,7 @@ export const POSTAL_CODE = "746 01";
 export const PHONE_INTL = "+420603750631";
 
 /** Obsluhovaná místa — celý Moravskoslezský kraj, Ostrava prominentně. */
-export const AREA_SERVED_CITIES = [
-  "Opava",
-  "Ostrava",
-  "Krnov",
-  "Hlučín",
-  "Kravaře",
-  "Bohumín",
-  "Havířov",
-  "Karviná",
-  "Orlová",
-  "Frýdek-Místek",
-  "Třinec",
-  "Nový Jičín",
-  "Kopřivnice",
-  "Bílovec",
-  "Studénka",
-  "Odry",
-  "Vítkov",
-  "Fulnek",
-  "Bruntál",
-  "Rýmařov",
-];
+export const AREA_SERVED_CITIES = citiesByRegion.flatMap(region => region.cities);
 
 /** areaServed jako pole Place (města) + kraj + republika. */
 export const areaServed = [

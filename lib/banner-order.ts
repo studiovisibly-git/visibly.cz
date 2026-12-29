@@ -53,10 +53,13 @@ function bannerParams(config: BannerConfig) {
   return query;
 }
 
-const ostravaExample = bannerParams({
-  ...defaultBanner, width: "300", quantity: "2", delivery: "doprava", ostrava: true, spacing: "poradit",
+export function bannerConfigHref(config: BannerConfig) {
+  return `/tisk/bannery-a-plachty?${bannerParams(config)}#cena`;
+}
+
+export const ostravaBannerHref = bannerConfigHref({
+  ...defaultBanner, width: "300", quantity: "2", delivery: "montaz", ostrava: true, spacing: "poradit",
 });
-export const ostravaBannerHref = `/tisk/bannery-a-plachty?${ostravaExample}#cena`;
 
 export function bannerOrder(config: BannerConfig) {
   const { width, height, quantity, place, material, finish, spacing, delivery, distance, ostrava } = config;

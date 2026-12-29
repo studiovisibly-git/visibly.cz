@@ -111,3 +111,7 @@
   text-underline-offset: .2em;
 }
 .finishing button:hover { text-decoration-thickness: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet { transition: none; }
+}

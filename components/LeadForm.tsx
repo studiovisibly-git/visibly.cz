@@ -21,7 +21,7 @@ import { posFields } from "@/lib/pos-order";
 import { posterFields } from "@/lib/poster-order";
 import { objectDescription } from "@/lib/print-objects";
 import { bannerFields } from "@/lib/banner-order";
-import { printSize } from "@/lib/print-size";
+import { largeFormatFields } from "@/lib/large-format";
 import { regionFields } from "@/lib/region-order";
 import { rentalFields } from "@/lib/rental-order";
 import { rollupFields } from "@/lib/rollup-order";
@@ -174,6 +174,8 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const cutOrder = textile || textileSelection ? null : cutFields(params);
   const interiorOrder = textile || textileSelection ? null : interiorWrapFields(params);
   const storefront = textile || textileSelection ? null : storefrontFields(params);
+  const large = textile || textileSelection ? null : largeFormatFields(params);
+  const sticker = textile || textileSelection ? null : stickerFields(params);
   const poster = textile || textileSelection ? null : posterFields(params);
   const flyer = textile || textileSelection ? null : flyerFields(params);
   const stationery = textile || textileSelection ? null : stationeryFields(params);
@@ -194,14 +196,9 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
     if (params.has("produkt")) return EMPTY_FIELDS;
     if (agency) return { ...EMPTY_FIELDS, rozmer: agency.rozmer, pocet: agency.pocet, termin: agency.termin };
     if (giftOrder) return { ...EMPTY_FIELDS, pocet: giftOrder.pocet, termin: giftOrder.termin };
-    const initial = cutOrder ?? interiorOrder ?? storefront ?? poster ?? flyer ?? stationery ?? pos ?? budget ?? signOrder ?? exteriorOrder ?? letterOrder ?? banner ?? rollupOrder ?? photoOrder ?? wallpaperOrder ?? outdoorOrder;
+    const initial = large ?? sticker ?? cutOrder ?? interiorOrder ?? storefront ?? poster ?? flyer ?? stationery ?? pos ?? budget ?? signOrder ?? exteriorOrder ?? letterOrder ?? banner ?? rollupOrder ?? photoOrder ?? wallpaperOrder ?? outdoorOrder;
     if (initial) return { ...EMPTY_FIELDS, rozmer: initial.rozmer, pocet: initial.pocet };
-    if (params.get("sluzba") === "samolepky-a-folie") {
-      return { ...EMPTY_FIELDS, ...stickerFields(params) };
-    }
-    if (params.get("sluzba") !== "velkoformatovy-tisk") return EMPTY_FIELDS;
-    const size = printSize(params.get("sirka"), params.get("vyska"));
-    return size ? { ...EMPTY_FIELDS, rozmer: size.size } : EMPTY_FIELDS;
+    return EMPTY_FIELDS;
   });
   const [umisteni, setUmisteni] = useState("");
   const [velikosti, setVelikosti] = useState("");
@@ -286,9 +283,9 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
     ? budget ?? vehicleFields(vehicleSlug, params.has("kalkulacka") ? null : params.get("rozsah")) : null;
   const isStorefront = (storefront !== null || region?.kind === "vyloha") && oblast === OBLASTI.polep;
   const objects = isObjectPrint ? objectDescription(params.get("predmety")) : "";
-  const selection = oblast === OBLASTI.tisk ? poster ?? flyer ?? stationery ?? pos : isStorefront ? storefront : null;
+  const selection = oblast === OBLASTI.tisk ? large ?? sticker ?? poster ?? flyer ?? stationery ?? pos : isStorefront ? storefront : null;
   const localBrief = region && (localWrap || region.kind === "misto") ? region.description : "";
-  const finishing = isPoster || printItem === "vizitky" || (isSticker && stickerFields(params)) ? finishingBrief(params) : "";
+  const finishing = isPoster || printItem === "vizitky" || (isSticker && sticker) ? finishingBrief(params) : "";
   const initialBrief = objects || vehicle?.description || selection?.description || brief?.description || predvyplneno.popis;
   const popis = popisRucne ?? (localBrief + initialBrief + finishing);
   const isCombined = oblast === MULTIPLE;

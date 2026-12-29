@@ -94,7 +94,7 @@ export default function MoravskoslezskyKraj() {
         hint={<>Osobní odběr po domluvě · <a className="arrow-link" href={MAPS_URL}><LinkLabel>{ADDRESS_FULL}</LinkLabel></a></>} />
 
       <section id="rozcestnik" data-inquiry-clearance="" className={`container ${hub.guide}`} data-pilot-sequence="reading">
-        <h2 className="h2" data-pilot-enter="heading">Co chystáte v Ostravě?</h2>
+        <h2 className="h2" data-pilot-enter="heading">Co chystáte v Ostravě a okolí?</h2>
         <ServicePreviewList items={ostrava} />
         <nav className={hub.shortcuts} aria-label="Všechny obory" data-pilot-enter>
           {offers.map(({ label, href }) => <Link key={href} href={href} className="arrow-link"><LinkLabel>{label}</LinkLabel></Link>)}
@@ -119,8 +119,10 @@ export default function MoravskoslezskyKraj() {
             <Link href="/tisk/tiskoviny" className="arrow-link"><LinkLabel>Vizitky pro více jmen</LinkLabel></Link>
           </div>
           <div data-pilot-enter>
-            <h3>Montáž podle místa</h3>
-            <p>U výloh na každé adrese ověříme rozměry skel. U cedule nad vchodem nás zajímá také výška a povrch fasády. Auta a dodávky převezmeme v Opavě, kde můžeme lepit i za deště.</p>
+            <h3>Od plachty po montáž</h3>
+            <p>Plachtu na plot v Krnově a na fasádu v Havířově můžeme vytisknout se stejnou grafikou. Pro každé místo nám pošlete rozměr a fotku. Navrhneme materiál i uchycení.</p>
+            <Link href="/tisk/velkoformatovy-tisk#rozmer" className="arrow-link"><LinkLabel>Velkoplošný tisk a dělení na díly</LinkLabel></Link>
+            <Link href="/tisk/bannery-a-plachty#cena" className="arrow-link"><LinkLabel>Plachty včetně uchycení</LinkLabel></Link>
             <Link href="/polepy/polepy-vyloh" className="arrow-link"><LinkLabel>Polepy výloh na místě</LinkLabel></Link>
             <Link href="/reklama/reklamni-cedule" className="arrow-link"><LinkLabel>Cedule včetně montáže</LinkLabel></Link>
             <Link href="/polepy/polepy-aut" className="arrow-link"><LinkLabel>Polepy osobních aut</LinkLabel></Link>

@@ -6,7 +6,9 @@ import { FinishingChoice, useFinishingChoice } from "./FinishingChoice";
 import { useEffect, useState } from "react";
 import { labelFromQuery } from "@/lib/label-measure";
 import { registerProductInquiry } from "@/lib/product-inquiry";
-import { millimetres, stickerCount, stickerOrder, type StickerShape } from "@/lib/sticker-order";
+import {
+  maxStickerBreakdown, millimetres, stickerCount, stickerFromQuery, stickerOrder, type StickerShape,
+} from "@/lib/sticker-order";
 import { LinkLabel } from "./LinkLabel";
 import { PrintProof } from "./SizeStudy";
 import styles from "./SizeStudy.module.css";
@@ -94,11 +96,13 @@ function HoneyLabel({ shape }: { shape: StickerShape }) {
 export function StickerStudy({ label }: { label: string }) {
   const [shape, setShape] = useState<StickerShape>("kruh");
   const [values, setValues] = useState({ width: "40", height: "30", pieces: "100", designs: "3" });
+  const [separate, setSeparate] = useState(false);
+  const [byDesign, setByDesign] = useState<Record<number, string>>({});
   const [edited, setEdited] = useState(false);
   const { choice, setChoice, remove } = useFinishingChoice();
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const dimensions = labelFromQuery(params);
+    const dimensions = stickerFromQuery(params) ?? labelFromQuery(params);
     const finishing = readFinishing(params, "etiketa");
     if (!dimensions && !finishing) return;
     setChoice(finishing);
@@ -108,7 +112,12 @@ export function StickerStudy({ label }: { label: string }) {
     setEdited(true);
   }, [setChoice]);
 
-  const order = stickerOrder(shape, values.width, values.height, values.pieces, values.designs);
+  const designs = stickerCount(values.designs, "designs");
+  const tooMany = separate && designs > maxStickerBreakdown;
+  // Při přepsání počtu motivů nebo dočasném přepnutí zůstanou rozepsané hodnoty k dispozici.
+  const piecesFor = (index: number) => byDesign[index] ?? values.pieces;
+  const quantities = separate ? Array.from({ length: tooMany ? 0 : designs }, (_, i) => piecesFor(i)) : null;
+  const order = stickerOrder(shape, values.width, values.height, quantities ?? values.pieces, values.designs);
   const w = millimetres(values.width);
   const h = shape === "kruh" ? w : millimetres(values.height);
   const href = finishingHref(order, choice, shape);
@@ -117,14 +126,20 @@ export function StickerStudy({ label }: { label: string }) {
     if (selected) return registerProductInquiry(selected);
   }, [selected]);
 
-  function field(key: keyof typeof values, title: string) {
+  function field(key: keyof typeof values, title: string, index?: number) {
+    const value = index === undefined ? values[key] : piecesFor(index);
     const decimal = key === "width" || key === "height";
-    const valid = decimal ? millimetres(values[key]) && (!order || !!href) : stickerCount(values[key], key);
+    const valid = decimal ? millimetres(value) && (!order || !!href)
+      : key === "designs" ? designs && !tooMany : stickerCount(value, "pieces");
     return (
-      <label>{title}
-        <input value={values[key]} inputMode={decimal ? "decimal" : "numeric"} autoComplete="off"
+      <label key={index ?? key}>{title}
+        <input value={value} inputMode={decimal ? "decimal" : "numeric"} autoComplete="off"
           aria-invalid={!valid || undefined} aria-describedby={valid ? undefined : "serie-status"} onFocus={e => e.target.select()}
-          onChange={e => { setValues({ ...values, [key]: e.target.value }); setEdited(true); }} />
+          onChange={e => {
+            if (index === undefined) setValues({ ...values, [key]: e.target.value });
+            else setByDesign({ ...byDesign, [index]: e.target.value });
+            setEdited(true);
+          }} />
       </label>
     );
   }
@@ -160,8 +175,18 @@ export function StickerStudy({ label }: { label: string }) {
             {shape === "kruh" ? field("width", "Průměr v mm") : <>
               {field("width", "Šířka v mm")}{field("height", "Výška v mm")}
             </>}
+          </div>
+          <label className={s.perDesign}>
+            <input type="checkbox" checked={separate} onChange={e => {
+              setSeparate(e.target.checked);
+              setEdited(true);
+            }} />
+            Různé počty kusů podle motivu
+          </label>
+          <div className={`${styles.pair} ${s.inputs} ${s.counts}`}>
             {field("designs", "Počet motivů")}
-            {field("pieces", "Kusů od motivu")}
+            {quantities ? quantities.map((_, i) => field("pieces", `Motiv ${i + 1} (ks)`, i))
+              : field("pieces", "Kusů od motivu")}
           </div>
         </div>
 
@@ -171,9 +196,13 @@ export function StickerStudy({ label }: { label: string }) {
               ? "Zvětšete průměr etikety. Do kruhu se musí vejít i rohy QR kódu."
               : "Šířka i výška etikety musí být větší než strana QR kódu."}</p> : order ? <>
               <h3>Celkem {order.total.toLocaleString("cs-CZ")} {order.total === 1 ? "samolepka" : order.total <= 4 ? "samolepky" : "samolepek"}</h3>
-              <p>{order.size}. V poptávce doplníte povrch a termín.</p>
+              <p>{order.size}. {order.description
+                ? "Počty přeneseme do poptávky. K číslům motivů můžete připsat názvy souborů."
+                : "V poptávce doplníte povrch a termín."}</p>
             </> : <p>{!w || !h ? "Rozměr zadejte v milimetrech od 0,1 do 9 999,9. Stačí jedno desetinné místo."
-              : !stickerCount(values.designs, "designs") ? "Zadejte celý počet motivů od 1 do 999."
+              : !designs || tooMany ? separate
+                ? `Rozepište 1 až ${maxStickerBreakdown} motivů. U větší série nám do poptávky vložte odkaz na seznam počtů.`
+                : "Zadejte celý počet motivů od 1 do 999."
               : "Zadejte celý počet kusů od 1 do 999 999 pro každý motiv."}</p>}
           </div>
           {href && <Link className="btn btn--solid" prefetch={false} href={href}>{label}</Link>}

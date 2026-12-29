@@ -12,7 +12,7 @@ export const tiskServices: ServicePage[] = [
     navLabel: "Velkoformátový tisk",
     metaTitle: "Velkoformátový tisk Opava – bannery, fólie a desky | Visibly",
     metaDescription:
-      "Velkoplošný tisk v Opavě. Ověřte si rozměr plachty, fólie nebo plakátu a pošlete ho rovnou k nacenění. Tiskneme i na desky. Dodáváme do Ostravy i po kraji.",
+      "Velkoplošný tisk v Opavě. Vyberte materiál, spočítejte plochu a podívejte se, kudy povede spoj. Plachty, fólie a plakáty dodáme do Ostravy i po kraji.",
     eyebrow: "Tisk · Velkoformát",
     h1: "Velkoformátový\ntisk v Opavě.",
     hint: "Odběr v Opavě, dodání do Ostravy i po celém kraji.",
@@ -30,7 +30,7 @@ export const tiskServices: ServicePage[] = [
     faq: [
       {
         q: "Bude fotka po zvětšení ostrá?",
-        a: "U plakátu, který si lidé prohlédnou zblízka, doporučujeme 150–200 DPI ve výsledné velikosti. U plachty čtené z několika metrů často stačí méně. Pošlete původní fotku a rozměr. Před tiskem zkontrolujeme, jak bude vypadat.",
+        a: "U plakátu, který si lidé prohlédnou zblízka, doporučujeme 150–200 PPI ve výsledné velikosti. U plachty čtené z několika metrů často stačí méně. Pošlete původní fotku a rozměr. Před tiskem zkontrolujeme, jak bude vypadat.",
       },
       {
         q: "Mám jen logo a fotku místa. Stačí to?",
@@ -447,7 +447,7 @@ export const tiskServices: ServicePage[] = [
       },
       {
         q: "Jak připravit tiskové PDF?",
-        a: "Nastavte stránku na výsledný rozměr, vložte písma a obrázky na krajích nechte přesahovat za čáru řezu. Pro plakáty A2 až A0 čtené zblízka doporučujeme rozlišení 150–200 DPI ve výsledné velikosti. Přesah pro ořez s vámi upřesníme podle formátu.",
+        a: "Nastavte stránku na výsledný rozměr, vložte písma a obrázky na krajích nechte přesahovat za čáru řezu. Pro plakáty A2 až A0 čtené zblízka doporučujeme rozlišení 150–200 PPI ve výsledné velikosti. Přesah pro ořez s vámi upřesníme podle formátu.",
       },
     ],
     guides: [
@@ -502,7 +502,7 @@ export const tiskServices: ServicePage[] = [
       },
       {
         q: "Jak připravit PDF pro oboustranný nebo skládaný leták?",
-        a: "Do jednoho PDF uložte dvě stránky v rozloženém formátu. Na první dejte líc, na druhou rub. Vložte písma, fotky připravte ideálně ve 300 DPI a pozadí protáhněte o 3 mm za ořez. Text a QR kód nechte alespoň 5 mm od řezu i přehybů. Pro sklad do C si před návrhem vyžádejte přesnou šablonu.",
+        a: "Do jednoho PDF uložte dvě stránky v rozloženém formátu. Na první dejte líc, na druhou rub. Vložte písma, fotky připravte ideálně ve 300 PPI a pozadí protáhněte o 3 mm za ořez. Text a QR kód nechte alespoň 5 mm od řezu i přehybů. Pro sklad do C si před návrhem vyžádejte přesnou šablonu.",
       },
       {
         q: "Můžu mít pro každou prodejnu jinou akci?",
@@ -560,7 +560,7 @@ export const tiskServices: ServicePage[] = [
       },
       {
         q: "Jak připravit tiskové PDF pro vizitku 90 × 50 mm?",
-        a: "Nastavte čistý formát 90 × 50 mm a přidejte 3 mm spadávky ze všech stran. Pozadí tak pokryje plochu 96 × 56 mm. Text nechte alespoň 3 mm uvnitř ořezu. Písma vložte do PDF a fotky připravte ve 300 DPI. Líc a rub uložte jako dvě samostatné stránky.",
+        a: "Nastavte čistý formát 90 × 50 mm a přidejte 3 mm spadávky ze všech stran. Pozadí tak pokryje plochu 96 × 56 mm. Text nechte alespoň 3 mm uvnitř ořezu. Písma vložte do PDF a fotky připravte ve 300 PPI. Líc a rub uložte jako dvě samostatné stránky.",
       },
       {
         q: "Navrhnete tiskoviny, když mám jen logo?",

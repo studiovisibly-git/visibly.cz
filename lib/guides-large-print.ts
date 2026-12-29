@@ -159,7 +159,7 @@ export const largePrintGuides: Guide[] = [
         "Požádejte někoho, kdo text nezná, aby ho přečetl při běžné chůzi. Pokud se musí zastavit, zkuste nejdřív kratší text nebo silnější řez písma.",
       ] },
       { p: "Při přípravě souboru v měřítku 1 ∶ 10 odpovídají 2 cm v návrhu 20 cm na plachtě. Výšku změřte na samotném písmenu. Rámeček textu může zahrnovat i prázdný prostor nad řádkem a pod ním." },
-      { link: { label: "Jak připravit PDF pro velkoformátový tisk", href: "/tisk/velkoformatovy-tisk" } },
+      { link: { label: "Jak připravit tiskové PDF", href: "/pruvodce/jak-pripravit-data-pro-tisk" } },
       { h2: "Co musí jít přečíst už z protějšího chodníku?" },
       { p: [
         "Na nároží pražského hotelu Andante jsme vedli název na jedenáctimetrovém banneru přes několik pater. Až u vstupu si hosté přečtou jemný ",

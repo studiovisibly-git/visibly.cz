@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { finishingHref, readFinishing } from "@/lib/finishing-order";
 import { FinishingChoice, useFinishingChoice } from "./FinishingChoice";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
-  posterCount, posterFormats, posterMm, posterOrder, posterPaperHref, posterPapers, type PosterPaper,
+  maxPosterItems, posterBatch, posterCount, posterFormats, posterItem, posterMm, posterPaperHref,
+  posterPapers, readPosterSize, type PosterPaper, type PosterValues,
 } from "@/lib/poster-order";
 import { readPosterFormat } from "@/lib/poster-resolution";
 import { registerProductInquiry } from "@/lib/product-inquiry";
@@ -78,87 +79,148 @@ function PosterScale({ w, h }: { w: number; h: number }) {
   );
 }
 
-export function PosterStudy({ label }: { label: string }) {
-  const [paper, setPaper] = useState<PosterPaper>();
-  return (
-    <>
-      <PaperChoice papers={papers} initial="foto" target="#formaty" onSelect={setPaper}
-        intro="Porovnejte si tři povrchy na stejném motivu. Všimněte si hlavně odlesků na tmavém pozadí.">
-        <Link className="arrow-link" href="/tisk/billboardy-a-citylighty"><LinkLabel>Tisk do prosvětlených rámů</LinkLabel></Link>
-      </PaperChoice>
-      <PosterSize label={label} paper={paper} onSelect={setPaper} />
-    </>
-  );
+function itemLabel(item: NonNullable<ReturnType<typeof posterItem>>) {
+  const alternate = item.compare ? " nebo " + item.compare.toLocaleString("cs-CZ") : "";
+  return `${item.size} · ${item.count.toLocaleString("cs-CZ")}${alternate} ks`;
 }
 
-function PosterSize({ label, paper, onSelect }: {
-  label: string;
-  paper?: PosterPaper;
-  onSelect: (paper?: PosterPaper) => void;
-}) {
-  const [values, setValues] = useState({ width: "420", height: "594", pieces: "1", compare: "" });
+export function PosterStudy({ label }: { label: string }) {
+  const [rows, setRows] = useState<PosterValues[]>([{ width: "420", height: "594", pieces: "1", compare: "" }]);
+  const [active, setActive] = useState(0);
   const [edited, setEdited] = useState(false);
+  const editor = useRef<HTMLParagraphElement>(null);
   const { choice, setChoice, remove } = useFinishingChoice();
-  const { width, height, pieces, compare } = values;
-  const order = posterOrder(width, height, pieces, compare, paper);
+  const values = rows[active];
+  const { width, height, pieces, compare, paper } = values;
+  const items = rows.map(posterItem);
+  const order = items[active];
+  const batch = posterBatch(items);
   const w = posterMm(width), h = posterMm(height);
   const count = posterCount(pieces);
   const other = posterCount(compare);
+  const multiple = rows.length > 1;
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     setChoice(readFinishing(params, "plakat"));
+    const size = readPosterSize(params);
     const selection = readPosterFormat(params);
-    if (!selection) return;
-    const [a, b] = posterFormats[selection.format];
-    const [w, h] = selection.landscape ? [b, a] : [a, b];
-    setValues(current => ({ ...current, width: String(w), height: String(h) }));
+    if (size) {
+      setRows([size]);
+    } else if (selection) {
+      const [a, b] = posterFormats[selection.format];
+      const [w, h] = selection.landscape ? [b, a] : [a, b];
+      setRows([{ width: String(w), height: String(h), pieces: "1", compare: "" }]);
+    } else return;
     setEdited(true);
   }, [setChoice]);
 
-  // Formát vybraný v průvodci se počítá stejně jako ručně zadaný rozměr.
-  const href = finishingHref(order, choice);
+  // QR kód musí mít místo na každém plakátu. Do poptávky předáváme celý výběr najednou.
+  const problem = items.findIndex(item => !finishingHref(item, choice));
+  const href = batch && problem < 0 ? finishingHref({ ...batch.items[0], href: batch.href }, choice) : undefined;
   const selected = edited || choice ? href : paper && posterPaperHref(paper);
   useEffect(() => {
     if (selected) return registerProductInquiry(selected);
   }, [selected]);
 
-  function update(fields: Partial<typeof values>) {
-    setValues({ ...values, ...fields });
+  function update(fields: Partial<PosterValues>) {
+    setRows(rows.map((row, i) => i === active ? { ...row, ...fields } : row));
+    if (!("paper" in fields)) setEdited(true);
+  }
+
+  function edit(index: number) {
+    setActive(index);
+    requestAnimationFrame(() => {
+      editor.current?.focus({ preventScroll: true });
+      editor.current?.scrollIntoView({ block: "nearest" });
+    });
+  }
+
+  function add() {
+    // Výchozí dvojice odpovídá příkladu na stránce. Další položka nabízí dosud nepoužitý rozměr.
+    const options = ["B1", "A2", ...Object.keys(posterFormats)] as (keyof typeof posterFormats)[];
+    const next = options.find(name => !items.some(item => item?.format === name));
+    const [a, b] = posterFormats[next ?? "A2"];
+    setRows([...rows, { width: String(a), height: String(b), pieces: "1", compare: "", paper }]);
     setEdited(true);
+    edit(rows.length);
+  }
+
+  function discard(index: number) {
+    setRows(rows.filter((_, i) => i !== index));
+    edit(index < active ? active - 1 : Math.min(active, rows.length - 2));
   }
 
   return (
-    <section id="formaty" className={`container ${shared.section}`} aria-labelledby="formaty-title" data-pilot-sequence="reading">
-      <h2 className="h2" id="formaty-title" data-pilot-enter="heading">Jak velký bude váš plakát?</h2>
-      <div className={shared.layout} data-pilot-controls="" data-inquiry-clearance="">
-        <div className={shared.fields} data-pilot-enter>
-          <FinishingChoice choice={choice} remove={remove} />
-          <p>Vyberte formát nebo zadejte vlastní rozměry.</p>
-          <SheetFields values={values} update={update} w={w} h={h} count={count} other={other}
-            formats={posterFormats} legend="Formát plakátu" status="plakat-stav"
-            paper={paper} papers={posterPapers} onSelect={onSelect} />
-        </div>
-
-        <figure className={`${shared.diagram} ${styles.preview}`} data-pilot-enter>
-          <PosterScale w={w} h={h} />
-          <figcaption>{w && h ? `Plakát ${w} × ${h} mm · Postava 175 cm` : "Doplňte oba rozměry plakátu."}</figcaption>
-        </figure>
-
-        <div className={shared.result} data-pilot-enter>
-          <div id="plakat-stav" aria-live="polite" aria-atomic="true">
-            {order && !href ? <p>Zvětšete plakát tak, aby kolem QR kódu zbylo místo na ořez.</p> : order ? <>
-              <h3>{order.size} · {order.count.toLocaleString("cs-CZ")}{order.compare && ` a ${order.compare.toLocaleString("cs-CZ")}`} ks</h3>
-              <p>{Math.min(w, h) > 1600 ? "U tak velkého plakátu ověříme, jestli ho na vybraný papír vytiskneme v jednom kuse."
-                : order.compare ? "Obě množství naceníme zvlášť. V poptávce doplníte termín a místo předání."
-                : "Chcete porovnat ceny? Zadejte i druhý počet kusů. Každou variantu naceníme zvlášť."}</p>
-            </> : <p>{!w || !h ? "Oba rozměry zadejte v celých milimetrech od 1 do 99 999."
-              : count && count === other ? "Pro porovnání zadejte dvě různá množství nebo druhé pole nechte prázdné."
-              : "Zadejte celý počet kusů od 1 do 999 999. Druhé množství je volitelné."}</p>}
+    <>
+      <PaperChoice papers={papers} initial="foto" target="#formaty" onSelect={paper => update({ paper })}
+        intro="Porovnejte si tři povrchy na stejném motivu. Všimněte si hlavně odlesků na tmavém pozadí.">
+        <Link className="arrow-link" href="/tisk/billboardy-a-citylighty"><LinkLabel>Tisk do prosvětlených rámů</LinkLabel></Link>
+      </PaperChoice>
+      <section id="formaty" className={`container ${shared.section}`} aria-labelledby="formaty-title" data-pilot-sequence="reading">
+        <h2 className="h2" id="formaty-title" data-pilot-enter="heading">Jak velký bude váš plakát?</h2>
+        <div className={shared.layout} data-pilot-controls="" data-inquiry-clearance="">
+          <div className={shared.fields} data-pilot-enter>
+            <FinishingChoice choice={choice} remove={remove} hint={multiple ? "QR kód použijeme na všech formátech." : undefined} />
+            <p ref={editor} tabIndex={-1} className={styles.editing}>
+              {multiple ? `Upravujete formát ${active + 1} z ${rows.length}` : "Vyberte formát nebo zadejte vlastní rozměry."}
+            </p>
+            <SheetFields values={values} update={update} w={w} h={h} count={count} other={other}
+              formats={posterFormats} legend="Formát plakátu" status="plakat-stav"
+              paper={paper} papers={posterPapers} onSelect={paper => update({ paper })} />
+            {multiple && (
+              <ol className={styles.items} aria-label="Plakáty v poptávce">
+                {items.map((item, i) => (
+                  <li key={i}>
+                    <button type="button" className={styles.edit} aria-pressed={i === active} onClick={() => edit(i)}>
+                      <span>
+                        {i + 1}. {item ? itemLabel(item) : "Doplňte zadání"}
+                        <small>{item?.paper ? posterPapers[item.paper] : "Papír nechám na vás"}</small>
+                      </span>
+                      <span className="link-label">Upravit</span>
+                    </button>
+                    <button type="button" className={styles.discard} aria-label={`Odebrat ${i + 1}. formát`} onClick={() => discard(i)}>
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                        <path d="M4 4l12 12M4 16 16 4" />
+                      </svg>
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            )}
+            {rows.length < maxPosterItems ? (
+              <button type="button" className={styles.add} onClick={add} disabled={!href}>
+                <span aria-hidden="true">+</span>
+                <span className="link-label">Přidat další formát</span>
+              </button>
+            ) : <p>Další formáty nám připište do poptávky.</p>}
           </div>
-          {href && <Link className="btn btn--solid btn--lg" href={href} prefetch={false}>{label}</Link>}
+
+          <figure className={`${shared.diagram} ${styles.preview}`} data-pilot-enter>
+            <PosterScale w={w} h={h} />
+            <figcaption>{w && h ? `Plakát ${w} × ${h} mm · Postava 175 cm` : "Doplňte oba rozměry plakátu."}</figcaption>
+          </figure>
+
+          <div className={shared.result} data-pilot-enter>
+            <div id="plakat-stav" aria-live="polite" aria-atomic="true">
+              {problem >= 0 && problem !== active ? <p>Zkontrolujte zadání u {problem + 1}. formátu.</p>
+              : order && !href ? <p>Zvětšete plakát tak, aby kolem QR kódu zbylo místo na ořez.</p>
+              : order && batch ? <>
+                <h3>{multiple ? batch.total ? `Celkem ${batch.total.toLocaleString("cs-CZ")} ks` : "Porovnání nákladů"
+                  : itemLabel(order)}</h3>
+                <p>{batch.items.some(item => Math.min(item.w, item.h) > 1600)
+                  ? "U velkých plakátů ověříme, jestli je na vybraný papír vytiskneme v jednom kuse."
+                  : !batch.total ? "U formátů se dvěma počty kusů naceníme obě možnosti zvlášť."
+                  : multiple ? "Všechny formáty pošlete najednou. V poptávce doplníte termín a místo předání."
+                  : "Chcete porovnat ceny? Zadejte i druhý počet kusů. Každou variantu naceníme zvlášť."}</p>
+              </> : <p>{!w || !h ? "Oba rozměry zadejte v celých milimetrech od 1 do 99 999."
+                : count && count === other ? "Pro porovnání zadejte dvě různá množství nebo druhé pole nechte prázdné."
+                : "Zadejte celý počet kusů od 1 do 999 999. Druhé množství je volitelné."}</p>}
+            </div>
+            {href && <Link className="btn btn--solid btn--lg" href={href} prefetch={false}>{label}</Link>}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }
