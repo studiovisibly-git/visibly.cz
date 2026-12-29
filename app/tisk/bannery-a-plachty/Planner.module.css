@@ -2,7 +2,7 @@
   margin-top: clamp(20px, 3.6vw, 52px);
   display: grid;
   grid-template-columns: minmax(0, 1.65fr) minmax(370px, 1fr);
-  grid-template-areas: "samples samples" "view fields" "total fields";
+  grid-template-areas: "samples samples" "view fields";
   gap: 1.25rem var(--page-grid-gap);
   align-items: start;
 }
@@ -28,7 +28,7 @@
 .upload input { position: absolute; width: 100%; height: 100%; inset: 0; opacity: 0; cursor: pointer; }
 .upload:focus-within { outline: 2px solid currentColor; outline-offset: 3px; }
 .note { font-weight: 500; font-size: var(--fs-small); margin: 0; }
-.fields { grid-area: fields; }
+.fields { grid-area: fields; min-width: 0; }
 .dimensions { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.2rem; }
 .dimensions label { display: block; font-size: var(--fs-small); }
 .dimensions input {
@@ -60,9 +60,38 @@
 .options label:has(:checked) { font-weight: 700; }
 .city { width: fit-content; margin-top: .4rem; }
 .city input { border-radius: 2px; }
-.total { grid-area: total; }
-.total h3 { font-size: clamp(1.35rem, 2.3vw, 2.35rem); line-height: 1.14; }
-.total p { margin: .6rem 0 1.2rem; max-width: 52ch; font-size: clamp(1rem, 1.25vw, 1.15rem); line-height: 1.4; font-weight: 500; }
+.total { padding-top: 1.15rem; }
+.figures {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1.2rem;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.figures dt { font-size: var(--fs-small); color: var(--muted); font-weight: 500; }
+.figures dd {
+  margin: .25rem 0 0;
+  font-size: clamp(1.35rem, 2.1vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.total p {
+  margin: .8rem 0 1rem;
+  font-size: clamp(.94rem, 1.1vw, 1.04rem);
+  line-height: 1.4;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+.total a { width: 100%; padding-inline: .85rem; text-align: center; white-space: normal; line-height: 1.2; }
+
+@media (min-width: 801px) and (min-height: 691px) {
+  .display { position: sticky; top: 6rem; }
+  .display:has(.note) { position: static; }
+}
 
 /* Vždy čelní pohled. Velikost plachty se vejde do středu snímku bez změny poměru stran. */
 .scene {
@@ -154,10 +183,10 @@
 @media (max-width: 930px) {
   .planner { gap: .95rem 1.5rem; grid-template-columns: minmax(0,1fr) 335px; }
   .options { gap: 0 .85rem; }
-  .dimensions { gap: .8rem; }
+  .dimensions, .figures { gap: .8rem; }
 }
 @media (max-width: 800px) {
-  .planner { grid-template-columns: minmax(0,1fr); grid-template-areas: "samples" "view" "fields" "total"; }
+  .planner { grid-template-columns: minmax(0,1fr); grid-template-areas: "samples" "view" "fields"; }
   .display { position: sticky; top: 4.25rem; padding-top: .5rem; z-index: 2; background: var(--paper); }
   .display:has(.note) { position: static; }
   .preview { margin-inline: auto !important; width: min(100%, 48svh); }
@@ -167,8 +196,7 @@
   .samples span { flex-basis: 100%; }
   .legend { gap: 0 .5rem; margin-top: 0; font-size: .825rem; }
 
-  .total { scroll-margin-block-start: 50svh; }
-  .total { padding-top: .9rem; border-top: 1px solid var(--line); }
+  .total { scroll-margin-block-start: 50svh; padding-top: 1rem; }
   .fields input { scroll-margin-block: 48svh 12svh; }
   .options, .dimensions, .total a { scroll-margin-top: 50svh; }
 }
@@ -179,8 +207,12 @@
 }
 @media (max-width: 365px) {
   .samples { gap: 0 .58rem; font-size: .8rem; }
-  .options label, .dimensions label { font-size: .83rem; }
+  .options label, .dimensions label, .figures dt { font-size: .83rem; }
   .options { gap: 0 .6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene > img { animation: none; }
+  .sheet, .options input, .city input { transition: none; }
 }
 @media (forced-colors: active) {
   .options input, .city input { appearance: auto; }

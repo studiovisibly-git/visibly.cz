@@ -98,20 +98,27 @@ export function BannerPrice({ label }: { label: string }) {
             <input type="checkbox" checked={config.ostrava} onChange={e => change({ ostrava: e.target.checked })} />
             Plachta bude v Ostravě
           </label>}
-        </div>
-        <div className={s.total} data-pilot-enter>
-          <div aria-live="polite" aria-atomic="true">
-            {order ? <>
-              <h3>{order.count} ks{order.count > 1 ? " celkem" : ""} · {order.area} m² tisku{config.finish === "oka" && ` · ${order.hem} m lemu`}</h3>
-              <p>{order.eyelets ? `Na jednu plachtu počítáme přibližně ${order.eyelets} ${order.eyelets === 4 ? "oka" : "ok"}. Polohu doladíme podle úchytů.` :
-                config.finish === "tunel" ? "V poptávce uveďte průměr tyče a stranu, na které má být tunel." :
-                "Pošlete fotku místa. Navrhneme, jak plachtu upevnit."}{" "}
-                {order.short > 320 ? "Plachtu rozdělíme na díly a před tiskem ukážeme polohu spojů." :
-                  order.short === 320 ? "U šířky 3,2 m ověříme rezervu na zakončení." : ""}
-              </p>
-            </> : <p role="alert">Vyplňte šířku a výšku od 0,1 do 99 999,9 cm s nejvýš jedním desetinným místem a celý počet kusů od 1 do 9 999.</p>}
+          <div className={s.total}>
+            <h3 className="sr-only">Souhrn zakázky</h3>
+            <div aria-live="polite" aria-atomic="true">
+              {order ? <>
+                <dl className={s.figures}>
+                  <div><dt>Počet</dt><dd>{order.count.toLocaleString("cs-CZ")} ks</dd></div>
+                  <div><dt>Tisk celkem</dt><dd>{order.area} m²</dd></div>
+                  {config.finish === "oka" && <div><dt>Lem celkem</dt><dd>{order.hem} m</dd></div>}
+                </dl>
+                <p>{order.eyelets
+                  ? `Na jednu plachtu vychází přibližně ${order.eyelets.toLocaleString("cs-CZ")} ${order.eyelets === 4 ? "oka" : "ok"}.`
+                  : config.finish === "tunel" ? "Připište do poptávky průměr tyče a stranu, na které má být tunel."
+                  : config.finish === "oka" ? "Rozestup ok navrhneme podle místa a způsobu uchycení."
+                  : "Pošlete fotku místa. Navrhneme, jak plachtu upevnit."}{" "}
+                  {order.short > 320 ? "Před tiskem vám ukážeme, kudy povedou spoje." :
+                    order.short === 320 ? "U šířky 3,2 m ověříme rezervu na zakončení." : ""}
+                </p>
+              </> : <p>Vyplňte šířku a výšku od 0,1 do 99 999,9 cm s nejvýš jedním desetinným místem a celý počet kusů od 1 do 9 999.</p>}
+            </div>
+            {order && <Link className="btn btn--solid btn--lg" prefetch={false} href={order.href}>{label}</Link>}
           </div>
-          {order && <Link className="btn btn--solid btn--lg" prefetch={false} href={order.href}>{label}</Link>}
         </div>
       </div>
       <div className={sizes.methods} data-pilot-sequence="reading">
