@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 
 export const routes = {
   firma: {
@@ -25,14 +25,25 @@ export type Scene = "lobby" | "lift" | "turn" | "door" | "gate" | "yard" | "hall
 function Plate({ x, y, w, h, color, children }: {
   x: number; y: number; w: number; h: number; color: string; children: ReactNode;
 }) {
+  const id = useId();
   return (
     <g transform={`translate(${x} ${y})`} fill="#fffaf0" fontWeight="600" letterSpacing="-.025em">
+      <defs>
+        <linearGradient id={id + "-sheen"} x2="1" y2=".6">
+          <stop stopColor="#fff" stopOpacity=".14" />
+          <stop offset=".58" stopColor="#fff" stopOpacity="0" />
+          <stop offset="1" stopOpacity=".13" />
+        </linearGradient>
+        <linearGradient id={id + "-steel"} x2=".5" y2="1">
+          <stop stopColor="#b0afa9" /><stop offset=".4" stopColor="#fcf7ed" /><stop offset="1" stopColor="#676762" />
+        </linearGradient>
+      </defs>
       <rect x="1" y="4" width={w} height={h} rx="6" fill="#19201c" />
       <rect width={w} height={h} rx="6" fill={color} />
-      <rect width={w} height={h} rx="6" fill="url(#way-sheen)" />
+      <rect width={w} height={h} rx="6" fill={`url(#${id}-sheen)`} />
       {children}
       {[14, w - 14].flatMap(cx => [14, h - 14].map(cy =>
-        <circle key={cx + "-" + cy} cx={cx} cy={cy} r="4" stroke="#181911" strokeWidth="1.25" fill="url(#way-steel)" />
+        <circle key={cx + "-" + cy} cx={cx} cy={cy} r="4" stroke="#181911" strokeWidth="1.25" fill={`url(#${id}-steel)`} />
       ))}
     </g>
   );
@@ -48,16 +59,6 @@ export function Signs({ type, scene }: { type: ObjectType; scene: Scene }) {
   const yard = scene === "yard";
   return (
     <svg viewBox="0 0 1200 800" aria-hidden="true">
-      <defs>
-        <linearGradient id="way-sheen" x2="1" y2=".6">
-          <stop stopColor="#fff" stopOpacity=".14" />
-          <stop offset=".58" stopColor="#fff" stopOpacity="0" />
-          <stop offset="1" stopOpacity=".13" />
-        </linearGradient>
-        <linearGradient id="way-steel" x2=".5" y2="1">
-          <stop stopColor="#b0afa9" /><stop offset=".4" stopColor="#fcf7ed" /><stop offset="1" stopColor="#676762" />
-        </linearGradient>
-      </defs>
       {scene === "lobby" && (
         <Plate x={64} y={128} w={374} h={418} color={color}>
           <text x="30" y="69" fontSize="39">Podlaží</text>
@@ -102,7 +103,7 @@ export function Signs({ type, scene }: { type: ObjectType; scene: Scene }) {
         <text fill={color} x={397} y={307} textAnchor="middle" fontSize="114" fontWeight="700">{number}</text>
         <Plate x={678} y={230} w={350} h={174} color={color}>
           <text x="29" y="84" fontSize="82">{number}</text>
-          <text x="30" y="137" fontSize="34">{plaque}</text>
+          <text x="30" y="137" fontSize="32">{plaque}</text>
         </Plate>
       </>}
       {scene === "gate" && (
