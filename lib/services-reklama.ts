@@ -31,6 +31,7 @@ export const reklamaServices: ServicePage[] = [
       {
         q: "Jak velká má být cedule nad vchodem?",
         a: "Změřte šířku volné plochy a vyfoťte vchod z místa, kde ho lidé začínají hledat. Do fotky zasadíme návrh v poměru k výloze a dveřím. Když vedle názvu zbývá málo místa, přesuneme seznam služeb na výlohu.",
+        guide: { label: "Vyzkoušet velikost písma na dálku", href: "/pruvodce/velikost-pisma-na-banner" },
       },
       {
         q: "Co když máme zateplenou fasádu?",
@@ -43,6 +44,7 @@ export const reklamaServices: ServicePage[] = [
       {
         q: "Stačí vám logo, nebo potřebujete hotovou grafiku?",
         a: "Stačí logo, text a fotka místa. Logo ideálně pošlete v křivkách jako PDF nebo SVG. Připravíme rozvržení a před tiskem vám pošleme náhled ke schválení.",
+        guide: { label: "Jaký formát loga poslat", href: "/pruvodce/jaky-format-loga-poslat-do-tiskarny" },
       },
       {
         q: "Můžu si ceduli namontovat sám?",
@@ -51,9 +53,9 @@ export const reklamaServices: ServicePage[] = [
     ],
     guides: [
       { label: "UV tisk na desku, nebo polep fólií?", href: "/pruvodce/uv-tisk-na-desku-nebo-polep" },
-      { label: "Jaký materiál na reklamní ceduli", href: "/pruvodce/jaky-material-na-reklamni-ceduli" },
       { label: "Jak označit provozovnu", href: "/pruvodce/jak-oznacit-provozovnu" },
       { label: "Světelná reklama nebo cedule", href: "/pruvodce/svetelna-reklama-nebo-cedule" },
+      { label: "Co si ověřit u výrobce reklamy", href: "/pruvodce/jak-poznat-dobrou-tiskarnu-reklamni-vyrobu" },
     ],
     finalTitle: "Kam přijde vaše cedule?",
     finalText: "Pošlete nám fotku z ulice a jednu zblízka. Navrhneme rozměr, materiál i uchycení a spočítáme cenu.",
@@ -109,6 +111,8 @@ export const reklamaServices: ServicePage[] = [
     guides: [
       { label: "Světelná reklama, nebo cedule?", href: "/pruvodce/svetelna-reklama-nebo-cedule" },
       { label: "Jak označit provozovnu", href: "/pruvodce/jak-oznacit-provozovnu" },
+      { label: "Jak velký nápis přečtete přes ulici", href: "/pruvodce/velikost-pisma-na-banner" },
+      { label: "Jaký formát loga poslat do výroby", href: "/pruvodce/jaky-format-loga-poslat-do-tiskarny" },
     ],
     finalTitle: "Kde vás mají najít?",
     finalText: "Vyfoťte vchod ze směru, odkud chodí zákazníci. Přidejte město, přibližnou šířku, výšku nad zemí a informaci, jestli je poblíž přívod elektřiny. Navrhneme provedení a spočítáme cenu.",
@@ -159,11 +163,13 @@ export const reklamaServices: ServicePage[] = [
       {
         q: "Jak určíte velikost loga na recepci?",
         a: "Vyfoťte stěnu od vchodu i z místa, kde se návštěvník zastaví u pultu. Přidejte šířku stěny nebo recepčního pultu. Do snímku zasadíme návrh, abyste mohli posoudit velikost loga i volný prostor kolem něj.",
+        guide: { label: "Zkouška čitelnosti nápisu na dálku", href: "/pruvodce/velikost-pisma-na-banner" },
       },
     ],
     guides: [
       { label: "V jakém formátu poslat logo", href: "/pruvodce/jaky-format-loga-poslat-do-tiskarny" },
       { label: "Jak označit provozovnu", href: "/pruvodce/jak-oznacit-provozovnu" },
+      { label: "Kdy se vyplatí nápis rozsvítit", href: "/pruvodce/svetelna-reklama-nebo-cedule" },
     ],
     finalTitle: "Kam přijde vaše logo?",
     finalText: "Pošlete nám logo a fotku stěny. Připište město a přibližnou šířku nápisu. Navrhneme provedení a spočítáme cenu výroby i montáže.",
@@ -198,6 +204,7 @@ export const reklamaServices: ServicePage[] = [
       {
         q: "Jak poznám, jak velký nápis potřebuji?",
         a: "Postavte se tam, odkud zákazníci poprvé hledají vaši provozovnu. Vyfoťte ji bez přiblížení a připište odhad vzdálenosti. Když změříte třeba šířku dveří, můžeme na fotce ukázat velikost nápisu v poměru k domu.",
+        guide: { label: "Ověřit čitelnost nápisu na dálku", href: "/pruvodce/velikost-pisma-na-banner" },
       },
       {
         q: "Kdy dát na fasádu výstrč?",
@@ -210,6 +217,7 @@ export const reklamaServices: ServicePage[] = [
       {
         q: "Je na plot lepší reklamní plachta, nebo pevná cedule?",
         a: "Na sezónní nabídku se hodí banner, který po akci snadno vyměníte. Pro stálé označení firmy u brány zvažte desku. Pošlete také fotku zadní strany plotu, abychom viděli sloupky a příčky.",
+        guide: { label: "Porovnat materiály na ceduli", href: "/pruvodce/jaky-material-na-reklamni-ceduli" },
       },
       {
         q: "Co když potřebujeme souhlas s umístěním reklamy?",
@@ -227,6 +235,9 @@ export const reklamaServices: ServicePage[] = [
     guides: [
       { label: "Jak označit provozovnu", href: "/pruvodce/jak-oznacit-provozovnu" },
       { label: "Jak vybrat reklamní banner", href: "/pruvodce/jak-vybrat-reklamni-banner" },
+      { label: "Kdy má smysl světelná reklama", href: "/pruvodce/svetelna-reklama-nebo-cedule" },
+      { label: "Jak využít výlohu a vstupní dveře", href: "/pruvodce/co-dat-na-vylohu-provozovny" },
+      { label: "Jak vybrat dodavatele reklamy", href: "/pruvodce/jak-poznat-dobrou-tiskarnu-reklamni-vyrobu" },
     ],
     finalTitle: "Odkud vás mají vidět?",
     finalText: "Pošlete město, fotku provozovny a napište, co má zákazník u vás najít. Navrhneme umístění a spočítáme cenu výroby i montáže.",
@@ -261,6 +272,7 @@ export const reklamaServices: ServicePage[] = [
       {
         q: "Stačí nám jen logo na stěnu za recepcí. Můžeme poptat i to?",
         a: "Ano. Změřte šířku volné stěny a vyfoťte ji i s pultem z místa, odkud přichází návštěva. Do fotky zakreslíme velikost a polohu loga. U podsvícených písmen s vámi projdeme i přívod elektřiny.",
+        guide: { label: "Jaký formát loga poslat do výroby", href: "/pruvodce/jaky-format-loga-poslat-do-tiskarny" },
       },
       {
         q: "Jak označit skleněnou zasedačku a zachovat světlo?",
@@ -281,6 +293,8 @@ export const reklamaServices: ServicePage[] = [
     ],
     guides: [
       { label: "Jak označit provozovnu", href: "/pruvodce/jak-oznacit-provozovnu" },
+      { label: "Jaký materiál na ceduli k recepci", href: "/pruvodce/jaky-material-na-reklamni-ceduli" },
+      { label: "Přímý tisk na desku, nebo fólie?", href: "/pruvodce/uv-tisk-na-desku-nebo-polep" },
       { label: "Reklamní výroba pro Ostravu", href: "/reklama-ostrava" },
     ],
     finalTitle: "Co uvidí lidé ode dveří?",
@@ -332,6 +346,7 @@ export const reklamaServices: ServicePage[] = [
       {
         q: "Umíte navázat na naše logo, barvy a písmo?",
         a: "Ano. Pošlete grafický manuál nebo ukázku současného značení. Na jedné tabulce si ověříme kontrast, velikost písma a délku nejdelšího názvu. Pak stejná pravidla použijeme pro celou sérii.",
+        guide: { label: "Jak připravit logo pro výrobu tabulek", href: "/pruvodce/jaky-format-loga-poslat-do-tiskarny" },
       },
       {
         q: "Můžeme doplnit jen jedno patro nebo část areálu?",
@@ -353,6 +368,7 @@ export const reklamaServices: ServicePage[] = [
     guides: [
       { label: "Jak označit provozovnu", href: "/pruvodce/jak-oznacit-provozovnu" },
       { label: "Jak vybrat materiál na ceduli", href: "/pruvodce/jaky-material-na-reklamni-ceduli" },
+      { label: "Přímý tisk, nebo výměnné nápisy?", href: "/pruvodce/uv-tisk-na-desku-nebo-polep" },
     ],
     finalTitle: "Kde se lidé ptají na cestu?",
     finalText: "Pošlete nám fotku toho místa nebo půdorys. Navrhneme, kam dát směrovky a které údaje nechat výměnné.",
@@ -457,7 +473,10 @@ export const reklamaServices: ServicePage[] = [
         a: "Podle textilu a velikosti potisku — orientačně od nižších stovek korun za kus včetně trika. S počtem kusů cena klesá. Napište počty, vrátíme kalkulaci.",
       },
     ],
-    guides: [{ label: "Jak vybrat potisk textilu pro firmu", href: "/pruvodce/jak-vybrat-potisk-textilu-pro-firmu" }],
+    guides: [
+      { label: "Jak vybrat potisk textilu pro firmu", href: "/pruvodce/jak-vybrat-potisk-textilu-pro-firmu" },
+      { label: "Logo na světlé a tmavé tričko", href: "/pruvodce/jaky-format-loga-poslat-do-tiskarny" },
+    ],
     works: ["ps-green"],
     finalTitle: "Oblečte tým do vlastních barev.",
     finalCta: "Poptat potisk textilu",
@@ -510,6 +529,7 @@ export const reklamaServices: ServicePage[] = [
     ],
     guides: [
       { label: "V jakém formátu poslat logo", href: "/pruvodce/jaky-format-loga-poslat-do-tiskarny" },
+      { label: "Jak k dárkům vybrat firemní textil", href: "/pruvodce/jak-vybrat-potisk-textilu-pro-firmu" },
       { label: "Potisk vlastních předmětů", href: "/tisk/potisk-predmetu" },
     ],
     finalTitle: "Komu uděláte radost?",

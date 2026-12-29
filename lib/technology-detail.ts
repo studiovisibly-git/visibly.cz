@@ -76,8 +76,8 @@ export const technologyDetails: Record<string, TechnologyDetailContent> = {
       intro: "Podle místa vybereme nosnou desku, podle montáže navrhneme hranu a otvory.",
       items: [
         { title: "Na fasádu nebo k vjezdu", text: "Hliníková kompozitní deska drží rovinu. Rozměr panelu, umístění otvorů i kotvení sladíme s podkladem.", detail: { label: "Materiál", value: "Dibond, hliníkový kompozit" }, links: [{ label: "Reklamní cedule", href: "/reklama/reklamni-cedule" }, { label: "Přímý tisk, nebo polep?", href: "/pruvodce/uv-tisk-na-desku-nebo-polep" }] },
-        { title: "Ke dveřím a na rozcestí", text: "Čísla pokojů, směrovky a názvy místností vyrobíme v jedné sérii. Pro další patro stačí doplnit seznam.", detail: { label: "Materiál", value: "Kompozit, plexisklo" }, links: [{ label: "Orientační systémy", href: "/reklama/orientacni-systemy" }] },
-        { title: "Do vitríny a prodejny", text: "Lehké desky se hodí na krátkou kampaň. Na čirém plexiskle můžeme část grafiky nechat průhlednou.", detail: { label: "Materiál", value: "Pěněné PVC, plexisklo, výstavní deska" }, links: [{ label: "POS materiály", href: "/tisk/pos-materialy" }] },
+        { title: "Ke dveřím a na rozcestí", text: "Čísla pokojů, směrovky a názvy místností vyrobíme v jedné sérii. Pro další patro stačí doplnit seznam.", detail: { label: "Materiál", value: "Kompozit, plexisklo" }, links: [{ label: "Orientační systémy", href: "/reklama/orientacni-systemy" }, { label: "Jak označit provozovnu", href: "/pruvodce/jak-oznacit-provozovnu" }] },
+        { title: "Do vitríny a prodejny", text: "Lehké desky se hodí na krátkou kampaň. Na čirém plexiskle můžeme část grafiky nechat průhlednou.", detail: { label: "Materiál", value: "Pěněné PVC, plexisklo, výstavní deska" }, links: [{ label: "POS materiály", href: "/tisk/pos-materialy" }, { label: "Jak zvolit materiál cedule", href: "/pruvodce/jaky-material-na-reklamni-ceduli" }] },
       ],
     },
     capacity: {
@@ -127,8 +127,8 @@ export const technologyDetails: Record<string, TechnologyDetailContent> = {
       intro: "Z fotografie místa vyčteme měřítko, způsob uchycení i směr, odkud lidé přicházejí.",
       items: [
         { title: "Na plot nebo mezi sloupy", text: "Plnou plachtu zakončíme zesíleným lemem s oky nebo tunelem pro tyč. Typ a rozteč uchycení určíme podle místa.", detail: { label: "Materiál", value: "Plná bannerovina, neprůsvitný blockout" }, links: [{ label: "Bannery a plachty", href: "/tisk/bannery-a-plachty" }, { label: "Zkouška čitelnosti banneru", href: "/pruvodce/velikost-pisma-na-banner" }] },
-        { title: "Na lešení nebo fasádu", text: "Pro rozměrnou plochu vystavenou větru prověříme síťovinu mesh a dělení na díly. Uchycení sladíme s konstrukcí.", detail: { label: "Materiál", value: "Síťovina mesh" }, links: [{ label: "Venkovní reklama", href: "/reklama/venkovni-reklama" }] },
-        { title: "Do billboardu nebo citylightu", text: "Do světelného boxu patří prosvětlovací médium. U billboardu připravíme díly a přesahy podle požadavků provozovatele.", detail: { label: "Podklady k ploše", value: "Viditelný formát, přesahy a specifikace provozovatele" }, links: [{ label: "Billboardy a citylighty", href: "/tisk/billboardy-a-citylighty" }] },
+        { title: "Na lešení nebo fasádu", text: "Pro rozměrnou plochu vystavenou větru prověříme síťovinu mesh a dělení na díly. Uchycení sladíme s konstrukcí.", detail: { label: "Materiál", value: "Síťovina mesh" }, links: [{ label: "Venkovní reklama", href: "/reklama/venkovni-reklama" }, { label: "Jak vybrat reklamní plachtu", href: "/pruvodce/jak-vybrat-reklamni-banner" }] },
+        { title: "Do billboardu nebo citylightu", text: "Do světelného boxu patří prosvětlovací médium. U billboardu připravíme díly a přesahy podle požadavků provozovatele.", detail: { label: "Podklady k ploše", value: "Viditelný formát, přesahy a specifikace provozovatele" }, links: [{ label: "Billboardy a citylighty", href: "/tisk/billboardy-a-citylighty" }, { label: "Příprava tiskových dat", href: "/pruvodce/jak-pripravit-data-pro-tisk" }] },
       ],
     },
     capacity: {
@@ -177,8 +177,8 @@ export const technologyDetails: Record<string, TechnologyDetailContent> = {
       title: ["Co chcete", "potisknout?"],
       intro: "Záleží na vrchní ploše, její úpravě i na tom, zda předmět bezpečně uložíme do tiskové polohy.",
       items: [
-        { title: "Dárek nebo předmět se jménem", text: "Krabičku, pouzdro nebo dřevěný předmět potiskneme na dostupné rovné části. Pro různé příjemce stačí společný motiv a seznam jmen.", detail: { label: "Co změřit", value: "Plochou část určenou pro logo" }, links: [{ label: "Reklamní předměty", href: "/reklama/reklamni-predmety" }] },
-        { title: "Štítek, plaketu nebo jmenovku", text: "Na čirém nebo tmavém podkladu pomůže bílá vrstva. U kovu, skla a upraveného plastu nejprve ověříme přilnavost.", detail: { label: "Povrchy", value: "Kov, plexisklo, sklo nebo dřevo" }, links: [{ label: "Orientační systémy", href: "/reklama/orientacni-systemy" }] },
+        { title: "Dárek nebo předmět se jménem", text: "Krabičku, pouzdro nebo dřevěný předmět potiskneme na dostupné rovné části. Pro různé příjemce stačí společný motiv a seznam jmen.", detail: { label: "Co změřit", value: "Plochou část určenou pro logo" }, links: [{ label: "Reklamní předměty", href: "/reklama/reklamni-predmety" }, { label: "V jakém formátu poslat logo", href: "/pruvodce/jaky-format-loga-poslat-do-tiskarny" }] },
+        { title: "Štítek, plaketu nebo jmenovku", text: "Na čirém nebo tmavém podkladu pomůže bílá vrstva. U kovu, skla a upraveného plastu nejprve ověříme přilnavost.", detail: { label: "Povrchy", value: "Kov, plexisklo, sklo nebo dřevo" }, links: [{ label: "Orientační systémy", href: "/reklama/orientacni-systemy" }, { label: "Jak vyzkoušet QR kód na štítku", href: "/pruvodce/velikost-qr-kodu-pro-tisk" }] },
         { title: "Vzorek pro schválení série", text: "Vyzkoušíme umístění loga, podání barev i lak na jednom skutečném kusu. Schválený vzorek pak použijeme při kontrole série.", links: [{ label: "Potisk vlastních předmětů", href: "/tisk/potisk-predmetu" }] },
       ],
     },
@@ -224,10 +224,10 @@ export const technologyDetails: Record<string, TechnologyDetailContent> = {
       title: ["Na co přijde", "váš nápis?"],
       intro: "Sklo, lakovaná karoserie a pracovní tričko potřebují rozdílnou fólii i postup přenosu.",
       items: [
-        { title: "Provozní doba na výlohu", text: "Jednobarevný text nechá sklo mezi písmeny volné. Pískovaná fólie přidá matný efekt a pomůže označit prosklené dveře.", detail: { label: "Materiál", value: "Barevná nebo pískovaná samolepicí fólie" }, links: [{ label: "Polepy výloh", href: "/polepy/polepy-vyloh" }] },
-        { title: "Logo na auto nebo dodávku", text: "Na lak vybereme fólii podle členitosti karoserie. Telefon a adresu lze dodat na společné přenosové fólii.", detail: { label: "Co poslat", value: "Logo a fotografii místa na voze" }, links: [{ label: "Polepy dodávek", href: "/polepy/polepy-dodavek" }] },
-        { title: "Samolepky do tvaru", text: "Fotografii či vícebarevnou grafiku nejdřív vytiskneme. Plotr pak vyřízne konturu kolem každého motivu a samolepky zůstanou na archu.", links: [{ label: "Jak připravit konturu", href: "/pruvodce/jak-pripravit-samolepku-na-vyrez" }, { label: "Samolepky a fólie", href: "/tisk/samolepky-a-folie" }] },
-        { title: "Jméno nebo číslo na textil", text: "Hladký flex a sametový flock nabídnou odlišný povrch. Materiál vybereme podle textilie a výsledné velikosti znaku.", links: [{ label: "Reklamní textil", href: "/reklama/reklamni-textil" }] },
+        { title: "Provozní doba na výlohu", text: "Jednobarevný text nechá sklo mezi písmeny volné. Pískovaná fólie přidá matný efekt a pomůže označit prosklené dveře.", detail: { label: "Materiál", value: "Barevná nebo pískovaná samolepicí fólie" }, links: [{ label: "Polepy výloh", href: "/polepy/polepy-vyloh" }, { label: "Co dát na výlohu a co na dveře", href: "/pruvodce/co-dat-na-vylohu-provozovny" }] },
+        { title: "Logo na auto nebo dodávku", text: "Na lak vybereme fólii podle členitosti karoserie. Telefon a adresu lze dodat na společné přenosové fólii.", detail: { label: "Co poslat", value: "Logo a fotografii místa na voze" }, links: [{ label: "Polepy dodávek", href: "/polepy/polepy-dodavek" }, { label: "Jak připravit logo na řezání", href: "/pruvodce/jaky-format-loga-poslat-do-tiskarny" }] },
+        { title: "Samolepky do tvaru", text: "Fotografii či vícebarevnou grafiku nejdřív vytiskneme. Plotr pak vyřízne konturu kolem každého motivu a samolepky zůstanou na archu.", links: [{ label: "Jak připravit konturu", href: "/pruvodce/jak-pripravit-samolepku-na-vyrez" }, { label: "Samolepky a fólie", href: "/tisk/samolepky-a-folie" }, { label: "Jak změřit etiketu na lahev", href: "/pruvodce/jak-zmerit-etiketu-na-lahev-nebo-sklenici" }] },
+        { title: "Jméno nebo číslo na textil", text: "Hladký flex a sametový flock nabídnou odlišný povrch. Materiál vybereme podle textilie a výsledné velikosti znaku.", links: [{ label: "Reklamní textil", href: "/reklama/reklamni-textil" }, { label: "Jak vybrat potisk textilu", href: "/pruvodce/jak-vybrat-potisk-textilu-pro-firmu" }] },
       ],
     },
     capacity: {

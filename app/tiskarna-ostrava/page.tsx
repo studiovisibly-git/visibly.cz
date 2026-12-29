@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ServiceGuides } from "@/components/ServiceGuides";
 import { CircleFaq } from "@/components/CircleFaq";
 import { CircleMotion } from "@/components/CircleMotion";
 import { JsonLd } from "@/components/JsonLd";
@@ -173,6 +174,12 @@ export default function TiskarnaOstravaPage() {
           <SectionHead circleMotion title="Jak naceníme velkoformátový tisk?" />
           <p data-pilot-enter>U dvou plachet 3 × 1 m na plot počítáme 6 m² tisku a 16 metrů lemu po obvodu. Počet ok závisí na způsobu zavěšení. Dopravu a montáž v nabídce vyčíslíme zvlášť.</p>
           <Link className="arrow-link" data-pilot-enter href="/tisk/bannery-a-plachty#cena"><LinkLabel>Spočítat plochu a lem</LinkLabel></Link>
+          <ServiceGuides items={[
+            { label: "Jak připravit data pro tisk", href: "/pruvodce/jak-pripravit-data-pro-tisk" },
+            { label: "Jak vybrat reklamní banner", href: "/pruvodce/jak-vybrat-reklamni-banner" },
+            { label: "Jak velké písmo dát na plachtu", href: "/pruvodce/velikost-pisma-na-banner" },
+            { label: "Co si ověřit u tiskárny", href: "/pruvodce/jak-poznat-dobrou-tiskarnu-reklamni-vyrobu" },
+          ]} />
         </div>
         <CircleFaq items={faq} name="tiskarna-ostrava" inSequence />
       </section>

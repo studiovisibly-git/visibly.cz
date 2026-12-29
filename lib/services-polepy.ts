@@ -26,6 +26,7 @@ export const polepyServices: ServicePage[] = [
       {
         q: "Potřebuji vlastní grafický návrh?",
         a: "Stačí nám logo, obor a kontakt, který chcete na voze uvést. Na fotce vám ukážeme, jak bude nápis velký a kde ho rozdělí spára mezi dveřmi. Fólii začneme vyrábět po vašem schválení.",
+        guide: { label: "Jaké logo poslat na polep auta", href: "/pruvodce/jaky-format-loga-poslat-do-tiskarny" },
       },
       {
         q: "Mám na dveřích staré logo. Co s ním?",
@@ -47,6 +48,7 @@ export const polepyServices: ServicePage[] = [
     guides: [
       { label: "Jak připravit auto před polepem", href: "/pruvodce/jak-pripravit-auto-pred-polepem" },
       { label: "Péče a životnost fólie", href: "/pruvodce/jak-dlouho-vydrzi-polep-auta" },
+      { label: "Matná, nebo lesklá laminace polepu?", href: "/pruvodce/matna-nebo-leskla-laminace" },
       { label: "Jak vzniká řezaná grafika", href: "/polepy/rezana-grafika" },
     ],
     finalTitle: "Jaké auto polepíme?",
@@ -85,6 +87,7 @@ export const polepyServices: ServicePage[] = [
       {
         q: "Co když má každá dodávka jinou barvu?",
         a: "Na světlém a tmavém laku můžeme použít dvě barevné varianty loga. Když mají mít vozy i stejnou barvu karoserie, spočítáme celopolep pro každý model zvlášť.",
+        guide: { label: "Logo na světlém a tmavém podkladu", href: "/pruvodce/jaky-format-loga-poslat-do-tiskarny" },
       },
       {
         q: "Musíme předem sundat starou reklamu?",
@@ -97,8 +100,9 @@ export const polepyServices: ServicePage[] = [
     ],
     guides: [
       { label: "Jak připravit vůz před polepem", href: "/pruvodce/jak-pripravit-auto-pred-polepem" },
-      { label: "Řezaná loga a nápisy", href: "/polepy/rezana-grafika" },
       { label: "Jak dlouho polep vydrží", href: "/pruvodce/jak-dlouho-vydrzi-polep-auta" },
+      { label: "Co chrání potištěnou fólii při mytí", href: "/pruvodce/matna-nebo-leskla-laminace" },
+      { label: "Řezaná loga a nápisy", href: "/polepy/rezana-grafika" },
     ],
     finalTitle: "Kolik vozů polepíme?",
     finalText: "Pošlete seznam modelů, počet kusů od každého a termíny, kdy se bez nich obejdete. Každý typ vyfoťte z obou boků a zezadu. Vložte odkaz na fotky nebo je přiložte k odpovědi na potvrzovací e-mail.",
@@ -128,6 +132,7 @@ export const polepyServices: ServicePage[] = [
       {
         q: "Můžu objednat jen logo a otevírací dobu na dveře?",
         a: "Ano. Pošlete logo, přesné znění otevírací doby a fotku celých dveří včetně kliky. Písmena vyřežeme z fólie bez pozadí. Když se otevírací doba změní, vyměníme jen příslušný řádek.",
+        guide: { label: "Jak připravit logo na řezání z fólie", href: "/pruvodce/jaky-format-loga-poslat-do-tiskarny" },
       },
       {
         q: "Jak zastínit výlohu a nepřijít o denní světlo?",
@@ -156,6 +161,9 @@ export const polepyServices: ServicePage[] = [
     ],
     guides: [
       { label: "Co dát na výlohu provozovny", href: "/pruvodce/co-dat-na-vylohu-provozovny" },
+      { label: "Jak označit vchod do provozovny", href: "/pruvodce/jak-oznacit-provozovnu" },
+      { label: "Ověřit čitelnost nápisu přes ulici", href: "/pruvodce/velikost-pisma-na-banner" },
+      { label: "Kdy na tištěnou fólii přidat laminaci", href: "/pruvodce/matna-nebo-leskla-laminace" },
       { label: "Řezaná loga a nápisy", href: "/polepy/rezana-grafika" },
       { label: "Polepy skel v interiéru", href: "/polepy/interierove-polepy" },
     ],
@@ -206,6 +214,9 @@ export const polepyServices: ServicePage[] = [
     ],
     guides: [
       { label: "Jak označit provozovnu", href: "/pruvodce/jak-oznacit-provozovnu" },
+      { label: "Jak rozvrhnout nápisy na skle", href: "/pruvodce/co-dat-na-vylohu-provozovny" },
+      { label: "Matná, nebo lesklá ochrana tisku?", href: "/pruvodce/matna-nebo-leskla-laminace" },
+      { label: "Jak připravit logo na skleněnou příčku", href: "/pruvodce/jaky-format-loga-poslat-do-tiskarny" },
       { label: "Polep výlohy z ulice", href: "/polepy/polepy-vyloh" },
       { label: "Označení celého interiéru", href: "/reklama/interierova-reklama" },
     ],
@@ -237,6 +248,7 @@ export const polepyServices: ServicePage[] = [
       {
         q: "Co je řezaná grafika?",
         a: "Nůž plotru vyřízne do samolepicí fólie obrys každého písmene nebo znaku. Okolní fólii a vnitřky písmen ručně vybereme. Po nalepení tak mezi tahy loga zůstane vidět původní sklo, lak nebo povrch cedule.",
+        guide: { label: "Které fólie potřebují laminaci", href: "/pruvodce/matna-nebo-leskla-laminace" },
       },
       {
         q: "Mám jen logo v JPG nebo PNG. Stačí to?",
@@ -249,6 +261,7 @@ export const polepyServices: ServicePage[] = [
       {
         q: "Umíte vyřezat logo ve více barvách?",
         a: "Každý odstín vyřízneme ze samostatné fólie a díly při lepení sesadíme. Firemní barvu porovnáme se vzorníkem. U barevných přechodů nebo odstínu, který ve fóliích chybí, doporučíme tisk s ořezem.",
+        guide: { label: "Jak připravit obrys tištěné samolepky", href: "/pruvodce/jak-pripravit-samolepku-na-vyrez" },
       },
       {
         q: "Dá se nápis nalepit zevnitř výlohy?",
@@ -269,6 +282,10 @@ export const polepyServices: ServicePage[] = [
     ],
     guides: [
       { label: "Co dát na výlohu provozovny", href: "/pruvodce/co-dat-na-vylohu-provozovny" },
+      { label: "Jak označit vstup do provozovny", href: "/pruvodce/jak-oznacit-provozovnu" },
+      { label: "Kdy zvolit polep cedule", href: "/pruvodce/uv-tisk-na-desku-nebo-polep" },
+      { label: "Spočítat cenu polepu auta", href: "/pruvodce/kolik-stoji-polep-auta" },
+      { label: "Jak dlouho vydrží nápis na autě", href: "/pruvodce/jak-dlouho-vydrzi-polep-auta" },
       { label: "Polepy aut", href: "/polepy/polepy-aut" },
       { label: "Polepy v interiéru", href: "/polepy/interierove-polepy" },
       { label: "Reklamní cedule", href: "/reklama/reklamni-cedule" },

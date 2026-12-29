@@ -85,14 +85,17 @@ const faq = [
   {
     q: "Potřebuji znát technologii?",
     a: "Stačí říct, co má vzniknout a kde to budete používat. Materiál, stroj a dokončení navrhneme podle toho.",
+    guide: { label: "Jak poznat dobrou tiskárnu", href: "/pruvodce/jak-poznat-dobrou-tiskarnu-reklamni-vyrobu" },
   },
   {
     q: "Co ověříte v tiskových datech?",
     a: "Zkontrolujeme rozlišení, spadávky, barevnost a řezací křivky. Pokud něco potřebuje upravit, ozveme se před výrobou.",
+    guide: { label: "Jak připravit data pro tisk", href: "/pruvodce/jak-pripravit-data-pro-tisk" },
   },
   {
     q: "Kdy má smysl laminace?",
     a: "Především tam, kde se grafika myje, odírá nebo je dlouhodobě venku. Typickým příkladem jsou polepy nebo často používané tiskoviny.",
+    guide: { label: "Porovnat matnou a lesklou laminaci", href: "/pruvodce/matna-nebo-leskla-laminace" },
   },
   {
     q: "Kam přijedete s montáží?",

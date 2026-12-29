@@ -131,7 +131,12 @@ export default function ReklamniPlochyPage() {
 
       <Production />
 
-      <RegionalQuestions {...{ path, description, offers, faq }} area={[{ "@type": "City", name: "Opava" }]}
+      <RegionalQuestions {...{ path, description, offers, faq }}
+        guides={[
+          { label: "Jak velký nápis přečtete z dálky", href: "/pruvodce/velikost-pisma-na-banner" },
+          { label: "Jak vybrat a uchytit plachtu", href: "/pruvodce/jak-vybrat-reklamni-banner" },
+          { label: "Jak připravit data pro tisk", href: "/pruvodce/jak-pripravit-data-pro-tisk" },
+        ]} area={[{ "@type": "City", name: "Opava" }]}
         name="Pronájem reklamních ploch v Opavě na Těšínské" title="Na co se ptáte před pronájmem" />
       <FinalCta title="Kdy chcete být vidět?"
         text="Napište nám, od kdy a na jak dlouho si chcete plochu pronajmout. Ověříme, které z našich ploch jsou v té době volné, a pošleme vám fotky, rozměry a ceny."

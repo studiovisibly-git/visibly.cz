@@ -26,6 +26,7 @@ export const solventDetail: TechnologyDetailContent = {
           { label: "Polepy dodávek", href: "/polepy/polepy-dodavek" },
           { label: "Polepy výloh", href: "/polepy/polepy-vyloh" },
           { label: "Interiérové polepy", href: "/polepy/interierove-polepy" },
+          { label: "Matná, nebo lesklá laminace?", href: "/pruvodce/matna-nebo-leskla-laminace" },
         ],
       },
       {
@@ -36,6 +37,7 @@ export const solventDetail: TechnologyDetailContent = {
           { label: "Roll-upy", href: "/tisk/roll-upy" },
           { label: "Grafika do kazety roll-upu", href: "/pruvodce/jak-pripravit-grafiku-na-roll-up" },
           { label: "Velkoformátový tisk", href: "/tisk/velkoformatovy-tisk" },
+          { label: "Jak vybrat reklamní banner", href: "/pruvodce/jak-vybrat-reklamni-banner" },
         ],
       },
       {
@@ -45,6 +47,8 @@ export const solventDetail: TechnologyDetailContent = {
           { label: "Plakáty", href: "/tisk/plakaty" },
           { label: "Tisk tapet", href: "/tisk/tapety" },
           { label: "Tisk fotoobrazů", href: "/tisk/tisk-fotoobrazu" },
+          { label: "Rozměry plakátů v pixelech", href: "/pruvodce/rozmery-plakatu-a-rozliseni-pro-tisk" },
+          { label: "Jak ověřit ostrost fotky na obraz", href: "/pruvodce/jak-kvalitni-fotku-na-fotoobraz" },
         ],
       },
       {

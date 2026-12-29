@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CircleMotion } from "@/components/CircleMotion";
+import { ServiceGuides } from "@/components/ServiceGuides";
 import { CircleFaq } from "@/components/CircleFaq";
 import { JsonLd } from "@/components/JsonLd";
 import { LinkLabel } from "@/components/LinkLabel";
@@ -188,7 +189,15 @@ export default function PolepyPage() {
       </section>
 
       <section className={`container ${styles.questions}`} data-pilot-sequence="reading">
-        <SectionHead circleMotion title="Než nám napíšete" />
+        <div>
+          <SectionHead circleMotion title="Než nám napíšete" />
+          <ServiceGuides items={[
+            { label: "Jak dlouho polep auta vydrží", href: "/pruvodce/jak-dlouho-vydrzi-polep-auta" },
+            { label: "Jak vybrat laminaci polepu", href: "/pruvodce/matna-nebo-leskla-laminace" },
+            { label: "Jak připravit logo na řezání z fólie", href: "/pruvodce/jaky-format-loga-poslat-do-tiskarny" },
+            { label: "Jak označit provozovnu", href: "/pruvodce/jak-oznacit-provozovnu" },
+          ]} />
+        </div>
         <CircleFaq inSequence name="polepy-otazky" items={questions} />
       </section>
 

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CircleMotion } from "@/components/CircleMotion";
+import { ServiceGuides } from "@/components/ServiceGuides";
 import { CircleFaq } from "@/components/CircleFaq";
 import { JsonLd } from "@/components/JsonLd";
 import { LazyVideo } from "@/components/LazyVideo";
@@ -251,7 +252,12 @@ export default function TiskPage() {
         <div className={print.files} data-pilot-sequence="reading">
           <SectionHead circleMotion title="Máte hotová data, nebo potřebujete návrh?" />
           <p data-pilot-enter>Hotové PDF před tiskem zkontrolujeme. Máte zatím jen logo? Pošlete ho s textem a rozměry. Připravíme návrh, který si před výrobou prohlédnete.</p>
-          <Link data-pilot-enter className="arrow-link" href="/pruvodce/jak-pripravit-data-pro-tisk"><LinkLabel>Jak připravit data pro tisk</LinkLabel></Link>
+          <ServiceGuides items={[
+            { label: "Jak připravit data pro tisk", href: "/pruvodce/jak-pripravit-data-pro-tisk" },
+            { label: "Jak stáhnout tiskové PDF z Canvy", href: "/pruvodce/jak-pripravit-pdf-pro-tisk-z-canvy" },
+            { label: "Který soubor s logem poslat", href: "/pruvodce/jaky-format-loga-poslat-do-tiskarny" },
+            { label: "Jak poznat dobrou tiskárnu", href: "/pruvodce/jak-poznat-dobrou-tiskarnu-reklamni-vyrobu" },
+          ]} />
         </div>
         <CircleFaq inSequence name="tisk-otazky" items={faq} />
       </section>

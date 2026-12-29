@@ -51,12 +51,13 @@ export function LargeFormatSections({ quote }: { quote: LinkItem }) {
         <div className={hub.places}>
           <div data-pilot-enter>
             <h3>Od plochy k hotovému kusu</h3>
-            <p>U plachty 4 × 2 m na plot počítáme 8 m² tisku, 12 metrů zpevněného lemu a kovová oka. U stejného motivu na výloze naceníme fólii, ořez a nalepení.</p>
+            <p>U plachty 4 × 2 m na plot počítáme 8 m² tisku, 12 metrů zpevněného lemu a kovová oka. U stejného motivu na výloze naceníme fólii, ořez a nalepení. U cedule si můžete vybrat <Link href="/pruvodce/uv-tisk-na-desku-nebo-polep">přímý tisk na desku nebo polep fólií</Link>.</p>
             <Link className="arrow-link" href="/tisk/bannery-a-plachty#uchyceni"><LinkLabel>Jak vybrat uchycení plachty</LinkLabel></Link>
+            <Link className="arrow-link" href="/pruvodce/co-dat-na-vylohu-provozovny"><LinkLabel>Co dát na výlohu a co na dveře</LinkLabel></Link>
           </div>
           <div data-pilot-enter>
             <h3>Vyzvednutí, doprava a montáž</h3>
-            <p>Tisk si vyzvednete v Opavě na Komárovské 2662/2. Dovezeme ho i do Ostravy a dalších měst v Moravskoslezském kraji. Grafiku, dopravu a montáž naceníme zvlášť.</p>
+            <p>Tisk si vyzvednete v Opavě na Komárovské 2662/2. Dovezeme ho i do Ostravy a dalších měst v Moravskoslezském kraji. Cenu montáže ovlivní i výběr <Link href="/pruvodce/jaky-material-na-reklamni-ceduli">materiálu desky</Link>. Grafiku, dopravu a montáž naceníme zvlášť.</p>
             <Link className="arrow-link" href="/tiskarna-ostrava"><LinkLabel>Jak dodáváme tisk do Ostravy</LinkLabel></Link>
           </div>
         </div>
@@ -66,7 +67,7 @@ export function LargeFormatSections({ quote }: { quote: LinkItem }) {
         <aside className={`${hub.advice} ${styles.partner}`} id="agentury" aria-labelledby="partner-title" data-pilot-sequence="reading">
           <div data-pilot-enter>
             <h3 id="partner-title">Tisk pro agentury a grafická studia</h3>
-            <p>Pošlete nám tisková data. Hotovou zakázku můžeme doručit přímo vašemu klientovi v neutrálním balení s vaším dodacím listem.</p>
+            <p>Pošlete nám tisková data. Hotovou zakázku můžeme doručit přímo vašemu klientovi v neutrálním balení s vaším dodacím listem. Pro více adres přiložte <Link href="/pruvodce/partnersky-tisk-pro-agentury">rozpis kusů pro jednotlivé pobočky</Link>.</p>
           </div>
           <div className={hub.actions} data-pilot-enter>
             <Link className="btn" href={agencyPriceUrl}>Chci partnerský ceník</Link>

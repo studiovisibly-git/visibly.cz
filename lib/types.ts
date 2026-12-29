@@ -1,4 +1,4 @@
-export type Faq = { q: string; a: string };
+export type Faq = { q: string; a: string; guide?: LinkItem };
 
 /** `square` je pro fotky, které přišly jako čtverec — 16/9 by z nich ubralo
     skoro polovinu výšky, aniž by za to něco dalo. */

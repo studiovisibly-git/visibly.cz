@@ -34,6 +34,7 @@ const page: AgencyDetailPage = {
   guides: [
     { label: "Jak předat tisková data", href: "/pruvodce/jak-pripravit-data-pro-tisk" },
     { label: "Vzor rozpisu pro pobočky", href: "/pruvodce/partnersky-tisk-pro-agentury" },
+    { label: "Jak si ověřit tiskárnu před první zakázkou", href: "/pruvodce/jak-poznat-dobrou-tiskarnu-reklamni-vyrobu" },
   ],
   faqTitle: "Než pošlete první zakázku",
   faq: [

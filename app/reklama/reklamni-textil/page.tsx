@@ -54,7 +54,7 @@ const page: TextileDetailPage = {
       a: "Ano, po celém Moravskoslezském kraji, od Krnova přes Havířov až po Třinec. Do poptávky napište místo a požadovaný termín. Dopravu zahrneme do nabídky. Osobní odběr si můžete domluvit v Opavě na Komárovské 2662/2." },
   ],
   guides: [
-    { label: "Jak vybrat potisk textilu", href: "/pruvodce/jak-vybrat-potisk-textilu-pro-firmu" },
+    ...service.guides,
     { label: "Tisk pro firmy v Ostravě", href: "/tiskarna-ostrava" },
     { label: "Dodání po celém kraji", href: "/moravskoslezsky-kraj" },
     { label: "Kde nás v Opavě najdete", href: "/kontakt#studio" },

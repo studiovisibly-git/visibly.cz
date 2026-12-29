@@ -1,0 +1,14 @@
+.links { margin-top: 1.25rem; }
+.links nav > span { margin-bottom: .35rem; }
+.links a {
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+  padding-block: .45rem;
+  line-height: 1.25;
+}
+.links nav:has(+ a) {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: .75rem;
+  margin-bottom: .75rem;
+}

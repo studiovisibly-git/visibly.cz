@@ -209,7 +209,7 @@
 .places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .places h3 { font-size: var(--fs-project); letter-spacing: -.025em; line-height: 1.14; }
 .places p { max-width: 31em; margin-block: 1rem; font-weight: 500; }
-.places a { display: grid; padding-block: .55rem; }
+.places a:global(.arrow-link) { display: grid; padding-block: .55rem; }
 .questions :global(.faq) { gap: 0; }
 .questions details { border-top: 1px solid var(--line); }
 .questions details:last-child { border-bottom: 1px solid var(--line); }

@@ -48,6 +48,7 @@ export default async function KatalogMalfiniPage() {
         <noscript><p>Pro filtrování a ceny zapněte JavaScript nebo <a href={supplier}>otevřete katalog dodavatele</a>.</p></noscript>
         <CircleMotion persist className="catalog__source">
           <p data-pilot-enter>Fotografie a údaje o textilu dodává <a href={supplier} target="_blank" rel="noopener">MALFINI® ↗</a>. Dostupnost ověříme před potvrzením zakázky.</p>
+          <p data-pilot-enter>Vybíráte textil pro tým? <Link href="/pruvodce/jak-vybrat-potisk-textilu-pro-firmu">Vyberte potisk podle použití</Link> a ověřte si, <Link href="/pruvodce/jaky-format-loga-poslat-do-tiskarny">jaké logo poslat na světlá a tmavá trička</Link>.</p>
         </CircleMotion>
       </section>
       <CircleMotion persist className="textile-catalog__help">

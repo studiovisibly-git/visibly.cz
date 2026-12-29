@@ -3335,6 +3335,14 @@ a.circle-chip:hover small {
   line-height: 1.5;
 }
 
+.faq__a-inner > .arrow-link {
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+  margin-top: .5rem;
+  line-height: 1.3;
+}
+
 /* ---------- Final CTA — velký statement vlevo, jako v šabloně ---------- */
 
 /* Závěrečné CTA — vše vycentrované, nadpis s řádkovým parallaxem.

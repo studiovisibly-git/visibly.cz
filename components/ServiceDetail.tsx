@@ -8,6 +8,7 @@ import { LazyVideo } from "./LazyVideo";
 import { LinkLabel } from "./LinkLabel";
 import { Media } from "./Media";
 import { InquiryButton } from "./FinalCta";
+import { ServiceGuides } from "./ServiceGuides";
 import { ScrollCta } from "./ScrollCta";
 import { FinalCta, SectionHead } from "./Sections";
 import { serviceSchema } from "@/lib/schema";
@@ -76,11 +77,7 @@ export function ServiceDetail({ page, crumbs, quote, aside, wide, children }: De
       <section id="otazky" className={`container ${hub.questions}`} data-pilot-sequence="reading">
         <div className={styles.guides}>
           <SectionHead circleMotion title={page.faqTitle} />
-          {page.guides.map(item => (
-            <Link key={item.href} href={item.href} className="arrow-link" data-pilot-enter>
-              <LinkLabel>{item.label}</LinkLabel>
-            </Link>
-          ))}
+          <ServiceGuides items={page.guides} />
         </div>
         <CircleFaq inSequence name={`${page.slug}-faq`} items={page.faq} />
       </section>

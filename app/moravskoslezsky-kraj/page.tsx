@@ -145,7 +145,12 @@ export default function MoravskoslezskyKraj() {
         </div>
       </section>
 
-      <RegionalQuestions {...{ path, description, offers, faq }} name="Tisk, polepy a reklama pro Moravskoslezský kraj" title="Předání a doprava po kraji" />
+      <RegionalQuestions {...{ path, description, offers, faq }}
+        guides={[
+          { label: "Rozpis tisku a zásilek pro víc poboček", href: "/pruvodce/partnersky-tisk-pro-agentury" },
+          { label: "Spočítat cenu polepu auta", href: "/pruvodce/kolik-stoji-polep-auta" },
+          { label: "Jak označit provozovnu", href: "/pruvodce/jak-oznacit-provozovnu" },
+        ]} name="Tisk, polepy a reklama pro Moravskoslezský kraj" title="Předání a doprava po kraji" />
       <FinalCta circleMotion title="Jedna adresa, nebo dvacet?"
         text="Napište nám, co potřebujete vyrobit, kam to má dorazit a do kdy. U více poboček stačí připojit odkaz na seznam adres s počty kusů."
         cta={inquiry} secondary={{ label: "Prohlédnout realizace", href: "/realizace" }} />

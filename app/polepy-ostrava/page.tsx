@@ -162,7 +162,12 @@ export default function PolepyOstrava() {
           </div>
         </div>
       </section>
-      <RegionalQuestions {...{ path, description, offers, faq }} name="Polepy aut, dodávek, výloh a interiérů pro Ostravu" title="Na co se ptáte před polepem" />
+      <RegionalQuestions {...{ path, description, offers, faq }}
+        guides={[
+          { label: "Jak dlouho vydrží polep auta", href: "/pruvodce/jak-dlouho-vydrzi-polep-auta" },
+          { label: "Kdy polep chránit laminací", href: "/pruvodce/matna-nebo-leskla-laminace" },
+          { label: "Jak připravit logo pro polep", href: "/pruvodce/jaky-format-loga-poslat-do-tiskarny" },
+        ]} name="Polepy aut, dodávek, výloh a interiérů pro Ostravu" title="Na co se ptáte před polepem" />
       <FinalCta circleMotion title="Ukážete nám plochu?"
         text="U auta pošlete model a fotky obou boků i zádi. U výlohy přidejte k fotce rozměry skel a adresu v Ostravě. Odkaz na snímky vložíte přímo do poptávky."
         cta={inquiry} secondary={{ label: "Tiskárna pro Ostravu", href: "/tiskarna-ostrava" }} />

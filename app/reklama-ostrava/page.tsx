@@ -112,7 +112,12 @@ export default function ReklamaOstrava() {
         </div>
       </section>
 
-      <RegionalQuestions {...{ path, description, offers, faq }} name="Výroba a montáž reklamy pro Ostravu" title="Cena, světlo a montáž" />
+      <RegionalQuestions {...{ path, description, offers, faq }}
+        guides={[
+          { label: "Jaký materiál na reklamní ceduli", href: "/pruvodce/jaky-material-na-reklamni-ceduli" },
+          { label: "Přímý tisk na desku, nebo polep?", href: "/pruvodce/uv-tisk-na-desku-nebo-polep" },
+          { label: "Vyzkoušet čitelnost nápisu z dálky", href: "/pruvodce/velikost-pisma-na-banner" },
+        ]} name="Výroba a montáž reklamy pro Ostravu" title="Cena, světlo a montáž" />
       <FinalCta circleMotion title="Kde vás mají najít?"
         text="Vyfoťte vchod ze směru, odkud chodí zákazníci. Přidejte odkaz na fotku, adresu v Ostravě, přibližný rozměr a termín otevření. Napište, jestli chcete i montáž."
         cta={inquiry} secondary={{ label: "Prohlédnout realizace", href: "/realizace" }} />

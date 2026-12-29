@@ -49,7 +49,12 @@ export const studioServices: StudioPage[] = [
         a: "Ano. Na úvod nám pošlete pár vět o firmě a fotku místa, kam logo přijde. Návrhy i připomínky můžeme projít online. Pokud má navázat výroba cedule nebo polep výlohy, domluvíme si v Ostravě zaměření přímo u vás.",
       },
     ],
-    guides: [{ label: "Jaký formát loga poslat do tiskárny", href: "/pruvodce/jaky-format-loga-poslat-do-tiskarny" }],
+    guides: [
+      { label: "Jaký formát loga poslat do tiskárny", href: "/pruvodce/jaky-format-loga-poslat-do-tiskarny" },
+      { label: "Jak připravit samolepku ve tvaru loga", href: "/pruvodce/jak-pripravit-samolepku-na-vyrez" },
+      { label: "Logo na firemním oblečení", href: "/pruvodce/jak-vybrat-potisk-textilu-pro-firmu" },
+      { label: "Jak značku využít na provozovně", href: "/pruvodce/jak-oznacit-provozovnu" },
+    ],
     finalTitle: "Kam přijde vaše logo?",
     finalText: "Napište nám název firmy, čím se zabýváte a kde chcete značku použít jako první. Máte původní logo? Přidejte odkaz. Navrhneme rozsah práce a spočítáme cenu.",
     finalCta: "Probrat logo a identitu",
@@ -72,6 +77,7 @@ export const studioServices: StudioPage[] = [
     },
     scroll: { label: "Vybrat typ webu", href: "#rozsah" },
     guides: [
+      { label: "Velikost QR kódu pro odkaz na web", href: "/pruvodce/velikost-qr-kodu-pro-tisk" },
       { label: "Logo a vizuální identita", href: "/navrh-loga-a-vizualni-identity" },
       { label: "Web a výloha ReformLab", href: "/realizace/reformlab" },
     ],
@@ -96,6 +102,7 @@ export const studioServices: StudioPage[] = [
       {
         q: "Potřebuji hotové logo, texty a fotky?",
         a: "Stačí, když nám ukážete svou práci. Zeptáme se, na co se před objednávkou ptají vaši zákazníci, a připravíme podle toho texty. Z vašich fotek vybereme použitelné záběry a domluvíme, co zbývá nafotit. Můžeme navrhnout i logo.",
+        guide: { label: "Který soubor s logem se hodí i pro tisk", href: "/pruvodce/jaky-format-loga-poslat-do-tiskarny" },
       },
       {
         q: "Jak dlouho trvá výroba webových stránek?",

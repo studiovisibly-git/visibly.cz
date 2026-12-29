@@ -6,6 +6,7 @@ import { JsonLd } from "./JsonLd";
 import { LinkLabel } from "./LinkLabel";
 import { Media } from "./Media";
 import { SectionHead } from "./Sections";
+import { ServiceGuides } from "./ServiceGuides";
 import { ServiceOpening } from "./ServiceHub";
 import hub from "./ServiceHub.module.css";
 import { areaServed, ostravaAreaServed, serviceSchema } from "@/lib/schema";
@@ -48,13 +49,16 @@ export function LocalOpening({ path, crumb, project, image, alt, ...opening }: O
   );
 }
 
-export function RegionalQuestions({ path, name, description, offers, faq, title, area }: LocalPage & { title: string }) {
+export function RegionalQuestions({ path, name, description, offers, faq, title, area, guides }: LocalPage & { title: string; guides: LinkItem[] }) {
   const region = path === "/moravskoslezsky-kraj"
     ? areaServed.filter(entry => entry["@type"] !== "Country") : ostravaAreaServed;
   return (
     <>
       <section className={`container ${hub.questions}`} data-pilot-sequence="reading">
-        <SectionHead circleMotion title={title} />
+        <div>
+          <SectionHead circleMotion title={title} />
+          <ServiceGuides items={guides} />
+        </div>
         <CircleFaq items={faq} name={path.slice(1)} inSequence />
       </section>
       <JsonLd data={{

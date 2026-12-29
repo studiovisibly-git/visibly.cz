@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ServiceGuides } from "@/components/ServiceGuides";
 import { CircleFaq } from "@/components/CircleFaq";
 import { CircleMotion } from "@/components/CircleMotion";
 import { JsonLd } from "@/components/JsonLd";
@@ -159,7 +160,16 @@ export default function ReklamaPage() {
         </div>
       </section>
       <section className={`container ${styles.questions}`} data-pilot-sequence="reading">
-        <SectionHead circleMotion title="Před výrobou a montáží" />
+        <div>
+          <SectionHead circleMotion title="Před výrobou a montáží" />
+          <ServiceGuides items={[
+            { label: "Jak označit provozovnu", href: "/pruvodce/jak-oznacit-provozovnu" },
+            { label: "Z čeho vyrobit ceduli", href: "/pruvodce/jaky-material-na-reklamni-ceduli" },
+            { label: "Světelná reklama, nebo cedule?", href: "/pruvodce/svetelna-reklama-nebo-cedule" },
+            { label: "V jakém formátu poslat logo", href: "/pruvodce/jaky-format-loga-poslat-do-tiskarny" },
+            { label: "Jak vybrat potisk firemního textilu", href: "/pruvodce/jak-vybrat-potisk-textilu-pro-firmu" },
+          ]} />
+        </div>
         <CircleFaq inSequence name="reklama-otazky" items={faq} />
       </section>
       <FinalCta circleMotion title="Kolik bude stát vaše reklama?"

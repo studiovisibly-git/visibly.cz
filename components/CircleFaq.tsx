@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { LinkLabel } from "./LinkLabel";
 import type { ReactNode } from "react";
 import { CircleDisclosure } from "./CircleDisclosure";
 import { CircleMotion } from "./CircleMotion";
@@ -10,9 +12,18 @@ export function CircleFaq({ items, name, inSequence = false }: {
   name: string;
   inSequence?: boolean;
 }) {
-  const rows = items.map(({ q, a, content }) => (
+  const rows = items.map(({ q, a, content, guide }) => (
     <CircleDisclosure className="faq__item" summaryClassName="faq__q" name={name} key={q} label={<span>{q}</span>}>
-      {content ? <div className="faq__a-inner">{content}</div> : <p className="faq__a-inner">{a}</p>}
+      {content || guide ? (
+        <div className="faq__a-inner">
+          {content ?? <p>{a}</p>}
+          {guide && (
+            <Link className="arrow-link" href={guide.href} prefetch={false}>
+              <LinkLabel>{guide.label}</LinkLabel>
+            </Link>
+          )}
+        </div>
+      ) : <p className="faq__a-inner">{a}</p>}
     </CircleDisclosure>
   ));
 

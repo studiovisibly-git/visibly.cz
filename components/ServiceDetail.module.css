@@ -121,9 +121,8 @@
 .selection button { min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: .25em; font-size: .9375rem; }
 .selection a { flex-shrink: 0; }
 .extra { margin-top: 2.75rem; text-align: center; }
-.extra a, .guides a { align-items: center; min-height: 44px; }
+.extra a { align-items: center; min-height: 44px; }
 .detail .guides :global(.section-head) { margin-bottom: 1.5rem; }
-.guides a { display: flex; width: fit-content; }
 
 @media (max-width: 1120px) {
   .spread h1 { font-size: 7.1vw; }

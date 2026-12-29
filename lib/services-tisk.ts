@@ -35,6 +35,7 @@ export const tiskServices: ServicePage[] = [
       {
         q: "Mám jen logo a fotku místa. Stačí to?",
         a: "Ano. Připište přibližný rozměr a text, který má být vidět. Do poptávky vložte odkaz na soubory nebo je přiložte k odpovědi na potvrzovací e-mail. Návrh vám před tiskem pošleme ke schválení.",
+        guide: { label: "Jaký formát loga poslat", href: "/pruvodce/jaky-format-loga-poslat-do-tiskarny" },
       },
       {
         q: "Kam umístíte spoj u velké plachty?",
@@ -49,6 +50,8 @@ export const tiskServices: ServicePage[] = [
       { label: "Velikost písma na banner", href: "/pruvodce/velikost-pisma-na-banner" },
       { label: "Rozměry plakátů A3 až A0 v pixelech", href: "/pruvodce/rozmery-plakatu-a-rozliseni-pro-tisk" },
       { label: "Jak připravit data pro tisk", href: "/pruvodce/jak-pripravit-data-pro-tisk" },
+      { label: "Jak vybrat plachtu na plot", href: "/pruvodce/jak-vybrat-reklamni-banner" },
+      { label: "Co si ověřit u tiskárny", href: "/pruvodce/jak-poznat-dobrou-tiskarnu-reklamni-vyrobu" },
     ],
     finalTitle: "Kam přijde váš tisk?",
     finalText: "Stačí přibližný rozměr, počet kusů a místo použití. Pokud potřebujete i montáž, přidejte adresu a odkaz na fotku místa.",
@@ -87,6 +90,7 @@ export const tiskServices: ServicePage[] = [
       {
         q: "Co když mám jen logo a text?",
         a: "Pošlete nám je spolu s fotkou místa. Velikost písma navrhneme podle toho, odkud budou lidé banner číst. Grafiku naceníme zvlášť a před tiskem vám pošleme náhled ke schválení.",
+        guide: { label: "Jak poslat logo pro velký tisk", href: "/pruvodce/jaky-format-loga-poslat-do-tiskarny" },
       },
       {
         q: "Jak vám pošlu fotku nebo tiskové PDF?",
@@ -96,6 +100,8 @@ export const tiskServices: ServicePage[] = [
     guides: [
       { label: "Zkouška čitelnosti nápisu z 5 až 20 m", href: "/pruvodce/velikost-pisma-na-banner" },
       { label: "Jak připravit data pro tisk", href: "/pruvodce/jak-pripravit-data-pro-tisk" },
+      { label: "Kdy dát na plot pevnou ceduli", href: "/pruvodce/jaky-material-na-reklamni-ceduli" },
+      { label: "Jak poznat dobrou tiskárnu", href: "/pruvodce/jak-poznat-dobrou-tiskarnu-reklamni-vyrobu" },
       { label: "Další možnosti velkoformátového tisku", href: "/tisk/velkoformatovy-tisk" },
     ],
     finalTitle: "Kam pověsíte svůj banner?",
@@ -146,14 +152,16 @@ export const tiskServices: ServicePage[] = [
       {
         q: "Jak vám pošlu logo nebo fotku obalu?",
         a: "Do poptávky vložte odkaz na soubory nebo je přiložte k odpovědi na potvrzovací e-mail. Pokud rozměr teprve vybíráte, vyfoťte obal s pravítkem vedle místa pro etiketu.",
+        guide: { label: "Jaký soubor s logem vybrat", href: "/pruvodce/jaky-format-loga-poslat-do-tiskarny" },
       },
     ],
     guides: [
-      { label: "Jak připravit samolepku na výřez do tvaru", href: "/pruvodce/jak-pripravit-samolepku-na-vyrez" },
+      { label: "Jak připravit samolepku na výřez", href: "/pruvodce/jak-pripravit-samolepku-na-vyrez" },
       { label: "Zkouška QR kódu na etiketě", href: "/pruvodce/velikost-qr-kodu-pro-tisk" },
       { label: "Kdy na ceduli použít fólii", href: "/pruvodce/uv-tisk-na-desku-nebo-polep" },
       { label: "Změřit etiketu na lahev nebo sklenici", href: "/pruvodce/jak-zmerit-etiketu-na-lahev-nebo-sklenici" },
       { label: "Jak připravit data pro tisk", href: "/pruvodce/jak-pripravit-data-pro-tisk" },
+      { label: "Co nalepit na výlohu a co na dveře", href: "/pruvodce/co-dat-na-vylohu-provozovny" },
       { label: "Velkoformátový tisk", href: "/tisk/velkoformatovy-tisk" },
       { label: "Tisk pro agentury", href: "/pro-agentury" },
       { label: "Jak dodáváme tisk do Ostravy", href: "/tiskarna-ostrava" },
@@ -214,6 +222,7 @@ export const tiskServices: ServicePage[] = [
     ],
     guides: [
       { label: "Jaký formát loga poslat", href: "/pruvodce/jaky-format-loga-poslat-do-tiskarny" },
+      { label: "Jak ověřit čitelnost QR kódu na štítku", href: "/pruvodce/velikost-qr-kodu-pro-tisk" },
     ],
     finalTitle: "Máte vlastní předmět?",
     finalText: "Ukažte nám ho shora a z boku. Připište počet kusů, rozměry a termín. Odkaz na fotku vložte do formuláře nebo ji pošlete e‑mailem.",
@@ -316,11 +325,14 @@ export const tiskServices: ServicePage[] = [
       {
         q: "Co když mám jen logo a termín akce?",
         a: "Napište, co má člověk u vašeho stánku udělat. Třeba vyzkoušet výrobek nebo se přihlásit na kurz. Podle toho navrhneme text i grafiku a pošleme vám je ke schválení. Termín potvrdíme podle dostupnosti konstrukce a času na přípravu návrhu.",
+        guide: { label: "Jaký formát loga poslat", href: "/pruvodce/jaky-format-loga-poslat-do-tiskarny" },
       },
     ],
     guides: [
       { label: "Jak připravit grafiku na roll-up 85 × 200 cm", href: "/pruvodce/jak-pripravit-grafiku-na-roll-up" },
       { label: "Jak připravit data pro tisk", href: "/pruvodce/jak-pripravit-data-pro-tisk" },
+      { label: "Jak vyzkoušet QR kód před tiskem", href: "/pruvodce/velikost-qr-kodu-pro-tisk" },
+      { label: "Jak velký nápis přečtete z dálky", href: "/pruvodce/velikost-pisma-na-banner" },
       { label: "Bannery a plachty na ven", href: "/tisk/bannery-a-plachty" },
     ],
     finalTitle: "Kdy stavíte stánek?",
@@ -370,6 +382,8 @@ export const tiskServices: ServicePage[] = [
     ],
     guides: [
       { label: "Jak připravit data pro tisk", href: "/pruvodce/jak-pripravit-data-pro-tisk" },
+      { label: "Čitelnost nápisu z 5 až 20 m", href: "/pruvodce/velikost-pisma-na-banner" },
+      { label: "Rozlišení fotky podle rozměrů plakátu", href: "/pruvodce/rozmery-plakatu-a-rozliseni-pro-tisk" },
       { label: "Další velkoformátový tisk", href: "/tisk/velkoformatovy-tisk" },
     ],
     finalTitle: "Máte termín výlepu?",
@@ -400,6 +414,7 @@ export const tiskServices: ServicePage[] = [
       {
         q: "Vytisknete mi jeden plakát z vlastní fotky?",
         a: "Ano, i jediný kus. Pošlete původní snímek z foťáku nebo telefonu a rozměr rámu. Zkontrolujeme, jestli bude fotka po zvětšení ostrá. Když má jiný poměr stran než rám, ukážeme vám, co by se při ořezu ztratilo.",
+        guide: { label: "Jak poznat, jestli bude fotka ostrá", href: "/pruvodce/jak-kvalitni-fotku-na-fotoobraz" },
       },
       {
         q: "Jaký formát vybrat na koncert nebo festival?",
@@ -416,6 +431,7 @@ export const tiskServices: ServicePage[] = [
       {
         q: "Může mít každé město jinou verzi plakátu?",
         a: "Ano. K souborům připište město, formát a počet kusů. Třeba 200 plakátů A2 pro Opavu a 500 pro Ostravu. Pokud se mění jen datum nebo místo konání, můžeme druhou verzi připravit z vašich grafických podkladů.",
+        guide: { label: "Vzor rozpisu verzí a počtů kusů", href: "/pruvodce/partnersky-tisk-pro-agentury" },
       },
       {
         q: "Navrhnete plakát, když ještě nemám grafiku?",
@@ -430,6 +446,8 @@ export const tiskServices: ServicePage[] = [
       { label: "Jak velký QR kód dát na plakát", href: "/pruvodce/velikost-qr-kodu-pro-tisk" },
       { label: "Spočítat rozlišení fotky na plakát", href: "/pruvodce/rozmery-plakatu-a-rozliseni-pro-tisk" },
       { label: "Jak připravit data pro tisk", href: "/pruvodce/jak-pripravit-data-pro-tisk" },
+      { label: "Jak stáhnout tiskové PDF z Canvy", href: "/pruvodce/jak-pripravit-pdf-pro-tisk-z-canvy" },
+      { label: "Kam dát plakát ve výloze", href: "/pruvodce/co-dat-na-vylohu-provozovny" },
       { label: "Velkoformátový tisk", href: "/tisk/velkoformatovy-tisk" },
     ],
     finalTitle: "Kolik plakátů vytiskneme?",
@@ -472,6 +490,7 @@ export const tiskServices: ServicePage[] = [
       {
         q: "Mám jen logo a pár fotek. Navrhnete i grafiku?",
         a: "Ano. Napište, komu leták předáte a co má člověk po přečtení udělat. Třeba přinést kupon do prodejny. Pomůžeme zkrátit text, navrhneme obě strany a pošleme náhled ke schválení. Grafiku v nabídce vyčíslíme zvlášť.",
+        guide: { label: "Který soubor s logem poslat", href: "/pruvodce/jaky-format-loga-poslat-do-tiskarny" },
       },
       {
         q: "Jak připravit PDF pro oboustranný nebo skládaný leták?",
@@ -480,6 +499,7 @@ export const tiskServices: ServicePage[] = [
       {
         q: "Můžu mít pro každou prodejnu jinou akci?",
         a: "Ano. K souborům přiložte seznam poboček, adresy a počty pro každou z nich. Můžeme změnit jen cenu, datum nebo kontakt na zadní straně. Před tiskem vám pošleme jednotlivé verze ke kontrole.",
+        guide: { label: "Jak rozepsat počty letáků pro pobočky", href: "/pruvodce/partnersky-tisk-pro-agentury" },
       },
       {
         q: "Stihnete letáky před začátkem akce?",
@@ -489,6 +509,7 @@ export const tiskServices: ServicePage[] = [
     guides: [
       { label: "Připravit leták v Canvě", href: "/pruvodce/jak-pripravit-pdf-pro-tisk-z-canvy" },
       { label: "Jak připravit data pro tisk", href: "/pruvodce/jak-pripravit-data-pro-tisk" },
+      { label: "Jak velký QR kód dát na leták", href: "/pruvodce/velikost-qr-kodu-pro-tisk" },
       { label: "Vizitky, brožury a další tiskoviny", href: "/tisk/tiskoviny" },
       { label: "Plakáty ke stejné akci", href: "/tisk/plakaty" },
     ],
@@ -536,6 +557,7 @@ export const tiskServices: ServicePage[] = [
       {
         q: "Navrhnete tiskoviny, když mám jen logo?",
         a: "Ano. K logu přidejte kontaktní údaje, texty a fotky, které chcete použít. Barvy a písmo převezmeme z vašeho manuálu nebo ze stávajících tiskovin. Návrh naceníme zvlášť a před tiskem vám pošleme náhled ke schválení.",
+        guide: { label: "Jak připravit logo na vizitku", href: "/pruvodce/jaky-format-loga-poslat-do-tiskarny" },
       },
       {
         q: "Jak počítat stránky brožury?",
@@ -601,6 +623,7 @@ export const tiskServices: ServicePage[] = [
       {
         q: "Může mít každá prodejna jinou cenu nebo jiný počet kusů?",
         a: "Ano. Pošlete tabulku s jedním řádkem pro každou prodejnu. Uveďte adresu, verzi grafiky a počty jednotlivých prvků. Pokud se často mění jen cena, můžeme připravit stálý stojánek s vyměnitelnou vložkou.",
+        guide: { label: "Vzor rozpisu sad pro prodejny", href: "/pruvodce/partnersky-tisk-pro-agentury" },
       },
       {
         q: "Jak připravit grafiku pro tisk a výřez?",
@@ -609,6 +632,9 @@ export const tiskServices: ServicePage[] = [
     ],
     guides: [
       { label: "Příprava dat pro tisk", href: "/pruvodce/jak-pripravit-data-pro-tisk" },
+      { label: "Z čeho vyrobit cedulku do regálu", href: "/pruvodce/jaky-material-na-reklamni-ceduli" },
+      { label: "Přímý tisk na desku, nebo výměnná fólie?", href: "/pruvodce/uv-tisk-na-desku-nebo-polep" },
+      { label: "Jak připravit grafiku na roll-up", href: "/pruvodce/jak-pripravit-grafiku-na-roll-up" },
       { label: "UV tisk na desky", href: "/technologie/uv-tisk-na-desky" },
       { label: "Reklama v interiéru", href: "/reklama/interierova-reklama" },
     ],
@@ -661,7 +687,10 @@ export const tiskServices: ServicePage[] = [
         a: "Běžně to zvládneme do týdne. Datum si potvrdíme po kontrole fotky a domluvě na provedení. Pokud je obraz dárek, připište do poptávky, kdy ho potřebujete mít u sebe.",
       },
     ],
-    guides: [{ label: "Jak spočítat rozlišení fotky", href: "/pruvodce/jak-kvalitni-fotku-na-fotoobraz" }],
+    guides: [
+      { label: "Jak spočítat rozlišení fotky", href: "/pruvodce/jak-kvalitni-fotku-na-fotoobraz" },
+      { label: "Formáty A3 až A0 pro tisk do rámu", href: "/pruvodce/rozmery-plakatu-a-rozliseni-pro-tisk" },
+    ],
     finalTitle: "Kterou fotku\npověsíte na zeď?",
     finalText: "Stačí zamýšlený rozměr a odkaz na původní snímek. Když si velikostí nejste jistí, napište, kolik místa máte na stěně.",
     finalCta: "Nacenit fotoobraz",
