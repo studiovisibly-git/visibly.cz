@@ -1,0 +1,97 @@
+.section fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.section legend { padding: 0; }
+.kinds {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: var(--page-grid-gap);
+}
+.kinds label {
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.kinds svg {
+  display: block;
+  width: min(80%, 12rem);
+  border-radius: 50%;
+  margin-bottom: clamp(1.25rem,2vw,2rem);
+  box-shadow: 0 0 0 1.5px transparent;
+  transition: box-shadow .32s;
+}
+.kinds :checked + svg { box-shadow: 0 0 0 1.5px currentColor; }
+.kinds :focus-visible + svg { outline: 2px solid currentColor; outline-offset: 6px; }
+.name { display: flex; align-items: center; gap: .55rem; font-size: clamp(1.2rem,1.9vw,1.75rem); line-height: 1.1; letter-spacing: -.03em; }
+.name i {
+  width: .66em;
+  aspect-ratio: 1;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.name i::after { content: ""; width: 65%; height: 65%; border-radius: inherit; background: currentColor; scale: 0; transition: scale .28s var(--ease-out); }
+:checked ~ .name i::after { scale: 1; }
+.intro { display: block; font-size: 1rem; line-height: 1.4; max-width: 26ch; margin-top: .6rem; font-weight: 500; text-wrap: balance; }
+.plan, .outcome { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--page-grid-gap); }
+.plan {
+  margin-top: clamp(2.2rem,4vw,4rem);
+  padding-block: clamp(1.75rem,3vw,2.9rem);
+  border-block: 1px solid var(--line);
+  row-gap: 1.6rem;
+}
+.size, .extras legend { font-size: clamp(1.15rem,1.75vw,1.5rem); letter-spacing: -.03em; }
+.size { display: flex; align-items: center; gap: 1rem; }
+.size input {
+  font: inherit;
+  font-size: 1.125rem;
+  padding: .52rem;
+  width: 6rem;
+  min-height: 44px;
+  color: inherit;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  text-align: center;
+}
+.size input:read-only { color: var(--muted); border-color: var(--line); }
+.size input::placeholder { opacity: 1; color: var(--muted); font-weight: 500; }
+.advice { margin-top: 1rem; max-width: 45ch; font-size: 1rem; line-height: 1.48; font-weight: 500; text-wrap: pretty; }
+.extras { display: flex; gap: 0 1.4rem; flex-wrap: wrap; align-content: flex-start; }
+.extras legend { margin-bottom: .45rem; }
+.extras label { display: flex; gap: .625rem; min-height: 44px; align-items: center; cursor: pointer; }
+.extras input { width: 1.18rem; height: 1.18rem; margin: 0; accent-color: var(--ink); cursor: pointer; }
+.outcome { padding-top: 1.5rem; align-items: center; row-gap: 1rem; }
+.outcome p { text-wrap: pretty; }
+.outcome button { color: var(--muted); margin-top: .35rem; padding-block: .45rem; font-size: var(--fs-small); }
+.outcome a { justify-self: start; }
+@media (prefers-reduced-motion:no-preference) {
+  .picture,.plane,.stack,.redraw { transform-box: fill-box; transform-origin: center; transition: transform .6s var(--ease-out); }
+  .kinds label:is(:hover,:focus-within,:has(:checked)) .plane { transform: translate(4px,-3px) rotate(-12deg); }
+  .kinds label:is(:hover,:focus-within,:has(:checked)) .picture { transform: scale(1.12); }
+  .kinds label:is(:hover,:focus-within,:has(:checked)) .stack { transform: translate(4px,-5px); }
+  .kinds label:is(:hover,:focus-within,:has(:checked)) .redraw { transform: rotate(180deg); }
+  .advice { animation: enter .4s var(--ease-out) both; }
+}
+@keyframes enter { from { opacity: 0; transform: translateY(7px); } }
+@media (max-width: 900px) {
+  .kinds { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 2rem 1rem; }
+  .kinds svg { max-width: 9.5rem; }
+}
+@media (max-width: 720px) {
+  .plan,.outcome { grid-template-columns: minmax(0, 1fr); }
+  .extras { column-gap: 1.1rem; font-size: 1rem; }
+  .size { justify-content: space-between; }
+  .size input { width: 5.2rem; }
+  .outcome > div { display: flex; flex-wrap: wrap; column-gap: 1rem; align-items: center; }
+}
+@media (max-width: 490px) {
+  .name { font-size: clamp(.97rem,4.35vw,1.23rem); gap: .32rem; }
+  .intro { font-size: .92rem; }
+  .kinds svg { margin-bottom: 1rem; }
+}
+@media (max-width: 375px) { .name { flex-direction: column; } }

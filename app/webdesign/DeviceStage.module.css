@@ -1,0 +1,183 @@
+.showcase { margin: 0; min-width: 0; width: 100%; position: relative; }
+.stage {
+  container-type: inline-size;
+  aspect-ratio: 1.24;
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  --move: .79s cubic-bezier(.69,0,.19,1);
+}
+.circle {
+  position: absolute;
+  height: 100%;
+  aspect-ratio: 1;
+  background: linear-gradient(144deg,#f3f6eb 6%,#dce4cb 67%,#bccba7 102%);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #00000005;
+}
+.circle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(144deg,#eff5fe,#d0ddee 70%,#acc1dc);
+  opacity: 0;
+  transition: opacity .55s;
+}
+.stage[data-site=staveris] .circle::after { opacity: 1; }
+.device {
+  position: absolute;
+  width: 88%;
+  height: 58.2cqw;
+  perspective: 130cqw;
+  --radius: 2.25cqw;
+  --inset: 1.3cqw;
+  --floor: -.65cqw;
+  --chin: 0cqw;
+  --forehead: .4cqw;
+  transition: width var(--move), height var(--move);
+}
+.device::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: -2cqw;
+  left: -3%;
+  width: 106%;
+  height: 3cqw;
+  background: radial-gradient(ellipse,#15160e80,transparent 71%);
+  filter: blur(.75cqw);
+}
+.rim {
+  position: absolute;
+  inset: 0;
+  padding: .3cqw;
+  border-radius: var(--radius) var(--radius) 1cqw 1cqw;
+  background: linear-gradient(112deg,#484849,#eceded 16%,#848789 27%,#272729 66%,#e0e0e1 82%,#464646 99%);
+  box-shadow: 0 1.3cqw 2.2cqw -.9cqw #10250e55, inset .1cqw .15cqw .12cqw #fffa, 0 0 0 .11cqw #2b2c2e;
+  transition: border-radius var(--move), box-shadow var(--move);
+}
+.rim::before {
+  content: "";
+  position: absolute;
+  inset: .28cqw;
+  border-radius: inherit;
+  background: #101113;
+}
+.display {
+  background: #fff;
+  position: absolute;
+  inset: calc(var(--inset) + var(--forehead)) var(--inset) calc(var(--inset) + var(--chin));
+  border-radius: calc(var(--radius) - var(--inset));
+  overflow: hidden;
+  transition: inset var(--move), border-radius var(--move);
+}
+.display img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: opacity .4s ease .18s;
+}
+.display img[aria-hidden=true] { opacity: 0; transition-delay: .32s; }
+.camera {
+  position: absolute;
+  top: .56cqw;
+  left: 50%;
+  translate: -50% 0;
+  width: .72cqw;
+  height: .72cqw;
+  border-radius: 4cqw;
+  background: radial-gradient(circle at 54% 60%,#475977,#16191f 48%,#232528);
+  box-shadow: 0 0 0 .06cqw #63636344;
+  transition: width var(--move), height var(--move), top var(--move);
+}
+.base {
+  position: absolute;
+  left: -6.8%;
+  width: 113.6%;
+  bottom: var(--floor);
+  height: 1.72cqw;
+  border-radius: .2cqw .2cqw 2cqw 2cqw / .3cqw .3cqw 1.3cqw 1.3cqw;
+  background: linear-gradient(180deg,#fff8,transparent 14%,#0001 51%,#1118 92%),
+    linear-gradient(90deg,#686a6b,#e0e1e2 2%,#9fa0a1 6%,#dcdddd 22%,#ececec 48%,#c2c3c4 78%,#9f9e9e 94%,#f0f0f0 98%,#686868);
+  box-shadow: 0 .21cqw .16cqw #0004, 0 .35cqw .7cqw #0003;
+  transition: transform .48s .28s var(--ease-out), opacity .32s .34s;
+}
+.base::after {
+  content: "";
+  display: block;
+  width: 15%;
+  height: 56%;
+  margin: auto;
+  border-radius: 0 0 1cqw 1cqw;
+  background: linear-gradient(90deg,#787a7b,#a1a1a1 12%,#aaa 88%,#787a7b);
+}
+.stage:not([data-device=desktop]) .base { transform: scaleX(.55) translateY(-2cqw); opacity: 0; transition-delay: 0s; }
+.stage:not([data-device=desktop]) .rim {
+  border-radius: var(--radius);
+  box-shadow: 1.2cqw 2.3cqw 4cqw -1.6cqw #0a110968, inset .05cqw .18cqw .15cqw #fffe, 0 0 0 .11cqw #2b2c2e;
+}
+.stage[data-device=tablet] .device {
+  width: 55%;
+  height: 71.8cqw;
+  --radius: 3.25cqw;
+  --inset: 2.15cqw;
+  --forehead: .3cqw;
+}
+.stage[data-device=tablet] .camera { top: .8cqw; }
+.stage[data-device=mobil] .device {
+  width: 33.65%;
+  height: 73cqw;
+  --inset: 1cqw;
+  --radius: 5.2cqw;
+  --forehead: 3.15cqw;
+  --chin: .25cqw;
+}
+.stage[data-device=mobil] .rim::before { background: white; inset: .95cqw; border-radius: 4.3cqw; box-shadow: 0 0 0 .78cqw #111; }
+.stage[data-device=mobil] .display { border-radius: 0 0 4cqw 4cqw; }
+.stage[data-device=mobil] .camera { width: 8.6cqw; top: 1.74cqw; height: 2cqw; background: #0c0c0d; }
+.tools, .buttons, .buttons button { display: flex; align-items: center; }
+.tools { justify-content: space-between; gap: .1rem 1rem; flex-wrap: wrap; margin-top: 1.15rem; }
+.buttons { gap: clamp(.85rem,1.3vw,1.35rem); }
+.buttons button {
+  position: relative;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  gap: .4rem;
+  color: var(--muted);
+}
+.buttons button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 .4rem;
+  height: 1.5px;
+  background: currentColor;
+  transform-origin: left;
+  scale: 0 1;
+  transition: scale .36s var(--ease-out);
+}
+.buttons button:is([aria-pressed=true],:hover,:focus-visible) { color: var(--ink); }
+.buttons button:is([aria-pressed=true],:focus-visible)::after { scale: 1; }
+.buttons span { display: inline-block; border: 1.5px solid currentColor; border-radius: 2px; }
+.desktop { width: 1.07rem; height: .73rem; position: relative; }
+.desktop::after { content: ""; position: absolute; inset: auto -3px -4px; background: currentColor; height: 1.5px; }
+.tablet { width: .8rem; height: 1rem; }
+.mobil { width: .56rem; height: 1rem; }
+.live { font-size: var(--fs-small); min-height: 2.75rem; align-items: center; }
+@media (min-width:801px) and (max-width:1120px), (max-width:540px) {
+  .tools { margin-top: .8rem; flex-direction: column-reverse; gap: 0; }
+  .live { display: flex; width: fit-content; margin-inline: auto; }
+}
+@media (max-width:800px) { .showcase { width: min(100%,36rem); margin-inline: auto; } }
+@media (max-width:360px) { .buttons button,.live { font-size: .855rem; } .buttons { gap: .76rem; } }
+@media (prefers-reduced-motion:reduce) { .stage *, .circle::after, .buttons button::after { transition: none !important; } }

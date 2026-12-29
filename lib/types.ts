@@ -163,6 +163,15 @@ export type GiftDetailPage = DetailPageBase & {
   heroMedia: MediaSpec & { src: string; alt: string };
 };
 
+export type WebDetailPage = DetailPageBase & {
+  hub: null;
+  slug: "webdesign";
+  webProject: "psgreen";
+  heroMedia: MediaSpec & { src: string; alt: string };
+};
+
+export type StudioPage = IdentityDetailPage | WebDetailPage;
+
 export type ServicePage = StandardServicePage | GiftDetailPage | LetterDetailPage | OutdoorDetailPage | SignDetailPage | LightDetailPage | IdentityDetailPage | PrintDetailPage | VehicleDetailPage | StorefrontDetailPage | CutDetailPage;
 
 export type GuideBlock =

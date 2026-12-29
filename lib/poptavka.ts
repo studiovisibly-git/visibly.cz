@@ -286,7 +286,7 @@ const STRANKY: Record<string, Stranka> = {
   },
   "/webdesign": {
     label: "Poptat web", hint: "Co má web umět?",
-    photo: "/images/realizace-linealux-web-optimized.jpg",
+    photo: "/images/realizace-ps-green-optimized.jpg",
   },
   "/pro-agentury": {
     label: "Chci partnerský ceník", hint: "Co tisknete pro klienty?",
@@ -388,7 +388,7 @@ export function temaListy(pathname: string, selection: string | null) {
   if (pathname === "/reklama/svetelna-reklama" && selection?.startsWith(`/kontakt?sluzba=${topic.slug}&svetlo=`)) {
     return { ...topic, href: selection, hint: "Provedení přeneseme do zadání." };
   }
-  if (["/navrh-loga-a-vizualni-identity", "/reklama/reklamni-cedule", "/reklama/venkovni-reklama", "/reklama/3d-loga", "/reklama/reklamni-predmety", "/tisk/roll-upy", "/tisk/tapety", "/tisk/billboardy-a-citylighty", "/polepy/rezana-grafika"].includes(pathname) &&
+  if (["/navrh-loga-a-vizualni-identity", "/webdesign", "/reklama/reklamni-cedule", "/reklama/venkovni-reklama", "/reklama/3d-loga", "/reklama/reklamni-predmety", "/tisk/roll-upy", "/tisk/tapety", "/tisk/billboardy-a-citylighty", "/polepy/rezana-grafika"].includes(pathname) &&
       selection?.startsWith(`/kontakt?sluzba=${topic.slug}&`)) {
     return { ...topic, href: selection, hint: "Výběr přeneseme do zadání." };
   }

@@ -1,0 +1,12 @@
+.buttons { display: flex; flex-wrap: wrap; gap: 0 clamp(.85rem,1.3vw,1.5rem); margin-top: 1rem; }
+.buttons button { position: relative; min-height: 44px; color: var(--muted); }
+.buttons button:is([aria-pressed=true],:hover,:focus-visible) { color: var(--ink); }
+.buttons button[aria-pressed=true]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 .14rem;
+  height: 2px;
+  background: currentColor;
+}
+@media (max-width: 880px) { .buttons { margin-top: .5rem; font-size: 1rem; } }
+@media (max-width: 360px) { .buttons { font-size: .9rem; gap: .65rem; } }

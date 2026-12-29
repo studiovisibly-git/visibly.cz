@@ -1,7 +1,7 @@
-import type { ServicePage } from "./types";
+import type { StudioPage } from "./types";
 
 /** Samostatné služby studia — nové SEO stránky mimo tři hlavní huby. */
-export const studioServices: ServicePage[] = [
+export const studioServices: StudioPage[] = [
   {
     slug: "navrh-loga-a-vizualni-identity",
     hub: null,
@@ -57,73 +57,57 @@ export const studioServices: ServicePage[] = [
   {
     slug: "webdesign",
     hub: null,
+    webProject: "psgreen",
     navLabel: "Webdesign",
-    metaTitle: "Webdesign Opava — weby pro firmy a živnostníky | Visibly",
-    metaDescription:
-      "Tvorba webů v Opavě: webové vizitky a firemní weby, které ladí s vaší značkou na cedulích, autech i tiskovinách. Návrh a realizace od Visibly.",
-    eyebrow: "Studio · Webdesign",
-    h1: "Web, který ladí s cedulí na vaší fasádě.",
-    intro:
-      "Firemní web a webová vizitka od studia, které zná vaši značku z výroby. Zákazník, který vás našel v ulici, u vás pozná i web — a naopak.",
-    heroMedia: { label: "Web ReformLab na notebooku před prosklenou stěnou studia pilates", src: "/images/realizace-reformlab-hero-optimized.jpg", variant: "circle" },
-    split: {
-      title: "Web je vaše provozovna, která nikdy nezavírá.",
-      text: "Většina zákazníků si vás před návštěvou či telefonátem prohlédne online. Stavíme weby, které řeknou podstatné za pár vteřin: co děláte, pro koho a jak vás kontaktovat.",
-      media: { label: "Návrh webu LineaLux s osvětleným interiérem na monitoru", src: "/images/realizace-linealux-web-optimized.jpg", variant: "circle" },
+    metaTitle: "Tvorba webových stránek Opava a Ostrava | Visibly",
+    metaDescription: "Navrhujeme a programujeme weby pro firmy z Opavy, Ostravy a celého kraje. Prohlédněte si weby PS GREEN a Staveris na mobilu i počítači a vyberte si rozsah.",
+    eyebrow: "Webové studio v Opavě",
+    h1: "Webdesign\nz Opavy",
+    intro: "Na počítači si zákazník porovná vaše služby. Z mobilu vám rovnou zavolá. Tvoříme webové stránky pro firmy z Opavy, Ostravy a celého kraje.",
+    heroMedia: {
+      label: "PS GREEN · Opava",
+      src: "/images/webdesign/psgreen-desktop.webp",
+      alt: "Úvod webu PS GREEN s nabídkou péče o zeleň, leteckým záběrem krajiny a poptávkou zakázky",
+      variant: "wide",
     },
-    proof: [
-      { title: "Jednotná značka", text: "Web navazuje na logo, polepy i tiskoviny." },
-      { title: "Rychlost a SEO", text: "Weby, které se načtou hned a Google je má rád." },
-      { title: "Bez starostí", text: "Doména, hosting a drobné úpravy vyřešíme za vás." },
+    scroll: { label: "Vybrat typ webu", href: "#rozsah" },
+    guides: [
+      { label: "Logo a vizuální identita", href: "/navrh-loga-a-vizualni-identity" },
+      { label: "Web a výloha ReformLab", href: "/realizace/reformlab" },
     ],
-    variantsTitle: "Jaký web potřebujete?",
-    variants: [
-      { title: "Webovou vizitku", text: "Jedna stránka: kdo jste, co děláte, kontakt.", href: "/kontakt#poptavka", cta: "Poptat vizitku" },
-      { title: "Firemní web", text: "Více stránek se službami a referencemi.", href: "/kontakt#poptavka", cta: "Poptat firemní web" },
-      { title: "Web k nové identitě", text: "Značka a web v jednom projektu — ideální start.", href: "/navrh-loga-a-vizualni-identity", cta: "Projít identitu" },
-      { title: "Oživit zastaralý web", text: "Redesign, který zachová adresu i pozice.", href: "/kontakt#poptavka", cta: "Probrat redesign" },
-    ],
-    band: {
-      title: "Značka, web i výroba z jedné ruky.",
-      text: "LineaLux nebo ReformLab jsme dělali přesně takhle — podívejte se na výsledek.",
-      cta: "Prohlédnout realizace",
-      href: "/realizace",
-    },
-    process: {
-      title: "Od obsahu po spuštění.",
-      steps: [
-        { title: "Zadání", text: "Co má web říct a co má návštěvník udělat." },
-        { title: "Struktura a texty", text: "Obsah dřív než barvičky." },
-        { title: "Design a stavba", text: "Web ladící s vaší identitou." },
-        { title: "Spuštění", text: "Doména, měření a předání přístupů." },
-      ],
-    },
-    faqTitle: "Než se pustíte do webu",
+    faqTitle: "Než začneme s webem",
     faq: [
       {
-        q: "Kolik stojí firemní web?",
-        a: "Webová vizitka od nižších desítek tisíc, větší firemní web podle rozsahu. Po úvodním rozhovoru dostanete nabídku s pevnou cenou — bez hodinových překvapení.",
+        q: "Kolik stojí vytvoření webových stránek?",
+        a: "U jednoduché webové vizitky počítejte orientačně s nižšími desítkami tisíc korun bez DPH. U firemního webu záleží hlavně na počtu různých typů stránek, přípravě textů a funkcích, jako je kalkulačka nebo rezervace. Po upřesnění zadání dostanete pevnou cenu za domluvený rozsah.",
       },
       {
-        q: "Pomůžete i s texty na web?",
-        a: "Ano, texty považujeme za polovinu webu. Vytáhneme z vás, co je podstatné, a napíšeme to jazykem zákazníka, ne katalogu.",
+        q: "Kolik budu platit po spuštění?",
+        a: "Počítejte s obnovou domény. Podle řešení přibude hosting, e-mail, případně licence a správa. U každé položky v nabídce odlišíme jednorázovou práci od pravidelné platby. Když se má web měnit dvakrát ročně, porovnáme cenu jednotlivých úprav s provozem administrace.",
       },
       {
-        q: "Budu si moct web upravovat sám?",
-        a: "Podle domluvy — buď postavíme web s administrací, nebo drobné úpravy řešíme my obratem. Pro menší firmy je druhá cesta často levnější i rychlejší.",
+        q: "Mám už web. Co bude se starými odkazy?",
+        a: "Nejdřív projdeme současné adresy a zjistíme, které stránky lidé nacházejí. Užitečné adresy zachováme. Změněné přesměrujeme na odpovídající obsah a po spuštění ověříme i odkazy z vizitek, QR kódů a firemních profilů, které nám pošlete.",
       },
       {
-        q: "Zajistíte doménu a hosting?",
-        a: "Ano, kompletně — doména zůstává psaná na vás, takže o nic nepřijdete, ani kdybychom se jednou rozešli.",
+        q: "Můžu si pak web upravovat sám?",
+        a: "Ano. Předem vybereme, co potřebujete měnit. Pro nové reference můžeme připravit jednoduchou šablonu, kam vložíte název, popis a fotky. Při předání si na vlastní zakázce vyzkoušíte, jak ji zveřejnit.",
       },
       {
-        q: "Uděláte web, i když jste mi nedělali logo?",
-        a: "Samozřejmě. Vyjdeme z vaší stávající identity — a když v ní něco chybí, doplníme jen nezbytné minimum.",
+        q: "Potřebuji hotové logo, texty a fotky?",
+        a: "Stačí, když nám ukážete svou práci. Zeptáme se, na co se před objednávkou ptají vaši zákazníci, a připravíme podle toho texty. Z vašich fotek vybereme použitelné záběry a domluvíme, co zbývá nafotit. Můžeme navrhnout i logo.",
+      },
+      {
+        q: "Jak dlouho tvorba webu trvá?",
+        a: "Termín navrhneme podle rozsahu a toho, které podklady už máte. Jestli web potřebujete k otevření provozovny, napište nám datum. Domluvíme, co musí být venku první den a které části můžeme doplnit po otevření.",
+      },
+      {
+        q: "Dostaneme se na první místo v Googlu?",
+        a: "Pořadí ani zmínku v odpovědi AI vám nikdo spolehlivě neslíbí. Můžeme ale ověřit, zda Google stránky našel, na které dotazy je ukazuje a kolik lidí se na web proklikne. Podle toho poznáme, kde upravit obsah a co na webu dál měřit.",
       },
     ],
-    guides: [],
-    works: ["linealux", "reformlab"],
-    finalTitle: "Ať vás najdou i na internetu.",
+    finalTitle: "Co má váš web umět?",
+    finalText: "Napište nám, s čím za vámi lidé chodí a co jim má web usnadnit. Pokud už web máte, přidejte odkaz.",
     finalCta: "Poptat web",
   },
 ];

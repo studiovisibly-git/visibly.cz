@@ -1,0 +1,49 @@
+.study {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.28fr);
+  column-gap: min(7vw,7.5rem);
+  align-items: center;
+}
+.study h3 { font-size: clamp(1.55rem,2.25vw,2.2rem); letter-spacing: -.03em; }
+.description { display: grid; }
+.description p[aria-hidden=true] { visibility: hidden; }
+.study p { grid-area: 1 / 1; line-height: 1.5; margin: 1.25rem 0 1rem; text-wrap: pretty; max-width: 43ch; font-weight: 500; }
+.study a { align-items: center; min-height: 2.75rem; }
+.preview {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  aspect-ratio: 1.52;
+  overflow: hidden;
+  container-type: inline-size;
+  background: #e8ecf3;
+}
+.preview svg,.design,.phone { position: absolute; background: white; }
+.preview svg,.design { width: 87%; height: auto; top: 50%; left: 50%; translate: -50% -50%; box-shadow: .1cqw 1cqw 2.4cqw -.8cqw #10213b38; }
+.preview svg { opacity: .8; }
+.design { clip-path: inset(0 0 0 0); }
+.preview[data-stage="0"] .design { clip-path: inset(0 100% 0 0); }
+.preview[data-stage="2"] .design, .preview[data-stage="2"] svg { width: 76%; left: 42%; }
+.phone {
+  width: 23%;
+  right: 6%;
+  bottom: 4.8%;
+  border-radius: 2cqw;
+  border: .65cqw solid #141516;
+  box-shadow: 0 .45cqw 1.2cqw #17203936;
+  opacity: 0;
+  transform: translateY(122%);
+}
+.preview[data-stage="2"] .phone { transform: none; opacity: 1; }
+@media (prefers-reduced-motion:no-preference) {
+  .preview img,.preview svg { transition: clip-path .9s var(--ease-out), transform .85s var(--ease-out), opacity .55s, left .7s var(--ease-out), width .7s var(--ease-out); }
+  .study p[aria-hidden=false] { animation: copy .42s var(--ease-out); }
+  .preview:global(.pilot-entering) svg path { animation: draw 1.7s ease-out backwards; }
+}
+@keyframes copy { from { opacity: 0; translate: 0 .5rem; } }
+@keyframes draw { from { stroke-dasharray: 0 2400; } to { stroke-dasharray: 2400 0; } }
+@media (max-width: 880px) {
+  .study { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .preview { grid-column: 1; }
+  .study p { max-width: 58ch; }
+}

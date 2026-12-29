@@ -40,7 +40,7 @@ const contentChanges: Record<string, string> = {
   "/pro-agentury": "2026-12-28",
   "/pruvodce": "2026-12-28",
   "/realizace/ps-green": "2026-12-28",
-  "/webdesign": "2026-12-28",
+  "/webdesign": "2026-12-29",
   "/tisk/tisk-fotoobrazu": "2026-12-28",
   "/polepy/interierove-polepy": "2026-12-28",
   "/polepy/rezana-grafika": "2026-12-29",
