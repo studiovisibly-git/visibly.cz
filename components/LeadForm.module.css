@@ -1,4 +1,4 @@
-.card { border-radius: 0; }
+.card:global(.form-card) { border-radius: 0; scroll-margin-top: 8rem; }
 .card h2, .card h3, .card :global(.form-error), .card :is(input, select, textarea) { scroll-margin-top: 8rem; }
 .card h2 { margin-bottom: 28px; text-wrap: pretty; }
 .hint { display: block; margin-bottom: .75rem; line-height: 1.4; }
@@ -8,13 +8,14 @@
 .area { font-size: 14px; margin-bottom: 24px; }
 .area strong { display: block; margin-top: 3px; }
 .card :global(.field) textarea { min-height: 130px; }
-.card :global(.form-grid-2) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card :global(.form-grid-2) { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
+.card :global(.form-actions) button { min-height: 44px; }
 .card :global(.btn) { min-height: 46px; height: auto; padding: 14px 20px; gap: 30px; white-space: normal; text-align: left; line-height: 1.25; max-width: 100%; }
 .summary { margin-top: 28px; }
 .summary dt { margin-top: 18px; font-weight: 700; font-size: 14px; }
 .summary dd { margin: 5px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.45; }
 @media (max-width: 600px) {
-  .card { padding: 22px 18px; }
+  .card:global(.form-card) { padding: 22px 18px; }
   .card :global(.form-grid-2) { grid-template-columns: minmax(0, 1fr); }
   .card :global(.btn) { font-size: 14px; gap: 14px; }
 }

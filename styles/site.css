@@ -172,6 +172,7 @@ main {
     opacity: 0;
     pointer-events: none;
   }
+  .header:has(.nav__expand[aria-expanded="true"]) { z-index: 56; }
   .header:has(.nav__expand[aria-expanded="true"])::after {
     opacity: 1;
     pointer-events: auto;
@@ -462,6 +463,25 @@ main {
     transform: translateY(calc(-1 * var(--header-shift)));
   }
 
+  /* Vedle značky je v kompaktní hlavičce místo i pro krátký popis. */
+  .header__logo { display: flex; }
+  .logo__mark {
+    width: clamp(3rem, 15vw, 3.75rem);
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .logo__tag {
+    top: 50%;
+    left: calc(130% + .75rem);
+    margin-top: -1.25em;
+    font-size: clamp(.75rem, 3.4vw, 1rem);
+    line-height: 1.25;
+  }
+
+  @media (width < 360px) {
+    .logo__tag { display: none; }
+  }
+
   .nav-toggle {
     min-height: 44px;
     display: inline-flex;
@@ -482,6 +502,7 @@ main {
 
   html:has(.mobile-menu[open]) {
     overflow: hidden;
+    scroll-behavior: auto;
   }
 
   .mobile-menu {
@@ -836,58 +857,41 @@ main {
       transition-duration: var(--dur-fast);
     }
 
-    .header .nav-toggle {
-      transition: opacity 120ms 50ms ease-out;
-    }
-
-    .header .nav-toggle[aria-expanded="true"] {
-      opacity: 0;
-      transition: opacity 65ms ease-out;
-    }
-
+    /* Kruh začíná u čtyř teček v hlavičce. Logo pod ním zůstává na místě.
+       Poloměr 142 % zakryje i protější roh na velmi nízkém displeji. */
     .mobile-menu[open] {
-      transition: opacity 140ms ease-out;
+      --menu-origin: calc(100% - max(var(--gutter), env(safe-area-inset-right)) - 4.1rem)
+                     calc(2.7rem - var(--header-shift));
+      clip-path: circle(142% at var(--menu-origin));
+      transition: clip-path .54s cubic-bezier(.36,.02,.17,1);
     }
 
     @starting-style {
-      .mobile-menu[open] { opacity: 0; }
+      .mobile-menu[open] { clip-path: circle(0% at var(--menu-origin)); }
     }
 
-    .mobile-menu__tools {
-      transition: opacity 130ms 30ms ease-out;
-    }
-
-    @starting-style {
-      .mobile-menu__tools { opacity: 0; }
-    }
-
-    /* Nejdřív ustoupí obsah, potom se odkryje stránka pod ním. */
     .mobile-menu[open][data-closing] {
-      opacity: 0;
       pointer-events: none;
-      transition: opacity 140ms 40ms ease-in-out;
+      clip-path: circle(0% at var(--menu-origin));
+      transition-duration: .36s;
+      transition-timing-function: cubic-bezier(.55,0,.4,1);
     }
 
-    .mobile-menu[data-closing] .mobile-menu__tools {
+    .mobile-menu[open] .mobile-menu__tools,
+    .mobile-menu[open] nav > * {
+      animation: menu-arrive .44s var(--ease-out) backwards;
+    }
+    .mobile-menu[open] nav > :first-child { animation-delay: .10s; }
+    .mobile-menu[open] nav > :nth-child(2) { animation-delay: .15s; }
+    .mobile-menu[open] nav > :nth-child(3) { animation-delay: .20s; }
+    .mobile-menu[open] nav > :nth-child(4) { animation-delay: .25s; }
+    .mobile-menu[open] .mobile-nav__shortcuts { animation-delay: .30s; }
+
+    .mobile-menu[data-closing] :is(nav, .mobile-menu__more) {
       opacity: 0;
-      transition: opacity 120ms ease-out;
+      transform: translateY(-.75rem);
+      transition: opacity .22s ease-out, transform .3s ease-in;
     }
-
-    .mobile-menu[data-closing] :is(nav, .mobile-menu__cta, .mobile-menu__more) {
-      opacity: 0;
-      transform: translateY(4px);
-      transition: opacity 110ms ease-out, transform 140ms ease-out;
-    }
-
-    .mobile-menu[open] nav > *,
-    .mobile-menu[open] .mobile-menu__cta {
-      animation: menu-arrive var(--dur-fast) var(--ease-out) 90ms backwards;
-    }
-
-    .mobile-menu[open] nav > :first-child { animation-delay: 20ms; }
-    .mobile-menu[open] nav > :nth-child(2) { animation-delay: 40ms; }
-    .mobile-menu[open] nav > :nth-child(3) { animation-delay: 60ms; }
-    .mobile-menu[open] nav > :nth-child(4) { animation-delay: 75ms; }
 
     .mobile-menu__more {
       transition: opacity 160ms ease-out;
@@ -902,7 +906,7 @@ main {
     }
 
     @keyframes menu-arrive {
-      from { opacity: 0; transform: translateY(0.625rem); }
+      from { opacity: 0; transform: translateY(1.5rem); }
     }
   }
 }
@@ -924,6 +928,12 @@ main {
   margin: 0;
   /* horní odsazení nechává prostor taglinu, který visí pod logem */
   padding: 2.4rem 0 0;
+}
+
+@media (max-width: 960px) {
+  /* Na telefonu už je popis studia vedle značky. */
+  .breadcrumbs { padding-top: 0; }
+  .breadcrumbs ol, main .tech-crumb ol { padding-top: 0; }
 }
 
 .breadcrumbs li:not(:last-child)::after {
@@ -1047,7 +1057,7 @@ main {
 }
 
 /* Čtyři řádky původní věty. Nižší displeje nechávají místo na akci. */
-@media (min-width: 1081px) {
+@media (width > 1080px) {
   .hero--home .display-xl { font-size: min(var(--fs-display-xl), clamp(4.5rem, 15svh - 1.8rem, 11.6svh)); }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
@@ -1067,12 +1077,6 @@ main {
   text-decoration-color: currentColor;
 }
 
-@media (max-width: 380px) {
-  /* Závěr „v Opavě i dál.“ drží pohromadě i při bočním pohybu. */
-  .hero--home .display-xl { font-size: min(3rem, 12.85vw); }
-  .hero--home .tline { --amp: 5vw; }
-}
-
 /* CTA tlačítko a scroll šipka na jedné úrovni, těsně pod doplňkovým textem */
 .hero__actions {
   display: flex;
@@ -1084,6 +1088,7 @@ main {
 
 /* Scroll CTA se zalomenou šipkou — 1:1 originál: 15px/700, ikona 18px vpravo */
 .scroll-cta {
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -1121,20 +1126,11 @@ main {
 }
 
 
-/* Velký kruh (31vw, originál ~450 px @1440) na obou variantách.
-   HP: visí dole vpravo pod nadpisem. Podstránky: svisle na střed vpravo. */
-.hero--home .hero__media,
+/* Na podstránce je kruh svisle na střed vpravo. */
 .hero--media .hero__media {
   position: absolute;
   inset-inline-end: var(--gutter);
   width: clamp(15rem, 31vw, 28rem);
-}
-
-.hero--home .hero__media {
-  bottom: clamp(-2rem, -3vw, -4rem);
-}
-
-.hero--media .hero__media {
   top: 50%;
   translate: 0 -50%;
 }
@@ -1146,11 +1142,7 @@ main {
 }
 
 /* Desktop: spodní blok ukotvený u paty hero (originál: bottom 58px) */
-@media (min-width: 1081px) {
-  /* Originál drží hero přes celý viewport — díky tomu kruh sedí až v dolní
-     půlce, nadpis zůstává nahoře a doplňkový blok padá dolů. HP i podstránky
-     stejně; liší se jen velikost H1 (display-xl vs display-l). */
-  .hero--home,
+@media (width > 1080px) {
   .hero--media {
     /* Rezerva pro ukotvený spodní blok: nejvyšší varianta má 155 px a sedí
        58 px nade dnem, tedy 213 px. Zbytek je vzduch, aby se čtyřřádkový H1
@@ -1188,6 +1180,8 @@ main {
   /* Úvod drží tlačítka u paty okna i při delší větě nebo větším písmu.
      Na nízkém monitoru uvolní místo nejprve vnější okraje. */
   .hero--home {
+    /* Na vysokém monitoru zůstává poptávka součástí úvodu. */
+    min-height: min(100svh - var(--nad-hero), 57rem);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     padding-block: clamp(2.5rem, 45svh - 19rem, 6.5rem) clamp(2rem, 35svh - 13rem, 6rem);
@@ -1199,7 +1193,7 @@ main {
   .hero--home .hero__foot {
     margin-top: auto;
     padding-top: 2rem;
-    max-width: 42rem;
+    max-width: min(55%, 42rem);
     z-index: 3;
   }
 }
@@ -1210,12 +1204,10 @@ main {
     margin-top: clamp(2rem, 6vw, 3.5rem);
   }
 
-  .hero--home .hero__copy,
   .hero--media .hero__copy {
     max-width: 100%;
   }
 
-  .hero--home .hero__media,
   .hero--media .hero__media {
     position: static;
     translate: 0;
@@ -1224,12 +1216,56 @@ main {
   }
 }
 
+/* Titulek přes celou šířku, vzorník vpravo od poptávky. Oba sloupce
+   určují výšku posledního řádku, takže delší text nezasáhne do služeb. */
+@media (560px <= width <= 1080px) {
+  .hero--home {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 42%;
+    column-gap: 4vw;
+    padding-block: clamp(1.5rem, 5svh, 5rem) clamp(4rem, 9vw, 6rem);
+  }
+  .hero--home .hero__copy { display: contents; }
+  .hero--home :is(.eyebrow, h1) { grid-column: 1 / -1; }
+  .hero--home .display-xl { font-size: min(9vw, 6rem); line-height: .96; }
+  .hero--home .tline { --amp: 4vw; }
+  .hero--home .hero__foot { align-self: center; margin-top: 2rem; }
+  .hero--home .hero__sub { font-size: clamp(1.125rem, 2.5vw, 1.375rem); }
+  .hero--home .hero__actions { gap: .75rem clamp(.75rem, 2.5vw, 2rem); }
+}
+@media (560px <= width <= 1080px) and (orientation: landscape) {
+  .hero--home { grid-template-columns: minmax(0, 1fr) 34%; }
+  .hero--home .display-xl { font-size: min(7.7vw, max(2.75rem, 10.2svh)); }
+  .hero--home .hero__foot { align-self: start; max-width: 32rem; }
+}
+@media (560px <= width <= 960px) and (max-height: 500px) {
+  .hero--home { margin-top: -.75rem; padding-top: 0; }
+  .hero--home .eyebrow { margin-bottom: .625rem; }
+  .hero--home .display-xl { font-size: clamp(2rem, 8.25svh, 2.75rem); }
+  .hero--home .hero__foot { margin-top: .875rem; }
+  .hero--home .hero__sub { font-size: 1.0625rem; max-width: none; }
+  .hero--home .hero__actions { margin-top: .75rem; }
+}
+@media (width < 560px) {
+  .hero--home { padding-top: .5rem; }
+  .hero--home .display-xl { font-size: min(12.4vw, 3.25rem); line-height: .98; }
+  .hero--home .tline { --amp: 4vw; }
+  /* Stabilní výška i při schování adresního řádku a výměně písma. */
+  .hero--home .hero__foot { margin-top: 1.5rem; }
+  .hero--home .hero__sub {
+    font-size: clamp(1.0625rem, 5vw, 1.3125rem);
+    line-height: 1.28;
+    max-width: 16.5em;
+  }
+  .hero--home .hero__actions { gap: .75rem 1rem; margin-top: 1.125rem; }
+}
+
 /* Na nízkém telefonu ponecháme místo pro lištu pod úvodními tlačítky. */
 @media (max-width: 480px) and (max-height: 700px) {
   .hero--media { padding-top: 1.25rem; }
-  .hero__foot { margin-top: 1.25rem; }
-  .hero__foot .hero__sub { font-size: clamp(1.0625rem, 5vw, 1.125rem); }
-  .hero__foot .hero__actions { margin-top: 1rem; gap: .625rem 1rem; }
+  .hero:not(.hero--home) .hero__foot { margin-top: 1.25rem; }
+  .hero:not(.hero--home) .hero__sub { font-size: clamp(1.0625rem, 5vw, 1.125rem); }
+  .hero:not(.hero--home) .hero__actions { margin-top: 1rem; gap: .625rem 1rem; }
 }
 
 /* ---------- Puntík sledující kurzor (originál .circle-cursor) ---------- */
@@ -3605,6 +3641,12 @@ a.circle-chip:hover small {
   }
 }
 
+@media (pointer: coarse) {
+  .footer ul { gap: 0; }
+  .footer ul a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer__sitemap li + li { margin-top: 0; }
+}
+
 /* ---------- Plovoucí kontaktní lišta ---------- */
 
 .mobile-cta {
@@ -3637,8 +3679,17 @@ a.circle-chip:hover small {
 }
 
 :root[data-consent="ask"] .mobile-cta,
-body:has([role="dialog"][aria-modal="true"], dialog[open], :fullscreen) .mobile-cta {
+body:has([role="dialog"][aria-modal="true"], dialog[open]:not(.mobile-menu), :fullscreen) .mobile-cta {
   display: none;
+}
+
+/* Při návratu z menu má lišta plynule navázat na polohu stránky.
+   display: none by ji při odemčení vrátil rovnou v plné barvě. */
+body:has(.mobile-menu[open]) .mobile-cta {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .16s, visibility 0s .16s;
 }
 
 :root:not([data-consent="ask"]):has(.mobile-cta:not([inert])) {
@@ -3734,7 +3785,7 @@ body:has([role="dialog"][aria-modal="true"], dialog[open], :fullscreen) .mobile-
   border-radius: var(--radius-btn);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-width: 960px) and (max-height: 500px) {
   .mobile-cta {
     --bar-bottom: .875rem;
     --bar-edge: clamp(1.75rem, 50vw - 10rem, 2.25rem);
@@ -3760,6 +3811,7 @@ body:has([role="dialog"][aria-modal="true"], dialog[open], :fullscreen) .mobile-
 
 @media (prefers-reduced-motion: reduce) {
   .mobile-cta,
+  body:has(.mobile-menu[open]) .mobile-cta,
   .mobile-cta:not([inert]),
   .mobile-cta .mobile-cta__inquiry .mobile-cta__photo::after,
   .mobile-cta .mobile-cta__call svg {
@@ -4238,11 +4290,16 @@ body:has([role="dialog"][aria-modal="true"], dialog[open], :fullscreen) .mobile-
 
 .cookies {
   position: fixed;
-  left: var(--gutter);
-  bottom: var(--gutter);
+  --edge: min(1.25rem, 3dvh);
+  right: max(var(--edge), env(safe-area-inset-right));
+  bottom: calc(var(--edge) + env(safe-area-inset-bottom));
   z-index: 55;
-  width: min(30rem, calc(100vw - 2 * var(--gutter)));
-  padding: clamp(1.4rem, 3vw, 1.9rem);
+  width: min(25rem, calc(100% - 2 * var(--edge)));
+  max-height: calc(100dvh - 2 * var(--edge) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-bottom: 6.5rem;
+  padding: 1.25rem 1.25rem 0;
   border-radius: 16px;
   background: var(--panel);
   color: var(--panel-ink);
@@ -4273,20 +4330,20 @@ body:has([role="dialog"][aria-modal="true"], dialog[open], :fullscreen) .mobile-
    uživatel zná ze systému. Jinde padne na systémovou emoji. */
 .cookies__emoji {
   font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
-  font-size: 2.25rem;
+  font-size: 1.75rem;
   line-height: 1;
 }
 
 .cookies__title {
   margin: 0;
-  font-size: var(--fs-h3);
+  font-size: 1.25rem;
   font-weight: 700;
   line-height: 1.1;
 }
 
 .cookies__text {
-  margin-top: 1rem;
-  font-size: var(--fs-small);
+  margin-top: .625rem;
+  font-size: .875rem;
   font-weight: 700;
   line-height: 1.45;
   color: color-mix(in srgb, var(--panel-ink) 78%, transparent);
@@ -4344,12 +4401,16 @@ body:has([role="dialog"][aria-modal="true"], dialog[open], :fullscreen) .mobile-
   display: flex;
   align-items: center;
   gap: 1.4rem;
-  margin-top: 1.4rem;
-  padding-top: 1.2rem;
+  position: sticky;
+  bottom: 0;
+  background: var(--panel);
+  margin-top: .75rem;
+  padding-block: .625rem 1.25rem;
   border-top: 1px solid color-mix(in srgb, var(--panel-ink) 20%, transparent);
 }
 
 .cookies__link {
+  min-height: 44px;
   position: relative;
   font-size: var(--fs-small);
   font-weight: 700;
@@ -4361,7 +4422,7 @@ body:has([role="dialog"][aria-modal="true"], dialog[open], :fullscreen) .mobile-
   content: "";
   position: absolute;
   left: 0;
-  bottom: -0.2em;
+  bottom: .45em;
   width: 100%;
   height: 2px;
   background: currentColor;
@@ -4385,7 +4446,7 @@ body:has([role="dialog"][aria-modal="true"], dialog[open], :fullscreen) .mobile-
 .cookies__yes {
   margin-left: auto;
   flex: none;
-  width: 6.25rem;
+  width: 4.5rem;
   aspect-ratio: 1;
   display: grid;
   place-items: center;
@@ -4406,6 +4467,8 @@ body:has([role="dialog"][aria-modal="true"], dialog[open], :fullscreen) .mobile-
 
 @media (max-width: 560px) {
   .cookies {
+    --edge: 0px;
+    padding: 1rem var(--gutter) 0;
     left: 0;
     right: 0;
     bottom: 0;
@@ -4415,10 +4478,11 @@ body:has([role="dialog"][aria-modal="true"], dialog[open], :fullscreen) .mobile-
 
   .cookies__actions {
     gap: 1.1rem;
+    padding-bottom: calc(.875rem + env(safe-area-inset-bottom));
   }
 
   .cookies__yes {
-    width: 5.25rem;
+    width: 4rem;
   }
 }
 
@@ -4897,9 +4961,5 @@ a.stitek:focus-visible {
 
   .mobile-menu {
     --menu-top: env(safe-area-inset-top, 0px);
-  }
-
-  .cookies {
-    bottom: calc(var(--gutter) + env(safe-area-inset-bottom, 0px));
   }
 }

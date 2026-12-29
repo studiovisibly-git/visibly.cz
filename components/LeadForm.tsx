@@ -153,7 +153,8 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
 
   useEffect(() => {
     if (focusHeading.current) {
-      heading.current?.focus();
+      heading.current?.focus({ preventScroll: true });
+      heading.current?.closest(".form-card")?.scrollIntoView({ block: "start", behavior: "instant" });
       focusHeading.current = false;
     }
   }, [step, receipt]);

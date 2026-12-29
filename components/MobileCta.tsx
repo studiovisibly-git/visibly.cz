@@ -95,7 +95,7 @@ export function MobileCta({ guideServices, workPhotos }: {
   const primary = "btn btn--solid mobile-cta__inquiry";
 
   return (
-    <nav className="mobile-cta" aria-label="Rychlý kontakt" ref={ref} inert>
+    <nav key={pathname} className="mobile-cta" aria-label="Rychlý kontakt" ref={ref} inert>
       {pathname === "/cookies" ? (
         <button type="button" className={primary} onClick={openConsent}>{action}</button>
       ) : (

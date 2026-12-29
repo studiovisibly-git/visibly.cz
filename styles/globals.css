@@ -88,7 +88,7 @@
 
   /* Společné osy hlavičky, patičky a širokých obsahových sekcí. */
   --container: 1440px;
-  --gutter: clamp(1.25rem, 3.33vw, 3rem);
+  --gutter: max(clamp(1.25rem, 3.33vw, 3rem), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   --content-width: calc(min(100%, var(--container)) - 2 * var(--gutter));
   --section-y: clamp(5.5rem, 10vw, 8.25rem);
   --page-section-space: clamp(88px, 10.4vw, 152px);
@@ -163,6 +163,7 @@
 }
 
 html {
+  background: var(--paper);
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
 }

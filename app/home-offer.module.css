@@ -1,14 +1,24 @@
 .homeBody { --home-inset: 150px; }
-/* Vějíř začíná pod dlouhým druhým řádkem nadpisu i na nízkém notebooku. */
-.homeBody :global(.hero--home) .swatches {
-  bottom: 0;
-  width: min(32vw, 45svh, 32rem);
-}
-@media (max-width: 1080px) {
-  .homeBody :global(.hero--home) .swatches {
-    width: min(84%, 24rem);
-    margin: 2rem auto 0;
+/* Výřez vzorníku sleduje rozložení úvodu, i když se při posunu zvětšuje. */
+@media (width > 1080px) {
+  .swatches {
+    position: absolute;
+    inset-inline-end: var(--gutter);
+    bottom: 0;
+    width: min(32vw, 45svh, 32rem);
   }
+}
+@media (560px <= width <= 1080px) {
+  .swatches { align-self: center; }
+}
+@media (560px <= width <= 1080px) and (orientation: landscape) {
+  .swatches { margin-top: -12vw; }
+}
+@media (560px <= width <= 960px) and (max-height: 500px) {
+  .swatches { width: min(100%, 60svh); justify-self: end; margin-top: -16vw; }
+}
+@media (width < 560px) {
+  .swatches { width: min(80%, 21rem); margin: 1.75rem auto 0; }
 }
 /* Text stoupá po skupinách v rytmu pilotu technologií. Vodorovný
    posun řádků a pohyb obrysů kruhů zůstávají na samostatné vrstvě. */

@@ -1,0 +1,93 @@
+"""Kontrola úvodu a mobilního menu nad místním sestavením. Vyžaduje Python Playwright."""
+
+import sys
+
+from playwright.sync_api import sync_playwright
+
+
+def check(page, base):
+    page.add_init_script('localStorage.setItem("visibly-cookies", JSON.stringify({v:1, analytics:false, embeds:false}))')
+    page.set_viewport_size({"width": 390, "height": 780})
+
+    # Uživatel začne číst dřív, než dorazí písmo a JavaScript.
+    pending = []
+
+    def delay(route):
+        if route.request.resource_type in ("font", "script"):
+            pending.append(route)
+        else:
+            route.fallback()
+
+    page.route("**/*", delay)
+    page.goto(base + "/", wait_until="commit")
+    page.locator("#rozcestnik").wait_for(state="attached")
+    page.wait_for_function("document.body.scrollHeight > 2000")
+    page.evaluate("window.scrollTo({top: 480, behavior: 'instant'})")
+    top = page.locator("#rozcestnik").evaluate("el => el.offsetTop")
+    page.unroute("**/*", delay)
+    for route in pending:
+        route.fallback()
+    page.wait_for_load_state("load")
+    page.locator(".header .nav[data-ready]").wait_for(state="attached")
+    page.evaluate("document.fonts.ready")
+    page.set_viewport_size({"width": 390, "height": 844})
+    assert abs(page.locator("#rozcestnik").evaluate("el => el.offsetTop") - top) <= 4
+    assert abs(page.evaluate("scrollY") - 480) <= 4
+
+    page.evaluate("window.scrollTo({top: 0, behavior: 'instant'})")
+    for w, h in [(320, 568), (600, 960), (768, 1024), (1024, 768), (1366, 768), (1920, 1080), (2560, 1440)]:
+        page.set_viewport_size({"width": w, "height": h})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), w
+        assert page.locator(".hero--home .btn").evaluate("el => el.getBoundingClientRect().bottom <= innerHeight"), w
+        if w >= 600:
+            assert page.locator(".hero--home .hero__media").evaluate(
+                "el => el.getBoundingClientRect().bottom <= innerHeight"), w
+
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.evaluate("window.scrollTo({top: 1650, behavior: 'instant'})")
+    page.locator(".mobile-cta:not([inert])").wait_for()
+    menu = page.locator("#mobile-menu")
+
+    def tap_toggle():
+        # Locator.tap() ve WebKitu sám odroluje stránku ke středu pevné hlavičky.
+        box = page.locator(".header .nav-toggle").bounding_box()
+        page.touchscreen.tap(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+        menu.wait_for(state="visible")
+
+    tap_toggle()
+    menu.locator(".mobile-menu__close").tap()
+    menu.wait_for(state="hidden")
+    assert page.evaluate("Math.abs(scrollY - 1650) < 4 && document.activeElement.matches('.nav-toggle')")
+
+    tap_toggle()
+    page.wait_for_function("getComputedStyle(document.querySelector('.mobile-cta')).visibility === 'hidden'")
+    # Sledujeme každý snímek, i když se lišta před kontrolou cílové stránky zase skryje.
+    page.evaluate("""() => {
+      window.flashes = [];
+      function sample() {
+        const bar = document.querySelector('.mobile-cta');
+        if (bar && getComputedStyle(bar).visibility === 'visible' && Number(getComputedStyle(bar).opacity) > .02)
+          window.flashes.push([location.pathname, scrollY]);
+        window.sampleId = requestAnimationFrame(sample);
+      }
+      sample();
+    }""")
+    menu.locator('a.mobile-nav__hub[href="/tisk"]').tap()
+    page.wait_for_url(base + "/tisk")
+    menu.wait_for(state="hidden")
+    page.wait_for_timeout(600)
+    flashes = page.evaluate("() => { cancelAnimationFrame(window.sampleId); return window.flashes; }")
+    assert flashes == [], flashes
+    assert page.evaluate("scrollY < 4")
+
+
+if __name__ == "__main__":
+    url = sys.argv[1].rstrip("/") if len(sys.argv) > 1 else "http://localhost:3000"
+    engines = sys.argv[2:] or ["chromium"]
+    with sync_playwright() as pw:
+        for name in engines:
+            browser = getattr(pw, name).launch()
+            for motion in ["no-preference", "reduce"]:
+                check(browser.new_page(is_mobile=True, has_touch=True, reduced_motion=motion), url)
+                print(name, motion, "OK")
+            browser.close()

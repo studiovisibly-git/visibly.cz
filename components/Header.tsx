@@ -56,24 +56,25 @@ export function Header({ guideServices }: { guideServices: Record<string, string
   const headerRef = useRef<HTMLElement>(null);
 
   const menuRef = useRef<HTMLDialogElement>(null);
+  const menuAnchor = useRef("");
 
-  // Dialog podrží fokus i zámek stránky až do konce prolnutí.
+  // Dialog podrží fokus i zámek stránky až do zavření kruhového výřezu.
   useEffect(() => {
     const menu = menuRef.current;
     if (phase !== "closing" || !menu?.open) return;
-    const fade = menu.getAnimations().find((animation) =>
-      "transitionProperty" in animation && animation.transitionProperty === "opacity"
+    const exit = menu.getAnimations().find((animation) =>
+      "transitionProperty" in animation && animation.transitionProperty === "clip-path"
     );
-    if (!fade) {
+    if (!exit) {
       menu.close();
       return;
     }
     const finish = () => menu.close();
-    fade.addEventListener("finish", finish);
-    fade.addEventListener("cancel", finish);
+    exit.addEventListener("finish", finish);
+    exit.addEventListener("cancel", finish);
     return () => {
-      fade.removeEventListener("finish", finish);
-      fade.removeEventListener("cancel", finish);
+      exit.removeEventListener("finish", finish);
+      exit.removeEventListener("cancel", finish);
     };
   }, [phase]);
 
@@ -126,7 +127,8 @@ export function Header({ guideServices }: { guideServices: Record<string, string
   }
 
   useEffect(() => {
-    menuRef.current?.close();
+    // Až nová stránka překryje původní obsah, můžeme jej odkrýt i s novou lištou.
+    if (menuRef.current?.open) setPhase("closing");
   }, [pathname]);
 
   useEffect(() => {
@@ -215,11 +217,18 @@ export function Header({ guideServices }: { guideServices: Record<string, string
           event.currentTarget.querySelectorAll("details[open]").forEach(item => item.removeAttribute("open"));
           setPhase("closed");
           setShowMore(false);
+          // Během zavírání je cíl mimo dialog neaktivní. Fokus předáme až teď.
+          if (menuAnchor.current && menuAnchor.current === location.hash) {
+            document.getElementById(menuAnchor.current.slice(1))?.focus({ preventScroll: true });
+          }
+          menuAnchor.current = "";
         }}
         onClick={(event) => {
-          if (event.target instanceof Element && event.target.closest("a")) {
-            event.currentTarget.close();
-          }
+          const link = event.target instanceof Element && event.target.closest("a");
+          if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          menuAnchor.current = link.hash;
+          // U stejné cesty (včetně kotvy) a volání se pathname nezmění.
+          if (link.origin !== location.origin || link.pathname === pathname) setPhase("closing");
         }}
       >
         <div className="mobile-menu__top">
