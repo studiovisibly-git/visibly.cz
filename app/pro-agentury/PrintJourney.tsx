@@ -6,6 +6,7 @@ import { LinkLabel } from "@/components/LinkLabel";
 import hub from "@/components/ServiceHub.module.css";
 import s from "./PrintJourney.module.css";
 
+const stepDuration = 5000;
 const frames = [
   {
     label: "Data",
@@ -15,7 +16,7 @@ const frames = [
   {
     label: "Tisk",
     title: "Na roli jde 18 m² grafiky",
-    text: "Každý banner má po ořezu 3 × 1 m. Z obou verzí vytiskneme celkem šest kusů. Když se změní termín akce jen v Ostravě, před tiskem stačí nahradit modré PDF.",
+    text: "Na Epsonu SureColor tiskneme každý banner po délce role. Po ořezu má 3 × 1 m. Když se změní termín jen v Ostravě, před tiskem stačí vyměnit modré PDF.",
   },
   {
     label: "Oka",
@@ -31,6 +32,7 @@ const frames = [
 
 export function PrintJourney({ children, onExample, hasOrder }: { children: ReactNode; onExample: () => void; hasOrder: boolean }) {
   const box = useRef<HTMLDivElement>(null);
+  const remaining = useRef(stepDuration);
   const [visible, setVisible] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [paused, pause] = useState(false);
@@ -39,23 +41,40 @@ export function PrintJourney({ children, onExample, hasOrder }: { children: Reac
 
   useEffect(() => {
     const target = box.current;
-    if (!target || !("IntersectionObserver" in window)) return;
+    if (!target) return;
+    if (!("IntersectionObserver" in window)) { setVisible(true); return; }
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-    const stop = () => setPlaying(false);
+    const stop = () => { pause(false); setPlaying(false); };
     setPlaying(!reduce.matches);
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.intersectionRatio >= .5), { threshold: .5 });
+    let inView = false;
+    const update = () => setVisible(inView && !document.hidden);
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= .5;
+      update();
+    }, { threshold: .5 });
     observer.observe(target);
     reduce.addEventListener("change", stop);
-    return () => { observer.disconnect(); reduce.removeEventListener("change", stop); };
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      observer.disconnect();
+      reduce.removeEventListener("change", stop);
+      document.removeEventListener("visibilitychange", update);
+    };
   }, []);
+
+  useEffect(() => { remaining.current = stepDuration; }, [step]);
 
   useEffect(() => {
     if (!visible || !playing) return;
+    const start = performance.now();
     const timer = window.setTimeout(() => {
       if (last) setPlaying(false);
       else setStep(step + 1);
-    }, 5000);
-    return () => clearTimeout(timer);
+    }, remaining.current);
+    return () => {
+      clearTimeout(timer);
+      remaining.current = Math.max(0, remaining.current - (performance.now() - start));
+    };
   }, [step, last, visible, playing]);
 
   return (
@@ -63,7 +82,7 @@ export function PrintJourney({ children, onExample, hasOrder }: { children: Reac
       <SectionHead title="Z jednoho zadání na dvě adresy" />
       <div className={s.story} data-inquiry-clearance="">
         <div className={s.stage} data-pilot-enter data-pilot-controls="">
-          <div className={s.scene} data-step={step} ref={box} data-paused={paused}>
+          <div className={s.scene} data-step={step} ref={box} data-paused={paused || !visible}>
             {children}
           </div>
           <div className={s.controls}>
