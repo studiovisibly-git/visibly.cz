@@ -3,105 +3,125 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { LinkLabel } from "@/components/LinkLabel";
-import { PrintProof } from "@/components/SizeStudy";
-import styles from "@/components/SizeStudy.module.css";
-import { readBannerExample, type BannerDistance } from "@/lib/banner-reading";
-import { bannerSize } from "@/lib/print-size";
+import hub from "@/components/ServiceHub.module.css";
+import sizes from "@/components/SizeStudy.module.css";
+import { bannerOrder, defaultBanner, readBannerConfig, type BannerConfig } from "@/lib/banner-order";
 import { registerProductInquiry } from "@/lib/product-inquiry";
+import { BannerPreview } from "./BannerPreview";
+import s from "./Planner.module.css";
 
-const example = bannerSize("200", "100", "1")!;
+const fields = [["width", "Šířka v cm"], ["height", "Výška v cm"], ["quantity", "Počet kusů"]] as const;
+const samples = [
+  { title: "Plot 2 × 1 m", place: "plot", width: "200", height: "100", material: "plna" },
+  { title: "Fasáda 4 × 2 m", place: "fasada", width: "400", height: "200", material: "plna" },
+  { title: "Lešení 6 × 3 m", place: "leseni", width: "600", height: "300", material: "sitovina" },
+] as const;
 
-function BannerArtwork() {
+function Options<T extends string>({ name, label, options, value, onChange }: {
+  name: string; label: string; options: Record<T, string>; value: T; onChange: (choice: T) => void;
+}) {
   return (
-    <div className="banner-art">
-      <svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" focusable="false">
-        <rect width="800" height="400" fill="#fff9ee" />
-        <path d="M-80 250 C260 220 165 -175 560 25 S820 90 980 -70" stroke="#eba51c" strokeWidth="92" fill="none" />
-        <path d="M-60 390 C310 350 230 -65 535 128 S835 185 930 30" stroke="#171616" strokeWidth="94" fill="none" />
-        <path d="M-50 560 C320 485 300 60 510 242 S860 286 915 210" stroke="#eba51c" strokeWidth="90" fill="none" />
-        <circle cx="400" cy="200" r="79" fill="white" />
-        <image href="/visibly-logo.svg" x="322" y="122" width="156" height="156" />
-      </svg>
-      <div className="eyelets" />
-      <div className="eyelets" />
-      <div className="eyelets" />
-    </div>
+    <fieldset className={s.options}>
+      <legend>{label}</legend>
+      {(Object.keys(options) as T[]).map(key => (
+        <label key={key}>
+          <input type="radio" name={name} value={key} checked={value === key} onChange={() => onChange(key)} />
+          {options[key]}
+        </label>
+      ))}
+    </fieldset>
   );
 }
 
 export function BannerPrice({ label }: { label: string }) {
-  const [width, setWidth] = useState("200");
-  const [height, setHeight] = useState("100");
-  const [quantity, setQuantity] = useState("1");
+  const [config, setConfig] = useState(defaultBanner);
   const [edited, setEdited] = useState(false);
-  const [distance, setDistance] = useState<BannerDistance>();
-  useEffect(() => {
-    const example = readBannerExample(new URLSearchParams(window.location.search));
-    if (!example) return;
-    setWidth(example.width);
-    setHeight(example.height);
-    setDistance(example.distance);
-    setEdited(true);
-  }, []);
-  const order = bannerSize(width, height, quantity, distance);
+  const [fromOstrava, setFromOstrava] = useState(false);
+  const order = bannerOrder(config);
   const selected = edited && order?.href;
+
+  const change = (patch: Partial<BannerConfig>) => {
+    setConfig(prev => ({ ...prev, ...patch }));
+    setEdited(true);
+  };
+
+  useEffect(() => {
+    const incoming = readBannerConfig(new URLSearchParams(location.search));
+    if (incoming) {
+      setConfig(incoming);
+      setFromOstrava(incoming.ostrava);
+      setEdited(true);
+    }
+  }, []);
   useEffect(() => {
     if (selected) return registerProductInquiry(selected);
   }, [selected]);
 
-  function preset(w: number, h: number) {
-    setWidth(String(w));
-    setHeight(String(h));
-    setEdited(true);
-  }
-
   return (
-    <section className={`container ${styles.section}`} id="cena" aria-labelledby="cena-title" data-pilot-sequence="reading">
-      <h2 className="h2" id="cena-title" data-pilot-enter="heading">Co ovlivňuje cenu banneru?</h2>
-      <div className={styles.layout} data-pilot-controls="">
-        <div className={styles.fields} data-pilot-enter>
-          <p>Zkuste si vlastní rozměr. Lem počítáme po celém obvodu plachty.</p>
-          <div className="banner-presets">
-            <span>Ukázky</span>
-            <button type="button" onClick={() => preset(200, 100)}>Plot 2 × 1 m</button>
-            <button type="button" onClick={() => preset(400, 200)}>Fasáda 4 × 2 m</button>
+    <section className={`container ${hub.handover}`} id="cena" aria-labelledby="cena-title" data-pilot-sequence="reading">
+      <h2 className="h2" id="cena-title" data-pilot-enter="heading">Jak bude vypadat váš banner?</h2>
+      <div className={s.planner} data-pilot-controls="" data-inquiry-clearance="">
+        <div className={s.samples} data-pilot-enter>
+          <span>Příklady</span>
+          {samples.map(({ title, ...sample }) => <button key={title} type="button" onClick={() => change(sample)}>{title}</button>)}
+        </div>
+
+        <div className={s.display} data-pilot-enter>
+          <BannerPreview config={config} order={order} />
+        </div>
+
+        <div className={s.fields} data-pilot-enter>
+          <div className={s.dimensions}>
+            {fields.map(([name, title]) =>
+              <label key={name}>{title}
+                <input inputMode={name === "quantity" ? "numeric" : "decimal"} value={config[name]} autoComplete="off"
+                  maxLength={name === "quantity" ? 4 : 7} onFocus={e => e.target.select()}
+                  onChange={e => change({ [name]: e.target.value })} />
+              </label>)}
           </div>
-          {distance && <div className="banner-presets">
-            <span>Čitelnost ze vzdálenosti {distance} m</span>
-            <button type="button" onClick={() => setDistance(undefined)}>Odebrat vzdálenost</button>
+          {config.distance && <div className={s.distance}>
+            Čitelnost ze vzdálenosti {config.distance} m
+            <button type="button" onClick={() => change({ distance: undefined })}>Odebrat vzdálenost</button>
           </div>}
-          <div className={`${styles.pair} banner-fields`} onChange={() => setEdited(true)}>
-            <label>Šířka v cm<input inputMode="decimal" maxLength={7} autoComplete="off" value={width}
-              onFocus={e => e.target.select()} onChange={e => setWidth(e.target.value)} /></label>
-            <label>Výška v cm<input inputMode="decimal" maxLength={7} autoComplete="off" value={height}
-              onFocus={e => e.target.select()} onChange={e => setHeight(e.target.value)} /></label>
-            <label>Počet kusů<input inputMode="numeric" maxLength={4} autoComplete="off" value={quantity}
-              onFocus={e => e.target.select()} onChange={e => setQuantity(e.target.value)} /></label>
-          </div>
+          <Options name="umisteni" label="Kam plachtu pověsíte?" value={config.place}
+            options={{ plot: "Plot", fasada: "Fasáda", leseni: "Lešení" }} onChange={place => change({ place })} />
+          <Options name="material" label="Materiál" value={config.material}
+            options={{ plna: "Plná plachta", sitovina: "Síťovina", poradit: "Poradit" }} onChange={material => change({ material })} />
+          <Options name="uchyceni" label="Uchycení" value={config.finish}
+            options={{ oka: "Lem s oky", tunel: "Tunel na tyč", poradit: "Poradit" }} onChange={finish => change({ finish })} />
+          {config.finish === "oka" &&
+            <Options name="roztec" label="Rozestup ok po obvodu" value={config.spacing}
+              options={{ "25": "Do 25 cm", "50": "Do 50 cm", poradit: "Poradit" }} onChange={spacing => change({ spacing })} />}
+          <Options name="predani" label="Předání" value={config.delivery}
+            options={{ odber: "Odběr v Opavě", doprava: "Doprava", montaz: "S montáží" }} onChange={delivery => change({ delivery })} />
+          {fromOstrava && <label className={s.city}>
+            <input type="checkbox" checked={config.ostrava} onChange={e => change({ ostrava: e.target.checked })} />
+            Plachta bude v Ostravě
+          </label>}
         </div>
-        <div className={`${styles.diagram} banner-diagram`} data-invalid={!order || undefined} data-pilot-enter>
-          <PrintProof {...(order ?? example)}><BannerArtwork /></PrintProof>
-        </div>
-        <div className={styles.result} data-pilot-enter data-inquiry-clearance="">
+        <div className={s.total} data-pilot-enter>
           <div aria-live="polite" aria-atomic="true">
             {order ? <>
-              <h3>{order.area} m² tisku · {order.hem} m lemu</h3>
-              <p>{order.count > 1 ? `Pro ${order.count} ks celkem. ` : ""}{order.short > 320
-                ? "Plachtu spojíme z více dílů. Polohu spojů vám ukážeme v návrhu."
-                : "Výsledná cena závisí i na materiálu a počtu ok."}</p>
-            </> : <p>Zadejte oba rozměry v cm s nejvýš jedním desetinným místem a celý počet kusů. Všechny hodnoty musí být větší než nula.</p>}
+              <h3>{order.count} ks{order.count > 1 ? " celkem" : ""} · {order.area} m² tisku{config.finish === "oka" && ` · ${order.hem} m lemu`}</h3>
+              <p>{order.eyelets ? `Na jednu plachtu počítáme přibližně ${order.eyelets} ${order.eyelets === 4 ? "oka" : "ok"}. Polohu doladíme podle úchytů.` :
+                config.finish === "tunel" ? "V poptávce uveďte průměr tyče a stranu, na které má být tunel." :
+                "Pošlete fotku místa. Navrhneme, jak plachtu upevnit."}{" "}
+                {order.short > 320 ? "Plachtu rozdělíme na díly a před tiskem ukážeme polohu spojů." :
+                  order.short === 320 ? "U šířky 3,2 m ověříme rezervu na zakončení." : ""}
+              </p>
+            </> : <p role="alert">Vyplňte šířku a výšku od 0,1 do 99 999,9 cm s nejvýš jedním desetinným místem a celý počet kusů od 1 do 9 999.</p>}
           </div>
           {order && <Link className="btn btn--solid btn--lg" prefetch={false} href={order.href}>{label}</Link>}
         </div>
       </div>
-      <div className={styles.methods} data-pilot-sequence="reading">
+      <div className={sizes.methods} data-pilot-sequence="reading">
         <div data-pilot-enter>
           <Link className="arrow-link" href="/tiskarna-ostrava"><LinkLabel>Z Opavy do Ostravy i po kraji</LinkLabel></Link>
-          <p>Hotový banner si vyzvednete v Opavě na Komárovské 2662/2. Po celém Moravskoslezském kraji domluvíme i dopravu a montáž. Obojí v nabídce vyčíslíme zvlášť.</p>
+          <p>Hotovou plachtu si můžete vyzvednout u nás na Komárovské 2662/2 v Opavě. Do Ostravy i po celém Moravskoslezském kraji domluvíme dopravu a montáž. Obojí v nabídce uvidíte zvlášť.</p>
         </div>
         <div data-pilot-enter>
           <Link className="arrow-link" href="/pro-agentury"><LinkLabel>Tisk pro agentury a grafická studia</LinkLabel></Link>
-          <p>Pošlete nám tiskové PDF. Plachtu můžeme doručit přímo vašemu klientovi v neutrálním balení s vaším dodacím listem.</p>
+          <p>Chystáte kampaň pro víc poboček? Pošlete PDF a rozpis motivů, kusů a adres. Plachty můžeme doručit přímo vašim klientům v neutrálním balení s vaším dodacím listem.</p>
         </div>
       </div>
     </section>

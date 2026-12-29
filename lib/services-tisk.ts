@@ -62,13 +62,13 @@ export const tiskServices: ServicePage[] = [
     hub: "tisk",
     printLayout: "banners",
     navLabel: "Bannery a plachty",
-    metaTitle: "Tisk bannerů a reklamních plachet v Opavě | Visibly",
+    metaTitle: "Výroba reklamních plachet a tisk bannerů v Opavě | Visibly",
     metaDescription:
-      "Tisk bannerů na plot, fasádu i lešení. V Opavě vytiskneme plachtu nebo síťovinu, doplníme oka či tunel a domluvíme odběr nebo dodání do Ostravy a okolí.",
+      "Zkuste si vlastní motiv na plotě, fasádě nebo lešení. V Opavě tiskneme bannery od jednoho kusu po celé série. Dopravu i montáž zařídíme v Ostravě a po kraji.",
     eyebrow: "Tisk · Bannery",
     h1: "Bannery a reklamní\nplachty na míru.",
-    intro: "Na plot, fasádu nebo lešení? V Opavě vám banner vytiskneme a připravíme k zavěšení. Stačí rozměr a fotka místa.",
-    hint: "Odběr v Opavě, dodání do Ostravy i po kraji.",
+    intro: "Jednu plachtu na plot, nebo stovku bannerů pro vaše pobočky? V Opavě je vytiskneme, zpevníme okraje a připravíme k zavěšení.",
+    hint: "Odběr v Opavě. Doprava i montáž v Ostravě a po kraji.",
     heroMedia: {
       label: "Hotel Andante, Praha",
       variant: "square",
@@ -76,9 +76,17 @@ export const tiskServices: ServicePage[] = [
       alt: "Jedenáctimetrový reklamní banner na nároží Hotelu Andante v Praze",
     },
     heightMark: { value: "11 m", href: "#realizace" },
-    scroll: { label: "Co ovlivňuje cenu", href: "#cena" },
+    scroll: { label: "Sestavit banner", href: "#cena" },
     faqTitle: "Než půjdeme do tisku",
     faq: [
+      {
+        q: "Kolik stojí výroba reklamní plachty?",
+        a: "U jedné plachty 4 × 2 m počítáme 8 m² tisku a 12 m lemu. Čtyři kusy 2 × 1 m mají stejnou plochu, ale celkem 24 m lemu. Do ceny se proto vedle materiálu a tisku promítá i počet kusů, zakončení a počet ok. Pošlete rozměr a místo zavěšení. Spočítáme cenu za hotový kus i celou sérii.",
+      },
+      {
+        q: "Dodáte bannery i na víc adres v kraji?",
+        a: "Ano. K jednotlivým adresám připište motiv, počet kusů a termín. Tisk připravíme v Opavě a rozdělíme po pobočkách. Pokud v Ostravě nebo jinde v kraji potřebujete i montáž, přidejte fotku místa včetně přístupu k němu.",
+      },
       {
         q: "Vytisknete plachtu v jednom kuse?",
         a: "Na rolové Agfě tiskneme do šířky 3,2 m. Rozhoduje kratší strana plachty i s rezervou na zakončení. U většího formátu vám v návrhu ukážeme, kde jednotlivé díly spojíme.",
@@ -104,8 +112,8 @@ export const tiskServices: ServicePage[] = [
       { label: "Jak poznat dobrou tiskárnu", href: "/pruvodce/jak-poznat-dobrou-tiskarnu-reklamni-vyrobu" },
       { label: "Další možnosti velkoformátového tisku", href: "/tisk/velkoformatovy-tisk" },
     ],
-    finalTitle: "Kam pověsíte svůj banner?",
-    finalText: "„Potřebuji jeden banner 2 × 1 m na plot v Opavě. Chci oka po obvodu, mám hotové PDF a plachtu si vyzvednu u vás.“",
+    finalTitle: "Kde bude váš banner viset?",
+    finalText: "Pošlete rozměr, počet kusů a termín. Když přidáte fotku místa, doporučíme materiál i uchycení a spočítáme cenu za hotovou plachtu.",
     finalCta: "Nacenit banner podle rozměru",
   },
   {

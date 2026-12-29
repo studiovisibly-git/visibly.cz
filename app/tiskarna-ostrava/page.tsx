@@ -9,6 +9,7 @@ import { LinkLabel } from "@/components/LinkLabel";
 import { FinalCta, SectionHead, WorkStrip } from "@/components/Sections";
 import { ServiceGuide, ServiceOpening } from "@/components/ServiceHub";
 import styles from "@/components/ServiceHub.module.css";
+import { ostravaBannerHref } from "@/lib/banner-order";
 import { portfolioShots } from "@/lib/portfolio";
 import { poptavkaUrl } from "@/lib/poptavka";
 import { ostravaAreaServed, serviceSchema } from "@/lib/schema";
@@ -173,7 +174,7 @@ export default function TiskarnaOstravaPage() {
         <div className={print.files}>
           <SectionHead circleMotion title="Jak naceníme velkoformátový tisk?" />
           <p data-pilot-enter>U dvou plachet 3 × 1 m na plot počítáme 6 m² tisku a 16 metrů lemu po obvodu. Počet ok závisí na způsobu zavěšení. Dopravu a montáž v nabídce vyčíslíme zvlášť.</p>
-          <Link className="arrow-link" data-pilot-enter href="/tisk/bannery-a-plachty#cena"><LinkLabel>Spočítat plochu a lem</LinkLabel></Link>
+          <Link className="arrow-link" data-pilot-enter href={ostravaBannerHref}><LinkLabel>Spočítat plochu a lem</LinkLabel></Link>
           <ServiceGuides items={[
             { label: "Jak připravit data pro tisk", href: "/pruvodce/jak-pripravit-data-pro-tisk" },
             { label: "Jak vybrat reklamní banner", href: "/pruvodce/jak-vybrat-reklamni-banner" },
