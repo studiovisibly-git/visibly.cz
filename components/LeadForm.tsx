@@ -4,7 +4,9 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 import { projectForForm } from "@/lib/workInquiries";
 import { useSearchParams } from "next/navigation";
 import { trackAcceptedLead, trackLeadStep } from "@/lib/contact-analytics";
-import { agencyFields, outdatedSplit } from "@/lib/agency-order";
+import { AGENCY_SLUG, agencyFields, outdatedSplit } from "@/lib/agency-order";
+import { agencyBatch } from "@/lib/agency-batch";
+import { editAgencyHref, readAgencyDraft } from "@/lib/agency-draft";
 import { finishingBrief } from "@/lib/finishing-order";
 import { flyerFields } from "@/lib/flyer-order";
 import { cutFields } from "@/lib/cut-order";
@@ -100,21 +102,33 @@ const ATTEMPT_MAX_AGE = 2 * 60 * 60 * 1000;
 const CONTACT_FIELDS: FieldName[] = ["jmeno", "firma", "email", "telefon"];
 const UNCONFIRMED = "Přijetí poptávky se nepodařilo ověřit. Údaje zůstaly ve formuláři. Zkuste odeslání znovu.";
 
-// Rozpis je jen v záložce zákazníka. Do načtení právě otevřeného odkazu
-// nezobrazujeme starší rozpis ani formulář pro jednu plachtu.
-function useBannerBatch(query: string) {
-  const [loaded, setLoaded] = useState<{
-    query: string;
-    batch: (NonNullable<ReturnType<typeof bannerBatch>> & { editHref: string }) | null;
-  } | null>(null);
+// Do načtení právě otevřeného rozpisu nezobrazujeme předchozí zadání.
+function loadPrintBatch(query: string) {
+  const params = new URLSearchParams(query);
+  if (params.get("sluzba") === AGENCY_SLUG) {
+    const draft = readAgencyDraft(params);
+    const batch = draft && agencyBatch(draft.lines);
+    return draft && batch ? { ...batch, editHref: editAgencyHref(draft.id) } : null;
+  }
+  const draft = readBannerDraft(params);
+  const batch = draft && bannerBatch(draft.lines);
+  return draft && batch ? { ...batch, areaLabel: batch.area, editHref: editBannerHref(draft.id) } : null;
+}
+
+function usePrintBatch(query: string) {
+  const [loaded, setLoaded] = useState<{ query: string; batch: ReturnType<typeof loadPrintBatch> } | null>(null);
   useEffect(() => {
-    if (!query) return;
-    const draft = readBannerDraft(new URLSearchParams(query));
-    const batch = draft && bannerBatch(draft.lines);
-    setLoaded({ query, batch: draft && batch ? { ...batch, editHref: editBannerHref(draft.id) } : null });
+    if (query) setLoaded({ query, batch: loadPrintBatch(query) });
   }, [query]);
   return loaded?.query === query ? loaded.batch : undefined;
 }
+
+// Při úpravě stejného rozpisu vracíme zadané údaje jen z paměti záložky.
+// Kontakt ani odkaz na data se neukládají do úložiště rozpisů.
+let editingAgency: {
+  href: string; note: string; date: string; term: string | null;
+  fields: Pick<typeof EMPTY_FIELDS, "odkaz" | "jmeno" | "firma" | "email" | "telefon">;
+} | null = null;
 
 async function attemptKey(body: string, previous: Attempt | null) {
   if (previous?.body === body) return previous.key;
@@ -199,7 +213,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const [termEdited, setTermEdited] = useState(false);
   const [popisRucne, setPopisRucne] = useState<string | null>(null);
   const params = useSearchParams();
-  const agency = textile || textileSelection ? null : agencyFields(params);
+  const agencyOrder = textile || textileSelection ? null : agencyFields(params);
   const cutOrder = textile || textileSelection ? null : cutFields(params);
   const interiorOrder = textile || textileSelection ? null : interiorWrapFields(params);
   const storefront = textile || textileSelection ? null : storefrontFields(params);
@@ -224,7 +238,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const budget = textile || textileSelection ? null : wrapBudgetFields(params);
   const [data, setData] = useState(() => {
     if (params.has("produkt")) return EMPTY_FIELDS;
-    if (agency) return { ...EMPTY_FIELDS, rozmer: agency.rozmer, pocet: agency.pocet, termin: agency.termin };
+    if (agencyOrder) return { ...EMPTY_FIELDS, rozmer: agencyOrder.rozmer, pocet: agencyOrder.pocet, termin: agencyOrder.termin };
     if (giftOrder) return { ...EMPTY_FIELDS, pocet: giftOrder.pocet, termin: giftOrder.termin };
     const initial = large ?? sticker ?? cutOrder ?? interiorOrder ?? storefront ?? poster ?? flyer ?? stationery ?? pos ?? budget ?? signOrder ?? exteriorOrder ?? letterOrder ?? printOrder ?? banner ?? rollupOrder ?? photoOrder ?? wallpaperOrder ?? outdoorOrder;
     if (initial) return { ...EMPTY_FIELDS, rozmer: initial.rozmer, pocet: initial.pocet };
@@ -318,10 +332,22 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const spaceBrief = !project && !isTextile && !produkt && oblast === OBLASTI.reklama
     ? wayfindingFields(params) ?? brandingFields(params) : null;
   const rental = oblast === OBLASTI.reklama ? rentalOrder : null;
-  const termin = rental && !termEdited ? rental.termin : data.termin;
   const isBanner = !project && slug === "bannery-a-plachty" && oblast === OBLASTI.tisk && !isTextile;
-  const batchQuery = isBanner && predvyplneno.oblast === oblast && params.has("plachty") ? params.toString() : "";
-  const batch = useBannerBatch(batchQuery);
+  const isAgencyBatch = !textile && !textileSelection && slug === AGENCY_SLUG && params.has("serie");
+  const batchQuery = isAgencyBatch || (isBanner && predvyplneno.oblast === oblast && params.has("plachty")) ? params.toString() : "";
+  const batch = usePrintBatch(batchQuery);
+  const series = batch && "priceList" in batch ? batch : null;
+  const agency = agencyOrder ?? series;
+  const termin = !termEdited && (rental || series) ? (rental ?? series)!.termin : data.termin;
+  useEffect(() => {
+    const saved = editingAgency;
+    if (!series || !saved || saved.href !== series.editHref) return;
+    editingAgency = null;
+    const keepTerm = saved.term !== null && saved.date === series.termin;
+    setTermEdited(keepTerm);
+    setPopisRucne(saved.note);
+    setData(fields => ({ ...fields, ...saved.fields, termin: keepTerm ? saved.term! : "" }));
+  }, [series]);
   const itemFields = !studio && !spaceBrief && !rental && !batch;
   const brief = agency ?? studio ?? spaceBrief ?? rental ?? signage ?? gifts ?? printBrief ?? batch ?? bannerBrief ?? rollup ?? photo ?? wallpaper ?? cut ?? interior ?? outdoor;
   const isBoardPrint = !project && slug === "uv-tisk-na-desky" && oblast === OBLASTI.tisk;
@@ -361,6 +387,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   // Záměr zůstává čitelný i po přepsání vzorového textu vlastními údaji.
   const priceRequest = agency?.priceList ? agency.description : "";
   const batchPrefix = batch ? batch.description + "\nPoznámka\n" : "";
+  const noteLimit = LIMITS.popis - serviceList.length - priceRequest.length - batchPrefix.length;
   const description = isTextile
     ? textileInquiryDescription({ produkt, umisteni, velikosti: textileSelection ? "" : velikosti, popis })
     : batch ? (popis.trim() ? batchPrefix + popis.trim() : batch.description.trimEnd())
@@ -370,7 +397,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const size = batch?.rozmer ?? (itemFields ? data.rozmer.trim() : "");
   const quantity = batch?.pocet ?? (itemFields ? data.pocet.trim() : "");
   const reviewCount = /^\d+$/.test(quantity) ? quantity + " ks" : quantity;
-  const reviewSize = batch && batch.rows.length === 1 ? `${size} · ${batch.area} m²` : size;
+  const reviewSize = batch && batch.rows.length === 1 ? `${size} · ${batch.areaLabel} m²` : size;
   const formClass = `form-card ${styles.card}`;
 
   const zdroj = project ? `Realizace ${project.name} · ${sourceLabel}`
@@ -386,14 +413,14 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
     if (batchQuery && !batch) return false;
     if (batch && description.length > LIMITS.popis) {
       setStep(1);
-      setError({ message: "Zkraťte prosím poznámku. Spolu s rozpisem plachet může mít nejvýše 4 000 znaků.", field: "popis" });
+      setError({ message: `Zkraťte prosím poznámku. K tomuto rozpisu můžete připojit až ${noteLimit.toLocaleString("cs-CZ")} znaků.`, field: "popis" });
       return false;
     }
     const requiredText = form.elements.namedItem(step === 1 ? "popis" : "jmeno");
     if (requiredText instanceof HTMLInputElement || requiredText instanceof HTMLTextAreaElement) {
       const value = requiredText.value.trim();
       const onlyPlace = step === 1 && region?.kind === "misto" && value === region.description.trim();
-      const splitChanged = step === 1 && agency && outdatedSplit(value, data.pocet);
+      const splitChanged = step === 1 && agencyOrder && outdatedSplit(value, data.pocet);
       requiredText.setCustomValidity(splitChanged ? "Změnili jste počet kusů. Upravte prosím také rozpis pro Ostravu a Opavu, nebo ho odstraňte."
         : onlyPlace ? "K místu připište, co pro vás máme vyrobit."
         : value || (step === 1 && batch) ? "" : "Vyplňte prosím toto pole.");
@@ -583,10 +610,10 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
     return (
       <section className={formClass} aria-labelledby="poptavka-nadpis">
         <Heading className="h2" id="poptavka-nadpis" ref={heading} tabIndex={-1}>Nezávazná poptávka</Heading>
-        {batch === undefined ? <p role="status">Načítáme rozpis plachet…</p> : (
+        {batch === undefined ? <p role="status">Načítáme rozpis {isAgencyBatch ? "tisku" : "plachet"}…</p> : (
           <p role="alert" className="form-error">
-            Rozpis plachet se nepodařilo načíst. Otevřete poptávku v původní záložce nebo{" "}
-            <RegionalLink href="/tisk/bannery-a-plachty#cena" prefetch={false}>sestavte nový rozpis</RegionalLink>.
+            Rozpis {isAgencyBatch ? "tisku" : "plachet"} se nepodařilo načíst. Otevřete poptávku v původní záložce nebo{" "}
+            <RegionalLink href={isAgencyBatch ? "/pro-agentury#zadani" : "/tisk/bannery-a-plachty#cena"} prefetch={false}>sestavte nový rozpis</RegionalLink>.
           </p>
         )}
       </section>
@@ -678,12 +705,18 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
                 <div className={styles.batch}>
                   <details className={styles.review}>
                     <summary>
-                      Rozpis plachet
-                      <span>{reviewCount} · {batch.area} m² celkem</span>
+                      {series ? "Rozpis tisku" : "Rozpis plachet"}
+                      <span>{reviewCount} · {batch.areaLabel} m² celkem</span>
                     </summary>
                     <p>{batch.breakdown}</p>
                   </details>
-                  {noExtras && !popis ? (
+                  {series ? (
+                    <RegionalLink href={series.editHref} prefetch={false} onNavigate={() => {
+                      const { odkaz, jmeno, firma, email, telefon } = data;
+                      editingAgency = { href: series.editHref, note: popis, fields: { odkaz, jmeno, firma, email, telefon }, date: series.termin,
+                        term: termEdited ? data.termin : null };
+                    }}>Upravit rozpis tisku</RegionalLink>
+                  ) : noExtras && !popis ? (
                     <RegionalLink href={batch.editHref} prefetch={false}>Upravit rozpis plachet</RegionalLink>
                   ) : <span>Rozpis přiložíme k poptávce.</span>}
                 </div>
@@ -750,11 +783,12 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
               <textarea
                 name="popis"
                 required={!batch}
-                maxLength={isTextile ? TEXTILE_DESCRIPTION_LIMIT : LIMITS.popis - serviceList.length - priceRequest.length - batchPrefix.length}
+                maxLength={isTextile ? TEXTILE_DESCRIPTION_LIMIT : series ? LIMITS.popis : noteLimit}
                 value={popis}
                 onChange={(e) => setPopisRucne(e.target.value)}
                 {...fieldError("popis")}
               />
+              {series && <small className={styles.hint}>{popis.length.toLocaleString("cs-CZ")} / {noteLimit.toLocaleString("cs-CZ")} znaků</small>}
             </label>
 
             {!agency?.priceList && <div className="form-grid-2">
@@ -881,7 +915,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
                   Zkontrolovat zadání
                   <span>{[reviewName, reviewSize, reviewCount].filter(Boolean).join(" · ")}</span>
                 </summary>
-                <p>{description}</p>
+                <p>{series ? [series.breakdown, popis.trim()].filter(Boolean).join("\n\n") : description}</p>
                 {termin.trim() && <p>Termín – {termin.trim()}</p>}
                 {data.odkaz.trim() && <p>Podklady – {data.odkaz.trim()}</p>}
               </details>

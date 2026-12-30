@@ -49,6 +49,9 @@ export function Campaign() {
             <LinkLabel>Upravit vzorovou poptávku</LinkLabel>
           </Link>
           <p className={s.note}>V rozpisu můžete změnit města, rozměry i počty kusů.</p>
+          <Link className={`arrow-link ${s.seriesLink}`} href="/pro-agentury?vzor=kraj#zadani" prefetch={false}>
+            <LinkLabel>Přidat k plachtám další výrobky</LinkLabel>
+          </Link>
         </div>
       </div>
     </section>

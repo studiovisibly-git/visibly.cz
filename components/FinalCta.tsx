@@ -54,7 +54,8 @@ export function InquiryButton({ href, label, className = "btn btn--solid btn--lg
   const selected = useProductInquiry();
   const format = href.startsWith("/kontakt?sluzba=velkoformatovy-tisk#");
   const cut = href.startsWith("/kontakt?sluzba=rezana-grafika#");
-  if ((selected === "#moznosti" && cut) ||
+  if ((selected === "#zadani" && href === "/kontakt?sluzba=pro-agentury#poptavka") ||
+      (selected === "#moznosti" && cut) ||
       (selected === "#rozmer" && format) ||
       (selected === "#cena" && href.startsWith("/kontakt?sluzba=bannery-a-plachty#")) ||
       (selected === "#kalkulace" && (href.startsWith("/kontakt?sluzba=solventni-tisk#") ||

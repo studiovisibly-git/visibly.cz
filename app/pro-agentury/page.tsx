@@ -17,10 +17,10 @@ const page: AgencyDetailPage = {
   hub: null,
   navLabel: "Tisk pro reklamní agentury a grafická studia",
   metaTitle: "Tisk pro agentury a grafická studia | Opava a Ostrava | Visibly",
-  metaDescription: "Tisk pro reklamní agentury a grafická studia z Opavy, Ostravy i celého kraje. Bannery, fólie, desky a tiskoviny z vašich dat. Neutrální balení pro klienty.",
+  metaDescription: "Velkoplošný tisk pro agentury a grafická studia. Vložte rozpis z Excelu, spočítejte m² plachet i fólií a rozdělte zakázku mezi Opavu, Ostravu a celý kraj.",
   eyebrow: "Partnerská tiskárna v Opavě",
   h1: "Tisk pro\nagentury",
-  intro: "Vy pošlete tiskové PDF. My v Opavě vytiskneme bannery, fólie, desky i tiskoviny a doručíme je pod vaší značkou. Klient jedná pořád s vámi.",
+  intro: "Plachty na plot, fólie do výloh i cedule pro celou síť prodejen. Stačí nám jeden rozpis z Excelu. V Opavě vše vytiskneme a na pobočky doručíme pod vaší značkou.",
   heroMedia: {
     label: "Tisk z role v Opavě",
     src: "/video/epson-tisk-mini.mp4",
@@ -30,7 +30,7 @@ const page: AgencyDetailPage = {
     variant: "wide",
   },
   hint: "Kalkulaci běžného tisku pošleme obvykle do 24 hodin v pracovním týdnu.",
-  scroll: { label: "Sestavit zadání", href: "#zadani" },
+  scroll: { label: "Sestavit rozpis", href: "#zadani" },
   guides: [
     { label: "Jak předat tisková data", href: "/pruvodce/jak-pripravit-data-pro-tisk" },
     { label: "Vzor rozpisu pro pobočky", href: "/pruvodce/partnersky-tisk-pro-agentury" },
@@ -38,6 +38,10 @@ const page: AgencyDetailPage = {
   ],
   faqTitle: "Než pošlete první zakázku",
   faq: [
+    {
+      q: "Jak do jedné nabídky dostanu různé výrobky a pobočky?",
+      a: "V Excelu označte sloupce Výrobek, Šířka, Výška, Kusy a Pobočka. Zkopírujte je a vložte do rozpisu. Každý řádek patří jednomu rozměru pro jednu pobočku. Můžete přidat i materiál, dokončení a počet motivů. Před odesláním uvidíte, kolik metrů čtverečních připadá na každý materiál a kam který balík pošleme.",
+    },
     {
       q: "Tisknete i pro samostatné grafiky?",
       a: "Ano. Stačí první konkrétní práce, třeba jedna plachta pro místní obchod. Partnerské ceny platí automaticky od druhé spolupráce. Předem se nemusíte zavázat k měsíčnímu odběru.",
@@ -79,7 +83,7 @@ export default function AgencyPage() {
       <ProductIndex items={[
         { label: "Jak tiskneme", href: "#cesta" },
         { label: "Co vytiskneme", href: "#co-vyrobite" },
-        { label: "Zadání tisku", href: "#zadani" },
+        { label: "Rozpis z Excelu", href: "#zadani" },
         { label: "Naše práce", href: "#realizace" },
         { label: "Partnerské ceny", href: "#predani" },
       ]} />

@@ -57,6 +57,7 @@
 .breakdown dd { margin: 0; }
 .breakdown dd:last-child { flex-basis: 100%; color: var(--muted); font-size: var(--fs-small); }
 .breakdown .total { margin-bottom: 1.4rem; }
+.breakdown .seriesLink { margin-top: .5rem; min-height: 44px; align-items: center; }
 .breakdown .note { margin-top: .75rem; color: var(--muted); font-size: var(--fs-small); }
 @media (prefers-reduced-motion: no-preference) {
   .shot { transition: opacity .42s var(--ease-out); }

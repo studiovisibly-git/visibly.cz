@@ -397,6 +397,12 @@ export function temaListy(pathname: string, selection: string | null) {
     if (service) return { ...pageTopic(service), href: selection };
   }
   const topic = pageTopic(pathname);
+  if (pathname === "/pro-agentury") {
+    if (selection === "#zadani") return { ...topic, href: selection, label: "Doplnit zadání", hint: "Zkontrolujte položky rozpisu." };
+    if (selection?.startsWith("/kontakt?sluzba=pro-agentury&serie=")) {
+      return { ...topic, href: selection, hint: "Celý rozpis přeneseme do poptávky." };
+    }
+  }
   if (pathname === "/reklama/svetelna-reklama" && selection?.startsWith(`/kontakt?sluzba=${topic.slug}&svetlo=`)) {
     return { ...topic, href: selection, hint: "Provedení přeneseme do zadání." };
   }

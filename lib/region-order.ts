@@ -11,6 +11,17 @@ export const citiesByRegion = [
 ];
 
 const cities = new Set(citiesByRegion.flatMap(region => region.cities));
+// Rozpoznání názvu na začátku pobočky slouží jen mapě. Rozpis zachová přesný vstup.
+function mapLabel(value: string) {
+  return value.normalize("NFD").toLowerCase().replace(/\p{M}/gu, "").replace(/[\s\p{Pd},./()]+/gu, " ").trim();
+}
+
+const cityLabels = [...cities].map(name => ({ name, label: mapLabel(name) }));
+export function branchCity(branch: string) {
+  const text = mapLabel(branch);
+  return cityLabels.find(({ label }) => text === label || text.startsWith(label + " "))?.name ?? null;
+}
+
 const signs = { box: "Světelný box", board: "Cedule", letters: "3D písmena" };
 
 // Předáváme pouze město z mapy. Adresu ani způsob předání z něj neodvozujeme.
@@ -21,7 +32,7 @@ const products = new Set([
   "/polepy/rezana-grafika", "/polepy/polepy-vyloh", "/reklama/reklamni-cedule", "/polepy/polepy-aut", "/polepy/polepy-dodavek",
 ]);
 // Přehled tisku má vlastní obecnou poptávku. Rolový UV tisk pokračuje do velkoformátu.
-const paths = new Set([...products, "/tisk", "/technologie/rolovy-uv-tisk"]);
+const paths = new Set([...products, "/tisk", "/pro-agentury", "/technologie/rolovy-uv-tisk"]);
 const services = new Set(["tisk", ...Array.from(products, path => path.split("/")[2])]);
 
 type Params = Pick<URLSearchParams, "get" | "getAll" | "has">;
@@ -43,7 +54,9 @@ export function withRegion(href: string, city: string | null, purpose?: ReturnTy
   const [beforeHash, hash] = href.split("#");
   const [path, search] = beforeHash.split("?");
   const params = new URLSearchParams(search);
-  if (["plachty", "vzor", "lokalita", "mesto", "misto", "realizace"].some(key => params.has(key))) return href;
+  if (["plachty", "serie", "vzor", "lokalita", "mesto", "misto", "realizace"].some(key => params.has(key))) return href;
+  // Lokalitu předáme pouze do nového zadání. Vzor a rozpracovaný rozpis mají vlastní pobočky.
+  if (path === "/pro-agentury" && search) return href;
   if (path === "/kontakt" ? !services.has(params.get("sluzba") ?? "") : !paths.has(path)) return href;
   params.set("lokalita", city);
   const service = path === "/kontakt" ? params.get("sluzba") : path.split("/")[2];
