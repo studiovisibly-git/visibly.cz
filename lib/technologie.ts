@@ -491,13 +491,13 @@ export const technologie: Technologie[] = [
     brand: "agfa",
     navLabel: "Rolový UV tisk",
     nazevVeVete: "rolový UV tisk",
-    metaTitle: "Tisk plachet do 3,2 m — rolový UV LED tisk Opava | Visibly",
+    metaTitle: "Rolový UV tisk do 3,2 m v Opavě – plachty a síťoviny | Visibly",
     metaDescription:
-      "Rolový UV LED tisk v Opavě do šířky 3,2 metru bez spoje. Bannery, plachty na fasádu a lešení, billboardy i backlit. Dvě role zároveň, výkon až 127 m²/h.",
+      "Velkoplošný UV tisk v Opavě s dodáním do Ostravy i celého kraje. Porovnejte plachtu, síťovinu a backlit. Zadejte rozměr a zjistěte, kudy povedou spoje.",
     eyebrow: "Technologie · Rolový UV tisk",
-    h1: "Plachta na fasádu. V jednom kuse.",
+    h1: "Rolový UV tisk.",
     intro:
-      "Spoj je na velké ploše první, co praskne — a taky první, čeho si člověk všimne. Rolová Anapurna tiskne do 3,2 metru, takže u většiny plachet nemusí spoj vůbec vzniknout.",
+      "Napříč rolí vytiskneme až 3,2 m. U větších plachet navrhneme dělení podle motivu a způsobu uchycení.",
     heroMedia: { label: "Fotografie · plachta na fasádě", variant: "circle" },
     points: [
       { title: "Až 3,2 metru", text: "Bannery a plachty v jednom kuse, bez spojů." },

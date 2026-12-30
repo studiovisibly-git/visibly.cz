@@ -1,3 +1,4 @@
+import { InquiryButton } from "@/components/FinalCta";
 import { LinkLabel } from "@/components/LinkLabel";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -19,6 +20,9 @@ export function TechnologyLogo({ brand, decorative = false }: { brand: keyof typ
 type TechnologyLinkProps = { href: string; children: ReactNode };
 
 export function TechnologyCta({ href, children }: TechnologyLinkProps) {
+  if (href.startsWith("/kontakt?sluzba=velkoformatovy-tisk") && typeof children === "string") {
+    return <InquiryButton href={href} label={children} className="btn btn--solid tech-cta" />;
+  }
   return (
     <Link className="btn btn--solid tech-cta" href={href}>
       <LinkLabel>{children}</LinkLabel>

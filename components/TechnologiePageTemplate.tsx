@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { VYROBCI } from "@/components/TechStrip";
+import { LazyVideo } from "@/components/LazyVideo";
+import { UvDelivery } from "@/components/technologie/UvDelivery";
+import { UvStudy } from "@/components/technologie/UvStudy";
 import { CircleMotion } from "@/components/CircleMotion";
 import { TechnologyBreadcrumbs, TechnologyClose, TechnologyCta, TechnologyIndex, TechnologyLink, TechnologyLogo } from "@/components/technologie/TechnologyElements";
 import { ArtworkPreparation, DetailHighlights, MaterialChoices, SpecificationSheet, TechnologyQuestions } from "@/components/technologie/TechnologyDetailSections";
@@ -15,13 +18,14 @@ import styles from "@/components/technologie/TechnologyDetail.module.css";
 
 function MachineOpening({ tech, detail }: { tech: Technologie; detail: TechnologyDetailContent }) {
   const { hero, heading } = detail;
+  const roll = tech.slug === "rolovy-uv-tisk";
   const brandName = tech.brand ? VYROBCI[tech.brand].name : "";
   const model = brandName && tech.name.startsWith(brandName + " ") ? tech.name.slice(brandName.length + 1) : tech.name;
   return (
     <section className="tech-frame solvent-opening" data-pilot-opening="" data-pilot-sequence="reading" aria-labelledby="solvent-title">
       <TechnologyBreadcrumbs current={tech.navLabel} slug={tech.slug} />
       <div className="solvent-opening__spread">
-        <div className="solvent-opening__copy">
+        <div className={roll ? `solvent-opening__copy ${styles.pressIntro}` : "solvent-opening__copy"}>
           <h1 id="solvent-title" data-pilot-drift="hero" data-pilot-inline="">
             <span data-pilot-line="">{heading[0]}</span><br /> <span data-pilot-line="">{heading[1]}</span>
           </h1>
@@ -36,7 +40,11 @@ function MachineOpening({ tech, detail }: { tech: Technologie; detail: Technolog
             {tech.brand && <span data-pilot-enter><TechnologyLogo brand={tech.brand} /></span>}
             <span data-pilot-enter><strong>{model}</strong><small>{detail.machineCaption}</small></span>
           </figcaption>
-          {hero.video ? (
+          {roll && hero.video ? (
+            <div className={`overview-film ${styles.press}`} data-pilot-enter>
+              <LazyVideo src={hero.video} poster={hero.src} label={hero.alt} toggle loop={false} />
+            </div>
+          ) : hero.video ? (
             <video data-pilot-enter width={960} height={540} controls playsInline preload="metadata" poster={hero.src} aria-label={hero.alt}>
               <source src={hero.video} type="video/webm" />
               {tech.slug === "solventni-tisk" && <source src="/video/epson-tisk-mini.mp4" type="video/mp4" />}
@@ -54,7 +62,9 @@ function MachineOpening({ tech, detail }: { tech: Technologie; detail: Technolog
         </figure>
       </div>
       <TechnologyIndex items={[
-        detail.highlight ? { href: "#moznosti", label: "Možnosti stroje" } : { href: "#barvy", label: "Barvy" },
+        roll ? { href: "#deleni", label: "Dělení plachty" }
+          : detail.highlight ? { href: "#moznosti", label: "Možnosti stroje" } : { href: "#barvy", label: "Barvy" },
+        ...(roll ? [{ href: "#dodani" as const, label: "Doprava a montáž" }] : []),
         { href: "#parametry", label: "Technický list" },
         { href: "#priprava", label: "Příprava dat" },
         { href: "#otazky", label: "Časté dotazy" },
@@ -95,8 +105,17 @@ export function TechnologiePageTemplate({ tech }: { tech: Technologie }) {
   return (
     <CircleMotion className="tech-pilot tech-solvent">
       <MachineOpening tech={tech} detail={detail} />
-      {detail.highlight ? <DetailHighlights highlight={detail.highlight} /> : <SolventInks />}
-      <MaterialChoices detail={detail} />
+      {tech.slug === "rolovy-uv-tisk" ? (
+        <>
+          <UvStudy uses={detail.uses} />
+          <UvDelivery />
+        </>
+      ) : (
+        <>
+          {detail.highlight ? <DetailHighlights highlight={detail.highlight} /> : <SolventInks />}
+          <MaterialChoices detail={detail} />
+        </>
+      )}
       <SpecificationSheet detail={detail} name={tech.name} />
       <ArtworkPreparation preparation={detail.preparation} />
       <TechnologyQuestions title="Před poptávkou." items={questions} work={detail.reference} />

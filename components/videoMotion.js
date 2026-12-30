@@ -11,7 +11,9 @@ export function mountVideo(video) {
   function update() {
     if (!button) return;
     button.toggleAttribute("data-playing", !video.paused);
-    button.setAttribute("aria-label", video.paused ? "Přehrát video z dílny" : "Pozastavit video z dílny");
+    const subject = button.dataset.videoToggle || "video z dílny";
+    const action = video.ended ? "Znovu přehrát" : video.paused ? "Přehrát" : "Pozastavit";
+    button.setAttribute("aria-label", action + " " + subject);
   }
   function playIfVisible() {
     if (!visible || stopped || document.hidden) video.pause();
@@ -21,6 +23,7 @@ export function mountVideo(video) {
   video.muted = true;
   video.addEventListener("play", update, { signal });
   video.addEventListener("pause", update, { signal });
+  video.addEventListener("ended", () => { stopped = true; update(); }, { signal });
   button?.addEventListener("click", () => {
     stopped = !video.paused;
     playIfVisible();

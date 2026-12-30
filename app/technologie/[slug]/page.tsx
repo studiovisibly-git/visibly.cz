@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { TechnologiePageTemplate } from "@/components/TechnologiePageTemplate";
+import { technologyDetails } from "@/lib/technology-detail";
 import { buildMetadata } from "@/lib/seo";
 import { getTechnologie, technologie } from "@/lib/technologie";
 
@@ -14,6 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return buildMetadata({
     title: tech.metaTitle,
     description: tech.metaDescription,
+    image: tech.slug === "rolovy-uv-tisk" ? technologyDetails[tech.slug].hero.src : undefined,
     path: `/technologie/${tech.slug}`,
   });
 }
