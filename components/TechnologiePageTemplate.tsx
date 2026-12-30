@@ -3,6 +3,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { VYROBCI } from "@/components/TechStrip";
 import { LazyVideo } from "@/components/LazyVideo";
 import { UvDelivery } from "@/components/technologie/UvDelivery";
+import { BoardStudy } from "@/components/technologie/BoardStudy";
+import { BoardApplications } from "@/components/technologie/BoardApplications";
 import { UvStudy } from "@/components/technologie/UvStudy";
 import { CircleMotion } from "@/components/CircleMotion";
 import { TechnologyBreadcrumbs, TechnologyClose, TechnologyCta, TechnologyIndex, TechnologyLink, TechnologyLogo } from "@/components/technologie/TechnologyElements";
@@ -19,20 +21,22 @@ import styles from "@/components/technologie/TechnologyDetail.module.css";
 function MachineOpening({ tech, detail }: { tech: Technologie; detail: TechnologyDetailContent }) {
   const { hero, heading } = detail;
   const roll = tech.slug === "rolovy-uv-tisk";
+  const boards = tech.slug === "uv-tisk-na-desky";
+  const press = roll || boards;
   const brandName = tech.brand ? VYROBCI[tech.brand].name : "";
   const model = brandName && tech.name.startsWith(brandName + " ") ? tech.name.slice(brandName.length + 1) : tech.name;
   return (
     <section className="tech-frame solvent-opening" data-pilot-opening="" data-pilot-sequence="reading" aria-labelledby="solvent-title">
       <TechnologyBreadcrumbs current={tech.navLabel} slug={tech.slug} />
       <div className="solvent-opening__spread">
-        <div className={roll ? `solvent-opening__copy ${styles.pressIntro}` : "solvent-opening__copy"}>
+        <div className={press ? `solvent-opening__copy ${styles.pressIntro}` : "solvent-opening__copy"}>
           <h1 id="solvent-title" data-pilot-drift="hero" data-pilot-inline="">
             <span data-pilot-line="">{heading[0]}</span><br /> <span data-pilot-line="">{heading[1]}</span>
           </h1>
           <p data-pilot-enter>{detail.intro}</p>
           <div className="solvent-actions" data-pilot-enter>
             <TechnologyCta href={detail.cta.href}>{detail.cta.label}</TechnologyCta>
-            <TechnologyLink href="#materialy" arrow="↓">Vybrat materiál</TechnologyLink>
+            <TechnologyLink href="#materialy" arrow="↓">{boards ? "Porovnat desky" : "Vybrat materiál"}</TechnologyLink>
           </div>
         </div>
         <figure className="solvent-film">
@@ -40,9 +44,9 @@ function MachineOpening({ tech, detail }: { tech: Technologie; detail: Technolog
             {tech.brand && <span data-pilot-enter><TechnologyLogo brand={tech.brand} /></span>}
             <span data-pilot-enter><strong>{model}</strong><small>{detail.machineCaption}</small></span>
           </figcaption>
-          {roll && hero.video ? (
+          {press && hero.video ? (
             <div className={`overview-film ${styles.press}`} data-pilot-enter>
-              <LazyVideo src={hero.video} poster={hero.src} label={hero.alt} toggle loop={false} />
+              <LazyVideo src={hero.video} webm={hero.webm} poster={hero.src} label={hero.alt} toggle loop={false} />
             </div>
           ) : hero.video ? (
             <video data-pilot-enter width={960} height={540} controls playsInline preload="metadata" poster={hero.src} aria-label={hero.alt}>
@@ -62,8 +66,12 @@ function MachineOpening({ tech, detail }: { tech: Technologie; detail: Technolog
         </figure>
       </div>
       <TechnologyIndex items={[
-        roll ? { href: "#deleni", label: "Dělení plachty" }
+        boards ? { href: "#bila", label: "Krycí bílá" } : roll ? { href: "#deleni", label: "Dělení plachty" }
           : detail.highlight ? { href: "#moznosti", label: "Možnosti stroje" } : { href: "#barvy", label: "Barvy" },
+        ...(boards ? [
+          { href: "#kalkulace" as const, label: "Konfigurátor" },
+          { href: "#postup" as const, label: "Tisk, nebo polep?" },
+        ] : []),
         ...(roll ? [{ href: "#dodani" as const, label: "Doprava a montáž" }] : []),
         { href: "#parametry", label: "Technický list" },
         { href: "#priprava", label: "Příprava dat" },
@@ -109,6 +117,11 @@ export function TechnologiePageTemplate({ tech }: { tech: Technologie }) {
         <>
           <UvStudy uses={detail.uses} />
           <UvDelivery />
+        </>
+      ) : tech.slug === "uv-tisk-na-desky" ? (
+        <>
+          <BoardStudy uses={detail.uses} />
+          <BoardApplications />
         </>
       ) : (
         <>

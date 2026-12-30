@@ -37,7 +37,7 @@ const contentChanges: Record<string, string> = {
   "/technologie": "2026-12-29",
   "/technologie/uv-tisk-na-predmety": "2026-12-29",
   "/technologie/rezaci-ploter": "2026-12-29",
-  "/technologie/uv-tisk-na-desky": "2026-12-29",
+  "/technologie/uv-tisk-na-desky": "2026-12-30",
   "/technologie/rolovy-uv-tisk": "2026-12-30",
   "/technologie/solventni-tisk": "2026-12-29",
   "/reklama/3d-loga": "2026-12-29",

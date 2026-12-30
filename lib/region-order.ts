@@ -15,7 +15,7 @@ const signs = { box: "Světelný box", board: "Cedule", letters: "3D písmena" }
 
 // Předáváme pouze město z mapy. Adresu ani způsob předání z něj neodvozujeme.
 const products = new Set([
-  "/tisk/velkoformatovy-tisk", "/tisk/bannery-a-plachty", "/tisk/samolepky-a-folie",
+  "/technologie/uv-tisk-na-desky", "/tisk/velkoformatovy-tisk", "/tisk/bannery-a-plachty", "/tisk/samolepky-a-folie",
   "/tisk/letaky", "/tisk/plakaty", "/tisk/pos-materialy", "/tisk/roll-upy", "/tisk/tiskoviny",
   "/polepy/polepy-vyloh", "/reklama/reklamni-cedule", "/polepy/polepy-aut", "/polepy/polepy-dodavek",
 ]);

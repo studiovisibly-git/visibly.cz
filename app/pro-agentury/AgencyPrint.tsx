@@ -27,7 +27,7 @@ const preparation = {
   },
   desky: {
     text: "Do nákresu vyznačte středy montážních otvorů. U čirého plexiskla ukažte, odkud bude potisk vidět a kde má zůstat průhledný.",
-    href: "/technologie/uv-tisk-na-desky", label: "Bílá barva na průhledné desce",
+    href: "/technologie/uv-tisk-na-desky#bila", label: "Bílá barva na průhledné desce",
   },
   plakaty: {
     text: "U každé verze pojmenujte PDF podle místa výlepu. Při tisku do rámu rozlišujte formát papíru a plochu, která po zaklapnutí lišt zůstane vidět.",

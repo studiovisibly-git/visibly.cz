@@ -170,7 +170,7 @@ export function SizeStudy() {
           <p>U plachty 4 × 2 m vedou dva metry napříč rolí. Čtyři metry odvineme po délce. Na stroji Agfa tak můžeme potisknout celou plachtu najednou.</p>
         </div>
         <div data-pilot-enter>
-          <Link className="arrow-link" href="/technologie/uv-tisk-na-desky"><LinkLabel>Tisk na desky do 2,05 m</LinkLabel></Link>
+          <RegionalLink className="arrow-link" href="/technologie/uv-tisk-na-desky"><LinkLabel>Tisk na desky do 2,05 m</LinkLabel></RegionalLink>
           <p>Na pevnou ceduli tiskneme přímo, třeba na dibond nebo pěněné PVC. Velikost desky volíme i podle toho, kudy ji dostaneme na místo.</p>
         </div>
       </div>

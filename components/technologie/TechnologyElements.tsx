@@ -20,7 +20,8 @@ export function TechnologyLogo({ brand, decorative = false }: { brand: keyof typ
 type TechnologyLinkProps = { href: string; children: ReactNode };
 
 export function TechnologyCta({ href, children }: TechnologyLinkProps) {
-  if (href.startsWith("/kontakt?sluzba=velkoformatovy-tisk") && typeof children === "string") {
+  if (typeof children === "string" && (href.startsWith("/kontakt?sluzba=velkoformatovy-tisk") ||
+      href.startsWith("/kontakt?sluzba=uv-tisk-na-desky"))) {
     return <InquiryButton href={href} label={children} className="btn btn--solid tech-cta" />;
   }
   return (

@@ -307,13 +307,13 @@ export const technologie: Technologie[] = [
     brand: "agfa",
     navLabel: "UV tisk na desky",
     nazevVeVete: "UV tisk na desky",
-    metaTitle: "UV tisk na desky Opava — Dibond, plexi, sklo | Visibly",
+    metaTitle: "UV tisk na desky v Opavě a pro Ostravu | Visibly",
     metaDescription:
-      "UV tisk přímo na desku v Opavě: Dibond, forex, plexisklo, sklo i dřevo do tloušťky 45 mm. Tisková šířka 2 050 mm, krycí bílá, vytvrzení v okamžiku tisku. Cedule, POS i orientační systémy.",
+      "Tiskneme přímo na Dibond, plexisklo, PVC, sklo i dřevo. Porovnejte materiály a vyzkoušejte krycí bílou. Výroba v Opavě, doprava a montáž po Moravskoslezském kraji.",
     eyebrow: "Technologie · UV tisk na desky",
     h1: "UV tisk, který jde rovnou na materiál.",
     intro:
-      "Bez podlepené fólie, která se po pár letech začne krčit. Anapurna tiskne přímo na Dibond, plexi, sklo i dřevo do tloušťky 45 milimetrů — a inkoust je vytvrzený dřív, než deska dojede ze stroje.",
+      "Na desky silné až 45 mm tiskneme v Opavě jednotlivé cedule i celé série směrovek. Krycí bílá zvýrazní barvy na kovu i čirém plexiskle.",
     heroMedia: { label: "Fotografie · tisk na Dibond", variant: "circle" },
     points: [
       { title: "Deska i role", text: "Tiskne přímo na Dibond, sklo, hliník, keramiku i fólie." },
@@ -424,6 +424,8 @@ export const technologie: Technologie[] = [
         title: "Materiál",
         radky: [
           { label: "Tisková šířka", value: "až 2 050 mm" },
+          { label: "Tisk bez okrajů", value: "do šířky 1 990 mm" },
+          { label: "Délka desky s přídavnými stoly", value: "až 3 200 mm" },
           { label: "Maximální šířka materiálu", value: "2 070 mm" },
           { label: "Maximální tloušťka desky", value: "45 mm" },
           { label: "Maximální plošná hmotnost", value: "10 kg/m²" },

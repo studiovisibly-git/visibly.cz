@@ -1,3 +1,4 @@
+import type { BoardMaterial } from "./board-order";
 import { poptavkaTechnologie } from "./poptavka";
 import { getTechnologie, type Parametr } from "./technologie";
 import type { Faq, LinkItem } from "./types";
@@ -12,12 +13,12 @@ export type TechnologyDetailContent = {
   intro: string;
   cta: LinkItem;
   machineCaption: string;
-  hero: TechnologyPhoto & { video?: string; demo?: LinkItem & { youtubeId: string } };
+  hero: TechnologyPhoto & { video?: string; webm?: string; demo?: LinkItem & { youtubeId: string } };
   highlight?: { title: string; intro: string; items: Copy[] };
   uses: {
     title: Heading;
     intro: string;
-    items: { title: string; text: string; detail?: Parametr; links: LinkItem[] }[];
+    items: { title: string; text: string; board?: BoardMaterial; detail?: Parametr; links: LinkItem[] }[];
     note?: string;
   };
   capacity: { value: string; unit: string; label: string; note: string; image: TechnologyPhoto };
@@ -58,54 +59,55 @@ const objectSample: TechnologyPhoto = {
 export const technologyDetails: Record<string, TechnologyDetailContent> = {
   "uv-tisk-na-desky": {
     heading: ["UV tisk", "na desky."],
-    intro: "Čísla pokojů, směrovky i velké cedule tiskneme přímo na desky silné až 45 mm. Na čirém plexiskle můžeme část motivu nechat průhlednou.",
+    intro: "V Opavě tiskneme přímo na Dibond, plexisklo, PVC, sklo i dřevo. Od jedné cedule po stovky směrovek. V Ostravě i po celém kraji zajistíme dopravu a montáž.",
     cta: poptavkaTechnologie("uv-tisk-na-desky"),
-    machineCaption: "Přímý tisk na desky a role",
-    hero: { ...compositeSample, demo: { label: "Video výrobce · Agfa M2050i", href: "https://www.youtube.com/watch?v=cIPUovcBuUg", youtubeId: "cIPUovcBuUg" } },
-    highlight: {
-      title: "Kde má prosvítat podklad?",
-      intro: "Kov, dřevo i čiré plexisklo se mohou stát součástí motivu. Výsledek určuje místo, kam před barvou položíme krycí bílou.",
-      items: [
-        { title: "Přiznaný povrch", text: "V nepotištěných místech zůstane vidět kovový lesk nebo kresba dřeva." },
-        { title: "Bílá pod barvou", text: "Pod logem položíme bílou. Jeho barvy pak vyniknou i na tmavé nebo průhledné desce." },
-        { title: "Pohled přes sklo", text: "Na zadní stranu čiré desky otočíme motiv a pořadí vrstev. Zepředu zůstane povrch hladký." },
-      ],
+    machineCaption: "Velkoformátový UV tisk na pevné materiály",
+    hero: {
+      src: "/images/desky-uv/stroj.webp", video: "/video/technologie/desky-uv.mp4", webm: "/video/technologie/desky-uv.webm",
+      alt: "Vizualizace UV tisku na pevnou desku. Tisková hlava přejíždí nad barevným motivem ledňáčka.",
+      caption: "Vizualizace · UV lampy vytvrzují inkoust při tisku",
+      demo: { label: "Video výrobce · Agfa", href: "https://www.youtube.com/watch?v=cIPUovcBuUg", youtubeId: "cIPUovcBuUg" },
     },
     uses: {
-      title: ["Kam přijde", "vaše cedule?"],
-      intro: "Podle místa vybereme nosnou desku, podle montáže navrhneme hranu a otvory.",
+      title: ["Jeden ledňáček.", "Pět povrchů."],
+      intro: "Zkuste si, jak se stejná kresba vyjímá na čirém plexiskle, broušeném kovu nebo dřevě.",
       items: [
-        { title: "Na fasádu nebo k vjezdu", text: "Hliníková kompozitní deska drží rovinu. Rozměr panelu, umístění otvorů i kotvení sladíme s podkladem.", detail: { label: "Materiál", value: "Dibond, hliníkový kompozit" }, links: [{ label: "Reklamní cedule", href: "/reklama/reklamni-cedule" }, { label: "Přímý tisk, nebo polep?", href: "/pruvodce/uv-tisk-na-desku-nebo-polep" }] },
-        { title: "Ke dveřím a na rozcestí", text: "Čísla pokojů, směrovky a názvy místností vyrobíme v jedné sérii. Pro další patro stačí doplnit seznam.", detail: { label: "Materiál", value: "Kompozit, plexisklo" }, links: [{ label: "Orientační systémy", href: "/reklama/orientacni-systemy" }, { label: "Jak označit provozovnu", href: "/pruvodce/jak-oznacit-provozovnu" }] },
-        { title: "Do vitríny a prodejny", text: "Lehké desky se hodí na krátkou kampaň. Na čirém plexiskle můžeme část grafiky nechat průhlednou.", detail: { label: "Materiál", value: "Pěněné PVC, plexisklo, výstavní deska" }, links: [{ label: "POS materiály", href: "/tisk/pos-materialy" }, { label: "Jak zvolit materiál cedule", href: "/pruvodce/jaky-material-na-reklamni-ceduli" }] },
+        { board: "plexi", title: "Plexisklo", text: "Na recepci vynikne barevné logo a kolem něj zůstane vidět kresba stěny.", links: [{ label: "Interiérová reklama", href: "/reklama/interierova-reklama" }] },
+        { board: "dibond", title: "Dibond", text: "Na fasádu nebo k vjezdu. U stříbrné desky necháme v nepotištěných místech vyniknout kresbu hliníku.", links: [{ label: "Reklamní cedule", href: "/reklama/reklamni-cedule" }] },
+        { board: "pvc", title: "Pěněné PVC", text: "Lehký panel do prodejny nebo na veletrh. Bílý povrch desky poslouží i jako bílá místa v grafice.", links: [{ label: "POS materiály", href: "/tisk/pos-materialy" }] },
+        { board: "sklo", title: "Sklo", text: "U vitríny můžeme tisknout zezadu. Zvenčí zůstane hladká plocha, kterou při mytí otíráte.", links: [{ label: "Když už sklo stojí na místě", href: "/polepy/polepy-vyloh" }] },
+        { board: "drevo", title: "Dřevo", text: "Na hladké překližce necháme mezi písmeny prosvítat léta. Na odřezku vyzkoušíme, jak dřevo ovlivní barvu.", links: [{ label: "Směrovky a značení", href: "/reklama/orientacni-systemy" }] },
       ],
     },
     capacity: {
       value: "45", unit: "mm", label: "Maximální tloušťka desky",
-      note: "Tisková šířka je až 2 050 mm. K rozměrům připište tloušťku a druh materiálu, zvlášť pokud dodáte vlastní desku.",
+      note: "Na Agfě Anapurna M2050i tiskneme do šířky 205 cm. U vlastní desky kontrolujeme také rovinnost, přilnavost inkoustu a hmotnost do 10 kg/m².",
       image: { src: "/images/realizace-rezani-betonu-hero-optimized.jpg", alt: "Tmavá firemní cedule s červenobílou značkou upevněná na zdi", caption: "Pevná cedule na stěně · Řezání betonu" },
     },
     specs: specs("uv-tisk-na-desky", { Tisk: "Inkousty, hlavy a vytvrzení", Materiál: "Šířka, tloušťka a hmotnost", Výkon: "Rychlost podle kvality" }, { label: "Technický list Agfa M2050i (PDF)", href: "https://www.sseworldwide.co.uk/wp-content/uploads/2017/02/Anapurna-M2050i.pdf#page=4" }),
     preparation: {
-      title: "Co připravit pro výrobu?",
+      title: "Co nám pošlete k tisku?",
       steps: [
-        { title: "Rozměry a počet kusů", text: "U série přiložte seznam názvů nebo čísel. Jedním souborem pak projdeme všechny varianty." },
-        { title: "Grafika a bílá", text: "Pošlete PDF v měřítku a vyznačte průhledná místa. U plexiskla upřesněte stranu pohledu." },
-        { title: "Uchycení", text: "Stačí fotografie místa. Před tiskem odsouhlasíme okraje, vrtání a polohu spojovacích prvků." },
+        { title: "Jeden rozměr, různá čísla", text: "Ke směrovkám přiložte seznam názvů, čísel a směrů šipek. U každé varianty uveďte počet kusů." },
+        { title: "Grafiku a bílou vrstvu", text: "Do tiskového PDF přidejte krycí bílou jako samostatnou přímou barvu. Stačí i náhled s vyznačením průhledných míst. Vrstvu připravíme za vás." },
+        { title: "Fotku místa", text: "U skla vyznačte, ze které strany se bude nápis číst. U cedule na zeď přidejte rozteč stávajících otvorů, pokud je chcete využít." },
       ],
-      image: { src: "/images/realizace-ribenhouse-vstup-optimized.jpg", alt: "Vstupní portál apartmánového domu RIBEN HOUSE", caption: "Vstup do domu, kde navazuje značení pater" },
+      image: compositeSample,
     },
     reference: {
       title: "Čísla bytů na stříbrném Dibondu.", text: "RIBEN HOUSE · Praha", href: "/realizace/ribenhouse",
       image: { src: "/images/realizace-ribenhouse-cedulky-optimized.jpg", alt: "Stříbrná orientační cedulka RIBEN HOUSE pro apartmány 102 a 103", caption: "Frézovaný Dibond s přímým UV tiskem" },
     },
     faq: [
-      { q: "Mohu dodat vlastní desku?", a: "Ano. Pošlete rozměr, tloušťku a označení povrchu. U neznámé povrchové úpravy začneme zkouškou přilnavosti na odřezku." },
-      { q: "Co se stane s bílými částmi loga?", a: "Můžeme je vytisknout krycí bílou. Kde chcete ponechat lesk kovu nebo průhled, necháme materiál bez inkoustu." },
-      { q: "Jak navážou různá čísla a názvy?", a: "Použijeme společný formát a rozvržení. Před výrobou dostanete ke kontrole náhledy variant ze svého seznamu." },
-      { q: "Zajistíte také otvory a montáž?", a: "Ano. Z fotografie a typu stěny navrhneme způsob uchycení a po domluvě označení osadíme." },
+      { q: "Jak funguje UV tisk na desky?", a: "Tisková hlava nanáší inkoust přímo na povrch desky. UV lampy ho při průjezdu vytvrdí. Na jedné desce tak můžeme vedle sytého loga nechat viditelný kov, dřevo nebo průhledné sklo." },
+      { q: "Kolik stojí potisk desky?", a: "U deseti cedulí 60 × 40 cm počítáme celkem 2,4 m² tisku. Do ceny vstupuje také druh a tloušťka desky, použití bílé, počet výřezů a vrtání. Dopravu a montáž vyčíslíme zvlášť.", link: { label: "Spočítat plochu série", href: "#kalkulace" } },
+      { q: "Vejde se cedule 3 × 1,5 m na stroj v jednom kuse?", a: "Rozměrově ano. Desku otočíme kratší stranou napříč strojem. Při tisku až do okraje máme na šířku 199 cm, s přídavnými stoly na délku až 320 cm. Předem ověříme dostupný formát a hmotnost materiálu.", link: { label: "Další možnosti velkoformátového tisku", href: "/tisk/velkoformatovy-tisk" } },
+      { q: "Můžu přivézt vlastní desku do Opavy?", a: "Ano. Než vyrazíte, pošlete nám fotku povrchu, rozměry, tloušťku a hmotnost. U lakovaného dřeva nebo skla se domluvíme na zkoušce přilnavosti na vzorku." },
+      { q: "Umíte vytisknout bílé logo na čiré plexisklo?", a: "Ano. Bílou můžeme tisknout samostatně třeba na písmena. Okolí nápisu zůstane průhledné. Pokud se přes plexisklo díváte na tisk ze zadní strany, motiv před tiskem zrcadlově otočíme.", link: { label: "Vyzkoušet krycí bílou", href: "#bila" } },
+      { q: "Kterou desku zvolit pro venkovní ceduli?", a: "Na fasádu často volíme hliníkový kompozit Dibond. O tloušťce a uchycení rozhodne rozměr, místo montáže a vzdálenost mezi úchyty.", link: { label: "Jak vybrat materiál cedule", href: "/pruvodce/jaky-material-na-reklamni-ceduli" } },
+      { q: "Přivezete a namontujete desky i v Ostravě?", a: "Ano. Desky tiskneme v Opavě. V Ostravě a po celém Moravskoslezském kraji domluvíme dopravu i montáž. Pošlete nám fotku místa a výšku, ve které má cedule viset.", link: { label: "Tisk pro Ostravu", href: "/tiskarna-ostrava" } },
     ],
-    close: { title: ["Co má být", "na desce?"], text: "Pošlete rozměr, počet kusů a fotku místa. Pokud máte desku vybranou, připište její materiál." },
+    close: { title: ["Co bude", "na vaší desce?"], text: "Pošlete nám rozměr, počet kusů a fotku místa. Navrhneme materiál a spočítáme cenu celé zakázky." },
   },
   "rolovy-uv-tisk": {
     heading: ["Rolový", "UV tisk."],

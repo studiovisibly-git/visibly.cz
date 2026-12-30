@@ -20,6 +20,8 @@ import { exteriorFields } from "@/lib/exterior-order";
 import { posFields } from "@/lib/pos-order";
 import { posterFields } from "@/lib/poster-order";
 import { objectDescription } from "@/lib/print-objects";
+import { RegionalLink } from "@/components/RegionalLink";
+import { boardFields } from "@/lib/board-order";
 import { bannerFields } from "@/lib/banner-order";
 import { largeFormatFields } from "@/lib/large-format";
 import { printPurpose, regionFields } from "@/lib/region-order";
@@ -194,6 +196,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const exteriorOrder = textile || textileSelection ? null : exteriorFields(params);
   const letterOrder = textile || textileSelection ? null : letterFields(params);
   const giftOrder = textile || textileSelection ? null : giftFields(params);
+  const boardOrder = textile || textileSelection ? null : boardFields(params);
   const banner = textile || textileSelection ? null : bannerFields(params);
   const rollupOrder = textile || textileSelection ? null : rollupFields(params);
   const photoOrder = textile || textileSelection ? null : photoFields(params);
@@ -204,7 +207,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
     if (params.has("produkt")) return EMPTY_FIELDS;
     if (agency) return { ...EMPTY_FIELDS, rozmer: agency.rozmer, pocet: agency.pocet, termin: agency.termin };
     if (giftOrder) return { ...EMPTY_FIELDS, pocet: giftOrder.pocet, termin: giftOrder.termin };
-    const initial = large ?? sticker ?? cutOrder ?? interiorOrder ?? storefront ?? poster ?? flyer ?? stationery ?? pos ?? budget ?? signOrder ?? exteriorOrder ?? letterOrder ?? banner ?? rollupOrder ?? photoOrder ?? wallpaperOrder ?? outdoorOrder;
+    const initial = large ?? sticker ?? cutOrder ?? interiorOrder ?? storefront ?? poster ?? flyer ?? stationery ?? pos ?? budget ?? signOrder ?? exteriorOrder ?? letterOrder ?? boardOrder ?? banner ?? rollupOrder ?? photoOrder ?? wallpaperOrder ?? outdoorOrder;
     if (initial) return { ...EMPTY_FIELDS, rozmer: initial.rozmer, pocet: initial.pocet };
     return EMPTY_FIELDS;
   });
@@ -285,6 +288,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const exterior = oblast === OBLASTI.reklama ? exteriorOrder : null;
   const signage = sign ?? letters ?? light ?? exterior;
   const gifts = oblast === OBLASTI.reklama ? giftOrder : null;
+  const board = oblast === OBLASTI.tisk ? boardOrder : null;
   const bannerBrief = oblast === OBLASTI.tisk ? banner : null;
   const rollup = oblast === OBLASTI.tisk ? rollupOrder : null;
   const photo = oblast === OBLASTI.tisk ? photoOrder : null;
@@ -297,8 +301,12 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const rental = oblast === OBLASTI.reklama ? rentalOrder : null;
   const termin = rental && !termEdited ? rental.termin : data.termin;
   const itemFields = !studio && !spaceBrief && !rental;
-  const brief = agency ?? studio ?? spaceBrief ?? rental ?? signage ?? gifts ?? bannerBrief ?? rollup ?? photo ?? wallpaper ?? cut ?? interior ?? outdoor;
+  const brief = agency ?? studio ?? spaceBrief ?? rental ?? signage ?? gifts ?? board ?? bannerBrief ?? rollup ?? photo ?? wallpaper ?? cut ?? interior ?? outdoor;
   const isBoardPrint = !project && slug === "uv-tisk-na-desky" && oblast === OBLASTI.tisk;
+  // Zpět do konfigurátoru se vrací jen původní volby. Rozepsané údaje zůstanou v tomto formuláři.
+  const offerBoardEdit = board && oblastRucne === null && popisRucne === null &&
+    data.rozmer === board.rozmer && data.pocet === board.pocet &&
+    !data.termin && !data.odkaz && !data.jmeno && !data.firma && !data.email && !data.telefon;
   const isRollPrint = !project && slug === "solventni-tisk" && oblast === OBLASTI.tisk;
   const isBanner = !project && slug === "bannery-a-plachty" && oblast === OBLASTI.tisk && !isTextile;
   const isObjectPrint = !project && slug === "potisk-predmetu" && oblast === OBLASTI.tisk && !isTextile;
@@ -621,7 +629,10 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
               )}
               {!agency && !project && zdroj && !textile && oblast && oblast === predvyplneno.oblast && (
                 <p className="form-prefill">
-                  Výběr ze stránky „<strong>{zdroj}</strong>“. Oblast můžete změnit.
+                  Výběr ze stránky „<strong>{zdroj}</strong>“.{" "}
+                  {offerBoardEdit ? <RegionalLink href={board.editHref} prefetch={false}>
+                    <u>Upravit výběr desky</u>
+                  </RegionalLink> : "Oblast můžete změnit."}
                 </p>
               )}
             </div>
@@ -693,6 +704,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
                 <span>
                   {isTextile || gifts ? <>Velikost potisku <small>— pokud ji znáte</small></> :
                     interior ? "Šířka × výška jednoho polepu" :
+                    isBoardPrint ? "Šířka × výška desky" :
                     agency || outdoor ? "Šířka × výška tisku" :
                     photo ? "Šířka × výška jednoho obrazu" :
                     wallpaper ? "Šířka × výška stěny" :
@@ -709,11 +721,12 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
                     vehicle ? <>Rozměr polepu <small>— pokud ho znáte</small></> :
                     isObjectPrint ? "Rozměry předmětu a motivu" : <>Rozměr <small>— stačí orientačně</small></>}
                 </span>
-                <input {...inputProps("rozmer")} placeholder={agency ? "Např. 3000 × 1000 mm" : interior ? "Např. 120 × 200 cm" : outdoor ? "Podle specifikace plochy v cm" : photo ? "Např. 80 × 60 cm" : wallpaper ? "Např. 360 × 250 cm" : rollup ? "Např. 85 cm" : gifts ? "Např. logo 40 × 15 mm" : letters ? "Např. šířka 200 cm" : sign ? "Např. 200 × 100 cm" : isPos ? "Např. krabička 8 × 5 × 12 cm" : isPoster ? "Např. A2 nebo 50 × 70 cm" : isFlyer ? "Např. A5 nebo 99 × 210 mm" : isStationery ? "Např. 90 × 50 mm nebo A5" : isStorefront ? "Např. 120 × 200 cm" : vehicle || cut ? "Např. logo 40 × 20 cm" : isTextile ? "Např. logo na hrudi 8 cm" : isSticker ? "Např. kruh, Ø 40 mm" : isObjectPrint ? "Např. štítek 8 × 3 cm" : "např. 3 × 1 m"} />
+                <input {...inputProps("rozmer")} placeholder={isBoardPrint ? "Např. 120 × 80 cm" : agency ? "Např. 3000 × 1000 mm" : interior ? "Např. 120 × 200 cm" : outdoor ? "Podle specifikace plochy v cm" : photo ? "Např. 80 × 60 cm" : wallpaper ? "Např. 360 × 250 cm" : rollup ? "Např. 85 cm" : gifts ? "Např. logo 40 × 15 mm" : letters ? "Např. šířka 200 cm" : sign ? "Např. 200 × 100 cm" : isPos ? "Např. krabička 8 × 5 × 12 cm" : isPoster ? "Např. A2 nebo 50 × 70 cm" : isFlyer ? "Např. A5 nebo 99 × 210 mm" : isStationery ? "Např. 90 × 50 mm nebo A5" : isStorefront ? "Např. 120 × 200 cm" : vehicle || cut ? "Např. logo 40 × 20 cm" : isTextile ? "Např. logo na hrudi 8 cm" : isSticker ? "Např. kruh, Ø 40 mm" : isObjectPrint ? "Např. štítek 8 × 3 cm" : "např. 3 × 1 m"} />
               </label>}
               {!textileSelection && itemFields && <label data-pilot-enter className="field">
                 <span>
-                  {sign ? "Počet cedulí" :
+                  {isBoardPrint ? "Počet desek" :
+                    sign ? "Počet cedulí" :
                     gifts ? "Počet dárků" :
                     interior ? "Počet stejných ploch" :
                     outdoor ? "Počet výtisků" :
@@ -746,7 +759,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
               <label data-pilot-enter className="field">
                 <span>
                   {rental ? "Odkaz na grafiku" :
-                    spaceBrief ? "Odkaz na půdorys nebo fotky" : web ? "Odkaz na web nebo podklady" : interior ? "Odkaz na fotky plochy" : outdoor ? "Odkaz na specifikaci plochy nebo grafiku" : photo ? "Odkaz na originál nebo složku s fotkami" : wallpaper ? "Odkaz na fotku stěny nebo motiv" : rollup ? "Odkaz na fotku kazety nebo grafiku" : studio || gifts ? "Odkaz na logo nebo podklady" : agency || isPaperPrint ? "Odkaz na podklady k tisku" : isStorefront ? "Odkaz na fotku výlohy" : vehicle ? "Odkaz na fotky vozu" : isTextile ? "Odkaz na logo" : isBanner || isPos || localSign || localWrap || signage || cut ? "Odkaz na fotku místa nebo grafiku" : isSticker ? "Odkaz na motiv nebo fotku" : isObjectPrint ? "Odkaz na fotku nebo logo" : "Odkaz na data"} <small>— volitelné</small>
+                    spaceBrief ? "Odkaz na půdorys nebo fotky" : web ? "Odkaz na web nebo podklady" : interior ? "Odkaz na fotky plochy" : outdoor ? "Odkaz na specifikaci plochy nebo grafiku" : photo ? "Odkaz na originál nebo složku s fotkami" : wallpaper ? "Odkaz na fotku stěny nebo motiv" : rollup ? "Odkaz na fotku kazety nebo grafiku" : studio || gifts ? "Odkaz na logo nebo podklady" : isBoardPrint ? "Odkaz na grafiku nebo fotku desky" : agency || isPaperPrint ? "Odkaz na podklady k tisku" : isStorefront ? "Odkaz na fotku výlohy" : vehicle ? "Odkaz na fotky vozu" : isTextile ? "Odkaz na logo" : isBanner || isPos || localSign || localWrap || signage || cut ? "Odkaz na fotku místa nebo grafiku" : isSticker ? "Odkaz na motiv nebo fotku" : isObjectPrint ? "Odkaz na fotku nebo logo" : "Odkaz na data"} <small>— volitelné</small>
                 </span>
                 <input {...inputProps("odkaz")} type="url" placeholder="https://…" />
               </label>
