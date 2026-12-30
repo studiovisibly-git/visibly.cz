@@ -1,3 +1,5 @@
+import { ServiceDirectory } from "@/components/ServiceDirectory";
+import { ostravaWraps as offers } from "@/lib/regional-services";
 import Link from "next/link";
 import { CircleMotion } from "@/components/CircleMotion";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -20,12 +22,6 @@ const path = "/polepy-ostrava";
 const description = "Polepy výloh v Ostravě od zaměření po montáž. Porovnejte tři fólie z ulice i zevnitř. Auta a dodávky polepíme v Opavě, logo od 3 000 Kč bez DPH.";
 const image = "/images/vylohy-ostrava/montaz.webp";
 const inquiry = { label: "Nacenit polep pro Ostravu", href: poptavkaUrl("polepy-ostrava") };
-const offers = [
-  { label: "Polepy aut", href: "/polepy/polepy-aut#varianty" },
-  { label: "Polepy dodávek", href: "/polepy/polepy-dodavek#varianty" },
-  { label: "Polepy výloh", href: "/polepy/polepy-vyloh#varianty" },
-  { label: "Interiérové polepy", href: "/polepy/interierove-polepy" },
-];
 
 export const metadata = buildMetadata({
   title: "Polepy Ostrava – výlohy, auta a dodávky | Visibly",
@@ -90,9 +86,7 @@ export default function PolepyOstrava() {
         <section className={`container ${hub.guide}`} id="rozcestnik" data-pilot-sequence="reading">
           <h2 className="h2" data-pilot-enter="heading">Co chcete polepit?</h2>
           <WrapChoice />
-          <nav className={hub.shortcuts} aria-label="Podrobně o jednotlivých polepech" data-pilot-enter>
-            {offers.map(({ label, href }) => <Link key={href} href={href} className="arrow-link"><LinkLabel>{label}</LinkLabel></Link>)}
-          </nav>
+          <ServiceDirectory title="Polepy pro Ostravu" items={offers} />
         </section>
       </div>
 

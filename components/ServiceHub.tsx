@@ -43,21 +43,15 @@ type GuideProps = ComponentProps<typeof ServicePreviewList> & {
   advice: ReactNode;
   inquiry: LinkItem;
   secondary?: LinkItem;
-  shortcuts?: LinkItem[];
+  directory?: ReactNode;
 };
 
-export function ServiceGuide({ title, items, detailLabel, advice, inquiry, secondary, shortcuts }: GuideProps) {
+export function ServiceGuide({ title, items, detailLabel, advice, inquiry, secondary, directory }: GuideProps) {
   return (
     <section className={`container ${styles.guide}`} id="rozcestnik" aria-labelledby="vyber">
       <h2 className="h2" id="vyber" data-pilot-enter="heading">{title}</h2>
       <ServicePreviewList items={items} detailLabel={detailLabel} />
-      {shortcuts && (
-        <nav className={styles.shortcuts} aria-label="Další výrobky" data-pilot-enter>
-          {shortcuts.map(({ label, href }) => (
-            <Link key={href} href={href} className="arrow-link"><LinkLabel>{label}</LinkLabel></Link>
-          ))}
-        </nav>
-      )}
+      {directory}
       <div className={styles.advice} data-pilot-sequence="reading">
         <p data-pilot-enter>{advice}</p>
         <div className={styles.actions} data-pilot-enter data-inline-inquiry="">

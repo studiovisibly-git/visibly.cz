@@ -1,3 +1,5 @@
+import { ServiceDirectory } from "@/components/ServiceDirectory";
+import { ostravaServices } from "@/lib/regional-services";
 import { withRegion } from "@/lib/region-order";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -64,17 +66,6 @@ const products = [
   },
 ];
 
-const otherProducts = [
-  { label: "Tisk plakátů", href: "/tisk/plakaty" },
-  { label: "Tisk letáků", href: "/tisk/letaky" },
-  { label: "Roll-upy", href: "/tisk/roll-upy" },
-  { label: "Billboardy a citylighty", href: "/tisk/billboardy-a-citylighty" },
-  { label: "Vizitky a firemní tiskoviny", href: "/tisk/tiskoviny" },
-  { label: "POS materiály do prodejen", href: "/tisk/pos-materialy" },
-  { label: "Potisk textilu", href: "/reklama/reklamni-textil" },
-  { label: "Reklamní předměty s logem", href: "/reklama/reklamni-predmety" },
-];
-
 const references = [
   { slug: "hotel-andante", service: "bannery-a-plachty" },
   { slug: "rezani-betonu", service: "reklamni-cedule" },
@@ -128,7 +119,8 @@ export default function TiskarnaOstravaPage() {
         lines={["Tiskárna ", "pro Ostravu"]}
         lead="Jednu plachtu na plot i celou kampaň pro síť prodejen vytiskneme v Opavě. Do Ostravy tisk přivezeme, po domluvě zavěsíme bannery nebo polepíme výlohy."
         inquiry={inquiry}
-        scrollLabel="Vybrat výrobek"
+        scrollLabel="Všechny služby"
+        scrollHref="#nabidka"
         hint="Pro nacenění stačí rozměr, počet kusů a místo dodání."
       >
         <div data-pilot-enter className={`hero__example ${styles.example}`}>
@@ -153,7 +145,7 @@ export default function TiskarnaOstravaPage() {
         <ServiceGuide
           title="Velkoplošný tisk pro Ostravu"
           items={products.map(item => ({ ...item, href: withRegion(item.href, "Ostrava") }))}
-          shortcuts={otherProducts.map(item => ({ ...item, href: withRegion(item.href, "Ostrava") }))}
+          directory={<ServiceDirectory title="Tisk, polepy, reklama i grafika pro Ostravu" groups={ostravaServices} />}
           advice={<>Měníte akci každý měsíc?<br /><span className={print.sample}>Pošlete nám rozpis první série a termíny dalších výměn. Napište, které rozměry zůstávají stejné a kde se mění i počet kusů.</span></>}
           inquiry={inquiry}
           secondary={{ label: "Ověřit rozměr", href: `${largeFormat}#rozmer` }}
@@ -210,10 +202,10 @@ export default function TiskarnaOstravaPage() {
         }),
         hasOfferCatalog: {
           "@type": "OfferCatalog",
-          name: "Tisk s dodáním do Ostravy",
-          itemListElement: [...products, ...otherProducts].map(item => ({
+          name: "Tisk, polepy, reklama a grafika pro Ostravu",
+          itemListElement: ostravaServices.flatMap(group => group.items).map(item => ({
             "@type": "Offer",
-            itemOffered: { "@type": "Service", name: "title" in item ? item.title : item.label, url: `${SITE_URL}${item.href}` },
+            itemOffered: { "@type": "Service", name: item.label, url: `${SITE_URL}${item.href}` },
           })),
         },
       }} />

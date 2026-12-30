@@ -1,3 +1,5 @@
+import { ServiceDirectory } from "@/components/ServiceDirectory";
+import { ostravaAds as offers } from "@/lib/regional-services";
 import Link from "next/link";
 import { CircleMotion } from "@/components/CircleMotion";
 import { LinkLabel } from "@/components/LinkLabel";
@@ -18,16 +20,6 @@ export const metadata = buildMetadata({
   title: "Reklama Ostrava – cedule, světelná reklama a 3D loga | Visibly",
   description, path, image,
 });
-
-const offers = [
-  { label: "Reklamní cedule", href: "/reklama/reklamni-cedule" },
-  { label: "Světelná reklama", href: "/reklama/svetelna-reklama" },
-  { label: "3D loga", href: "/reklama/3d-loga" },
-  { label: "Venkovní reklama", href: "/reklama/venkovni-reklama" },
-  { label: "Interiérová reklama", href: "/reklama/interierova-reklama" },
-  { label: "Orientační systémy", href: "/reklama/orientacni-systemy" },
-  { label: "Reklamní předměty a firemní dárky", href: "/reklama/reklamni-predmety" },
-];
 
 const views = [
   { id: "ulice", label: "Z ulice", src: "/images/realizace-andante-hero-optimized.jpg", alt: "Jedenáctimetrový svislý nápis Hotel Andante vyložený nad chodník v Praze" },
@@ -72,9 +64,7 @@ export default function ReklamaOstrava() {
         <section className={`container ${hub.guide}`} id="rozcestnik" data-pilot-sequence="reading">
           <h2 className="h2" data-pilot-enter="heading">Tři nápisy na stejné fasádě</h2>
           <OstravaFacade />
-          <nav className={hub.shortcuts} aria-label="Reklamní výroba pro Ostravu" data-pilot-enter>
-            {offers.map(({ label, href }) => <Link key={href} className="arrow-link" href={href}><LinkLabel>{label}</LinkLabel></Link>)}
-          </nav>
+          <ServiceDirectory title="Reklamní výroba pro Ostravu" items={offers} />
         </section>
       </div>
 

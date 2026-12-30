@@ -1,3 +1,5 @@
+import { ServiceDirectory } from "@/components/ServiceDirectory";
+import { regionalServices as offers } from "@/lib/regional-services";
 import Link from "next/link";
 import { MapLink } from "@/components/RegionalLink";
 import { CircleMotion } from "@/components/CircleMotion";
@@ -48,13 +50,6 @@ const ostrava = [
   },
 ];
 
-const offers = [
-  { label: "Tisk", href: "/tisk" },
-  { label: "Polepy", href: "/polepy" },
-  { label: "Reklamní výroba", href: "/reklama" },
-  { label: "Potisk textilu", href: "/reklama/reklamni-textil" },
-];
-
 const views = [
   { id: "vuz", label: "Přívěs", src: "/images/realizace-bbqart-hero-optimized.jpg", alt: "Zrcadlový přívěs BBQ ART s černým logem mezi stromy v Opavě" },
   { id: "folie", label: "Detail fólie", src: "/images/realizace-bbqart-polep-optimized.jpg", alt: "Bílá linka kolem burgeru na stříbrné fólii" },
@@ -97,9 +92,7 @@ export default function MoravskoslezskyKraj() {
       <section id="rozcestnik" data-inquiry-clearance="" className={`container ${hub.guide}`} data-pilot-sequence="reading">
         <h2 className="h2" data-pilot-enter="heading">Co chystáte v Ostravě a okolí?</h2>
         <ServicePreviewList items={ostrava} />
-        <nav className={hub.shortcuts} aria-label="Všechny obory" data-pilot-enter>
-          {offers.map(({ label, href }) => <Link key={href} href={href} className="arrow-link"><LinkLabel>{label}</LinkLabel></Link>)}
-        </nav>
+        <ServiceDirectory title="Služby pro celý kraj" items={offers} region />
       </section>
 
       <section className={`container ${hub.handover}`} id="regiony" data-pilot-sequence="reading">

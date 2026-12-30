@@ -1,0 +1,119 @@
+.directory {
+  margin-top: var(--page-section-space);
+  padding-block: clamp(2.75rem, 5vw, 4.5rem);
+  scroll-margin-top: 5.5rem;
+  --rule: color-mix(in srgb, var(--ink) 16%, transparent);
+  background: var(--surface);
+  box-shadow: 0 0 0 100vmax var(--surface);
+  clip-path: inset(0 -100vmax);
+}
+.directory > h2 {
+  margin: 0 0 var(--page-title-gap);
+  text-align: left;
+  text-wrap: balance;
+}
+.directory ul { margin: 0; padding: 0; list-style: none; }
+.link {
+  color: var(--ink);
+  text-align: left;
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+  font-size: clamp(1.05rem, 1.33vw, 1.25rem);
+  font-weight: 700;
+  letter-spacing: -.015em;
+  line-height: 1.16;
+  padding-block: .72em;
+  min-height: 3rem;
+  border-top: 1px solid var(--rule);
+}
+.link :global(.arr) { margin-left: auto; font-size: 1.17em; }
+.link:is(:hover, :focus-visible) { border-color: currentColor; }
+.link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.photo {
+  display: block;
+  flex: none;
+  position: relative;
+  width: var(--diameter);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--paper);
+}
+.photo img { object-fit: cover; }
+.groups, .compact ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(2rem, 4vw, 4.25rem);
+}
+.groups { row-gap: clamp(2.6rem, 4vw, 4rem); }
+.group { position: relative; container-type: inline-size; min-width: 0; }
+
+/* V jednotlivých skupinách patří snímek i název do téhož odkazu.
+   Pět fotek přes sebe tvoří rozcestník i před prvním najetím. */
+.groups .group {
+  --diameter: min(25cqw, 6.25rem);
+}
+.group h3 {
+  padding-top: calc(var(--diameter) + 1.3rem);
+  margin: 0 0 1.15rem;
+  font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.07;
+  letter-spacing: -.035em;
+}
+.groups .photo {
+  position: absolute;
+  top: 0;
+  left: calc(var(--diameter) * .71 * var(--order));
+  box-shadow: 0 0 0 3px var(--surface);
+  z-index: calc(6 - var(--order));
+}
+.groups .link:is(:hover, :focus-visible) .photo { z-index: 8; }
+.groups .link:focus-visible .photo { outline: 2px solid currentColor; outline-offset: 3px; }
+.groups li:last-child .link { border-bottom: 1px solid var(--rule); }
+
+/* Kratší nabídka zachovává vlastní fotografie přímo u názvů. */
+.compact ul {
+  --diameter: clamp(4.5rem, 6.55vw, 6.25rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.compact .link {
+  gap: clamp(1rem, 2vw, 2rem);
+  height: 100%;
+  padding: clamp(1rem, 1.45vw, 1.5rem) 0;
+  font-size: clamp(1.35rem, 2vw, 1.9rem);
+  letter-spacing: -.025em;
+}
+@media (min-width: 992px) {
+  .directory > h2 { margin-inline: min(12.5%, 150px); }
+}
+@media (max-width: 1000px) {
+  .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 740px) {
+  .compact ul { grid-template-columns: minmax(0, 1fr); --diameter: 3.8rem; }
+  .compact .link { font-size: 1.19rem; padding-block: .75rem; }
+  .directory > h2 { margin-bottom: 2.2rem; }
+}
+@media (max-width: 660px) {
+  .groups { grid-template-columns: minmax(0, 1fr); }
+  .groups .group { --diameter: min(22cqw, 5rem); }
+  .group h3 { padding-top: calc(var(--diameter) + 1rem); margin-bottom: .95rem; }
+  .groups .photo { left: calc(var(--diameter) * .76 * var(--order)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .group:global(.pilot-entering) .photo {
+    animation: unfold .6s calc(var(--pilot-delay, 0s) + var(--order) * 45ms) var(--ease-out) backwards;
+  }
+  .photo, .photo img { transition: transform .48s var(--ease-out); }
+  .link:focus-visible .photo { transform: scale(1.1); }
+  @media (hover: hover) {
+    .link:hover .photo { transform: scale(1.1); }
+    .groups .link:is(:hover, :focus-visible) .photo { transform: translateY(-9%) scale(1.12); }
+    .link:hover .photo img { transform: scale(1.05); }
+  }
+}
+@keyframes unfold {
+  from { transform: translateX(calc(var(--order) * -65%)) rotate(-12deg) scale(.8); opacity: 0; }
+}
