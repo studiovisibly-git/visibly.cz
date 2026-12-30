@@ -21,7 +21,7 @@ type TechnologyLinkProps = { href: string; children: ReactNode };
 
 export function TechnologyCta({ href, children }: TechnologyLinkProps) {
   if (typeof children === "string" && (href.startsWith("/kontakt?sluzba=velkoformatovy-tisk") ||
-      href.startsWith("/kontakt?sluzba=uv-tisk-na-desky"))) {
+      href.startsWith("/kontakt?sluzba=solventni-tisk") || href.startsWith("/kontakt?sluzba=uv-tisk-na-desky"))) {
     return <InquiryButton href={href} label={children} className="btn btn--solid tech-cta" />;
   }
   return (

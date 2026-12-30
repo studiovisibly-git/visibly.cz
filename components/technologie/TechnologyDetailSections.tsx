@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { InquiryButton } from "@/components/FinalCta";
 import { CircleDisclosure } from "@/components/CircleDisclosure";
 import { CircleFaq, type CircleFaqItems } from "@/components/CircleFaq";
 import type { TechnologyDetailContent } from "@/lib/technology-detail";
@@ -43,7 +44,9 @@ export function MaterialChoices({ detail }: { detail: TechnologyDetailContent })
           </CircleDisclosure>
         ))}
         <p className="solvent-custom" data-pilot-enter>
-          {uses.note && <>{uses.note} </>}<TechnologyLink href={detail.cta.href}>{detail.cta.label}</TechnologyLink>
+          {uses.note && <>{uses.note} </>}{detail.cta.href.startsWith("/kontakt?sluzba=solventni-tisk")
+            ? <InquiryButton {...detail.cta} className="arrow-link tech-link" />
+            : <TechnologyLink href={detail.cta.href}>{detail.cta.label}</TechnologyLink>}
         </p>
       </div>
     </section>

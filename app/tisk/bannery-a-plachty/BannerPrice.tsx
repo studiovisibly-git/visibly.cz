@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { RegionalLink } from "@/components/RegionalLink";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { LinkLabel } from "@/components/LinkLabel";
 import hub from "@/components/ServiceHub.module.css";
 import sizes from "@/components/SizeStudy.module.css";
@@ -138,13 +138,36 @@ export function BannerPrice({ label }: { label: string }) {
     select(lines.length, source ? "copy" : "new");
   }
 
+  const recap = useRef<HTMLDivElement>(null);
+  const scrollAnchor = useRef<{ bounds: DOMRect; focus: string } | null>(null);
+
+  useLayoutEffect(() => {
+    const anchor = scrollAnchor.current;
+    scrollAnchor.current = null;
+    if (!anchor || !recap.current) return;
+    const target = document.getElementById(anchor.focus);
+    if (!target) return;
+    target.focus({ preventScroll: true });
+
+    // Držíme začátek rozpisu na místě. Když se seznam zkrátí až nad
+    // spodní okraj okna, podržíme místo něj součet, aby nevyskočila další sekce.
+    const before = anchor.bounds;
+    const after = recap.current.getBoundingClientRect();
+    const top = parseFloat(getComputedStyle(recap.current).scrollMarginTop) || 0;
+    const delta = Math.min(0, after.top - before.top,
+      after.bottom - Math.min(before.bottom, window.innerHeight),
+      target.getBoundingClientRect().top - top);
+    const shift = removed ? delta : Math.max(delta, target.getBoundingClientRect().bottom - window.innerHeight + top);
+    if (Math.abs(shift) > 0.5) window.scrollBy({ top: shift, behavior: "instant" });
+  }, [removed]);
+
   function remove(position: number) {
     if (!multi) return;
+    if (recap.current) scrollAnchor.current = { bounds: recap.current.getBoundingClientRect(), focus: "plachta-vratit" };
     setAddition(undefined);
     setRemoved({ line: lines[position], index: position });
     update(lines.filter((_, i) => i !== position));
     setIndex(position < index ? index - 1 : Math.min(index, lines.length - 2));
-    jump("plachta-vratit");
   }
 
   function undo() {
@@ -154,8 +177,13 @@ export function BannerPrice({ label }: { label: string }) {
     update(next);
     setRemoved(undefined);
     setIndex(removed.index);
-    jump("plachta-rozpis");
+    if (recap.current) scrollAnchor.current = { bounds: recap.current.getBoundingClientRect(), focus: "plachta-upravit-" + removed.line.id };
   }
+
+  const undoNotice = removed && <div className={s.undo} role="status">
+    <span>Odebráno · {removed.line.branch.trim() || "položka " + (removed.index + 1)}</span>
+    <button id="plachta-vratit" type="button" onClick={undo}>Vrátit</button>
+  </div>;
 
   const advice = order && <>
     {order.eyelets
@@ -245,7 +273,7 @@ export function BannerPrice({ label }: { label: string }) {
           </div>
         </div>
 
-        <div className={s.recap} id="plachta-rozpis" tabIndex={-1} role="group" aria-label="Rozpis plachet">
+        <div ref={recap} className={s.recap} id="plachta-rozpis" tabIndex={-1} role="group" aria-label="Rozpis plachet">
           {full ? <p className={s.note}>Máte víc než {MAX_BANNER_LINES} položek? Do poptávky přidejte odkaz na celý rozpis.</p> :
             <div className={s.additions}>
               <button className={s.add} disabled={!batch} type="button" onClick={() => add()}>
@@ -257,34 +285,35 @@ export function BannerPrice({ label }: { label: string }) {
             <h3>Rozpis plachet</h3>
             <button type="button" onClick={() => jump("plachta-celkem")}>K součtu ↓</button>
           </div>}
-          {removed && <div className={s.undo} role="status">
-            <span>Odebráno · {removed.line.branch.trim() || "položka " + (removed.index + 1)}</span>
-            <button id="plachta-vratit" type="button" onClick={undo}>Vrátit</button>
-          </div>}
+          {!multi && undoNotice}
           {multi && <ol className={s.rows}>
             {lines.map((line, i) => {
               const row = batch?.rows[i] ?? bannerBatch([line])?.rows[0];
               const title = line.branch.trim() || "Položka " + (i + 1);
-              return <li key={line.id} aria-current={index === i ? "true" : undefined}>
-                <span className={s.number} aria-hidden="true">{i + 1}</span>
-                <div className={s.entry}>
-                  <strong>{title}</strong>
-                  {row ? <>
-                    <span>{row.count} ks · {row.size} · {row.area} m²</span>
-                    <small>{row.details}</small>
-                  </> : <strong>Doplňte rozměry a počet kusů.</strong>}
-                  <div className={s.actions}>
-                    <button type="button" aria-label={"Upravit položku " + (i + 1) + ", " + title} onClick={() => select(i)}>Upravit</button>
-                    {!full && row && <button type="button" disabled={!batch} aria-label={"Kopírovat položku " + (i + 1) + ", " + title} onClick={() => add(line)}>Kopírovat</button>}
-                    <button className={s.delete} type="button" aria-label={"Odebrat položku " + (i + 1) + ", " + title} onClick={() => remove(i)}>
-                      <svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" strokeWidth="1.7" fill="none" aria-hidden="true">
-                        <path d="M3 6h18M9 6V3h6v3M5.5 6l1 15h11l1-15M10 10v7m4-7v7"/>
-                      </svg>
-                    </button>
+              return <Fragment key={line.id}>
+                {removed?.index === i && <li role="none" className={s.undoRow}>{undoNotice}</li>}
+                <li aria-current={index === i ? "true" : undefined}>
+                  <span className={s.number} aria-hidden="true">{i + 1}</span>
+                  <div className={s.entry}>
+                    <strong>{title}</strong>
+                    {row ? <>
+                      <span>{row.count} ks · {row.size} · {row.area} m²</span>
+                      <small>{row.details}</small>
+                    </> : <strong>Doplňte rozměry a počet kusů.</strong>}
+                    <div className={s.actions}>
+                      <button id={"plachta-upravit-" + line.id} type="button" aria-label={"Upravit položku " + (i + 1) + ", " + title} onClick={() => select(i)}>Upravit</button>
+                      {!full && row && <button type="button" disabled={!batch} aria-label={"Kopírovat položku " + (i + 1) + ", " + title} onClick={() => add(line)}>Kopírovat</button>}
+                      <button className={s.delete} type="button" aria-label={"Odebrat položku " + (i + 1) + ", " + title} onClick={() => remove(i)}>
+                        <svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" strokeWidth="1.7" fill="none" aria-hidden="true">
+                          <path d="M3 6h18M9 6V3h6v3M5.5 6l1 15h11l1-15M10 10v7m4-7v7"/>
+                        </svg>
+                      </button>
+                    </div>
                   </div>
-                </div>
-              </li>;
+                </li>
+              </Fragment>;
             })}
+            {removed?.index === lines.length && <li role="none" className={s.undoRow}>{undoNotice}</li>}
           </ol>}
           <div className={s.total} tabIndex={-1} id="plachta-celkem">
             <h3 className="sr-only">Souhrn zakázky</h3>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { RegionalLink } from "@/components/RegionalLink";
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { EMAIL, EMAIL_HREF } from "@/lib/site";
+import { defaultSolvent, solventOrder } from "@/lib/solvent-order";
 import { printDimension } from "@/lib/print-size";
 import { largeFormat, largeFormatCount, rollMaterials, type RollMaterial } from "@/lib/large-format";
 import { registerProductInquiry } from "@/lib/product-inquiry";
@@ -42,7 +43,9 @@ function Artwork() {
   );
 }
 
-function Panels({ panels, vertical, material }: NonNullable<ReturnType<typeof largeFormat>>) {
+export function PrintPanels({ panels, vertical, material, children }: {
+  panels: number; vertical: boolean; material?: RollMaterial; children?: ReactNode;
+}) {
   // Každý výřez ukazuje stejnou část motivu i při změně proporcí.
   const n = Math.min(panels, 8);
   const gap = Math.min(7, 26 / n);
@@ -55,7 +58,7 @@ function Panels({ panels, vertical, material }: NonNullable<ReturnType<typeof la
             clipPath: vertical ? `inset(0 ${b}% 0 ${a}%)` : `inset(${a}% 0 ${b}% 0)`,
             "--shift": `${(i - (n - 1) / 2) * gap}px`,
           } as CSSProperties}>
-            <Artwork />
+            {children ?? <Artwork />}
           </div>
         );
       })}
@@ -66,7 +69,7 @@ function Panels({ panels, vertical, material }: NonNullable<ReturnType<typeof la
 function explanation({ roll, material, panels, short, vertical, atLimit }: NonNullable<ReturnType<typeof largeFormat>>) {
   const model = roll.machine === "Agfa"
     ? "Počítáme s tiskem na stroji Agfa do šířky 3,2 m."
-    : "Počítáme s tiskem na Epsonu z role široké až 162,6 cm.";
+    : "Na Epsonu počítáme s tiskem do 162 cm po odečtení okrajů role.";
   const reserve = material === "folie" ? "přesahy pásů" : material === "papir" ? "ořez" : "zakončení okrajů";
   if (panels === 1) {
     return `${model} Napříč rolí potřebujeme ${String(short).replace(".", ",")} cm. ` +
@@ -96,6 +99,8 @@ export function SizeStudy() {
   ];
   const invalid = errors.findIndex(Boolean);
   const selected = edited && order?.href;
+  const solvent = order && (material === "folie" || material === "papir")
+    ? solventOrder({ ...defaultSolvent, width, height, quantity, material }) : null;
   useEffect(() => {
     if (selected) return registerProductInquiry(selected);
   }, [selected]);
@@ -113,7 +118,7 @@ export function SizeStudy() {
       <div className={`${styles.layout} ${s.calculator}`} data-pilot-controls="" data-inquiry-clearance="">
         <div className={styles.diagram} data-invalid={!order || undefined} data-pilot-enter>
           <PrintProof w={order?.w ?? 400} h={order?.h ?? 200}>
-            {order && <Panels {...order} />}
+            {order && <PrintPanels {...order} />}
           </PrintProof>
           <div className={s.samples} role="group" aria-label="Příklady rozměrů">
             <button type="button" onClick={() => sample("400", "200")} aria-pressed={order?.w === 400 && order.h === 200}>4 × 2 m</button>
@@ -151,7 +156,7 @@ export function SizeStudy() {
             {order && <>
               <h3>{order.total} m²{order.count > 1 && " celkem"} · {order.panels > 1
                 ? `Minimálně ${order.panels} ${order.panels < 5 ? "díly" : "dílů"} na kus`
-                : order.atLimit ? "Na hranici šířky role" : "V náhledu bez spoje"}</h3>
+                : order.atLimit ? "Na hranici tiskové šířky" : "V náhledu bez spoje"}</h3>
               <p>{explanation(order)}</p>
               {!order.product && <p>Tento rozsah naceníme individuálně. Rozměr i počet přeneseme do poptávky.</p>}
             </>}
@@ -172,6 +177,10 @@ export function SizeStudy() {
         <div data-pilot-enter>
           <RegionalLink className="arrow-link" href="/technologie/uv-tisk-na-desky"><LinkLabel>Tisk na desky do 2,05 m</LinkLabel></RegionalLink>
           <p>Na pevnou ceduli tiskneme přímo, třeba na dibond nebo pěněné PVC. Velikost desky volíme i podle toho, kudy ji dostaneme na místo.</p>
+        </div>
+        <div data-pilot-enter>
+          <RegionalLink className="arrow-link" href={solvent?.editHref ?? "/technologie/solventni-tisk"} prefetch={false}><LinkLabel>Solventní tisk z role</LinkLabel></RegionalLink>
+          <p>Na výlohu nebo auto vybereme fólii podle povrchu. Na stejném motivu si můžete porovnat odlesky matné a lesklé laminace.</p>
         </div>
       </div>
     </section>

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { TechnologiePageTemplate } from "@/components/TechnologiePageTemplate";
+import { solventDetail } from "@/lib/solvent-detail";
 import { technologyDetails } from "@/lib/technology-detail";
 import { buildMetadata } from "@/lib/seo";
 import { getTechnologie, technologie } from "@/lib/technologie";
@@ -15,7 +16,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return buildMetadata({
     title: tech.metaTitle,
     description: tech.metaDescription,
-    image: tech.slug === "rolovy-uv-tisk" || tech.slug === "uv-tisk-na-desky" ? technologyDetails[tech.slug].hero.src : undefined,
+    image: tech.slug === "solventni-tisk" ? solventDetail.hero.src :
+      tech.slug === "rolovy-uv-tisk" || tech.slug === "uv-tisk-na-desky" ? technologyDetails[tech.slug].hero.src : undefined,
     path: `/technologie/${tech.slug}`,
   });
 }

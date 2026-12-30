@@ -103,7 +103,7 @@
 .agency a, .places p a { font: inherit; text-decoration: underline; text-underline-offset: .15em; }
 .switches, .stocks h3 > span { display: none; }
 .places { display: grid; grid-template-columns: repeat(3,minmax(0, 1fr)); gap: var(--tech-gap); }
-.places > div { display: flex; flex-direction: column; align-items: start; gap: .45rem; }
+.places > div { display: flex; flex-direction: column; align-items: flex-start; gap: .45rem; }
 .places a { margin-top: auto; }
 @media (max-width: 991px) {
   .spread { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 28px; }

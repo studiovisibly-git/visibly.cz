@@ -96,13 +96,13 @@ export const technologie: Technologie[] = [
     brand: "epson",
     navLabel: "Solventní tisk",
     nazevVeVete: "solventní tisk",
-    metaTitle: "Solventní velkoformátový tisk Opava — Epson SureColor | Visibly",
+    metaTitle: "Solventní tisk na fólie a papír v Opavě | Visibly",
     metaDescription:
-      "Solventní velkoformátový tisk na Epson SureColor SC-S80610 v Opavě. Devět inkoustů, role do 1 626 mm, venku až tři roky bez laminace. Fólie, bannery, plakáty i tapety.",
+      "Velkoformátový tisk na samolepicí fólie, plakáty a tapety v Opavě. Porovnejte laminace a ověřte rozměr bez spoje. Doprava i montáž v Ostravě a celém kraji.",
     eyebrow: "Technologie · Solventní tisk",
     h1: "Solventní tisk, který trefí i barvu značky.",
     intro:
-      "Devět inkoustů místo čtyř, role do 1 626 mm a povrch, který venku vydrží roky i bez laminace. Na Epsonu SureColor tiskneme všechno, co se dá odvinout z role.",
+      "V Opavě tiskneme na samolepicí fólie, plakátový papír i tapety. Na Epsonu porovnáme odstín značky s nátiskem a navrhneme dělení motivu podle místa instalace.",
     heroMedia: {
       label: "Video z tisku",
       variant: "circle",
@@ -120,7 +120,7 @@ export const technologie: Technologie[] = [
     klic: [
       { value: "1 626", unit: "mm", label: "Maximální šířka role" },
       { value: "9", unit: "barev", label: "Inkoustů UltraChrome GS3" },
-      { value: "3", unit: "roky", label: "Venku i bez laminace" },
+      { value: "4,2", unit: "pl", label: "Nejmenší kapka" },
       { value: "1 440", unit: "dpi", label: "Rozlišení tisku" },
     ],
     split: {
@@ -134,12 +134,12 @@ export const technologie: Technologie[] = [
         text: "Ke CMYK přidává světlou azurovou, purpurovou a černou, k tomu oranžovou a červenou. Světlé odstíny rozpustí zrno v přechodech a pleti, oranžová s červenou dosáhnou tam, kam se čtyřbarva neroztáhne.",
       },
       {
-        title: "Tři roky venku bez laminace",
-        text: "Solventní inkoust se zataví do fólie, neleží na ní. Barevné inkousty proto podle výrobce vydrží venku tři roky i bez laminace — a laminace tu dobu dál posouvá.",
+        title: "Laminace podle použití",
+        text: "Tisk na často myté výloze nebo autě chráníme před oděrem laminací. Výdrž ovlivní podklad, slunce i způsob čištění.",
       },
       {
-        title: "Role do 1 626 mm v jednom kuse",
-        text: "Celá výška výlohy, bok osobního auta i tapeta v pruhu bez svaru. Co je širší, jede na rolovém UV do 3,2 metru.",
+        title: "Role do 1 626 mm",
+        text: "Část šířky zabírají tiskové okraje. U široké plachty prověříme i možnost rolového UV tisku do 3,2 metru.",
       },
       {
         title: "Nejmenší kapka 4,2 pikolitru",
@@ -243,16 +243,15 @@ export const technologie: Technologie[] = [
         ],
       },
       {
-        title: "Odolnost venku bez laminace",
+        title: "Ochrana povrchu",
         radky: [
-          { label: "Barevné inkousty", value: "až 3 roky" },
-          { label: "Bílá", value: "1 rok" },
-          { label: "Metalická stříbrná", value: "3 týdny" },
+          { label: "Matná laminace", value: "Rozptýlí odlesky" },
+          { label: "Lesklá laminace", value: "Zvýrazní kontrast" },
         ],
       },
     ],
     parametryZdroj:
-      "Údaje podle listu parametrů Epson pro SureColor SC-S80610 a inkoustovou řadu UltraChrome GS3. Životnost venku platí pro tisk bez laminace, v našich klimatických podmínkách.",
+      "Technické údaje podle listu parametrů Epson pro SureColor SC-S80610.",
     priprava: {
       title: "Od dat po hotový tisk.",
       steps: [
@@ -277,7 +276,7 @@ export const technologie: Technologie[] = [
     faq: [
       {
         q: "Vydrží solventní tisk venku bez laminace?",
-        a: "Barevné inkousty UltraChrome GS3 mají podle výrobce tři roky venku i bez laminace. Laminaci proto nedoporučujeme plošně — má smysl tam, kde se tisku někdo dotýká, myje ho nebo o něj škrábe: polepy aut, výlohy, podlahy. Bílá a metalická stříbrná jsou jiný případ, ty laminaci potřebují vždy.",
+        a: "Podle materiálu a použití. Laminaci doporučujeme tam, kde se tisku často dotýkáte nebo ho myjete. Výdrž ovlivní i oslunění a počasí.",
       },
       {
         q: "Proč devět barev, když běžná tiskárna má čtyři?",
@@ -289,7 +288,7 @@ export const technologie: Technologie[] = [
       },
       {
         q: "Jak široký tisk zvládnete v jednom kuse?",
-        a: "Na Epsonu do 1 626 mm. Širší plochy jedou na rolovém UV do 3,2 metru, takže ani velká plachta nemusí mít spoj. Do délky jsme omezení jen návinem role.",
+        a: "Na Epsonu tiskneme z role široké až 1 626 mm. Skutečná šířka tisku záleží na materiálu a okrajích. Pro širší plachty používáme také rolový UV tisk do 3,2 m.",
       },
       {
         q: "Zapáchá solventní tisk v interiéru?",

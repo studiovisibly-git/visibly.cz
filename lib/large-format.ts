@@ -1,3 +1,4 @@
+import { agfa, epson, epsonPrint, rollLayout } from "./roll-layout";
 import { printSize } from "./print-size";
 import { bannerConfigHref, defaultBanner } from "./banner-order";
 
@@ -9,10 +10,6 @@ export const rollMaterials = {
 } as const;
 export type RollMaterial = keyof typeof rollMaterials;
 
-// Modelové stroje podle /technologie/rolovy-uv-tisk a /technologie/solventni-tisk.
-// Šířka role ještě neurčuje využitelnou šířku ani dostupnost konkrétního materiálu.
-const agfa = { machine: "Agfa", widthMm: 3200 } as const;
-const epson = { machine: "Epson", widthMm: 1626 } as const;
 const rolls = { plna: agfa, sitovina: agfa, folie: epson, papir: epson } as const;
 
 export function largeFormatCount(quantity: string) {
@@ -48,17 +45,8 @@ export function largeFormat(width: string, height: string, quantity: string, mat
   if (!size || !materialKey(material) || !count) return null;
   const { w, h } = size;
   const roll = rolls[material];
-  // Počítáme v celých mm, aby např. 3 × 162,6 cm nevyžadovalo čtvrtý díl.
-  const widthMm = Math.round(w * 10), heightMm = Math.round(h * 10);
-  const sqm = widthMm * heightMm * count / 1e6;
-  const columns = Math.ceil(widthMm / roll.widthMm), rows = Math.ceil(heightMm / roll.widthMm);
-  const panels = Math.min(columns, rows);
-  // Při stejném počtu dílů volíme kratší spoj, jediný kus otočíme užší stranou napříč.
-  const vertical = panels === 1 ? w <= h : columns < rows || (columns === rows && w >= h);
-  const acrossMm = vertical ? widthMm : heightMm;
   return {
-    ...size, count, material, roll, panels, vertical, atLimit: acrossMm === panels * roll.widthMm,
-    total: sqm < .01 ? "< 0,01" : sqm.toLocaleString("cs-CZ", { maximumFractionDigits: 2 }),
+    ...size, count, material, roll, ...rollLayout(w, h, count, roll === epson ? epsonPrint : roll),
     href: size.href.replace("#poptavka", `&pocet=${count}&material=${material}#poptavka`),
     product: productLink(material, w, h, count),
   };

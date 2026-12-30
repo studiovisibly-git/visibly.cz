@@ -40,7 +40,7 @@
   border-top: 1px solid var(--line);
   padding-top: 1.75rem;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   gap: var(--page-grid-gap);
 }
 .methods a { font-size: clamp(1.125rem, 1.8vw, 1.5rem); letter-spacing: -.015em; }

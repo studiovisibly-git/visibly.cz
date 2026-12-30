@@ -3,23 +3,24 @@ import type { TechnologyDetailContent } from "./technology-detail";
 
 export const solventDetail: TechnologyDetailContent = {
   heading: ["Solventní", "tisk."],
-  intro: "Polepy, plakáty a tapety tiskneme z role široké až 1 626 mm. Devět inkoustů pomáhá vystihnout barvu loga i jemné přechody na fotografii.",
+  intro: "Z dálky poznáte barvu značky, zblízka přečtete i malý text. V Opavě tiskneme samolepicí fólie, plakáty a tapety na Epsonu s devíti inkousty.",
   cta: poptavkaTechnologie("solventni-tisk"),
   machineCaption: "Ekosolventní tisk z role",
   hero: {
     src: "/images/technologie/solvent-pohled-ze-stroje.webp",
-    video: "/video/technologie/solvent-tisk-v-pohybu.webm",
-    alt: "Průjezdy nad potištěným médiem na Epson SureColor, bez zvuku",
+    video: "/video/epson-tisk-mini.mp4",
+    webm: "/video/technologie/solvent-tisk-v-pohybu.webm",
+    alt: "Pohled zevnitř našeho Epsonu na tisk barevného motivu z role, bez zvuku",
     caption: "",
   },
   uses: {
     title: ["Kam půjde", "váš tisk?"],
-    intro: "Na výloze rozhoduje průhled, na autě tvar karoserie a na podlaze oděr.",
+    intro: "Na výloze rozhoduje průhled, na autě tvar karoserie. Vyberte, kam má motiv přijít.",
     items: [
       {
-        title: "Na auto, výlohu nebo podlahu",
-        text: "Na krátkodobé samolepky volíme monomerní fólii, na delší polepy polymerní. Litá fólie se přizpůsobí prolisům karoserie.",
-        detail: { label: "Podle místa", value: "Na sklo děrovaná fólie (one-way vision), na podlahu podlahová fólie s ochrannou laminací. Pro snímatelné označení ocelové plochy magnetická fólie." },
+        title: "Na výlohu, auto nebo podlahu",
+        text: "Potřebujete přes reklamu vidět ven? Na sklo můžeme dát děrovanou fólii. Pokud má výloha zakrýt sklad, sáhneme po neprůhledné. U dveří přizpůsobíme řez klice i rámu.",
+        detail: { label: "Podle povrchu", value: "Na krátkou akci stačí monomerní fólie. Na delší polepy rovných ploch volíme polymerní, do prolisů auta litou. Na podlahu patří fólie s ochranou proti oděru." },
         links: [
           { label: "Samolepky a fólie", href: "/tisk/samolepky-a-folie" },
           { label: "Polepy aut", href: "/polepy/polepy-aut" },
@@ -61,7 +62,7 @@ export const solventDetail: TechnologyDetailContent = {
   },
   capacity: {
     label: "Maximální šířka média", value: "1 626", unit: "mm",
-    note: "Role má až 64 palců. Po odečtení tiskových okrajů ověříme, zda se motiv vejde bez spoje.",
+    note: "Na nejširší roli odečítáme v náhledu 3 mm z každé strany. Na motiv zbývá 1 620 mm. Skutečnou šířku ověříme podle materiálu, spadávky a ořezu.",
     image: {
       src: "/images/technologie/solvent-role-media.webp",
       alt: "Detail návinu potištěné fólie na kartonové dutince a volného okraje na pracovním stole",
@@ -87,14 +88,12 @@ export const solventDetail: TechnologyDetailContent = {
       ],
     },
     {
-      title: "Odolnost venku", subtitle: "Bez laminace",
+      title: "Co se děje po tisku", subtitle: "Odvětrání, laminace a řez",
       rows: [
-        { label: "Barevné inkousty", value: "Až 3 roky" },
-        { label: "Bílá", value: "Přibližně 1 rok" },
-        { label: "Metalická stříbrná", value: "Přibližně 3 týdny" },
+        { label: "Před laminací", value: "Tisk necháme odvětrat podle fólie a množství inkoustu." },
+        { label: "Ochrana", value: "Matná nebo lesklá laminace podle odlesků a způsobu čištění." },
+        { label: "Dokončení", value: "Ořez na rozměr, výřez po obrysu nebo příprava pásů pro montáž." },
       ],
-      note: "Odhad výrobce pro svisle umístěný tisk. Výdrž ovlivní podklad, slunce a počasí.",
-      source: { label: "Odolnost inkoustů podle Epsonu", href: "https://www.epson.com.au/back-catalogue/product.asp?id=SureColor-S80600&tab=specs-tab" },
     },
   ],
   preparation: {
@@ -119,9 +118,13 @@ export const solventDetail: TechnologyDetailContent = {
     },
   },
   faq: [
-    { q: "Potřebuje venkovní tisk laminaci?", a: "Na auto, podlahu nebo často mytou výlohu ji doporučujeme kvůli oděru. Bílou a metalickou venku chráníme vždy." },
-    { q: "Vejde se motiv na roli bez spoje?", a: "Pošlete oba rozměry. Prověříme tiskové okraje, otočení motivu a délku návinu. Širší plachtu můžeme vyrobit", link: { label: "rolovým UV tiskem do 3,2 m", href: "/technologie/rolovy-uv-tisk" } },
-    { q: "Hodí se tisk do interiéru?", a: "Tisk před instalací necháváme vyzrát a odvětrat. Pro ordinaci nebo školku s vámi posoudíme materiál i možnost UV LED tisku." },
+    { q: "Kolik stojí solventní tisk na fólii?", a: "Cenu určí rozměr, počet kusů a druh fólie. U samolepek záleží i na složitosti výřezu. Napište, jestli chcete dodat samotný tisk, nebo také laminaci a nalepení. V nabídce tak uvidíte, co stojí výroba a co montáž." },
+    { q: "Jaký je rozdíl mezi solventním a rolovým UV tiskem?", a: "Na Epsonu tiskneme třeba etikety s drobným textem nebo fotografie na výlohu. Solventní inkoust necháme před laminací odvětrat. U UV tisku inkoust vytvrzují lampy už ve stroji. Pro širší plachty máme", link: { label: "rolový UV tisk do 3,2 m", href: "/technologie/rolovy-uv-tisk" } },
+    { q: "Vejde se výloha 240 × 120 cm na roli bez spoje?", a: "Motiv můžeme při tisku otočit. Napříč rolí zabere 120 cm, zbývajících 240 cm odvineme po délce. Před výrobou ověříme šířku zvolené fólie a místo na ořez." },
+    { q: "Potřebuje venkovní tisk laminaci?", a: "Na autě nebo často myté výloze pomáhá chránit tisk před oděrem. U krátkodobé akce může stačit samotná fólie. Životnost závisí i na slunci, umístění a způsobu čištění." },
+    { q: "Jak dlouho trvá výroba polepu?", a: "Po tisku necháme fólii odvětrat. Doba závisí na materiálu i množství inkoustu v motivu. Teprve pak přijde na řadu laminace a řez. Pokud máte pevný termín otevření, pošlete ho s rozměry už při poptávce." },
+    { q: "Můžu si v Ostravě objednat jen potištěnou fólii?", a: "Ano. Fólii nařežeme podle rozměrů skel a označíme jednotlivé díly pro vašeho montážníka. Pokud chcete i zaměření a nalepení, pošlete fotku celé výlohy a adresu. Prohlédněte si", link: { label: "polepy výloh v Ostravě", href: "/polepy-ostrava" } },
+    { q: "Hodí se solventní tisk do interiéru?", a: "Ano, tiskneme tak například tapety a plakáty. Před instalací je necháme odvětrat. U ordinace nebo školky s vámi předem projdeme požadavky na materiál a prostor." },
   ],
-  close: { title: ["Co chcete", "vytisknout?"], text: "Pro cenu stačí rozměry, počet kusů a místo použití. Odkaz na motiv můžete poslat i později." },
+  close: { title: ["Co chcete", "vytisknout?"], text: "Stačí rozměry, počet kusů a místo použití. Máte zatím jen fotku výlohy? Pošlete ji, navrhneme materiál i postup." },
 };

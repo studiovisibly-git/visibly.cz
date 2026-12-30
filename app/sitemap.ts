@@ -10,7 +10,7 @@ import { works } from "@/lib/works";
 const contentChanges: Record<string, string> = {
   "": "2026-12-29",
   "/tisk": "2026-12-29",
-  "/tisk/velkoformatovy-tisk": "2026-12-29",
+  "/tisk/velkoformatovy-tisk": "2026-12-30",
   "/tisk/letaky": "2026-12-29",
   "/tisk/samolepky-a-folie": "2026-12-29",
   "/tisk/plakaty": "2026-12-29",
@@ -39,7 +39,7 @@ const contentChanges: Record<string, string> = {
   "/technologie/rezaci-ploter": "2026-12-29",
   "/technologie/uv-tisk-na-desky": "2026-12-30",
   "/technologie/rolovy-uv-tisk": "2026-12-30",
-  "/technologie/solventni-tisk": "2026-12-29",
+  "/technologie/solventni-tisk": "2026-12-30",
   "/reklama/3d-loga": "2026-12-29",
   "/reklama/reklamni-cedule": "2026-12-29",
   "/reklama/reklamni-predmety": "2026-12-29",

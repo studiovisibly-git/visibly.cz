@@ -273,6 +273,8 @@
 .entry small { color: var(--muted); }
 .actions { justify-content: flex-start; gap: 1.3rem; }
 .delete { min-width: 44px; display: grid; place-items: center; margin-left: auto; }
+.rows li.undoRow { display: block; border: 0; padding: 0; animation: none; }
+.undoRow .undo { margin-top: 0; border-bottom: 0; }
 .undo { margin-top: .85rem; border-block: 1px solid var(--line); overflow-wrap: anywhere; }
 .caption, .sheetNote { display: none; }
 .fields:has(.branch:first-child) { padding-bottom: 1.1rem; }

@@ -400,7 +400,10 @@ export function temaListy(pathname: string, selection: string | null) {
   if (pathname === "/reklama/svetelna-reklama" && selection?.startsWith(`/kontakt?sluzba=${topic.slug}&svetlo=`)) {
     return { ...topic, href: selection, hint: "Provedení přeneseme do zadání." };
   }
-  if (["/technologie/uv-tisk-na-desky", "/reklamni-plochy-opava", "/navrh-loga-a-vizualni-identity", "/webdesign", "/pro-agentury", "/reklama/reklamni-cedule", "/reklama/venkovni-reklama", "/reklama/interierova-reklama", "/reklama/orientacni-systemy", "/reklama/3d-loga", "/reklama/reklamni-predmety", "/tisk/roll-upy", "/tisk/tapety", "/tisk/tisk-fotoobrazu", "/tisk/billboardy-a-citylighty", "/polepy/rezana-grafika", "/polepy/interierove-polepy"].includes(pathname) &&
+  if (pathname === "/technologie/solventni-tisk" && selection === "#kalkulace") {
+    return { ...topic, href: selection, label: "Doplnit zadání", hint: "Zkontrolujte rozměry a počet kusů." };
+  }
+  if (["/technologie/solventni-tisk", "/technologie/uv-tisk-na-desky", "/reklamni-plochy-opava", "/navrh-loga-a-vizualni-identity", "/webdesign", "/pro-agentury", "/reklama/reklamni-cedule", "/reklama/venkovni-reklama", "/reklama/interierova-reklama", "/reklama/orientacni-systemy", "/reklama/3d-loga", "/reklama/reklamni-predmety", "/tisk/roll-upy", "/tisk/tapety", "/tisk/tisk-fotoobrazu", "/tisk/billboardy-a-citylighty", "/polepy/rezana-grafika", "/polepy/interierove-polepy"].includes(pathname) &&
       selection?.startsWith(`/kontakt?sluzba=${topic.slug}&`)) {
     return { ...topic, href: selection, hint: "Výběr přeneseme do zadání." };
   }

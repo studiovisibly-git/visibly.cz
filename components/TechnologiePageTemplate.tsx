@@ -9,6 +9,8 @@ import { UvStudy } from "@/components/technologie/UvStudy";
 import { CircleMotion } from "@/components/CircleMotion";
 import { TechnologyBreadcrumbs, TechnologyClose, TechnologyCta, TechnologyIndex, TechnologyLink, TechnologyLogo } from "@/components/technologie/TechnologyElements";
 import { ArtworkPreparation, DetailHighlights, MaterialChoices, SpecificationSheet, TechnologyQuestions } from "@/components/technologie/TechnologyDetailSections";
+import { SolventStudy } from "@/components/technologie/SolventStudy";
+import { SolventDelivery } from "@/components/technologie/SolventDelivery";
 import { SolventInks } from "@/components/technologie/SolventInks";
 import { ManufacturerFilm } from "@/components/technologie/ManufacturerFilm";
 import { serviceSchema } from "@/lib/schema";
@@ -22,7 +24,8 @@ function MachineOpening({ tech, detail }: { tech: Technologie; detail: Technolog
   const { hero, heading } = detail;
   const roll = tech.slug === "rolovy-uv-tisk";
   const boards = tech.slug === "uv-tisk-na-desky";
-  const press = roll || boards;
+  const solvent = tech.slug === "solventni-tisk";
+  const press = roll || boards || solvent;
   const brandName = tech.brand ? VYROBCI[tech.brand].name : "";
   const model = brandName && tech.name.startsWith(brandName + " ") ? tech.name.slice(brandName.length + 1) : tech.name;
   return (
@@ -35,7 +38,8 @@ function MachineOpening({ tech, detail }: { tech: Technologie; detail: Technolog
           </h1>
           <p data-pilot-enter>{detail.intro}</p>
           <div className="solvent-actions" data-pilot-enter>
-            <TechnologyCta href={detail.cta.href}>{detail.cta.label}</TechnologyCta>
+            {solvent ? <TechnologyCta href="#kalkulace">Ověřit rozměr</TechnologyCta> :
+              <TechnologyCta href={detail.cta.href}>{detail.cta.label}</TechnologyCta>}
             <TechnologyLink href="#materialy" arrow="↓">{boards ? "Porovnat desky" : "Vybrat materiál"}</TechnologyLink>
           </div>
         </div>
@@ -48,12 +52,6 @@ function MachineOpening({ tech, detail }: { tech: Technologie; detail: Technolog
             <div className={`overview-film ${styles.press}`} data-pilot-enter>
               <LazyVideo src={hero.video} webm={hero.webm} poster={hero.src} label={hero.alt} toggle loop={false} />
             </div>
-          ) : hero.video ? (
-            <video data-pilot-enter width={960} height={540} controls playsInline preload="metadata" poster={hero.src} aria-label={hero.alt}>
-              <source src={hero.video} type="video/webm" />
-              {tech.slug === "solventni-tisk" && <source src="/video/epson-tisk-mini.mp4" type="video/mp4" />}
-              <a href={hero.video}>Zhlédnout záběr z výroby</a>
-            </video>
           ) : hero.demo ? (
             <ManufacturerFilm key={hero.demo.youtubeId} photo={hero} demo={hero.demo} />
           ) : (
@@ -66,13 +64,17 @@ function MachineOpening({ tech, detail }: { tech: Technologie; detail: Technolog
         </figure>
       </div>
       <TechnologyIndex items={[
+        ...(solvent ? [
+          { href: "#laminace" as const, label: "Mat, nebo lesk?" },
+          { href: "#kalkulace" as const, label: "Konfigurátor" },
+        ] : []),
         boards ? { href: "#bila", label: "Krycí bílá" } : roll ? { href: "#deleni", label: "Dělení plachty" }
           : detail.highlight ? { href: "#moznosti", label: "Možnosti stroje" } : { href: "#barvy", label: "Barvy" },
         ...(boards ? [
           { href: "#kalkulace" as const, label: "Konfigurátor" },
           { href: "#postup" as const, label: "Tisk, nebo polep?" },
         ] : []),
-        ...(roll ? [{ href: "#dodani" as const, label: "Doprava a montáž" }] : []),
+        ...(roll || solvent ? [{ href: "#dodani" as const, label: "Doprava a montáž" }] : []),
         { href: "#parametry", label: "Technický list" },
         { href: "#priprava", label: "Příprava dat" },
         { href: "#otazky", label: "Časté dotazy" },
@@ -123,9 +125,16 @@ export function TechnologiePageTemplate({ tech }: { tech: Technologie }) {
           <BoardStudy uses={detail.uses} />
           <BoardApplications />
         </>
+      ) : tech.slug === "solventni-tisk" ? (
+        <>
+          <SolventStudy />
+          <MaterialChoices detail={detail} />
+          <SolventInks />
+          <SolventDelivery />
+        </>
       ) : (
         <>
-          {detail.highlight ? <DetailHighlights highlight={detail.highlight} /> : <SolventInks />}
+          {detail.highlight && <DetailHighlights highlight={detail.highlight} />}
           <MaterialChoices detail={detail} />
         </>
       )}
