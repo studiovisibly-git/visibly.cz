@@ -220,22 +220,13 @@ export const technologyDetails: Record<string, TechnologyDetailContent> = {
   },
   "rezaci-ploter": {
     heading: ["Řezací", "plotr."],
-    intro: "Z fólie vyřežeme otevírací dobu na sklo i logo na dodávku. Tištěné samolepky ořízneme přesně po obrysu.",
+    intro: "V Opavě řežeme nápisy na výlohy i loga na dodávky. Po velkoformátovém tisku umí stejný plotr oříznout celou sérii samolepek do tvaru vašeho loga.",
     cta: poptavkaTechnologie("rezaci-ploter"),
     machineCaption: "Řez barevné fólie a kontur tisku",
     hero: { src: "/images/realizace-andante-dvere-optimized.jpg", alt: "Hotelové logo vyřezané z fólie s pískovaným efektem na prosklených dveřích", caption: "Pískovaná řezaná fólie na skle · Hotel Andante", demo: { label: "Video výrobce · řada Roland GR2", href: "https://www.youtube.com/watch?v=orS4pyHk9ZQ", youtubeId: "orS4pyHk9ZQ" } },
-    highlight: {
-      title: "Co všechno plotr vyřízne?",
-      intro: "Jednobarevná písmena vyřízneme přímo z fólie. U barevné etikety nejdřív vytiskneme motiv a pak ho ořízneme.",
-      items: [
-        { title: "Nápis z barevné fólie", text: "Barvu už má samotný materiál. Po odstranění přebytků přeneseme všechna písmena najednou v přesných rozestupech." },
-        { title: "Řez kolem tisku", text: "Optický snímač přečte registrační značky na archu. Podle nich nůž najde obrys vytištěné samolepky." },
-        { title: "Motiv pro termolis", text: "Číslo nebo jméno vyřežeme z nažehlovací fólie a přeneseme na oděv. Hodí se i na jediný kus." },
-      ],
-    },
     uses: {
-      title: ["Na co přijde", "váš nápis?"],
-      intro: "Sklo, lakovaná karoserie a pracovní tričko potřebují rozdílnou fólii i postup přenosu.",
+      title: ["Kam přijde", "váš motiv?"],
+      intro: "Na skle necháme mezi písmeny průhled. Na obalu může mít samolepka barevné pozadí až do kraje. Podle povrchu vybereme fólii i způsob přenosu.",
       items: [
         { title: "Provozní doba na výlohu", text: "Jednobarevný text nechá sklo mezi písmeny volné. Pískovaná fólie přidá matný efekt a pomůže označit prosklené dveře.", detail: { label: "Materiál", value: "Barevná nebo pískovaná samolepicí fólie" }, links: [{ label: "Polepy výloh", href: "/polepy/polepy-vyloh" }, { label: "Co dát na výlohu a co na dveře", href: "/pruvodce/co-dat-na-vylohu-provozovny" }] },
         { title: "Logo na auto nebo dodávku", text: "Na lak vybereme fólii podle členitosti karoserie. Telefon a adresu lze dodat na společné přenosové fólii.", detail: { label: "Co poslat", value: "Logo a fotografii místa na voze" }, links: [{ label: "Polepy dodávek", href: "/polepy/polepy-dodavek" }, { label: "Jak připravit logo na řezání", href: "/pruvodce/jaky-format-loga-poslat-do-tiskarny" }] },
@@ -263,6 +254,10 @@ export const technologyDetails: Record<string, TechnologyDetailContent> = {
       image: { src: "/images/realizace-witwit-logo-optimized.jpg", alt: "Bílé logo WIT WIT z řezané fólie na zadní části černé dodávky", caption: "Jednobarevný motiv na vozidle" },
     },
     faq: [
+      { q: "Co rozhoduje o ceně řezané grafiky?", a: "Dva stejně velké nápisy mohou stát různě. Z jednoduchého loga odstraníme přebytečnou fólii v pár tazích. U jídelního lístku na sklo vybíráme vnitřky stovek písmen. Do ceny vstupuje také druh fólie, počet kusů, přenos a případná montáž. Rozměry a povrch zadejte do", link: { label: "poptávky řezané grafiky", href: "/polepy/rezana-grafika#cena" } },
+      { q: "Zvládnete velké polepy na celou výlohu?", a: "Ano. Čistá šířka řezu je až 1 627 mm. U tisku ponecháme místo na značky a širší grafiku rozdělíme na díly. Pošlete rozměry jednotlivých skel i snímek výlohy, ať spoj nevede přes logo. Rozdělení si můžete vyzkoušet v", link: { label: "kalkulačce velkoformátového tisku", href: "/tisk/velkoformatovy-tisk#rozmer" } },
+      { q: "Můžete nápisy v Ostravě i nalepit?", a: "Ano. Grafiku vyrábíme v Opavě a montáž domluvíme v Ostravě i jinde v Moravskoslezském kraji. Pro nacenění přidejte adresu a fotku místa včetně přístupu ke sklu. Podívejte se na", link: { label: "polepy výloh v Ostravě", href: "/polepy-ostrava" } },
+      { q: "Jak zadat sady samolepek pro více poboček?", a: "U každé verze napište rozměr a počet kusů pro konkrétní pobočku. Přidejte, kolik samolepek má být na jednom archu. Potřebujete i rozdělení zásilky? Domluvíme ho v rámci", link: { label: "tisku pro agentury", href: "/pro-agentury" } },
       { q: "Mám jen logo v JPG. Co s ním?", a: "Pošlete největší dostupnou verzi a cílový rozměr. Posoudíme, zda jej lze převést do křivek, a případnou přípravu zahrneme do ceny." },
       { q: "Jak malé písmo lze vyřezat?", a: "Záleží na tloušťce tahů, tvaru znaků i fólii. Výšku verzálek kolem 15 mm bereme jako výchozí bod. U jemných detailů ověříme zkušební řez nebo doporučíme tisk." },
       { q: "Budu muset lepit každé písmeno zvlášť?", a: "Nápis dostanete na přenosové fólii. Písmena při nalepení drží vůči sobě stejnou polohu jako v návrhu." },

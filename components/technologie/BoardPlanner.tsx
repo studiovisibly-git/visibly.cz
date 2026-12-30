@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, type CSSProperties } from "react";
+import { useEffect } from "react";
 import { CorrectInquiry } from "@/components/CorrectInquiry";
 import { LinkLabel } from "@/components/LinkLabel";
 import { RegionalLink } from "@/components/RegionalLink";
+import { BoardFace } from "./BoardFace";
 import { PrintProof } from "@/components/SizeStudy";
 import {
   boardErrors, boardMaterials, boardOrder, defaultBoard, deliveries, suppliers,
@@ -25,11 +26,7 @@ function BoardSketch({ order, config }: { order: Model; config: BoardConfig }) {
   return (
     <figure data-material={config.material} data-white={config.white}>
       <PrintProof w={w} h={h}>
-        <div className={styles.face} style={config.material === "poradit" ? undefined : {
-          "--panel-photo": `url("/images/desky-uv/${config.material}.webp")`,
-        } as CSSProperties}>
-          <img src="/images/desky-uv/lednacek.webp" alt="" loading="lazy" decoding="async" />
-        </div>
+        <BoardFace material={config.material} />
       </PrintProof>
       <figcaption className={styles.caption}>
         <span>{config.material === "poradit" ? "Nákres" : boardMaterials[config.material]} · {order.size}</span>
@@ -58,7 +55,8 @@ function Options<T extends string>({ name, label, options, value, onChange }: {
   );
 }
 
-export function BoardPlanner({ selection, change }: {
+export function BoardPlanner({ selection, change, prefilled }: {
+  prefilled: boolean;
   selection: BoardConfig | null;
   change: (patch: Partial<BoardConfig>) => void;
 }) {
@@ -66,7 +64,7 @@ export function BoardPlanner({ selection, change }: {
   const order = boardOrder(config);
   const errors = boardErrors(config);
   const invalid = fields.find(([key]) => errors[key])?.[0];
-  const selected = selection && order?.href;
+  const selected = selection && (order?.href ?? "#kalkulace");
 
   useEffect(() => {
     if (selected) return registerProductInquiry(selected);
@@ -76,7 +74,9 @@ export function BoardPlanner({ selection, change }: {
     <section className="tech-section tech-frame" id="kalkulace" aria-labelledby="desky-title" data-pilot-sequence="reading">
       <header className="tech-heading">
         <h2 id="desky-title" data-pilot-enter="heading">Jak velkou desku potřebujete?</h2>
-        <p data-pilot-enter>Zadejte rozměr jednoho kusu. Spočítáme plochu celé série a ukážeme, jak se motiv vejde do tiskové šířky 205 cm.</p>
+        <p data-pilot-enter>{prefilled
+          ? "Rozměry a počet kusů už máte vyplněné. Zvolte materiál a způsob předání. Pokud si nejste jistí, rádi poradíme."
+          : "Zadejte rozměr jednoho kusu. Spočítáme plochu celé série a ukážeme, jak se motiv vejde do tiskové šířky 205 cm."}</p>
       </header>
       <noscript><p>Pro výpočet zapněte JavaScript nebo nám <a href="/kontakt?sluzba=uv-tisk-na-desky#poptavka">pošlete rozměry a počet kusů</a>. Materiál i tloušťku doporučíme podle místa použití.</p></noscript>
       <div className={`${study.layout} ${controls.calculator} ${styles.layout}`} data-pilot-controls="" data-inquiry-clearance="">

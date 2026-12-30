@@ -15,6 +15,7 @@ import { SolventInks } from "@/components/technologie/SolventInks";
 import { ManufacturerFilm } from "@/components/technologie/ManufacturerFilm";
 import { serviceSchema } from "@/lib/schema";
 import { SITE_URL } from "@/lib/site";
+import { PlotterStudy } from "@/components/technologie/PlotterStudy";
 import { solventDetail } from "@/lib/solvent-detail";
 import { getTechnologie, type Technologie } from "@/lib/technologie";
 import { technologyDetails, type TechnologyDetailContent } from "@/lib/technology-detail";
@@ -25,6 +26,7 @@ function MachineOpening({ tech, detail }: { tech: Technologie; detail: Technolog
   const roll = tech.slug === "rolovy-uv-tisk";
   const boards = tech.slug === "uv-tisk-na-desky";
   const solvent = tech.slug === "solventni-tisk";
+  const plotter = tech.slug === "rezaci-ploter";
   const press = roll || boards || solvent;
   const brandName = tech.brand ? VYROBCI[tech.brand].name : "";
   const model = brandName && tech.name.startsWith(brandName + " ") ? tech.name.slice(brandName.length + 1) : tech.name;
@@ -38,9 +40,10 @@ function MachineOpening({ tech, detail }: { tech: Technologie; detail: Technolog
           </h1>
           <p data-pilot-enter>{detail.intro}</p>
           <div className="solvent-actions" data-pilot-enter>
-            {solvent ? <TechnologyCta href="#kalkulace">Ověřit rozměr</TechnologyCta> :
+            {plotter ? <TechnologyCta href="#moznosti">Porovnat řezy</TechnologyCta> :
+              solvent ? <TechnologyCta href="#kalkulace">Ověřit rozměr</TechnologyCta> :
               <TechnologyCta href={detail.cta.href}>{detail.cta.label}</TechnologyCta>}
-            <TechnologyLink href="#materialy" arrow="↓">{boards ? "Porovnat desky" : "Vybrat materiál"}</TechnologyLink>
+            <TechnologyLink href="#materialy" arrow="↓">{plotter ? "Vybrat použití" : boards ? "Porovnat desky" : "Vybrat materiál"}</TechnologyLink>
           </div>
         </div>
         <figure className="solvent-film">
@@ -69,6 +72,7 @@ function MachineOpening({ tech, detail }: { tech: Technologie; detail: Technolog
           { href: "#kalkulace" as const, label: "Konfigurátor" },
         ] : []),
         boards ? { href: "#bila", label: "Krycí bílá" } : roll ? { href: "#deleni", label: "Dělení plachty" }
+          : plotter ? { href: "#moznosti", label: "Ukázka řezu" }
           : detail.highlight ? { href: "#moznosti", label: "Možnosti stroje" } : { href: "#barvy", label: "Barvy" },
         ...(boards ? [
           { href: "#kalkulace" as const, label: "Konfigurátor" },
@@ -134,6 +138,7 @@ export function TechnologiePageTemplate({ tech }: { tech: Technologie }) {
         </>
       ) : (
         <>
+          {tech.slug === "rezaci-ploter" && <PlotterStudy />}
           {detail.highlight && <DetailHighlights highlight={detail.highlight} />}
           <MaterialChoices detail={detail} />
         </>

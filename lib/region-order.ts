@@ -18,7 +18,7 @@ const products = new Set([
   "/technologie/uv-tisk-na-desky", "/technologie/solventni-tisk",
   "/tisk/velkoformatovy-tisk", "/tisk/bannery-a-plachty", "/tisk/samolepky-a-folie",
   "/tisk/letaky", "/tisk/plakaty", "/tisk/pos-materialy", "/tisk/roll-upy", "/tisk/tiskoviny",
-  "/polepy/polepy-vyloh", "/reklama/reklamni-cedule", "/polepy/polepy-aut", "/polepy/polepy-dodavek",
+  "/polepy/rezana-grafika", "/polepy/polepy-vyloh", "/reklama/reklamni-cedule", "/polepy/polepy-aut", "/polepy/polepy-dodavek",
 ]);
 const services = new Set(Array.from(products, path => path.split("/")[2]));
 

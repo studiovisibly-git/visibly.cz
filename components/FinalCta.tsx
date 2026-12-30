@@ -52,9 +52,20 @@ export function FinalCta({
 /** Změnit lze jen odkaz na právě upravovanou službu. */
 export function InquiryButton({ href, label, className = "btn btn--solid btn--lg" }: LinkItem & { className?: string }) {
   const selected = useProductInquiry();
-  if ((selected === "#cena" && href.startsWith("/kontakt?sluzba=bannery-a-plachty#")) ||
-      (selected === "#kalkulace" && href.startsWith("/kontakt?sluzba=solventni-tisk#"))) {
+  const format = href.startsWith("/kontakt?sluzba=velkoformatovy-tisk#");
+  const cut = href.startsWith("/kontakt?sluzba=rezana-grafika#");
+  if ((selected === "#moznosti" && cut) ||
+      (selected === "#rozmer" && format) ||
+      (selected === "#cena" && href.startsWith("/kontakt?sluzba=bannery-a-plachty#")) ||
+      (selected === "#kalkulace" && (href.startsWith("/kontakt?sluzba=solventni-tisk#") ||
+        href.startsWith("/kontakt?sluzba=uv-tisk-na-desky#")))) {
     return <a href={selected} className={className}>Doplnit zadání</a>;
+  }
+  if (format && selected?.startsWith("/kontakt?sluzba=uv-tisk-na-desky&")) {
+    return <RegionalLink href={selected} className={className}>Poptat tisk na desku</RegionalLink>;
+  }
+  if (cut && selected?.startsWith("/kontakt?sluzba=samolepky-a-folie&")) {
+    return <RegionalLink href={selected} className={className}>Nacenit samolepky</RegionalLink>;
   }
   const sameService = href.startsWith("/kontakt?sluzba=") && selected?.startsWith(href.split("#")[0] + "&");
   const sameRegion = href === "/kontakt#poptavka" && selected?.startsWith("/kontakt?misto=");

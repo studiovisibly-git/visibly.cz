@@ -1,7 +1,8 @@
 "use client";
 
+import { readPlotter } from "@/lib/plotter-order";
 import { CorrectInquiry } from "@/components/CorrectInquiry";
-import Link from "next/link";
+import { RegionalLink } from "@/components/RegionalLink";
 import { useEffect, useRef, useState } from "react";
 import { SectionHead } from "@/components/Sections";
 import hub from "@/components/ServiceHub.module.css";
@@ -21,6 +22,10 @@ const dimensions = [
 
 export function CutPlanner({ quote }: { quote: LinkItem }) {
   const [order, setOrder] = useState(empty);
+  useEffect(() => {
+    const plan = readPlotter(new URLSearchParams(window.location.search), "napis");
+    if (plan) setOrder({ ...empty, ...plan, motif: "napis" });
+  }, []);
   const preview = useRef<HTMLDivElement>(null);
   const href = cutInquiryUrl(order);
 
@@ -110,7 +115,7 @@ export function CutPlanner({ quote }: { quote: LinkItem }) {
             <p className={s.transfer}>Do poptávky přeneseme jen to, co vyberete a vyplníte.</p>
             <div className={s.actions}>
               {error ? <CorrectInquiry sectionId="cena" describedBy="rozmery-rady" />
-                : <Link className="btn btn--solid btn--lg" href={href} prefetch={false}>{quote.label}</Link>}
+                : <RegionalLink className="btn btn--solid btn--lg" href={href} prefetch={false}>{quote.label}</RegionalLink>}
               {changed && <button type="button" onClick={() => setOrder(empty)}>Zrušit výběr</button>}
             </div>
           </div>

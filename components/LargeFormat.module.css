@@ -53,3 +53,11 @@ p.error.error { margin-top: .75rem; font-size: 1rem; line-height: 1.4; }
 @media (scripting: none) {
   .calculator.calculator { display: none; }
 }
+
+.options .boardChoice { grid-column: 1 / -1; flex-wrap: wrap; row-gap: .15rem; }
+.boardChoice span { font-size: .88em; color: var(--muted); font-weight: 500; }
+.board.board { box-shadow: 0 2px 0 #ccc, 0 4px 0 #a9a9a9, 0 11px 20px -7px rgb(0 0 0 / .28); }
+@media (prefers-reduced-motion: no-preference) {
+  .board img { animation: printBoard .56s var(--ease-out) both; }
+}
+@keyframes printBoard { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }

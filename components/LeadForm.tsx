@@ -493,7 +493,9 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
       textileSelection?.onAccepted();
       const claim = result.analyticsClaim;
       if (typeof claim === "string" && claim) {
-        void Promise.resolve().then(() => trackAcceptedLead(claim)).catch(() => {});
+        const product = !isCombined && !project && !produkt && !textileSelection &&
+          params.getAll("sluzba").length === 1 && sluzba?.oblast === oblast ? slug : undefined;
+        void Promise.resolve().then(() => trackAcceptedLead(claim, product)).catch(() => {});
       }
       return;
     }

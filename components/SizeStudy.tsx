@@ -6,6 +6,8 @@ import { RegionalLink } from "@/components/RegionalLink";
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { EMAIL, EMAIL_HREF } from "@/lib/site";
 import { defaultSolvent, solventOrder } from "@/lib/solvent-order";
+import { boardFromFormat } from "@/lib/board-order";
+import { BoardFace } from "./technologie/BoardFace";
 import { printDimension } from "@/lib/print-size";
 import { largeFormat, largeFormatCount, rollMaterials, type RollMaterial } from "@/lib/large-format";
 import { registerProductInquiry } from "@/lib/product-inquiry";
@@ -85,20 +87,26 @@ function explanation({ roll, material, panels, short, vertical, atLimit }: NonNu
     : `${seam} umístíme podle grafiky. `) + check;
 }
 
+const materials = { ...rollMaterials, deska: "Pevná deska" };
+
 export function SizeStudy() {
   const [width, setWidth] = useState("400");
   const [height, setHeight] = useState("200");
   const [quantity, setQuantity] = useState("1");
-  const [material, setMaterial] = useState<RollMaterial>("plna");
+  const [material, setMaterial] = useState<keyof typeof materials>("plna");
   const [edited, setEdited] = useState(false);
-  const order = largeFormat(width, height, quantity, material);
-  const errors = [
+  const rigid = material === "deska";
+  const order = rigid ? null : largeFormat(width, height, quantity, material);
+  const transfer = boardFromFormat(width, height, quantity);
+  const board = rigid ? transfer.order : null;
+  const proof = board ?? order;
+  const errors = rigid ? transfer.errors : [
     !printDimension(width) && "Šířku",
     !printDimension(height) && "Výšku",
     !largeFormatCount(quantity) && "Počet kusů",
   ];
   const invalid = errors.findIndex(Boolean);
-  const selected = edited && order?.href;
+  const selected = edited && (proof?.href ?? "#rozmer");
   const solvent = order && (material === "folie" || material === "papir")
     ? solventOrder({ ...defaultSolvent, width, height, quantity, material }) : null;
   useEffect(() => {
@@ -114,25 +122,31 @@ export function SizeStudy() {
   return (
     <section className={`container ${styles.section}`} id="rozmer" aria-labelledby="format-title" data-pilot-sequence="reading">
       <h2 className="h2" id="format-title" data-pilot-enter="heading">Půjde to bez spoje?</h2>
-      <noscript><p>Pro výpočet zapněte JavaScript nebo nám na <a href={EMAIL_HREF}>{EMAIL}</a> napište rozměry, materiál a počet kusů. Ověříme, jestli se tisk vejde na jednu roli bez spoje.</p></noscript>
+      <noscript><p>Pro výpočet zapněte JavaScript nebo nám na <a href={EMAIL_HREF}>{EMAIL}</a> napište rozměry, materiál a počet kusů. Ověříme, jestli se tisk vejde na jednu roli nebo desku.</p></noscript>
       <div className={`${styles.layout} ${s.calculator}`} data-pilot-controls="" data-inquiry-clearance="">
-        <div className={styles.diagram} data-invalid={!order || undefined} data-pilot-enter>
-          <PrintProof w={order?.w ?? 400} h={order?.h ?? 200}>
-            {order && <PrintPanels {...order} />}
+        <div className={styles.diagram} data-invalid={!proof || undefined} data-pilot-enter>
+          <PrintProof w={proof?.w ?? 400} h={proof?.h ?? 200}>
+            {board ? <BoardFace className={s.board} /> : order && <PrintPanels {...order} />}
           </PrintProof>
           <div className={s.samples} role="group" aria-label="Příklady rozměrů">
-            <button type="button" onClick={() => sample("400", "200")} aria-pressed={order?.w === 400 && order.h === 200}>4 × 2 m</button>
-            <button type="button" onClick={() => sample("900", "720")} aria-pressed={order?.w === 900 && order.h === 720}>Po dílech 9 × 7,2 m</button>
+            {rigid ? <>
+              <button type="button" onClick={() => sample("120", "80")} aria-pressed={board?.w === 120 && board.h === 80}>120 × 80 cm</button>
+              <button type="button" onClick={() => sample("300", "200")} aria-pressed={board?.w === 300 && board.h === 200}>300 × 200 cm</button>
+            </> : <>
+              <button type="button" onClick={() => sample("400", "200")} aria-pressed={order?.w === 400 && order.h === 200}>4 × 2 m</button>
+              <button type="button" onClick={() => sample("900", "720")} aria-pressed={order?.w === 900 && order.h === 720}>Po dílech 9 × 7,2 m</button>
+            </>}
           </div>
         </div>
         <div className={styles.fields} data-pilot-enter>
           <fieldset className={s.options}>
             <legend>Na co budeme tisknout?</legend>
-            {(Object.keys(rollMaterials) as RollMaterial[]).map(key =>
-              <label key={key}>
+            {(Object.keys(materials) as (keyof typeof materials)[]).map(key =>
+              <label key={key} className={key === "deska" ? s.boardChoice : undefined}>
                 <input type="radio" name="material" value={key} checked={material === key}
                   onChange={() => { setMaterial(key); setEdited(true); }} />
-                {rollMaterials[key]}
+                {materials[key]}
+                {key === "deska" && <span>Dibond, PVC, plexisklo…</span>}
               </label>)}
           </fieldset>
           <div className={`${styles.pair} ${s.dimensions}`}>
@@ -147,12 +161,17 @@ export function SizeStudy() {
               </label>)}
           </div>
           {invalid >= 0 && <p className={s.error} id="chyba-rozmeru" role="alert">
-            {errors[invalid]} {invalid === 2 ? "zadejte celým číslem od 1 do 999 999." :
-              "zadejte v cm od 0,1 do 99 999,9 s nejvýš jedním desetinným místem."}
+            {errors[invalid]} {!rigid && (invalid === 2 ? "zadejte celým číslem od 1 do 999 999." :
+              "zadejte v cm od 0,1 do 99 999,9 s nejvýš jedním desetinným místem.")}
           </p>}
         </div>
         <div className={styles.result} data-pilot-enter>
           <div aria-live="polite" aria-atomic="true">
+            {board && <>
+              <h3>{board.count.toLocaleString("cs-CZ")} ks · {board.total} m² {board.count > 1 ? "celkem" : "tisku"}</h3>
+              <p>{board.fit}</p>
+              <p>Rozměr i počet přeneseme do výběru desky. Tam doladíte materiál, tloušťku a krycí bílou.</p>
+            </>}
             {order && <>
               <h3>{order.total} m²{order.count > 1 && " celkem"} · {order.panels > 1
                 ? `Minimálně ${order.panels} ${order.panels < 5 ? "díly" : "dílů"} na kus`
@@ -161,7 +180,14 @@ export function SizeStudy() {
               {!order.product && <p>Tento rozsah naceníme individuálně. Rozměr i počet přeneseme do poptávky.</p>}
             </>}
           </div>
-          {order ? <div className={s.actions}>
+          {board ? <div className={s.actions}>
+            <RegionalLink className="btn btn--solid" prefetch={false} href={board.editHref}>
+              <LinkLabel>Vybrat materiál desky</LinkLabel>
+            </RegionalLink>
+            <RegionalLink className="arrow-link" prefetch={false} href={board.href}>
+              <LinkLabel>Poptat s odběrem v Opavě</LinkLabel>
+            </RegionalLink>
+          </div> : order ? <div className={s.actions}>
             <RegionalLink className="btn btn--solid" prefetch={false} href={order.href}>Nacenit tisk</RegionalLink>
             {order.product && <RegionalLink className="arrow-link" prefetch={false} href={order.product.href}>
               <LinkLabel>{order.product.label}</LinkLabel>
@@ -175,8 +201,8 @@ export function SizeStudy() {
           <p>U plachty 4 × 2 m vedou dva metry napříč rolí. Čtyři metry odvineme po délce. Na stroji Agfa tak můžeme potisknout celou plachtu najednou.</p>
         </div>
         <div data-pilot-enter>
-          <RegionalLink className="arrow-link" href="/technologie/uv-tisk-na-desky"><LinkLabel>Tisk na desky do 2,05 m</LinkLabel></RegionalLink>
-          <p>Na pevnou ceduli tiskneme přímo, třeba na dibond nebo pěněné PVC. Velikost desky volíme i podle toho, kudy ji dostaneme na místo.</p>
+          <RegionalLink className="arrow-link" href={transfer.order?.editHref ?? "/technologie/uv-tisk-na-desky"} prefetch={false}><LinkLabel>Tisk na desky do 2,05 m</LinkLabel></RegionalLink>
+          <p>Na pevnou ceduli tiskneme přímo, třeba na dibond nebo pěněné PVC. Při výběru desky už budete mít rozměry i počet kusů vyplněné.</p>
         </div>
         <div data-pilot-enter>
           <RegionalLink className="arrow-link" href={solvent?.editHref ?? "/technologie/solventni-tisk"} prefetch={false}><LinkLabel>Solventní tisk z role</LinkLabel></RegionalLink>

@@ -194,9 +194,13 @@ function WhiteInk({ apply }: { apply: (choice: Sample) => void }) {
 export function BoardStudy({ uses }: { uses: Uses }) {
   // Prohlížení vzorků samo nepřepíše rozpracovanou poptávku.
   const [config, setConfig] = useState<BoardConfig | null>(null);
+  const [prefilled, setPrefilled] = useState(false);
   useEffect(() => {
     const incoming = readBoardConfig(new URLSearchParams(location.search));
-    if (incoming) setConfig(incoming);
+    if (incoming) {
+      setConfig(incoming);
+      setPrefilled(true);
+    }
   }, []);
 
   function change(patch: Partial<BoardConfig>) {
@@ -207,7 +211,7 @@ export function BoardStudy({ uses }: { uses: Uses }) {
     <>
       <Materials uses={uses} apply={change} />
       <WhiteInk apply={change} />
-      <BoardPlanner selection={config} change={change} />
+      <BoardPlanner prefilled={prefilled} selection={config} change={change} />
     </>
   );
 }

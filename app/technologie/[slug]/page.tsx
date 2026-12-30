@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: tech.metaTitle,
     description: tech.metaDescription,
     image: tech.slug === "solventni-tisk" ? solventDetail.hero.src :
-      tech.slug === "rolovy-uv-tisk" || tech.slug === "uv-tisk-na-desky" ? technologyDetails[tech.slug].hero.src : undefined,
+      tech.slug === "rezaci-ploter" || tech.slug === "rolovy-uv-tisk" || tech.slug === "uv-tisk-na-desky" ? technologyDetails[tech.slug].hero.src : undefined,
     path: `/technologie/${tech.slug}`,
   });
 }

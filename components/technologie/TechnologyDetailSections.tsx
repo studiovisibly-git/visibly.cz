@@ -44,7 +44,8 @@ export function MaterialChoices({ detail }: { detail: TechnologyDetailContent })
           </CircleDisclosure>
         ))}
         <p className="solvent-custom" data-pilot-enter>
-          {uses.note && <>{uses.note} </>}{detail.cta.href.startsWith("/kontakt?sluzba=solventni-tisk")
+          {uses.note && <>{uses.note} </>}{(detail.cta.href.startsWith("/kontakt?sluzba=solventni-tisk") ||
+            detail.cta.href.startsWith("/kontakt?sluzba=rezana-grafika#"))
             ? <InquiryButton {...detail.cta} className="arrow-link tech-link" />
             : <TechnologyLink href={detail.cta.href}>{detail.cta.label}</TechnologyLink>}
         </p>

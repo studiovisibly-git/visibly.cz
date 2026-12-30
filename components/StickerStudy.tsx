@@ -2,6 +2,7 @@
 
 import { CoffeePrint } from "@/components/CoffeePrint";
 import { printPurpose } from "@/lib/region-order";
+import { readPlotter } from "@/lib/plotter-order";
 import { CorrectInquiry } from "@/components/CorrectInquiry";
 import Link from "next/link";
 import { RegionalLink } from "@/components/RegionalLink";
@@ -108,6 +109,15 @@ export function StickerStudy({ label }: { label: string }) {
   const { choice, setChoice, remove } = useFinishingChoice();
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
+    if (params.has("plotr")) {
+      const plan = readPlotter(params, "obrys");
+      if (plan) {
+        setShape("obrys");
+        setValues({ width: plan.width, height: plan.height, pieces: plan.count, designs: "1" });
+        setEdited(true);
+      }
+      return;
+    }
     const largeFormat = stickerFromQuery(params);
     const dimensions = largeFormat ?? labelFromQuery(params);
     const finishing = readFinishing(params, "etiketa");

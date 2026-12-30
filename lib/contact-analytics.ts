@@ -8,6 +8,19 @@ type Details = { step?: number; reason?: "validation" | "network" | "server" | "
 const HOSTS = new Set(["www.visibly.cz", "visibly.cz"]);
 const PLACEMENTS = new Set(["mobile_bar", "desktop_bar", "header", "footer", "contact_panel", "content", "navigation", "form_fallback"]);
 const CATEGORIES = new Set(["tisk", "polep", "reklama", "textil", "studio", "poradit", "other"]);
+// Only service codes from the catalogue. Landing pages, cities and free text
+// are deliberately excluded. The receipt must confirm the same service group.
+const products = new Map<string, string>(Object.entries({
+  tisk: ["velkoformatovy-tisk", "bannery-a-plachty", "samolepky-a-folie", "potisk-predmetu",
+    "tapety", "roll-upy", "billboardy-a-citylighty", "plakaty", "letaky", "tiskoviny",
+    "pos-materialy", "tisk-fotoobrazu", "uv-tisk-na-desky", "solventni-tisk"],
+  polep: ["polepy-aut", "polepy-dodavek", "polepy-vyloh", "interierove-polepy", "rezana-grafika"],
+  reklama: ["reklamni-cedule", "svetelna-reklama", "3d-loga", "venkovni-reklama",
+    "interierova-reklama", "orientacni-systemy", "reklamni-predmety"],
+  studio: ["navrh-loga-a-vizualni-identity", "webdesign"],
+  textil: ["reklamni-textil"],
+}).flatMap(([group, codes]) => codes.map(code => [code, group] as const)));
+
 const acceptedInProgress = new Set<string>();
 
 export function isAnalyticsHost() {
@@ -30,7 +43,7 @@ export function trackLeadStep(name: LeadStep, details: Details = {}) {
   }
 }
 
-export async function trackAcceptedLead(analyticsClaim: string) {
+export async function trackAcceptedLead(analyticsClaim: string, product?: string) {
   if (!canTrack() || acceptedInProgress.has(analyticsClaim)) return;
   acceptedInProgress.add(analyticsClaim);
   try {
@@ -43,8 +56,10 @@ export async function trackAcceptedLead(analyticsClaim: string) {
     if (!response.ok || !canTrack()) return;
     const result = await response.json();
     if (result.accepted === true && canTrack()) {
+      const category = CATEGORIES.has(result.category) ? result.category : "other";
       window.gtag?.("event", "generate_lead", {
-        lead_service: CATEGORIES.has(result.category) ? result.category : "other",
+        lead_service: category,
+        ...(product && products.get(product) === category ? { lead_product: product } : {}),
       });
     }
   } catch {

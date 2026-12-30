@@ -400,7 +400,20 @@ export function temaListy(pathname: string, selection: string | null) {
   if (pathname === "/reklama/svetelna-reklama" && selection?.startsWith(`/kontakt?sluzba=${topic.slug}&svetlo=`)) {
     return { ...topic, href: selection, hint: "Provedení přeneseme do zadání." };
   }
-  if (pathname === "/technologie/solventni-tisk" && selection === "#kalkulace") {
+  if (pathname === "/technologie/rezaci-ploter") {
+    if (selection === "#moznosti") return { ...topic, href: selection, label: "Doplnit zadání", hint: "Zkontrolujte rozměry a počet kusů." };
+    if (selection?.startsWith("/kontakt?sluzba=samolepky-a-folie&")) {
+      return { ...pageTopic("/tisk/samolepky-a-folie"), href: selection, hint: "Rozměr a počet máte vyplněné." };
+    }
+    if (selection?.startsWith("/kontakt?sluzba=rezana-grafika&")) {
+      return { ...topic, href: selection, hint: "Rozměr a počet máte vyplněné." };
+    }
+  }
+  if (pathname === "/tisk/velkoformatovy-tisk" && selection?.startsWith("/kontakt?sluzba=uv-tisk-na-desky&")) {
+    return { ...pageTopic("/technologie/uv-tisk-na-desky"), href: selection, hint: "Rozměr a počet máte vyplněné." };
+  }
+  if ((pathname === "/tisk/velkoformatovy-tisk" && selection === "#rozmer") ||
+      (["/technologie/solventni-tisk", "/technologie/uv-tisk-na-desky"].includes(pathname) && selection === "#kalkulace")) {
     return { ...topic, href: selection, label: "Doplnit zadání", hint: "Zkontrolujte rozměry a počet kusů." };
   }
   if (["/technologie/solventni-tisk", "/technologie/uv-tisk-na-desky", "/reklamni-plochy-opava", "/navrh-loga-a-vizualni-identity", "/webdesign", "/pro-agentury", "/reklama/reklamni-cedule", "/reklama/venkovni-reklama", "/reklama/interierova-reklama", "/reklama/orientacni-systemy", "/reklama/3d-loga", "/reklama/reklamni-predmety", "/tisk/roll-upy", "/tisk/tapety", "/tisk/tisk-fotoobrazu", "/tisk/billboardy-a-citylighty", "/polepy/rezana-grafika", "/polepy/interierove-polepy"].includes(pathname) &&

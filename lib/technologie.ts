@@ -870,16 +870,16 @@ export const technologie: Technologie[] = [
     brand: "roland",
     navLabel: "Řezací plotr",
     nazevVeVete: "řezací plotr",
-    metaTitle: "Řezací plotr Opava — řezaná grafika a obrysový řez | Visibly",
+    metaTitle: "Řezací plotr Opava | Řez fólií a samolepek do tvaru | Visibly",
     metaDescription:
-      "Řezací plotr Roland CAMM-1 GR2-640 v Opavě. Řezná šířka 1 627 mm, přítlak do 600 gf, obrysový řez tištěné grafiky podle značek. Řezaná grafika, samolepky do tvaru i polepy.",
-    eyebrow: "Technologie · Řezací ploter",
-    h1: "Řez podle dat, ne podle nálady nože.",
+      "V Opavě řežeme fólie na výlohy a auta i tištěné samolepky po obrysu. Vyzkoušejte si oba řezy a zadejte rozměry. Montáž v Ostravě a celém kraji.",
+    eyebrow: "Technologie · Řezací plotr",
+    h1: "Řezací plotr na fólie a samolepky.",
     intro:
-      "Nápis na výlohu, samolepka ve tvaru loga, obrysový řez tištěné grafiky. Roland řeže do šířky 1 627 mm s krokem šest tisícin milimetru — čtyřicátá samolepka v sérii proto vypadá jako první.",
+      "Z barevné fólie vyřežeme písmena na sklo. U tištěných samolepek sleduje nůž obrys každého motivu podle značek na archu.",
     heroMedia: { label: "Fotografie · řezaná grafika na plotru", variant: "circle" },
     points: [
-      { title: "Čisté hrany", text: "Detail odpovídá datům, ne náladě nože." },
+      { title: "Čisté hrany", text: "Nůž sleduje křivky připravené v grafice." },
       { title: "Tvar podle grafiky", text: "Logo nemusí končit obdélníkem." },
       { title: "Připraveno k aplikaci", text: "S aplikační fólií, části na sebe navazují." },
     ],

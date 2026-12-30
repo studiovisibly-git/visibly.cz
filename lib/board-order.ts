@@ -79,6 +79,14 @@ export function boardOrder(config: BoardConfig) {
   };
 }
 
+// Z velkoformátu přichází pouze rozměr a náklad. Podklad zatím zákazník nevybral.
+export function boardFromFormat(width: string, height: string, quantity: string) {
+  const config: BoardConfig = { ...defaultBoard, material: "poradit", width, height, quantity };
+  const order = boardOrder(config);
+  const errors = boardErrors(config);
+  return { order, errors: [errors.width, errors.height, errors.quantity] };
+}
+
 type Params = Pick<URLSearchParams, "getAll" | "has">;
 
 function single(params: Params, key: string) {
