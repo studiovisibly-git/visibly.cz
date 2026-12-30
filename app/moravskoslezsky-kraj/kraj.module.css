@@ -1,0 +1,73 @@
+.region :global(.hero) h1 {
+  font-size: min(6.05vw, 11svh, 5.85rem);
+}
+.shortcuts { display: flex; flex-wrap: wrap; gap: .125rem 1.5rem; color: var(--ink); }
+.shortcuts a:global(.arrow-link) { min-height: 44px; align-items: center; font-size: var(--fs-small); }
+.shortcuts :global(.link-label) { text-decoration: underline; text-underline-offset: .24em; text-decoration-thickness: 1px; }
+.map, .campaign, .region :global(#rozcestnik) { scroll-margin-top: 7rem; }
+.example {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(20rem, 1fr);
+  column-gap: var(--page-grid-gap);
+  align-items: center;
+}
+.views {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  border: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: auto auto;
+}
+.view { display: contents; }
+.shot {
+  grid-area: 1 / 1 / 2 / -1;
+  opacity: 0;
+  pointer-events: none;
+}
+.view input:checked ~ .shot { opacity: 1; z-index: 1; }
+.views label {
+  grid-row: 2;
+  min-height: 3.5rem;
+  display: grid;
+  place-items: center;
+  font-size: clamp(1.05rem, 1.6vw, 1.42rem);
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 2px solid var(--line);
+}
+.view input:checked + label { color: var(--ink); font-weight: 700; border-color: currentColor; }
+.views label:hover { color: var(--ink); }
+.view input:focus-visible + label { outline: 2px solid var(--ink); outline-offset: -4px; }
+.breakdown h3, .breakdown .total { font-size: var(--fs-project); font-weight: 700; line-height: 1.12; letter-spacing: -.025em; }
+.breakdown p { text-wrap: pretty; line-height: 1.5; margin-top: 1rem; }
+.breakdown dl { margin: 1.5rem 0; border-bottom: 1px solid var(--line); }
+.breakdown dl > div {
+  padding-block: 1rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: .25rem .75rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.breakdown dt { font-weight: 700; font-size: var(--fs-h3); }
+.breakdown dd { margin: 0; }
+.breakdown dd:last-child { flex-basis: 100%; color: var(--muted); font-size: var(--fs-small); }
+.breakdown .total { margin-bottom: 1.4rem; }
+.breakdown .note { margin-top: .75rem; color: var(--muted); font-size: var(--fs-small); }
+@media (prefers-reduced-motion: no-preference) {
+  .shot { transition: opacity .42s var(--ease-out); }
+  .views label { transition: color .28s, border-color .28s; }
+}
+@media (max-width: 800px) {
+  .example { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; max-width: 36rem; margin-inline: auto; }
+}
+@media (max-width: 720px) {
+  .region :global(.hero) h1 { font-size: min(11.1vw, 4.8rem); }
+  .map, .campaign, .region :global(#rozcestnik) { scroll-margin-top: 5.5rem; }
+  .shortcuts { column-gap: .875rem; }
+  .shortcuts a:global(.arrow-link) { font-size: .9rem; }
+}

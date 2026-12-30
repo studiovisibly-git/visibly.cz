@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LinkLabel } from "@/components/LinkLabel";
 import { Media } from "@/components/Media";
 import { PrintConfigLink } from "./PrintConfigLink";
@@ -70,7 +69,7 @@ export function PrintExamples() {
               </span>
               <span className="btn"><LinkLabel>{action}</LinkLabel></span>
             </PrintConfigLink>
-            <Link href={href} prefetch={false} className="arrow-link"><LinkLabel>{process}</LinkLabel></Link>
+            <PrintConfigLink href={href} prefetch={false} className="arrow-link"><LinkLabel>{process}</LinkLabel></PrintConfigLink>
           </article>
         ))}
       </div>

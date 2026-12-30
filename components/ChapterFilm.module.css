@@ -1,0 +1,88 @@
+/* Film i jeho ovládání sedí na stejné ose. Mimo kruh je dost místa na tlačítko. */
+.reel {
+  position: relative;
+  margin: 0;
+  width: min(100%, clamp(17rem, 61svh, 37rem));
+  justify-self: center;
+  aspect-ratio: 1;
+  padding-bottom: 4.25rem;
+  box-sizing: content-box;
+  min-width: 0;
+}
+.reel video { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; }
+.reel video:not([controls])::-webkit-media-controls-start-playback-button { display: none; }
+@media (scripting: none) {
+  .reel video[controls] { border-radius: 0; }
+}
+.reel video[controls] ~ * { visibility: hidden; }
+.reel button {
+  appearance: none;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+.reel .toggle {
+  position: absolute;
+  right: 6%;
+  bottom: calc(4.25rem + 6%);
+  width: clamp(3rem, 5vw, 4.25rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--paper);
+  outline: 3px solid var(--paper);
+  transition: transform .42s var(--ease-out);
+}
+.toggle svg { width: 44%; fill: currentColor; }
+.toggle[data-playing] path:first-child, .toggle:not([data-playing]) path:last-child { display: none; }
+.toggle:focus-visible { box-shadow: 0 0 0 6px var(--ink); }
+@media (hover: hover) {
+  .toggle:hover { transform: scale(1.12); }
+}
+.track {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(.5rem, 1.15vw, 1rem);
+  position: absolute;
+  inset: auto 0 0;
+}
+.track button {
+  min-height: 3rem;
+  position: relative;
+  font-size: clamp(.9375rem, 1.4vw, 1.25rem);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: var(--muted);
+  transition: color .25s;
+}
+.track button span { font-size: .72em; font-weight: 500; margin-right: .18em; }
+.track button:is([aria-current=true], :hover, :focus-visible) { color: var(--ink); }
+.track button::before, .track button::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--line);
+}
+.track button::after {
+  background: var(--ink);
+  transform-origin: left;
+  transform: scaleX(var(--progress, 0));
+}
+.track button[aria-current=true]::before { background: currentColor; opacity: .35; }
+.track button[aria-current=true]::after { transition: transform .24s linear; }
+.toggle:not([data-playing]) ~ .track button::after { transform: scaleX(0); }
+.toggle:not([data-playing]) ~ .track button[aria-current=true]::after { transform: scaleX(1); }
+
+@media (max-width: 720px) {
+  .reel { width: min(100%, 23rem); padding-bottom: 3.75rem; }
+  .reel .toggle { top: 5%; bottom: auto; }
+}
+@media (max-width: 374px) {
+  .track button span { margin-right: 0; }
+}

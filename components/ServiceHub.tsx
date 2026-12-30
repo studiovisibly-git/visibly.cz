@@ -4,6 +4,7 @@ import type { LinkItem } from "@/lib/types";
 import { LinkLabel } from "./LinkLabel";
 import { InquiryButton } from "./FinalCta";
 import { ParallaxHeading } from "./ParallaxHeading";
+import { RegionalLink } from "./RegionalLink";
 import { ScrollCta } from "./ScrollCta";
 import { ServicePreviewList } from "./ServicePreviewList";
 import styles from "./ServiceHub.module.css";
@@ -46,17 +47,18 @@ type GuideProps = ComponentProps<typeof ServicePreviewList> & {
   directory?: ReactNode;
 };
 
-export function ServiceGuide({ title, items, detailLabel, advice, inquiry, secondary, directory }: GuideProps) {
+export function ServiceGuide({ title, items, detailLabel, advice, inquiry, secondary, directory, passCity }: GuideProps) {
+  const Target = passCity ? RegionalLink : Link;
   return (
     <section className={`container ${styles.guide}`} id="rozcestnik" aria-labelledby="vyber">
       <h2 className="h2" id="vyber" data-pilot-enter="heading">{title}</h2>
-      <ServicePreviewList items={items} detailLabel={detailLabel} />
+      <ServicePreviewList items={items} detailLabel={detailLabel} passCity={passCity} />
       {directory}
       <div className={styles.advice} data-pilot-sequence="reading">
         <p data-pilot-enter>{advice}</p>
         <div className={styles.actions} data-pilot-enter data-inline-inquiry="">
-          <Link className="btn btn--solid" href={inquiry.href}>{inquiry.label}</Link>
-          {secondary && <Link className="arrow-link" href={secondary.href}><LinkLabel>{secondary.label}</LinkLabel></Link>}
+          <Target className="btn btn--solid" href={inquiry.href}>{inquiry.label}</Target>
+          {secondary && <Target className="arrow-link" href={secondary.href}><LinkLabel>{secondary.label}</LinkLabel></Target>}
         </div>
       </div>
     </section>

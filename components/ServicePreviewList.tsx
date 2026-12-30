@@ -1,10 +1,11 @@
 "use client";
 
-import Link from "next/link";
+import NextLink from "next/link";
 import { useEffect, useRef, type CSSProperties } from "react";
 import type { LinkItem } from "@/lib/types";
 import { LinkLabel } from "./LinkLabel";
 import { Media } from "./Media";
+import { RegionalLink } from "./RegionalLink";
 import { mountServicePreviews } from "./servicePreviewMotion";
 import styles from "./ServicePreviewList.module.css";
 
@@ -26,9 +27,11 @@ const number = (index: number) => String(index).padStart(2, "0");
 type PreviewListProps = {
   items: ServicePreview[];
   detailLabel?: string;
+  passCity?: boolean;
 };
 
-export function ServicePreviewList({ items, detailLabel: defaultLabel = "Detail služby" }: PreviewListProps) {
+export function ServicePreviewList({ items, detailLabel: defaultLabel = "Detail služby", passCity }: PreviewListProps) {
+  const Link = passCity ? RegionalLink : NextLink;
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (root.current) return mountServicePreviews(root.current);

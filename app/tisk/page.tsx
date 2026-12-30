@@ -225,7 +225,7 @@ export default function TiskPage() {
       <ServiceOpening
         eyebrow="Tiskárna v Opavě"
         lines={["Tisk od vizitek ", "po billboardy"]}
-        lead={<>V Opavě tiskneme plachty široké až 3,2 m, fólie na výlohy i cedule. <Link href="/tisk/velkoformatovy-tisk" className={print.inline}>Velkoplošný tisk</Link> dodáme i s montáží do Ostravy a celého kraje.</>}
+        lead={<>V Opavě tiskneme plachty široké až 3,2 m, fólie na výlohy i cedule. <PrintConfigLink href="/tisk/velkoformatovy-tisk" className={print.inline}>Velkoplošný tisk</PrintConfigLink> dodáme i s montáží do Ostravy a celého kraje.</>}
         inquiry={inquiry}
         scrollLabel="Všechny výrobky"
         hint={<span className={print.shortcuts}>
@@ -238,6 +238,7 @@ export default function TiskPage() {
 
       <PrintExamples />
       <ServiceGuide
+        passCity
         title="Tisk podle použití"
         detailLabel="Detail výrobku"
         items={products}

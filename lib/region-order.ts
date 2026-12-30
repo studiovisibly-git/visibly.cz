@@ -20,7 +20,9 @@ const products = new Set([
   "/tisk/letaky", "/tisk/plakaty", "/tisk/pos-materialy", "/tisk/roll-upy", "/tisk/tiskoviny",
   "/polepy/rezana-grafika", "/polepy/polepy-vyloh", "/reklama/reklamni-cedule", "/polepy/polepy-aut", "/polepy/polepy-dodavek",
 ]);
-const services = new Set(Array.from(products, path => path.split("/")[2]));
+// Přehled tisku má vlastní obecnou poptávku. Rolový UV tisk pokračuje do velkoformátu.
+const paths = new Set([...products, "/tisk", "/technologie/rolovy-uv-tisk"]);
+const services = new Set(["tisk", ...Array.from(products, path => path.split("/")[2])]);
 
 type Params = Pick<URLSearchParams, "get" | "getAll" | "has">;
 
@@ -41,8 +43,8 @@ export function withRegion(href: string, city: string | null, purpose?: ReturnTy
   const [beforeHash, hash] = href.split("#");
   const [path, search] = beforeHash.split("?");
   const params = new URLSearchParams(search);
-  if (params.has("plachty") || params.has("lokalita") || params.has("mesto") || params.has("misto") || params.has("realizace")) return href;
-  if (path === "/kontakt" ? !services.has(params.get("sluzba") ?? "") : !products.has(path)) return href;
+  if (["plachty", "vzor", "lokalita", "mesto", "misto", "realizace"].some(key => params.has(key))) return href;
+  if (path === "/kontakt" ? !services.has(params.get("sluzba") ?? "") : !paths.has(path)) return href;
   params.set("lokalita", city);
   const service = path === "/kontakt" ? params.get("sluzba") : path.split("/")[2];
   if ((purpose === "vyloha" && service === "samolepky-a-folie") ||

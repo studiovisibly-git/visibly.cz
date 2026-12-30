@@ -8,7 +8,7 @@ import hub from "@/components/ServiceHub.module.css";
 import sizes from "@/components/SizeStudy.module.css";
 import { bannerOrder, defaultBanner, readBannerConfig, type BannerConfig } from "@/lib/banner-order";
 import { bannerBatch, MAX_BANNER_LINES, MAX_BRANCH_LENGTH, type BannerLine } from "@/lib/banner-batch";
-import { readBannerDraft, editBannerHref, saveBannerDraft, bannerInquiryHref } from "@/lib/banner-draft";
+import { readBannerDraft, readBannerPreset, editBannerHref, saveBannerDraft, bannerInquiryHref } from "@/lib/banner-draft";
 import { citiesByRegion, cityForOrder } from "@/lib/region-order";
 import { registerProductInquiry } from "@/lib/product-inquiry";
 import { CorrectInquiry } from "@/components/CorrectInquiry";
@@ -93,6 +93,12 @@ export function BannerPrice({ label }: { label: string }) {
       setIndex(Math.max(0, restored.findIndex(line => !bannerOrder(line.config))));
       setDraftId(draft.id);
       setEdited(true);
+      return;
+    }
+    const preset = readBannerPreset(params);
+    if (preset) {
+      nextId.current = preset.length;
+      update(preset.map((line, id) => ({ ...line, id })), true);
       return;
     }
     const incoming = readBannerConfig(params);

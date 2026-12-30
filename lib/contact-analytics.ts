@@ -84,10 +84,11 @@ export function reportContactClick(event: MouseEvent) {
   if (!(anchor instanceof HTMLAnchorElement)) return;
   // Přechod z přehledu není odeslaná poptávka. Pouze kód výrobku a druh
   // odkazu, bez parametrů s rozměry, lokalitou nebo obsahem zadání.
-  if (location.pathname === "/tisk" && anchor.origin === location.origin && anchor.closest("main")) {
+  if ((location.pathname === "/tisk" || location.pathname === "/moravskoslezsky-kraj") && anchor.origin === location.origin && anchor.closest("main")) {
     const product = /^\/(?:tisk|technologie)\/([^/]+)$/.exec(anchor.pathname)?.[1];
     if (product && products.get(product) === "tisk") {
-      const kind = anchor.closest("#velkoplosny-tisk") && anchor.hash ? "example" : anchor.hash ? "configurator" : "detail";
+      const example = anchor.dataset.printExample !== undefined || (anchor.closest("#velkoplosny-tisk") && anchor.hash);
+      const kind = example ? "example" : anchor.hash ? "configurator" : "detail";
       window.gtag?.("event", "print_product_click", { lead_product: product, print_link: kind });
       return;
     }
