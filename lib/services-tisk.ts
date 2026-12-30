@@ -85,7 +85,7 @@ export const tiskServices: ServicePage[] = [
       },
       {
         q: "Dodáte bannery i na víc adres v kraji?",
-        a: "Ano. K jednotlivým adresám připište motiv, počet kusů a termín. Tisk připravíme v Opavě a rozdělíme po pobočkách. Pokud v Ostravě nebo jinde v kraji potřebujete i montáž, přidejte fotku místa včetně přístupu k němu.",
+        a: "Ano. V konfigurátoru přidejte pro každou pobočku vlastní položku. Stejnou plachtu stačí zkopírovat a změnit město nebo počet kusů. V poptávce pak k číslům položek připište adresy a termíny. Plachty v Opavě rozdělíme po pobočkách a v Ostravě i jinde v kraji zajistíme také montáž.",
       },
       {
         q: "Vytisknete plachtu v jednom kuse?",

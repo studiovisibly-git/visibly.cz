@@ -2,11 +2,14 @@
 
 import Link from "next/link";
 import { RegionalLink } from "@/components/RegionalLink";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LinkLabel } from "@/components/LinkLabel";
 import hub from "@/components/ServiceHub.module.css";
 import sizes from "@/components/SizeStudy.module.css";
 import { bannerOrder, defaultBanner, readBannerConfig, type BannerConfig } from "@/lib/banner-order";
+import { bannerBatch, MAX_BANNER_LINES, MAX_BRANCH_LENGTH, type BannerLine } from "@/lib/banner-batch";
+import { readBannerDraft, editBannerHref, saveBannerDraft, bannerInquiryHref } from "@/lib/banner-draft";
+import { citiesByRegion, cityForOrder } from "@/lib/region-order";
 import { registerProductInquiry } from "@/lib/product-inquiry";
 import { CorrectInquiry } from "@/components/CorrectInquiry";
 import { bannerCount, printDimension } from "@/lib/print-size";
@@ -36,105 +39,263 @@ function Options<T extends string>({ name, label, options, value, onChange }: {
   );
 }
 
+type Item = BannerLine & { id: number; file?: File };
+
+// WebKit po dokončení dotyku umístí kurzor za číslo i po synchronním select().
+function selectValue(input: HTMLInputElement) {
+  const value = input.value;
+  input.select();
+  requestAnimationFrame(() => {
+    if (document.activeElement === input && input.value === value) input.select();
+  });
+}
+
+function jump(id: string) {
+  requestAnimationFrame(() => {
+    const target = document.getElementById(id);
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: "start", behavior: "instant" });
+  });
+}
+
 export function BannerPrice({ label }: { label: string }) {
-  const [config, setConfig] = useState(defaultBanner);
+  const [lines, setLines] = useState<Item[]>([{ id: 0, config: defaultBanner, branch: "" }]);
+  const nextId = useRef(1);
+  const [index, setIndex] = useState(0);
+  const [removed, setRemoved] = useState<{ line: Item; index: number }>();
   const [edited, setEdited] = useState(false);
-  const [fromOstrava, setFromOstrava] = useState(false);
+  const [expired, setExpired] = useState(false);
+  const [draftId, setDraftId] = useState("");
+  const item = lines[index];
+  const { config } = item;
   const order = bannerOrder(config);
-  const selected = edited && order?.href;
+  const batch = bannerBatch(lines);
+  const multi = lines.length > 1;
+  const full = lines.length >= MAX_BANNER_LINES;
+  const href = batch && (draftId ? bannerInquiryHref(draftId) : order?.href);
+  const selected = edited && (href || "#cena");
   const errors = {
     width: !printDimension(config.width), height: !printDimension(config.height),
     quantity: !bannerCount(config.quantity),
   };
   const invalid = fields.find(([name]) => errors[name])?.[0];
-
-  const change = (patch: Partial<BannerConfig>) => {
-    setConfig(prev => ({ ...prev, ...patch }));
-    setEdited(true);
-  };
+  const firstError = batch ? -1 : lines.findIndex(line => !bannerBatch([line]));
 
   useEffect(() => {
-    const incoming = readBannerConfig(new URLSearchParams(location.search));
-    if (incoming) {
-      setConfig(incoming);
-      setFromOstrava(incoming.ostrava);
+    const params = new URLSearchParams(location.search);
+    if (params.has("plachty")) {
+      const draft = readBannerDraft(params, true);
+      if (!draft) { setExpired(true); return; }
+      const restored = draft.lines.map(({ branch, config }, id) => ({ branch, config, id }));
+      nextId.current = restored.length;
+      setLines(restored);
+      setIndex(Math.max(0, restored.findIndex(line => !bannerOrder(line.config))));
+      setDraftId(draft.id);
       setEdited(true);
+      return;
+    }
+    const incoming = readBannerConfig(params);
+    const branch = incoming?.ostrava ? "Ostrava" : cityForOrder(params) ?? "";
+    if (incoming || branch) {
+      setLines([{ id: 0, config: incoming ?? defaultBanner, branch }]);
+      setEdited(!!incoming);
     }
   }, []);
   useEffect(() => {
     if (selected) return registerProductInquiry(selected);
   }, [selected]);
 
+  function update(next: Item[], useDraft = false) {
+    setLines(next);
+    setEdited(true);
+    if (!draftId && !useDraft) return;
+    const id = draftId || crypto.randomUUID();
+    saveBannerDraft(id, next);
+    if (!draftId) {
+      setDraftId(id);
+      // Zpět z kontaktu i obnovení záložky vrátí stejný rozpis.
+      window.history.replaceState(null, "", editBannerHref(id));
+    }
+  }
+
+  function patch(changes: Partial<Item>) {
+    update(lines.map(line => line.id === item.id ? { ...line, ...changes } : line), "branch" in changes);
+  }
+  const change = (values: Partial<BannerConfig>) => patch({ config: { ...config, ...values } });
+
+  function select(position: number) {
+    setIndex(position);
+    jump("plachta-editor");
+  }
+
+  function add(source?: Item) {
+    if (full || !batch) return;
+    const line = source ?? { config: { ...defaultBanner, width: "", height: "" }, branch: "" };
+    update([...lines, { ...line, id: nextId.current++ }], true);
+    setRemoved(undefined);
+    select(lines.length);
+  }
+
+  function remove(position: number) {
+    if (!multi) return;
+    setRemoved({ line: lines[position], index: position });
+    update(lines.filter((_, i) => i !== position));
+    setIndex(position < index ? index - 1 : Math.min(index, lines.length - 2));
+    jump("plachta-vratit");
+  }
+
+  function undo() {
+    if (!removed || full) return;
+    const next = lines.slice();
+    next.splice(removed.index, 0, removed.line);
+    update(next);
+    setRemoved(undefined);
+    setIndex(removed.index);
+    jump("plachta-rozpis");
+  }
+
+  const advice = order && <>
+    {order.eyelets
+      ? `Na jednu plachtu vychází přibližně ${order.eyelets.toLocaleString("cs-CZ")} ${order.eyelets === 4 ? "oka" : "ok"}.`
+      : config.finish === "tunel" ? "Připište do poptávky průměr tyče a stranu, na které má být tunel."
+      : config.finish === "oka" ? "Rozestup ok navrhneme podle místa a způsobu uchycení."
+      : "Pošlete fotku místa. Navrhneme, jak plachtu upevnit."}{" "}
+    {order.short > 320 ? "Před tiskem vám ukážeme, kudy povedou spoje." :
+      order.short === 320 ? "U šířky 3,2 m ověříme rezervu na zakončení." : ""}
+  </>;
+
+  const branchField = <label className={s.branch}>
+    <span>Město nebo pobočka <small>volitelné</small></span>
+    <input type="text" maxLength={MAX_BRANCH_LENGTH} autoComplete="off" placeholder="Např. Ostrava-Poruba"
+      value={item.branch} list="plachta-mesta" onFocus={e => selectValue(e.currentTarget)}
+      onChange={e => patch({ branch: e.target.value.replace(/[\p{Cc}\p{Zl}\p{Zp}]/gu, ""), config: { ...config, ostrava: false } })} />
+  </label>;
+
   return (
     <section className={`container ${hub.handover}`} id="cena" aria-labelledby="cena-title" data-pilot-sequence="reading">
       <h2 className="h2" id="cena-title" data-pilot-enter="heading">Jak bude vypadat váš banner?</h2>
-      <div className={s.planner} data-pilot-controls="" data-inquiry-clearance="">
-        <div className={s.samples} data-pilot-enter>
-          <span>Příklady</span>
-          {samples.map(({ title, ...sample }) => <button key={title} type="button" onClick={() => change(sample)}>{title}</button>)}
-        </div>
-
-        <div className={s.display} data-pilot-enter>
-          <BannerPreview config={config} order={order} />
-        </div>
-
-        <div className={s.fields} data-pilot-enter>
-          <div className={s.dimensions}>
-            {fields.map(([name, title]) =>
-              <label key={name}>{title}
-                <input inputMode={name === "quantity" ? "numeric" : "decimal"} value={config[name]} autoComplete="off"
-                  aria-invalid={errors[name]} aria-describedby={invalid === name ? "chyba-plachty" : undefined}
-                  onFocus={e => e.target.select()}
-                  onChange={e => change({ [name]: e.target.value })} />
-              </label>)}
+      <p className={s.intro} data-pilot-enter>Pro každou pobočku můžete zvolit jiný rozměr, materiál i způsob předání. Vše naceníme v jedné nabídce.</p>
+      <noscript><p>Pro náhled a sčítání plachet zapněte JavaScript nebo nám <Link className="arrow-link" href="/kontakt?sluzba=bannery-a-plachty#poptavka">pošlete rozpis</Link>.</p></noscript>
+      {expired ? <p role="alert">Tento rozpis tu nemáme. Otevřete původní záložku nebo{" "}
+        <a className="arrow-link" href="/tisk/bannery-a-plachty#cena">začněte nový rozpis</a>.</p> :
+      <div className={s.configurator} data-pilot-controls="" data-inquiry-clearance="">
+        <datalist id="plachta-mesta">
+          {citiesByRegion.flatMap(region => region.cities.map(city => <option key={city} value={city} />))}
+        </datalist>
+        <div className={s.planner}>
+          <div className={s.tools} id="plachta-editor" tabIndex={-1} role="group" aria-label={"Plachta " + (index + 1)} data-pilot-enter>
+            {multi && <div className={s.position}>
+              <span aria-live="polite">Položka {index + 1} / {lines.length}</span>
+              <button type="button" onClick={() => jump("plachta-rozpis")}>K rozpisu ↓</button>
+            </div>}
+            <div className={s.samples}>
+              <span>Příklady</span>
+              {samples.map(({ title, ...sample }) => <button key={title} type="button" onClick={() => change(sample)}>{title}</button>)}
+            </div>
           </div>
-          {invalid && <p className={s.error} id="chyba-plachty" role="alert">
-            {invalid === "quantity" ? "Počet kusů zadejte celým číslem od 1 do 9 999."
-              : (invalid === "width" ? "Šířku" : "Výšku") + " zadejte od 0,1 do 99 999,9 cm s nejvýš jedním desetinným místem."}
-          </p>}
-          {config.distance && <div className={s.distance}>
-            Čitelnost ze vzdálenosti {config.distance} m
-            <button type="button" onClick={() => change({ distance: undefined })}>Odebrat vzdálenost</button>
+          <div className={s.display} data-pilot-enter>
+            {multi && <div className={s.caption}>
+              <span className={s.number}>{index + 1}</span>
+              <strong>{item.branch.trim() || "Položka " + (index + 1)}</strong>
+              {order && <span>{order.count} ks · {order.area} m²</span>}
+            </div>}
+            <BannerPreview key={item.id} config={config} order={order} file={item.file} setFile={file => patch({ file })} />
+            {multi && order && <p className={s.sheetNote}>{advice}</p>}
+          </div>
+          <div className={s.fields} data-pilot-enter>
+            {multi && branchField}
+            <div className={s.dimensions}>
+              {fields.map(([name, title]) =>
+                <label key={name}>{title}
+                  <input inputMode={name === "quantity" ? "numeric" : "decimal"} value={config[name]} autoComplete="off" placeholder={name === "width" ? "200" : "100"}
+                    aria-invalid={errors[name]} aria-describedby={invalid === name ? "chyba-plachty" : undefined}
+                    onFocus={e => selectValue(e.currentTarget)}
+                    onChange={e => change({ [name]: e.target.value })} />
+                </label>)}
+            </div>
+            {invalid && <p className={s.error} id="chyba-plachty" role="alert">
+              {!config.width && !config.height ? "Vyberte příklad nebo zadejte vlastní rozměry." : invalid === "quantity" ? "Počet kusů zadejte celým číslem od 1 do 9 999."
+                : (invalid === "width" ? "Šířku" : "Výšku") + " zadejte od 0,1 do 99 999,9 cm s nejvýš jedním desetinným místem."}
+            </p>}
+            {config.distance && <div className={s.distance}>
+              Čitelnost ze vzdálenosti {config.distance} m
+              <button type="button" onClick={() => change({ distance: undefined })}>Odebrat vzdálenost</button>
+            </div>}
+            <Options name="umisteni" label="Kam plachtu pověsíte?" value={config.place}
+              options={{ plot: "Plot", fasada: "Fasáda", leseni: "Lešení" }} onChange={place => change({ place })} />
+            <Options name="material" label="Materiál" value={config.material}
+              options={{ plna: "Plná plachta", sitovina: "Síťovina", poradit: "Poradit" }} onChange={material => change({ material })} />
+            <Options name="uchyceni" label="Uchycení" value={config.finish}
+              options={{ oka: "Lem s oky", tunel: "Tunel na tyč", poradit: "Poradit" }} onChange={finish => change({ finish })} />
+            {config.finish === "oka" &&
+              <Options name="roztec" label="Rozestup ok po obvodu" value={config.spacing}
+                options={{ "25": "Do 25 cm", "50": "Do 50 cm", poradit: "Poradit" }} onChange={spacing => change({ spacing })} />}
+            <Options name="predani" label="Předání" value={config.delivery}
+              options={{ odber: "Odběr v Opavě", doprava: "Doprava", montaz: "S montáží" }} onChange={delivery => change({ delivery })} />
+            {!multi && branchField}
+          </div>
+        </div>
+
+        <div className={s.recap} id="plachta-rozpis" tabIndex={-1} role="group" aria-label="Rozpis plachet">
+          {full ? <p className={s.note}>Máte víc než {MAX_BANNER_LINES} položek? Do poptávky přidejte odkaz na celý rozpis.</p> :
+            <div className={s.additions}>
+              <button className={s.add} disabled={!batch} type="button" onClick={() => add()}>
+                <span aria-hidden="true">+</span> Přidat rozměr nebo pobočku
+              </button>
+              <button type="button" aria-label={"Kopírovat aktuální položku " + (index + 1)} disabled={!batch} onClick={() => add(item)}>Kopírovat</button>
+            </div>}
+          {multi && <div className={s.heading}>
+            <h3>Rozpis plachet</h3>
+            <button type="button" onClick={() => jump("plachta-celkem")}>K součtu ↓</button>
           </div>}
-          <Options name="umisteni" label="Kam plachtu pověsíte?" value={config.place}
-            options={{ plot: "Plot", fasada: "Fasáda", leseni: "Lešení" }} onChange={place => change({ place })} />
-          <Options name="material" label="Materiál" value={config.material}
-            options={{ plna: "Plná plachta", sitovina: "Síťovina", poradit: "Poradit" }} onChange={material => change({ material })} />
-          <Options name="uchyceni" label="Uchycení" value={config.finish}
-            options={{ oka: "Lem s oky", tunel: "Tunel na tyč", poradit: "Poradit" }} onChange={finish => change({ finish })} />
-          {config.finish === "oka" &&
-            <Options name="roztec" label="Rozestup ok po obvodu" value={config.spacing}
-              options={{ "25": "Do 25 cm", "50": "Do 50 cm", poradit: "Poradit" }} onChange={spacing => change({ spacing })} />}
-          <Options name="predani" label="Předání" value={config.delivery}
-            options={{ odber: "Odběr v Opavě", doprava: "Doprava", montaz: "S montáží" }} onChange={delivery => change({ delivery })} />
-          {fromOstrava && <label className={s.city}>
-            <input type="checkbox" checked={config.ostrava} onChange={e => change({ ostrava: e.target.checked })} />
-            Plachta bude v Ostravě
-          </label>}
-          <div className={s.total}>
+          {removed && <div className={s.undo} role="status">
+            <span>Odebráno · {removed.line.branch.trim() || "položka " + (removed.index + 1)}</span>
+            <button id="plachta-vratit" type="button" onClick={undo}>Vrátit</button>
+          </div>}
+          {multi && <ol className={s.rows}>
+            {lines.map((line, i) => {
+              const row = batch?.rows[i] ?? bannerBatch([line])?.rows[0];
+              const title = line.branch.trim() || "Položka " + (i + 1);
+              return <li key={line.id} aria-current={index === i ? "true" : undefined}>
+                <span className={s.number} aria-hidden="true">{i + 1}</span>
+                <div className={s.entry}>
+                  <strong>{title}</strong>
+                  {row ? <>
+                    <span>{row.count} ks · {row.size} · {row.area} m²</span>
+                    <small>{row.details}</small>
+                  </> : <strong>Doplňte rozměry a počet kusů.</strong>}
+                  <div className={s.actions}>
+                    <button type="button" aria-label={"Upravit položku " + (i + 1) + ", " + title} onClick={() => select(i)}>Upravit</button>
+                    {!full && row && <button type="button" disabled={!batch} aria-label={"Kopírovat položku " + (i + 1) + ", " + title} onClick={() => add(line)}>Kopírovat</button>}
+                    <button className={s.delete} type="button" aria-label={"Odebrat položku " + (i + 1) + ", " + title} onClick={() => remove(i)}>
+                      <svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" strokeWidth="1.7" fill="none" aria-hidden="true">
+                        <path d="M3 6h18M9 6V3h6v3M5.5 6l1 15h11l1-15M10 10v7m4-7v7"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </li>;
+            })}
+          </ol>}
+          <div className={s.total} tabIndex={-1} id="plachta-celkem">
             <h3 className="sr-only">Souhrn zakázky</h3>
             <div aria-live="polite" aria-atomic="true">
-              {order ? <>
+              {batch && order ? <>
                 <dl className={s.figures}>
-                  <div><dt>Počet</dt><dd>{order.count.toLocaleString("cs-CZ")} ks</dd></div>
-                  <div><dt>Tisk celkem</dt><dd>{order.area} m²</dd></div>
-                  {config.finish === "oka" && <div><dt>Lem celkem</dt><dd>{order.hem} m</dd></div>}
+                  <div><dt>Počet</dt><dd>{batch.count.toLocaleString("cs-CZ")} ks</dd></div>
+                  <div><dt>Tisk celkem</dt><dd>{batch.area} m²</dd></div>
+                  {batch.hasHem && <div><dt>{multi ? "Lem s oky" : "Lem celkem"}</dt><dd>{batch.hem} m</dd></div>}
                 </dl>
-                <p>{order.eyelets
-                  ? `Na jednu plachtu vychází přibližně ${order.eyelets.toLocaleString("cs-CZ")} ${order.eyelets === 4 ? "oka" : "ok"}.`
-                  : config.finish === "tunel" ? "Připište do poptávky průměr tyče a stranu, na které má být tunel."
-                  : config.finish === "oka" ? "Rozestup ok navrhneme podle místa a způsobu uchycení."
-                  : "Pošlete fotku místa. Navrhneme, jak plachtu upevnit."}{" "}
-                  {order.short > 320 ? "Před tiskem vám ukážeme, kudy povedou spoje." :
-                    order.short === 320 ? "U šířky 3,2 m ověříme rezervu na zakončení." : ""}
-                </p>
-              </> : null}
+                {multi ? <p>Rozpis přeneseme do poptávky. Tam můžete doplnit přesné adresy a odkaz na tisková data.</p> :
+                <p>{advice}</p>}
+              </> : <p>{multi ? "U položky " + (firstError + 1) + " zkontrolujte" : "Zkontrolujte"} rozměry a počet kusů.</p>}
             </div>
-            {order ? <RegionalLink className="btn btn--solid btn--lg" prefetch={false} href={order.href}>{label}</RegionalLink>
-              : <CorrectInquiry sectionId="cena" describedBy="chyba-plachty" />}
+            {href ? <RegionalLink className="btn btn--solid btn--lg" prefetch={false} href={href}>{multi ? "Nacenit všechny plachty" : label}</RegionalLink>
+              : firstError === index ? <CorrectInquiry sectionId="cena" describedBy="chyba-plachty" />
+              : <button className="btn btn--solid btn--lg" type="button" onClick={() => select(firstError)}>Opravit položku {firstError + 1}</button>}
           </div>
         </div>
-      </div>
+      </div>}
       <div className={sizes.methods} data-pilot-sequence="reading">
         <div data-pilot-enter>
           <Link className="arrow-link" href="/tiskarna-ostrava"><LinkLabel>Z Opavy do Ostravy i po kraji</LinkLabel></Link>
@@ -142,7 +303,7 @@ export function BannerPrice({ label }: { label: string }) {
         </div>
         <div data-pilot-enter>
           <Link className="arrow-link" href="/pro-agentury"><LinkLabel>Tisk pro agentury a grafická studia</LinkLabel></Link>
-          <p>Chystáte kampaň pro víc poboček? Pošlete PDF a rozpis motivů, kusů a adres. Plachty můžeme doručit přímo vašim klientům v neutrálním balení s vaším dodacím listem.</p>
+          <p>Chystáte stejnou kampaň pro víc poboček? Zkopírujte první položku a upravte město a počet kusů. Plachty můžeme doručit přímo vašim klientům v neutrálním balení s vaším dodacím listem.</p>
         </div>
       </div>
     </section>

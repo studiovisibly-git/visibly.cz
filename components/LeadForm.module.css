@@ -22,6 +22,18 @@
 .review summary { padding-block: 12px; cursor: pointer; font-weight: 600; }
 .review summary span { display: block; margin-top: 4px; font-weight: 400; }
 .review p { margin: 0 0 12px; white-space: pre-wrap; }
+.batch {
+  margin-bottom: 1.3rem;
+  padding-inline: 1rem;
+  border-left: 2px solid var(--ink);
+  background: var(--paper);
+  font-size: var(--fs-small);
+}
+.batch .review { margin: 0; border-top: 0; }
+.batch summary span { font-size: clamp(1.2rem, 2.4vw, 1.7rem); font-weight: 500; letter-spacing: -.025em; }
+.batch > :is(a, span) { display: inline-flex; align-items: center; min-height: 44px; }
+.batch a { font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+.batch > span { color: var(--muted); }
 .summary { margin-top: 28px; }
 .summary dt { margin-top: 18px; font-weight: 700; font-size: 14px; }
 .summary dd { margin: 5px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.45; }

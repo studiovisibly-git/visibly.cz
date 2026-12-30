@@ -38,10 +38,9 @@ function Festival() {
   );
 }
 
-export function BannerPreview({ config, order }: {
-  config: BannerConfig; order: Order | null;
+export function BannerPreview({ config, order, file, setFile }: {
+  config: BannerConfig; order: Order | null; file?: File; setFile: (value: File | undefined) => void;
 }) {
-  const [file, setFile] = useState<File>();
   const [url, setUrl] = useState("");
   const [error, setError] = useState("");
   useEffect(() => {

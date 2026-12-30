@@ -40,7 +40,7 @@ export function withRegion(href: string, city: string | null, purpose?: ReturnTy
   const [beforeHash, hash] = href.split("#");
   const [path, search] = beforeHash.split("?");
   const params = new URLSearchParams(search);
-  if (params.has("lokalita") || params.has("mesto") || params.has("misto") || params.has("realizace")) return href;
+  if (params.has("plachty") || params.has("lokalita") || params.has("mesto") || params.has("misto") || params.has("realizace")) return href;
   if (path === "/kontakt" ? !services.has(params.get("sluzba") ?? "") : !products.has(path)) return href;
   params.set("lokalita", city);
   const service = path === "/kontakt" ? params.get("sluzba") : path.split("/")[2];

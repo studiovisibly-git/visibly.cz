@@ -99,7 +99,7 @@ function readSelection(params: Params): BannerConfig | null {
 }
 
 export function readBannerConfig(params: Params): BannerConfig | null {
-  if (params.has("sluzba")) return null;
+  if (params.has("sluzba") || params.has("plachty")) return null;
   if (!optionKeys.some(key => params.has(key)) && !params.has("pocet")) {
     const example = readBannerExample(params);
     return example ? { ...defaultBanner, ...example } : null;
@@ -122,7 +122,7 @@ function productionBrief(config: BannerConfig) {
 
 export function bannerFields(params: Params) {
   if (single(params, "sluzba") !== "bannery-a-plachty" ||
-      ["produkt", "realizace", "vyber", "predmety", "misto", "polep", "zadani", "kalkulacka", "tiskovina"]
+      ["plachty", "produkt", "realizace", "vyber", "predmety", "misto", "polep", "zadani", "kalkulacka", "tiskovina"]
         .some(key => params.has(key))) return null;
   // Starší odkazy posílaly jen rozměr, počet a případně čtecí vzdálenost.
   // Nepřidáváme k nim materiál ani dokončení, které zákazník nevybral.

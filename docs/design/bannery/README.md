@@ -14,9 +14,19 @@ V galerii Andante jsou skutečné snímky držáku, montáže a výsledku. Dvoji
 
 Nové podklady v [public/images/bannery](../../../public/images/bannery) pocházejí z ImageGen. Referencí pro makrodetaily horkovzdušného svařování a lisu nad kovovým okem byl [vzorek s okem](../../../public/images/technologie/vzorek-oko.webp). Plot, fasáda a lešení jsou čelní fotografie modelových míst bez označení. Vrstva vinylu napodobuje povrch napnutého materiálu. Motiv Letní kino se sází přímo v náhledu. Konkrétní klientské reference používají výhradně původní snímky.
 
-## Souhrn pod formulářem
+## Více rozměrů a poboček v jedné poptávce
 
-Souhrn je součástí sloupce nastavení. Navazuje přímo na předání, případně na volbu Ostravy. Plocha a lem platí pro celou sérii, odhad ok pro jeden kus. U tunelu a individuálního návrhu se délka lemu nezobrazuje. Tlačítko k nacenění vyplní šířku sloupce. Obrázek slouží k porovnání místa, poměru stran a vlastního motivu.
+[Rozpis na počítači](rozpis-pocitac.webp) · [Rozpis na telefonu](rozpis-telefon.webp)
+
+Návštěvník začíná s jednou plachtou. Nad rozpisem zůstává jediný [formulář](../../../app/tisk/bannery-a-plachty/BannerPrice.tsx). Při přidání rozměru začne s prázdnou šířkou a výškou a jedním kusem. Kopie převezme nastavení i náhled aktivní nebo zvolené položky. Po odebrání lze poslední řádek vrátit. Na telefonu se náhled zastaví u poslední volby. Na počítači zůstane vedle rozpisu. Pořadí součtu a tlačítka navazuje na původní souhrn pod formulářem.
+
+[Součet](../../../lib/banner-batch.ts) uvádí počet kusů a plochu celé zakázky. Lem s oky počítáme jen u odpovídajících řádků. Čtyři plachty 200 × 100 cm pro Opavu, dvě 400 × 200 cm s tunelem pro Ostravu a jedna 600 × 300 cm na lešení pro Havířov dávají 7 ks, 42 m² a 42 m lemu s oky. Při neúplném řádku se součet skryje a místo poptávky se nabídne oprava.
+
+[Rozpis](../../../lib/banner-draft.ts) se v rámci stejné záložky přenáší přes sessionStorage. Odkaz obsahuje pouze identifikátor. Názvy poboček zůstávají v prohlížeči až do odeslání poptávky. Obrázky pro náhled se neukládají. Při návratu z kontaktu zákazník znovu uvidí rozměry a volby. Kontaktní formulář odděluje rozpis od volitelné poznámky. Při limitu 15 položek po 48 znacích zbývá v poli se 4 000 znaky prostor pro adresy a další pokyny. Delší seznam lze poslat odkazem.
+
+Ověřeno v místním náhledu v Chromiu a WebKitu včetně předání do kontaktu a simulovaného odeslání. Kontrola zahrnovala přepis údajů dotykem, klávesnici, volbu z Tiskárny Ostrava, návrat po obnovení záložky, neplatný odkaz a rozpis s 15 řádky. [Testy výpočtů](../../../lib/banner-batch.test.mjs) · [Testy přenosu](../../../lib/banner-draft.test.mjs)
+
+## Původní jednoduchý souhrn
 
 Ověřeno v Chromiu při šířkách 320, 390, 768, 820, 1024, 1450 a 1920 px. U vzorku na lešení (6 × 3 m) odpovídají tři kusy ploše 54 m² a 54 m lemu. Po přepnutí na tunel se do kontaktu nepřenáší rozteč ok. V tmavém režimu i při omezení pohybu je zachované pořadí ovládání.
 

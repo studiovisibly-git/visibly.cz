@@ -439,8 +439,12 @@ export function temaListy(pathname: string, selection: string | null) {
   if (pathname === "/tisk/pos-materialy" && selection?.startsWith("/kontakt?sluzba=pos-materialy&pobocky=")) {
     return { ...topic, href: selection, hint: "Rozpis přeneseme do zadání." };
   }
-  if (pathname === "/tisk/bannery-a-plachty" && selection?.startsWith("/kontakt?sluzba=bannery-a-plachty&")) {
-    return { ...topic, href: selection, hint: "Rozměr a počet máte vyplněné." };
+  if (pathname === "/tisk/bannery-a-plachty") {
+    if (selection === "#cena") return { ...topic, href: selection, label: "Doplnit zadání", hint: "Zkontrolujte rozměry a počet kusů." };
+    if (selection?.startsWith("/kontakt?sluzba=bannery-a-plachty&")) {
+      const hint = selection.includes("&plachty=") ? "Rozpis přeneseme do zadání." : "Rozměr a počet máte vyplněné.";
+      return { ...topic, href: selection, hint };
+    }
   }
   if ((pathname === "/tisk/velkoformatovy-tisk" || pathname === "/technologie/rolovy-uv-tisk") &&
       selection?.startsWith("/kontakt?sluzba=velkoformatovy-tisk&")) {
