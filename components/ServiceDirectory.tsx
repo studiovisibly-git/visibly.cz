@@ -38,6 +38,13 @@ export function ServiceDirectory({ title, region, groups, items }: Props) {
                 );
               })}
             </ul>
+            {group.more && (
+              <div className={s.more}>
+                <Link className="btn" href={group.more.href} prefetch={false}>
+                  <LinkLabel arrow={group.more.href.startsWith("#") ? "↓" : "↗"}>{group.more.label}</LinkLabel>
+                </Link>
+              </div>
+            )}
           </div>
         ))}
       </div>

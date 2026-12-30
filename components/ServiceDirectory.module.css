@@ -1,5 +1,4 @@
 .directory {
-  margin-top: var(--page-section-space);
   padding-block: clamp(2.75rem, 5vw, 4.5rem);
   scroll-margin-top: 5.5rem;
   --rule: color-mix(in srgb, var(--ink) 16%, transparent);
@@ -7,6 +6,7 @@
   box-shadow: 0 0 0 100vmax var(--surface);
   clip-path: inset(0 -100vmax);
 }
+.directory:not(:first-child) { margin-top: var(--page-section-space); }
 .directory > h2 {
   margin: 0 0 var(--page-title-gap);
   text-align: left;
@@ -50,10 +50,15 @@
 .group { position: relative; container-type: inline-size; min-width: 0; }
 
 /* V jednotlivých skupinách patří snímek i název do téhož odkazu.
-   Pět fotek přes sebe tvoří rozcestník i před prvním najetím. */
+   Do jednoho řádku se vejde až šest překrývajících se fotografií. */
 .groups .group {
-  --diameter: min(25cqw, 6.25rem);
+  --diameter: min(21cqw, 6.25rem);
+  display: flex;
+  flex-direction: column;
 }
+.more { margin-top: auto; padding-top: 1.4rem; }
+.more :global(.btn) { min-height: 2.8rem; height: auto; padding-block: .6rem; }
+.more :global(.arr) { font-size: 1.2em; }
 .group h3 {
   padding-top: calc(var(--diameter) + 1.3rem);
   margin: 0 0 1.15rem;
@@ -67,7 +72,7 @@
   top: 0;
   left: calc(var(--diameter) * .71 * var(--order));
   box-shadow: 0 0 0 3px var(--surface);
-  z-index: calc(6 - var(--order));
+  z-index: calc(7 - var(--order));
 }
 .groups .link:is(:hover, :focus-visible) .photo { z-index: 8; }
 .groups .link:focus-visible .photo { outline: 2px solid currentColor; outline-offset: 3px; }
@@ -91,6 +96,20 @@
 @media (max-width: 1000px) {
   .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (min-width: 661px) and (max-width: 1000px) {
+  /* Když zbývá jediná skupina, vzorky a odkazy sdílejí poslední řádek. */
+  .groups .group:last-child:nth-child(odd) {
+    --diameter: 10cqw;
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: inherit;
+    align-items: center;
+  }
+  .groups .group:last-child:nth-child(odd) .photo {
+    top: calc(50% - var(--diameter) / 2 - 2rem);
+  }
+}
 @media (max-width: 740px) {
   .compact ul { grid-template-columns: minmax(0, 1fr); --diameter: 3.8rem; }
   .compact .link { font-size: 1.19rem; padding-block: .75rem; }
@@ -98,7 +117,7 @@
 }
 @media (max-width: 660px) {
   .groups { grid-template-columns: minmax(0, 1fr); }
-  .groups .group { --diameter: min(22cqw, 5rem); }
+  .groups .group { --diameter: min(20.5cqw, 5rem); }
   .group h3 { padding-top: calc(var(--diameter) + 1rem); margin-bottom: .95rem; }
   .groups .photo { left: calc(var(--diameter) * .76 * var(--order)); }
 }

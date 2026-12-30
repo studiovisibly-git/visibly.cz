@@ -247,10 +247,28 @@
   .index { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.25rem; }
   .index a { font-size: .9rem; }
 }
+:global(.finish-gallery):has(.destination) { scroll-margin-top: 8rem; }
+.pair .destination {
+  display: block;
+  width: 100%;
+  margin-top: 0;
+  align-self: start;
+}
+.destination .mask { aspect-ratio: 3 / 2; }
+.destination .mask img { height: 100%; object-fit: cover; }
+.destination h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5em;
+  margin-top: clamp(14px, 1.6vw, 22px);
+}
+.destination p { max-width: 42ch; }
+.destination:focus-visible { outline-offset: 6px; }
 .pair a.mask { display: block; width: 100%; margin-top: 0; }
 .pair a.mask:focus-visible { outline-offset: -5px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .pair a.mask img { transition: scale .7s var(--ease-out); }
-  .pair a.mask:is(:hover, :focus-visible) img { scale: 1.055; }
+  .pair :is(a.mask, .destination) img { transition: scale .7s var(--ease-out); }
+  .pair :is(a.mask, .destination):is(:hover, :focus-visible) img { scale: 1.055; }
 }

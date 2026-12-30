@@ -274,8 +274,8 @@ const STRANKY: Record<string, Stranka> = {
     photo: "/images/reklamni-plocha-opava.webp",
   },
   "/reklama-ostrava": {
-    label: "Poptat označení provozovny v Ostravě", hint: "Pomůže fotka místa.",
-    photo: "/images/realizace-rezani-betonu-hero-optimized.jpg",
+    label: "Poptat reklamu pro Ostravu", hint: "Co chystáte a na kdy?",
+    photo: "/images/realizace-rezani-betonu-brand-480.jpg",
   },
   "/reklama": {
     label: "Poptat výrobu reklamy", hint: "Kde vás mají zákazníci najít?",

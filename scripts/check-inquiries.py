@@ -113,6 +113,38 @@ def check_ostrava(page, base):
     expect(form.locator('[name="jmeno"]')).to_be_visible()
 
 
+def check_ostrava_services(page, base):
+    page.goto(base + "/tiskarna-ostrava#dalsi-sluzby")
+    page.locator(".header .nav[data-ready]").wait_for(state="attached")
+    pair = page.locator("#dalsi-sluzby")
+    expect(pair.locator("h2")).to_be_in_viewport(ratio=0.9)
+    expect(pair.locator('a[href="/polepy-ostrava"]')).to_have_count(1)
+    pair.locator('a[href="/reklama-ostrava"]').click()
+    page.locator('.hero a.btn[href*="sluzba=reklama-ostrava"]').click()
+    form = page.locator("form")
+    area = form.locator('[name="oblast"]')
+    description = form.locator('[name="popis"]')
+    expect(area).to_have_value("")
+    expect(description).to_have_value("")
+    area.select_option(label="Více služeb najednou")
+    form.locator('input[name="sluzby"][value^="Tisk"]').check()
+    form.locator('input[name="sluzby"][value^="Logo"]').check()
+    description.fill("Nové logo a 100 plakátů pro pobočku v Ostravě.")
+    form.locator('button[type="submit"]').click()
+    expect(form.locator('[name="jmeno"]')).to_be_visible()
+
+    # Při volbě konkrétního nápisu zůstává specializované zadání.
+    page.goto(base + "/reklama-ostrava#nabidka")
+    page.locator(".header .nav[data-ready]").wait_for(state="attached")
+    page.locator('#nabidka a[href="#rozcestnik"]').click()
+    facade = page.locator("#rozcestnik")
+    facade.locator('label[for="facade-box"]').click()
+    facade.locator('a[href*="oznaceni=box"]').click()
+    expect(area.locator("option:checked")).to_have_text("Reklama")
+    assert "Světelný box v Ostravě" in description.input_value()
+    expect(form).to_contain_text("Jak chcete označit provozovnu v Ostravě?")
+
+
 if __name__ == "__main__":
     url = sys.argv[1].rstrip("/") if len(sys.argv) > 1 else "http://localhost:3000"
     if urlparse(url).hostname not in ("localhost", "127.0.0.1", "::1"):
@@ -124,6 +156,7 @@ if __name__ == "__main__":
                                     has_touch=width < 500, locale="cs-CZ", service_workers="block")
             check(page, url)
             check_ostrava(page, url)
+            check_ostrava_services(page, url)
             print(width, "OK")
             page.close()
         browser.close()

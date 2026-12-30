@@ -17,6 +17,17 @@
 }
 @media (min-width: 721px) {
   .service + .service { margin-top: 3rem; }
+
+  /* Odkaz na navazující nabídku se načte i před připnutím fotek.
+     Už tehdy určuje výšku seznamu text, jinak kotva po připnutí odjede. */
+  .list:not([data-ready]):has(+ nav) .service + .service { margin-top: 0; }
+  .list:not([data-ready]):has(+ nav) .preview {
+    align-self: stretch;
+    display: grid;
+    place-items: center;
+    container-type: size;
+  }
+  .list:not([data-ready]):has(+ nav) .disc { width: min(100%, 85cqh); }
 }
 .copy {
   grid-area: 1 / 1;

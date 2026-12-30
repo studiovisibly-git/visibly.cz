@@ -136,20 +136,34 @@ export function ProductIndex({ items }: { items: LinkItem[] }) {
   );
 }
 
-export function PrintPair({ id, title, items, square, linkPhotos }: {
+export function PrintPair({ id, title, intro, items, square, linkPhotos }: {
   id: string;
   title: string;
-  items: { id?: string; src: string; alt: string; title: string; text: string; link?: LinkItem; detail?: string }[];
+  intro?: string;
+  items: ({
+    id?: string; src: string; alt: string; title: string; text: string; detail?: string;
+  } & ({ href: string; link?: never } | { href?: never; link?: LinkItem }))[];
   square?: boolean;
   linkPhotos?: boolean;
 }) {
   return (
-    <section className={`container finish-gallery ${hub.handover}`} id={id} data-pilot-sequence>
-      <SectionHead title={title} circleMotion />
+    <section className={`container finish-gallery ${hub.handover}`} id={id} data-pilot-sequence data-inquiry-clearance={items.some(item => item.href) ? "" : undefined}>
+      <SectionHead title={title} text={intro} circleMotion />
       <div className={`finish-pair ${styles.pair}`}>
         {items.map(item => {
           const photo = <img src={item.src} className={item.detail} width={1280} height={square ? 1280 : 853} loading="lazy" alt={item.alt} />;
           const mask = `finish-mask ${styles.mask}`;
+          if (item.href) {
+            return (
+              <Link className={styles.destination} href={item.href} key={item.href} id={item.id} prefetch={false} aria-label={item.title} data-pilot-edge="">
+                <div className={mask} data-pilot-enter data-pilot-mask>{photo}</div>
+                <div data-pilot-enter>
+                  <h3><LinkLabel>{item.title}</LinkLabel></h3>
+                  <p>{item.text}</p>
+                </div>
+              </Link>
+            );
+          }
           return (
             <figure id={item.id} key={item.title}>
               {linkPhotos && item.link ? (

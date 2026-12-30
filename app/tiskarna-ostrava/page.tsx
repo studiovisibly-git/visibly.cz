@@ -1,8 +1,7 @@
-import { ServiceDirectory } from "@/components/ServiceDirectory";
-import { ostravaServices } from "@/lib/regional-services";
-import { withRegion } from "@/lib/region-order";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { PrintPair } from "@/components/ServiceDetail";
+import { ServiceDirectory } from "@/components/ServiceDirectory";
 import { ServiceGuides } from "@/components/ServiceGuides";
 import { CircleFaq } from "@/components/CircleFaq";
 import { CircleMotion } from "@/components/CircleMotion";
@@ -16,6 +15,8 @@ import { PrintExamples } from "./PrintExamples";
 import local from "./PrintExamples.module.css";
 import { portfolioShots } from "@/lib/portfolio";
 import { poptavkaUrl } from "@/lib/poptavka";
+import { withRegion } from "@/lib/region-order";
+import { ostravaPrint } from "@/lib/regional-services";
 import { ostravaAreaServed, serviceSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 import { ADDRESS_FULL, SITE_URL } from "@/lib/site";
@@ -51,18 +52,18 @@ const products = [
     text: "Na dveře vyřízneme logo podle obrysu. U polepu celé výlohy rozvrhneme grafiku podle rozměrů skel, aby rámy nepřekrývaly písmo.",
     href: "/tisk/samolepky-a-folie",
     cta: { label: "Nacenit fólii", href: withRegion(poptavkaUrl("samolepky-a-folie"), "Ostrava") },
-    more: { label: "Polepy v Ostravě", href: "/polepy-ostrava" },
+    more: { label: "Kdy tisknout a kdy řezat", href: withRegion("/tisk/samolepky-a-folie#varianty", "Ostrava") },
     src: "/images/technologie/polep-na-stribrne-folii.webp",
     alt: "Černé logo opavského bistra BBQ ART s bílým obrysem na stříbrné fólii",
   },
   {
-    title: "Reklamní cedule",
-    text: "Čísla na dveře i ceduli nad vchod vytiskneme přímo na desku. Pro nacenění montáže nám napište, z čeho je zeď a jak vysoko má cedule viset.",
-    href: "/reklama/reklamni-cedule",
-    cta: { label: "Nacenit ceduli", href: withRegion(poptavkaUrl("reklamni-cedule"), "Ostrava") },
-    more: { label: "Výroba reklamy pro Ostravu", href: "/reklama-ostrava" },
-    src: "/images/realizace-ribenhouse-cedulky-optimized.jpg",
-    alt: "Směrová cedule s čísly apartmánů v pražském Riben House",
+    title: "Velké plakáty",
+    text: "Pět plakátů B1 do výloh a dvě stě A2 na výlep? Zadejte oba formáty do jedné poptávky. Papír vybereme podle toho, kde budou plakáty viset.",
+    href: "/tisk/plakaty",
+    cta: { label: "Nacenit plakáty", href: withRegion(poptavkaUrl("plakaty"), "Ostrava") },
+    more: { label: "Vybrat papír na plakáty", href: withRegion("/tisk/plakaty#papir", "Ostrava") },
+    src: "/images/plakaty/serie.webp",
+    alt: "Dvě série koncertních plakátů v oranžové a modré barvě",
   },
 ];
 
@@ -119,7 +120,7 @@ export default function TiskarnaOstravaPage() {
         lines={["Tiskárna ", "pro Ostravu"]}
         lead="Jednu plachtu na plot i celou kampaň pro síť prodejen vytiskneme v Opavě. Do Ostravy tisk přivezeme, po domluvě zavěsíme bannery nebo polepíme výlohy."
         inquiry={inquiry}
-        scrollLabel="Všechny služby"
+        scrollLabel="Nabídka tisku"
         scrollHref="#nabidka"
         hint="Pro nacenění stačí rozměr, počet kusů a místo dodání."
       >
@@ -145,12 +146,31 @@ export default function TiskarnaOstravaPage() {
         <ServiceGuide
           title="Velkoplošný tisk pro Ostravu"
           items={products.map(item => ({ ...item, href: withRegion(item.href, "Ostrava") }))}
-          directory={<ServiceDirectory title="Tisk, polepy, reklama i grafika pro Ostravu" groups={ostravaServices} />}
+          directory={<ServiceDirectory title="Co pro vás vytiskneme?" groups={ostravaPrint} />}
           advice={<>Měníte akci každý měsíc?<br /><span className={print.sample}>Pošlete nám rozpis první série a termíny dalších výměn. Napište, které rozměry zůstávají stejné a kde se mění i počet kusů.</span></>}
           inquiry={inquiry}
           secondary={{ label: "Ověřit rozměr", href: `${largeFormat}#rozmer` }}
         />
       </div>
+
+      <PrintPair id="dalsi-sluzby" title="Potřebujete víc než tisk?"
+        intro="Od návrhu loga přes polep firemních aut až po světelný nápis nad provozovnou. Všechno vyřešíte s jedním týmem."
+        items={[
+          {
+            title: "Polepy pro Ostravu",
+            href: "/polepy-ostrava",
+            text: "Výlohu zaměříme a polepíme přímo u vás. O auto nebo dodávku se postaráme v naší dílně v Opavě.",
+            src: "/images/realizace-ps-green-polep-optimized.jpg",
+            alt: "Polep pick-upu PS GREEN s motivem stromů přes zadní blatník",
+          },
+          {
+            title: "Reklama pro Ostravu",
+            href: "/reklama-ostrava",
+            text: "Navrhneme logo i web a stejný styl přeneseme do výlohy, na fasádu i na stěnu za recepcí.",
+            src: "/images/realizace-ribenhouse-montaz-optimized.jpg",
+            alt: "Montáž plastických písmen na stěnu v pražském Riben House",
+          },
+        ]} />
 
       <WorkStrip items={references} />
 
@@ -202,8 +222,8 @@ export default function TiskarnaOstravaPage() {
         }),
         hasOfferCatalog: {
           "@type": "OfferCatalog",
-          name: "Tisk, polepy, reklama a grafika pro Ostravu",
-          itemListElement: ostravaServices.flatMap(group => group.items).map(item => ({
+          name: "Tiskové služby pro Ostravu",
+          itemListElement: ostravaPrint.flatMap(group => group.items).map(item => ({
             "@type": "Offer",
             itemOffered: { "@type": "Service", name: item.label, url: `${SITE_URL}${item.href}` },
           })),

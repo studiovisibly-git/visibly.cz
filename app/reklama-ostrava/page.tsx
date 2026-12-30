@@ -1,5 +1,3 @@
-import { ServiceDirectory } from "@/components/ServiceDirectory";
-import { ostravaAds as offers } from "@/lib/regional-services";
 import Link from "next/link";
 import { CircleMotion } from "@/components/CircleMotion";
 import { LinkLabel } from "@/components/LinkLabel";
@@ -7,17 +5,20 @@ import { OstravaFacade } from "@/components/OstravaFacade";
 import { PhotoViews } from "@/components/PhotoViews";
 import { LocalOpening, RegionalQuestions } from "@/components/RegionalPage";
 import { FinalCta, SectionHead } from "@/components/Sections";
+import { ServiceDirectory } from "@/components/ServiceDirectory";
 import hub from "@/components/ServiceHub.module.css";
 import { poptavkaUrl } from "@/lib/poptavka";
+import { ostravaServices } from "@/lib/regional-services";
 import { buildMetadata } from "@/lib/seo";
 
 const path = "/reklama-ostrava";
-const description = "Reklamní cedule, světelná reklama a 3D loga pro Ostravu. Porovnejte tři nápisy na stejné fasádě ve dne i večer. Zaměření a montáž přímo u vás.";
-const inquiry = { label: "Poptat označení provozovny v Ostravě", href: poptavkaUrl("reklama-ostrava") };
-const image = "/images/realizace-rezani-betonu-hero-optimized.jpg";
+const description = "Reklama pro Ostravu od návrhu loga a webu po tisk, polepy a světelné nápisy. Vyrábíme v Opavě. Výlohu i fasádu zaměříme a reklamu namontujeme u vás.";
+const inquiry = { label: "Poptat reklamu pro Ostravu", href: poptavkaUrl("reklama-ostrava") };
+const image = "/images/realizace-rezani-betonu-brand-optimized.jpg";
+const offers = ostravaServices.flatMap(group => group.items);
 
 export const metadata = buildMetadata({
-  title: "Reklama Ostrava – cedule, světelná reklama a 3D loga | Visibly",
+  title: "Reklama Ostrava – výroba reklamy, polepy a tisk | Visibly",
   description, path, image,
 });
 
@@ -28,6 +29,10 @@ const views = [
 ];
 
 const faq = [
+  {
+    q: "Můžu poptat logo, web i reklamu na provozovnu společně?",
+    a: "Ano. V poptávce zvolte „Více služeb najednou“ a napište nám, kdy otevíráte. Grafické studio připraví logo, barvy a písmo pro web i tisk. Zatímco budeme chystat web, můžeme už v Ostravě zaměřit výlohu a místo pro nápis.",
+  },
   {
     q: "Kolik stojí výroba a montáž reklamy v Ostravě?",
     a: "Menší cedule s tiskem vychází na několik tisíc korun. U světelného boxu začíná výroba ve vyšších jednotkách tisíc, u prosvětlených 3D písmen v desítkách tisíc korun. Dopravu a montáž spočítáme podle adresy, výšky a přístupu k fasádě.",
@@ -54,19 +59,20 @@ export default function ReklamaOstrava() {
   return (
     <CircleMotion className={hub.page}>
       <LocalOpening path={path} crumb="Reklama Ostrava" project="rezani-betonu" image={image}
-        alt="Černá reklamní cedule Řezání betonu na distančních úchytech v Opavě"
+        alt="Vizuální identita firmy Řezání betonu na tiskovinách, ceduli a firemní dodávce"
         lines={["Reklama ", "pro Ostravu"]}
-        lead="Najdou vás zákazníci už z protější zastávky? A až se setmí? V Ostravě zaměříme vchod, v Opavě vyrobíme ceduli, světelný box nebo 3D logo a přijedeme ho namontovat."
-        inquiry={inquiry} scrollLabel="Porovnat nápisy"
-        hint="Pošlete fotku z odstupu, městskou část a připište, jestli chcete i montáž." />
+        lead="Otevíráte v Ostravě? Navrhneme logo i web, vytiskneme plakáty a polepíme výlohu. Světelný nápis vyrobíme v naší dílně v Opavě a přijedeme ho namontovat."
+        inquiry={inquiry} scrollLabel="Vybrat službu" scrollHref="#nabidka"
+        hint="Do jedné poptávky můžete spojit víc služeb." />
 
-      <div id="sluzby">
-        <section className={`container ${hub.guide}`} id="rozcestnik" data-pilot-sequence="reading">
-          <h2 className="h2" data-pilot-enter="heading">Tři nápisy na stejné fasádě</h2>
-          <OstravaFacade />
-          <ServiceDirectory title="Reklamní výroba pro Ostravu" items={offers} />
-        </section>
+      <div id="sluzby" className="container">
+        <ServiceDirectory title="Tisk, polepy, reklama i grafika pro Ostravu" groups={ostravaServices} />
       </div>
+
+      <section className={`container ${hub.guide} ${hub.handover}`} id="rozcestnik" data-pilot-sequence="reading">
+        <h2 className="h2" data-pilot-enter="heading">Tři nápisy na stejné fasádě</h2>
+        <OstravaFacade />
+      </section>
 
       <section className={hub.caseStudy} id="realizace" data-inquiry-clearance="">
         <div className={`container ${hub.caseGrid}`} data-pilot-sequence="reading">
@@ -107,9 +113,9 @@ export default function ReklamaOstrava() {
           { label: "Jaký materiál na reklamní ceduli", href: "/pruvodce/jaky-material-na-reklamni-ceduli" },
           { label: "Přímý tisk na desku, nebo polep?", href: "/pruvodce/uv-tisk-na-desku-nebo-polep" },
           { label: "Vyzkoušet čitelnost nápisu z dálky", href: "/pruvodce/velikost-pisma-na-banner" },
-        ]} name="Výroba a montáž reklamy pro Ostravu" title="Cena, světlo a montáž" />
-      <FinalCta circleMotion title="Kde vás mají najít?"
-        text="Vyfoťte vchod ze směru, odkud chodí zákazníci. Přidejte odkaz na fotku, adresu v Ostravě, přibližný rozměr a termín otevření. Napište, jestli chcete i montáž."
+        ]} name="Reklamní služby pro Ostravu" title="Návrh, cena a montáž" />
+      <FinalCta circleMotion title="Co chystáte v Ostravě?"
+        text="Napište, co potřebujete a na kdy. Máte už logo nebo fotku provozovny? Přidejte odkaz. Navrhneme postup a každou část zakázky naceníme zvlášť."
         cta={inquiry} secondary={{ label: "Prohlédnout realizace", href: "/realizace" }} />
     </CircleMotion>
   );

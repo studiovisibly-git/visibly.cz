@@ -243,6 +243,9 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
     bundle?.find(item => OBLASTI[item.key] === value)?.label ?? guidance[value].label;
   const sourceLabel = bundle ? "Firemní sada" : sluzba?.label;
 
+  // Z ostravského rozcestníku známe pouze zdroj. Konkrétní službu určí až volba nápisu na fasádě.
+  const fromDirectory = slug === "reklama-ostrava" && region?.kind !== "oznaceni";
+
   /* Katalog má přednost: ví o zakázce víc než jméno stránky. */
   const predvyplneno = produkt
     ? {
@@ -250,7 +253,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
         popis: "",
         zdroj: "Katalog MALFINI",
       }
-    : { oblast: bundle ? MULTIPLE : sluzba?.oblast ?? "", popis: "", zdroj: sourceLabel };
+    : { oblast: bundle ? MULTIPLE : fromDirectory ? "" : sluzba?.oblast ?? "", popis: "", zdroj: sourceLabel };
 
   const oblast = oblastRucne ?? predvyplneno.oblast;
   // Sdílíme kontakt, ale ne parametry zakázky. Při prvním výběru
@@ -306,7 +309,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const isPos = pos !== null && oblast === OBLASTI.tisk;
   const isPaperPrint = isPoster || isFlyer || isStationery;
   const printItem = isStationery ? params.get("tiskovina") : null;
-  const localSign = slug === "reklama-ostrava" && oblast === OBLASTI.reklama;
+  const localSign = region?.kind === "oznaceni" && oblast === OBLASTI.reklama;
   const localWrap = slug === "polepy-ostrava" && oblast === OBLASTI.polep;
   const vehicleSlug = region?.kind === "auto" ? "polepy-aut" : region?.kind === "dodavka" ? "polepy-dodavek" : slug;
   const vehicle = !project && !produkt && !isTextile && oblast === OBLASTI.polep
@@ -314,7 +317,7 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const isStorefront = (storefront !== null || region?.kind === "vyloha") && oblast === OBLASTI.polep;
   const objects = isObjectPrint ? objectDescription(params.get("predmety")) : "";
   const selection = oblast === OBLASTI.tisk ? large ?? sticker ?? poster ?? flyer ?? stationery ?? pos : isStorefront ? storefront : null;
-  const localBrief = region && (localWrap || (localSign && region.kind === "oznaceni") || region.kind === "misto") ? region.description : "";
+  const localBrief = region && (localWrap || localSign || region.kind === "misto") ? region.description : "";
   const finishing = isPoster || printItem === "vizitky" || (isSticker && sticker) ? finishingBrief(params) : "";
   const initialBrief = objects || vehicle?.description || selection?.description || brief?.description || predvyplneno.popis;
   const purpose = region && oblast === OBLASTI.tisk ? printPurpose(params) : null;
