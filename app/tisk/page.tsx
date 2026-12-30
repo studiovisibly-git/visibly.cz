@@ -4,7 +4,7 @@ import { CircleMotion } from "@/components/CircleMotion";
 import { ServiceGuides } from "@/components/ServiceGuides";
 import { CircleFaq } from "@/components/CircleFaq";
 import { JsonLd } from "@/components/JsonLd";
-import { LazyVideo } from "@/components/LazyVideo";
+import { PrintConfigLink } from "./PrintConfigLink";
 import { LinkLabel } from "@/components/LinkLabel";
 import { PhotoViews } from "@/components/PhotoViews";
 import { FinalCta, SectionHead } from "@/components/Sections";
@@ -15,39 +15,40 @@ import { poptavkaUrl } from "@/lib/poptavka";
 import { serviceSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 import { ADDRESS_FULL, MAPS_URL, SITE_URL } from "@/lib/site";
+import { PrintExamples } from "./PrintExamples";
+import { PrintFilm } from "./PrintFilm";
 import print from "./tisk-overview.module.css";
 
 const path = "/tisk";
 const description =
-  "V Opavě tiskneme bannery, samolepky, plakáty i firemní tiskoviny. Potiskneme také vaše předměty od jednoho kusu. Vyberte si výrobek a požádejte o cenu.";
-const press = "/images/technologie/solvent-pohled-ze-stroje.webp";
+  "Velkoplošný tisk v Opavě od plachet a fólií po desky. Tiskneme i plakáty, letáky a vizitky. Zadejte rozměry a počet kusů. Dodáme do Ostravy i celého kraje.";
 const inquiry = { label: "Nacenit tisk", href: poptavkaUrl("tisk") };
 
 export const metadata = buildMetadata({
-  title: "Tisk v Opavě – velkoformát, bannery a tiskoviny | Visibly",
+  title: "Tisk v Opavě – velkoplošný tisk a tiskoviny | Visibly",
   description,
   path,
-  image: press,
+  image: "/images/rolovy-uv/stroj.webp",
 });
 
 const products = [
   {
     title: "Velkoformátový tisk",
     slug: "velkoformatovy-tisk",
-    text: "Fólii přes celou výlohu tiskneme z role, ceduli přímo na desku. Podle rozměrů a fotky místa vám doporučíme materiál.",
+    text: "Vejde se motiv na roli v jednom kuse? Zadejte rozměry a materiál. Uvidíte celkovou plochu i to, kudy by vedly spoje.",
     label: "Nacenit velkoformát",
     src: "/images/realizace-reformlab-polep-optimized.jpg",
     alt: "Velkoformátová fotografie přes výlohu studia ReformLab",
-    more: { label: "Výloha ReformLab", href: "/realizace/reformlab" },
+    more: { label: "Spočítat plochu a dělení", href: "/tisk/velkoformatovy-tisk#rozmer" },
   },
   {
     title: "Bannery a plachty",
     slug: "bannery-a-plachty",
-    text: "Na plot se hodí plachta s kovovými oky, na tyč plachta s tunelem. Kde hodně fouká, doporučíme prodyšnou síťovinu.",
+    text: "Na plot se hodí plachta s kovovými oky, na tyč plachta s tunelem. Na větrná místa doporučíme prodyšnou síťovinu.",
     label: "Nacenit banner",
     src: "/images/realizace-andante-hero-optimized.jpg",
     alt: "Jedenáctimetrový svislý banner hotelu Andante na nároží domu",
-    more: { label: "11 m pro hotel Andante", href: "/realizace/hotel-andante" },
+    more: { label: "Zadat rozměry a pobočky", href: "/tisk/bannery-a-plachty#cena" },
   },
   {
     title: "Samolepky a fólie",
@@ -56,13 +57,14 @@ const products = [
     label: "Nacenit samolepky",
     src: "/images/technologie/polep-na-stribrne-folii.webp",
     alt: "Černé logo BBQ ART na stříbrné fólii",
-    more: { label: "Polepy s montáží", href: "/polepy" },
+    more: { label: "Zadat motivy a počty kusů", href: "/tisk/samolepky-a-folie#serie" },
   },
   {
     title: "Potisk předmětů",
     slug: "potisk-predmetu",
     text: "Logo na propisky a svinovací metry, čísla na cedulky nebo lesklý vzor na matné víko. Tiskneme přímo na předmět, včetně bílé barvy a čirého laku.",
     label: "Nacenit potisk předmětů",
+    more: { label: "Vybrat předmět k potisku", href: "/tisk/potisk-predmetu#varianty" },
     src: "/images/potisk-predmetu-metry.webp",
     alt: "Stejné logo na modrém krytu svinovacího metru a na boku bílého skládacího metru",
   },
@@ -107,8 +109,9 @@ const products = [
     slug: "roll-upy",
     text: "Na veletrh vám připravíme roll-up i s konstrukcí a přepravní taškou. Máte už vlastní stojan? Vyměníme v něm jen banner.",
     label: "Nacenit roll-up",
-    src: "/images/visibly-service-tisk-optimized.jpg",
-    alt: "Velkoformátová tiskárna Epson při tisku loga na roli",
+    more: { label: "Vybrat šířku a konstrukci", href: "/tisk/roll-upy#vyber" },
+    src: "/images/rollupy/galerie.webp",
+    alt: "Roll-up s horským motivem u okna galerie",
   },
   {
     title: "Billboardy a citylighty",
@@ -117,7 +120,7 @@ const products = [
     label: "Nacenit tisk",
     src: "/images/billboardy/detail.webp",
     alt: "Detail barevného peří na plakátu s modrou rubovou stranou",
-    more: { label: "Vyzkoušet čitelnost", href: "/tisk/billboardy-a-citylighty#citelnost" },
+    more: { label: "Zadat reklamní plochy", href: "/tisk/billboardy-a-citylighty#zadani" },
   },
   {
     title: "POS materiály",
@@ -144,12 +147,20 @@ const products = [
 })).sort(byMenuOrder(path));
 
 const views = [
-  { id: "arch", label: "Arch", src: "/images/realizace-bbqart-samolepky-optimized.jpg", alt: "Kulaté věrnostní body BBQ ART ve dvou barvách na společném archu" },
-  { id: "karta", label: "Kartička", src: "/images/realizace-bbqart-vernostni-optimized.jpg", alt: "Obě strany věrnostní kartičky s pěti místy pro samolepky" },
-  { id: "bistro", label: "Food truck", src: "/images/realizace-bbqart-hero-optimized.jpg", alt: "Zrcadlový food truck opavského bistra BBQ ART" },
+  { id: "fasada", label: "Fasáda", src: "/images/realizace-andante-hero-optimized.jpg", alt: "Jedenáct metrů vysoký banner přes několik pater hotelu Andante v Praze" },
+  { id: "sklo", label: "Výloha", src: "/images/realizace-reformlab-polep-optimized.jpg", alt: "Tmavá výloha brněnského studia ReformLab s fotografií cvičící ženy a šipkou ke vstupu" },
+  { id: "karta", label: "Kartička", src: "/images/realizace-bbqart-vernostni-optimized.jpg", alt: "Obě strany věrnostní kartičky BBQ ART s pěti místy na samolepky" },
 ];
 
 const faq = [
+  {
+    q: "Vytisknete plachtu 6 × 3 m v jednom kuse?",
+    a: "Ano, pokud se třímetrová strana i s rezervou na lem vejde na vybranou roli. Na Agfě tiskneme do šířky 3,2 m. Delší strana plachty vede po délce role. U větší plachty předem navrhneme umístění spojů tak, aby co nejméně zasáhly do loga a textu.",
+  },
+  {
+    q: "Můžu poptat tisk pro více poboček najednou?",
+    a: "Ano. U bannerů přidejte pro každou pobočku samostatnou položku s rozměrem a počtem kusů. Pokud k plachtám potřebujete i další výrobky, připište je do poptávky. U každé adresy uveďte, kam tisk doručit a kde ho máme i namontovat.",
+  },
   {
     q: "Co ovlivňuje cenu tisku?",
     a: "U plachty počítáme plochu a způsob zavěšení. U vizitek záleží na papíru, počtu kusů i na tom, jestli tiskneme na jednu stranu, nebo na obě. Pokud zvažujete dvě množství, napište nám obě. Ceny porovnáte ještě před objednávkou.",
@@ -176,32 +187,29 @@ const faq = [
   },
 ];
 
-function PrintExample() {
+function PrintProjects() {
   return (
-    <section className={styles.caseStudy} id="bbq-art" aria-labelledby="vyroba">
+    <section className={`${styles.caseStudy} ${print.projects}`} id="realizace" aria-labelledby="vyroba">
       <div className={`container ${styles.caseGrid}`} data-pilot-sequence="reading">
-        <h2 className="h2" data-pilot-enter="heading" id="vyroba">Od archu k hotové samolepce</h2>
-        <PhotoViews
-          name="bbq"
-          legend="Věrnostní kartičky pro opavské bistro BBQ ART"
-          views={views}
-          initial="arch"
-          project={{ label: "Projekt BBQ ART", href: "/realizace/bbq-art" }}
-        />
+        <h2 className="h2" data-pilot-enter="heading" id="vyroba">Od fasády po kartičku</h2>
+        <PhotoViews name="tisk" legend="Tři ukázky naší práce od banneru po věrnostní kartičku"
+          views={views} initial="fasada" />
         <div className={styles.caseText}>
-          <p data-pilot-enter>Pro opavský food truck BBQ ART jsme vytiskli věrnostní kartičky a samolepky. Hosté sbírají body na burger zdarma. Obsluha potřebuje každý bod rychle sloupnout a nalepit.</p>
           <dl>
             <div data-pilot-enter>
-              <dt>Pět míst na kartičce</dt>
-              <dd>Průměr samolepky jsme přizpůsobili políčku. Host na první pohled vidí, kolik bodů mu ještě chybí.</dd>
+              <dt><Link className="arrow-link" href="/realizace/hotel-andante"><LinkLabel>Banner pro hotel Andante</LinkLabel></Link></dt>
+              <dd>Hosté měli hotel poznat už z kraje pražské ulice. Název jsme vysázeli shora dolů na 11 m vysokou plachtu. Držák jsme vyrobili na míru fasádě a banner zavěsili z lešení za provozu hotelu.</dd>
             </div>
             <div data-pilot-enter>
-              <dt>Řez po obvodu</dt>
-              <dd>Kolečka jsme vyřízli tak, aby podklad zůstal vcelku. U výdejního okénka tak obsluze stačí jeden arch na všechny body.</dd>
+              <dt><Link className="arrow-link" href="/realizace/reformlab"><LinkLabel>Výloha studia ReformLab</LinkLabel></Link></dt>
+              <dd>Do brněnského studia pilates se vchází z druhé strany. Na výlohu do pasáže jsme proto vedle velké fotografie přidali šipku ke vchodu a QR kód pro rezervaci lekce.</dd>
+            </div>
+            <div data-pilot-enter id="bbq-art">
+              <dt><Link className="arrow-link" href="/realizace/bbq-art"><LinkLabel>Kartičky pro BBQ ART</LinkLabel></Link></dt>
+              <dd>V opavském bistru sbírají hosté pět bodů na burger zdarma. Samolepky jsme vyřízli přesně na velikost políček. Podklad zůstal vcelku, takže obsluha snadno sloupne jeden bod po druhém.</dd>
             </div>
           </dl>
-          <div className={styles.actions} data-inline-inquiry="" data-pilot-enter>
-            <Link className="btn btn--solid" href={poptavkaUrl("samolepky-a-folie")}>Nacenit samolepky</Link>
+          <div className={styles.actions} data-pilot-enter>
             <Link className="arrow-link" href="/technologie/rezaci-ploter"><LinkLabel>Jak řežeme podle tvaru</LinkLabel></Link>
           </div>
         </div>
@@ -212,41 +220,32 @@ function PrintExample() {
 
 export default function TiskPage() {
   return (
-    <CircleMotion className={styles.page}>
+    <CircleMotion className={`${styles.page} ${print.overview}`}>
       <Breadcrumbs items={[{ label: "Tisk", href: path }]} />
       <ServiceOpening
         eyebrow="Tiskárna v Opavě"
-        lines={["Co potřebujete ", "vytisknout?"]}
-        lead={<>Od <Link href="/tisk/potisk-predmetu" className={print.objects}>potisku propisek a metrů</Link> po jedenáctimetrový banner. Tisk si vyzvednete v Opavě nebo ho dodáme do Ostravy i dalších měst v kraji.</>}
+        lines={["Tisk od vizitek ", "po billboardy"]}
+        lead={<>V Opavě tiskneme plachty široké až 3,2 m, fólie na výlohy i cedule. <Link href="/tisk/velkoformatovy-tisk" className={print.inline}>Velkoplošný tisk</Link> dodáme i s montáží do Ostravy a celého kraje.</>}
         inquiry={inquiry}
-        scrollLabel="Vybrat výrobek"
-        hint="Pro cenu stačí rozměr, počet kusů a město."
+        scrollLabel="Všechny výrobky"
+        hint={<span className={print.shortcuts}>
+          <PrintConfigLink className="arrow-link" href="/tisk/velkoformatovy-tisk#rozmer"><LinkLabel>Ověřit rozměr</LinkLabel></PrintConfigLink>
+          <PrintConfigLink className="arrow-link" href="/tisk/bannery-a-plachty#cena"><LinkLabel>Sestavit plachtu</LinkLabel></PrintConfigLink>
+        </span>}
       >
-        <div data-pilot-enter className={`hero__example ${styles.example}`}>
-          <div className={styles.sticker}>
-            <div className="media media--circle">
-              <LazyVideo
-                src="/video/epson-tisk-mini.mp4"
-                webm="/video/technologie/solvent-tisk-v-pohybu.webm"
-                poster={press}
-                label="Pohled do velkoformátové tiskárny během tisku na roli"
-                toggle
-              />
-            </div>
-          </div>
-          <Link className={`arrow-link ${styles.caption}`} href="/technologie/solventni-tisk"><LinkLabel>Tisk z role</LinkLabel></Link>
-        </div>
+        <PrintFilm />
       </ServiceOpening>
 
+      <PrintExamples />
       <ServiceGuide
         title="Tisk podle použití"
         detailLabel="Detail výrobku"
         items={products}
-        advice={<>Jak může vypadat poptávka?<br /><span className={print.sample}>„Potřebujeme dvě plachty 3 × 1 m na plot v Ostravě. Máme logo a fotku plotu. Kolik budou stát i s dopravou?“</span></>}
+        advice={<>Nevíte, který materiál vybrat?<br /><span className={print.note}>Pošlete nám fotku místa a přibližné rozměry. Podle povrchu, počasí a doby použití vám doporučíme materiál i uchycení.</span></>}
         inquiry={inquiry}
         secondary={{ label: "Tisk pro agentury a grafiky", href: "/pro-agentury" }}
       />
-      <PrintExample />
+      <PrintProjects />
 
       <section id="podklady" className={`container ${styles.questions}`} data-pilot-sequence="reading">
         <div className={print.files} data-pilot-sequence="reading">
@@ -272,7 +271,7 @@ export default function TiskPage() {
           </div>
           <div data-pilot-enter>
             <h3>V Ostravě a okolí</h3>
-            <p>Podklady pošlete online a náhled schválíte na dálku. Do poptávky přidejte místo a datum předání. Dodání domluvíme po celém Moravskoslezském kraji.</p>
+            <p>Podklady pošlete online a náhled schválíte na dálku. Do poptávky přidejte místo a datum předání. Pokud potřebujete montáž, přiložte i fotku místa. Zakázky rozvážíme po celém <Link href="/moravskoslezsky-kraj" className={print.inline}>Moravskoslezském kraji</Link>.</p>
             <Link className="arrow-link" href="/tiskarna-ostrava"><LinkLabel>Jak dodáváme tisk do Ostravy</LinkLabel></Link>
           </div>
         </div>
