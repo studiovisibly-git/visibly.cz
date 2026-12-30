@@ -73,7 +73,8 @@ export function BannerPreview({ config, order, file, setFile }: {
         )}
       </div>
       <figcaption className={s.legend}>
-        <span>{!order ? "Doplňte platné rozměry a počet kusů." : tiny ? "Tento formát se v náhledu nedá dobře zobrazit." :
+        <span>{!config.width && !config.height ? "Náhled po zadání rozměrů" :
+          !order ? "Doplňte platné rozměry a počet kusů." : tiny ? "Tento formát se v náhledu nedá dobře zobrazit." :
           `Náhled · ${order.size}`}</span>
         <label className={s.upload}>
           <input type="file" title="JPG, PNG nebo WebP do 15 MB. Obrázek zůstane ve vašem prohlížeči." accept="image/jpeg,image/png,image/webp" onChange={event => {

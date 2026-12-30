@@ -220,6 +220,14 @@
   padding-block: .35rem; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line);
   font-weight: 700; font-size: clamp(1.15rem, 1.6vw, 1.45rem); letter-spacing: -.025em;
 }
+.position[data-addition] {
+  background: var(--ink); color: var(--paper); border-color: var(--ink);
+  padding: .65rem clamp(.75rem, 1.4vw, 1.25rem); gap: .5rem; line-height: 1.25;
+}
+.position[data-addition] button { color: inherit; }
+.position small {
+  display: block; margin-top: .2rem; font-size: var(--fs-small); font-weight: 500; letter-spacing: 0;
+}
 .branch { display: block; margin-block: 1.15rem; }
 .branch:first-child { margin-top: 0; }
 .branch > span { font-size: clamp(1.05rem, 1.4vw, 1.25rem); font-weight: 700; }
@@ -293,7 +301,8 @@
   .delete:hover { background-color: var(--line); border-radius: 50%; }
 }
 @media (max-width: 800px) {
-  .tools, .recap, .total { scroll-margin-top: 4.5rem; }
+  .configurator .planner .tools { scroll-margin-block-start: 5.125rem; }
+  .recap, .total { scroll-margin-top: 4.5rem; }
   .position { padding: 0; }
   .fields .branch:first-child { margin-bottom: .95rem; }
   .samples { justify-content: space-between; }

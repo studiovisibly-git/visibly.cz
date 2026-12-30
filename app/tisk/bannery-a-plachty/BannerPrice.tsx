@@ -62,6 +62,7 @@ export function BannerPrice({ label }: { label: string }) {
   const [lines, setLines] = useState<Item[]>([{ id: 0, config: defaultBanner, branch: "" }]);
   const nextId = useRef(1);
   const [index, setIndex] = useState(0);
+  const [addition, setAddition] = useState<"new" | "copy">();
   const [removed, setRemoved] = useState<{ line: Item; index: number }>();
   const [edited, setEdited] = useState(false);
   const [expired, setExpired] = useState(false);
@@ -123,8 +124,9 @@ export function BannerPrice({ label }: { label: string }) {
   }
   const change = (values: Partial<BannerConfig>) => patch({ config: { ...config, ...values } });
 
-  function select(position: number) {
+  function select(position: number, mode?: "new" | "copy") {
     setIndex(position);
+    setAddition(mode);
     jump("plachta-editor");
   }
 
@@ -133,11 +135,12 @@ export function BannerPrice({ label }: { label: string }) {
     const line = source ?? { config: { ...defaultBanner, width: "", height: "" }, branch: "" };
     update([...lines, { ...line, id: nextId.current++ }], true);
     setRemoved(undefined);
-    select(lines.length);
+    select(lines.length, source ? "copy" : "new");
   }
 
   function remove(position: number) {
     if (!multi) return;
+    setAddition(undefined);
     setRemoved({ line: lines[position], index: position });
     update(lines.filter((_, i) => i !== position));
     setIndex(position < index ? index - 1 : Math.min(index, lines.length - 2));
@@ -183,9 +186,15 @@ export function BannerPrice({ label }: { label: string }) {
           {citiesByRegion.flatMap(region => region.cities.map(city => <option key={city} value={city} />))}
         </datalist>
         <div className={s.planner}>
-          <div className={s.tools} id="plachta-editor" tabIndex={-1} role="group" aria-label={"Plachta " + (index + 1)} data-pilot-enter>
-            {multi && <div className={s.position}>
-              <span aria-live="polite">Položka {index + 1} / {lines.length}</span>
+          <div className={s.tools} id="plachta-editor" tabIndex={-1} role="group" aria-labelledby={multi ? "plachta-pozice" : "cena-title"} data-pilot-enter>
+            {multi && <div className={s.position} data-addition={addition}>
+              <span id="plachta-pozice">
+                {addition ? <>
+                  Přidáváte {index + 1}. položku
+                  <small>{addition === "copy" ? "Zkopírovali jsme nastavení." :
+                    index === 1 ? "První už je v rozpisu." : "Předchozí už jsou v rozpisu."}</small>
+                </> : <>Položka {index + 1} / {lines.length}</>}
+              </span>
               <button type="button" onClick={() => jump("plachta-rozpis")}>K rozpisu ↓</button>
             </div>}
             <div className={s.samples}>
@@ -207,13 +216,13 @@ export function BannerPrice({ label }: { label: string }) {
             <div className={s.dimensions}>
               {fields.map(([name, title]) =>
                 <label key={name}>{title}
-                  <input inputMode={name === "quantity" ? "numeric" : "decimal"} value={config[name]} autoComplete="off" placeholder={name === "width" ? "200" : "100"}
+                  <input inputMode={name === "quantity" ? "numeric" : "decimal"} value={config[name]} autoComplete="off" placeholder={addition === "new" ? "—" : name === "width" ? "200" : "100"}
                     aria-invalid={errors[name]} aria-describedby={invalid === name ? "chyba-plachty" : undefined}
                     onFocus={e => selectValue(e.currentTarget)}
                     onChange={e => change({ [name]: e.target.value })} />
                 </label>)}
             </div>
-            {invalid && <p className={s.error} id="chyba-plachty" role="alert">
+            {invalid && <p className={s.error} id="chyba-plachty" role={!config.width && !config.height ? undefined : "alert"}>
               {!config.width && !config.height ? "Vyberte příklad nebo zadejte vlastní rozměry." : invalid === "quantity" ? "Počet kusů zadejte celým číslem od 1 do 9 999."
                 : (invalid === "width" ? "Šířku" : "Výšku") + " zadejte od 0,1 do 99 999,9 cm s nejvýš jedním desetinným místem."}
             </p>}
