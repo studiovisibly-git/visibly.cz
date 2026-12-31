@@ -53,8 +53,6 @@
 .sample:is(:hover, :focus-visible) :global(.btn)::before { transform: translate(-50%, -28%); }
 .sample:focus-visible { outline-offset: .375rem; }
 
-.overview [data-service-copy] a:global(.arrow-link) { color: var(--ink); }
-
 .production {
   display: grid;
   grid-template-columns: var(--spread);

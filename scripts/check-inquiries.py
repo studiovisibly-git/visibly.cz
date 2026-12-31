@@ -111,6 +111,22 @@ def check_print(page, base):
         expect(quantity).to_have_value("7")
 
 
+def check_polepy(page, base):
+    page.goto(base + "/polepy")
+    items = page.locator("#rozcestnik [data-service]")
+    expect(items).to_have_count(5)
+    for slug, anchor in (("polepy-aut", "varianty"), ("polepy-dodavek", "varianty"),
+                         ("polepy-vyloh", "varianty"), ("interierove-polepy", "zadani"),
+                         ("rezana-grafika", "cena")):
+        path = "/polepy/" + slug
+        item = items.filter(has=page.locator(f'a[data-preview][href="{path}"]'))
+        expect(item.locator("a:has(h3)")).to_have_attribute("href", path)
+        expect(item.locator("a[data-inquiry]")).to_have_attribute("href", f"/kontakt?sluzba={slug}#poptavka")
+        expect(item.get_by_role("link", name="Konfigurátor")).to_have_attribute("href", f"{path}#{anchor}")
+    expect(items.locator('a[href="/polepy-ostrava"]')).to_be_visible()
+    expect(items.locator('a[href="/polepy/interierove-polepy#soukromi"]')).to_be_visible()
+
+
 def check_ostrava(page, base):
     # Stejné zachycení požadavků jako při kontrole krajské stránky.
     page.goto(base + "/tiskarna-ostrava#zakazky")
@@ -184,6 +200,7 @@ if __name__ == "__main__":
                                     has_touch=width < 500, locale="cs-CZ", service_workers="block")
             check(page, url)
             check_print(page, url)
+            check_polepy(page, url)
             check_ostrava(page, url)
             check_ostrava_services(page, url)
             print(width, "OK")

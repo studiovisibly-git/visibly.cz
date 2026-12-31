@@ -41,7 +41,7 @@ const products = [
     label: "Nacenit velkoformát",
     src: "/images/realizace-reformlab-polep-optimized.jpg",
     alt: "Velkoformátová fotografie přes výlohu studia ReformLab",
-    more: { label: "Konfigurátor velkoformátu", href: "/tisk/velkoformatovy-tisk#rozmer" },
+    configurator: { label: "Konfigurátor velkoformátu", href: "/tisk/velkoformatovy-tisk#rozmer" },
   },
   {
     title: "Bannery a plachty",
@@ -50,7 +50,7 @@ const products = [
     label: "Nacenit banner",
     src: "/images/realizace-andante-hero-optimized.jpg",
     alt: "Jedenáctimetrový svislý banner hotelu Andante na nároží domu",
-    more: { label: "Konfigurátor bannerů", href: "/tisk/bannery-a-plachty#cena" },
+    configurator: { label: "Konfigurátor bannerů", href: "/tisk/bannery-a-plachty#cena" },
   },
   {
     title: "Samolepky a fólie",
@@ -59,14 +59,14 @@ const products = [
     label: "Nacenit samolepky",
     src: "/images/technologie/polep-na-stribrne-folii.webp",
     alt: "Černé logo BBQ ART na stříbrné fólii",
-    more: { label: "Konfigurátor samolepek", href: "/tisk/samolepky-a-folie#serie" },
+    configurator: { label: "Konfigurátor samolepek", href: "/tisk/samolepky-a-folie#serie" },
   },
   {
     title: "Potisk předmětů",
     slug: "potisk-predmetu",
     text: "Logo na propisky a svinovací metry, čísla na cedulky nebo lesklý vzor na matné víko. Tiskneme přímo na předmět, včetně bílé barvy a čirého laku.",
     label: "Nacenit potisk předmětů",
-    more: { label: "Konfigurátor potisku", href: "/tisk/potisk-predmetu#varianty" },
+    configurator: { label: "Konfigurátor potisku", href: "/tisk/potisk-predmetu#varianty" },
     src: "/images/potisk-predmetu-metry.webp",
     alt: "Stejné logo na modrém krytu svinovacího metru a na boku bílého skládacího metru",
   },
@@ -77,7 +77,7 @@ const products = [
     label: "Nacenit plakáty",
     src: "/images/plakaty/serie.webp",
     alt: "Dvě série jazzových plakátů pro Opavu a Ostravu",
-    more: { label: "Konfigurátor plakátů", href: "/tisk/plakaty#formaty" },
+    configurator: { label: "Konfigurátor plakátů", href: "/tisk/plakaty#formaty" },
   },
   {
     title: "Letáky",
@@ -86,7 +86,7 @@ const products = [
     label: "Nacenit letáky",
     src: "/images/letaky/serie.webp",
     alt: "Dvě série letáků na trhy v Ostravě a Opavě",
-    more: { label: "Konfigurátor letáků", href: "/tisk/letaky#skladani" },
+    configurator: { label: "Konfigurátor letáků", href: "/tisk/letaky#skladani" },
   },
   {
     title: "Tiskoviny",
@@ -95,7 +95,7 @@ const products = [
     label: "Nacenit tiskoviny",
     src: "/images/tiskoviny/vizitky.webp",
     alt: "Tmavě zelené vizitky s lesklým detailem",
-    more: { label: "Konfigurátor vizitek", href: "/tisk/tiskoviny#vizitky" },
+    configurator: { label: "Konfigurátor vizitek", href: "/tisk/tiskoviny#vizitky" },
   },
   {
     title: "Tisk tapet",
@@ -104,14 +104,14 @@ const products = [
     label: "Nacenit tapetu",
     src: "/images/tapety/detail.webp",
     alt: "Návrh květinové tapety na dvou rozvinutých pruzích",
-    more: { label: "Konfigurátor tapet", href: "/tisk/tapety#navrh" },
+    configurator: { label: "Konfigurátor tapet", href: "/tisk/tapety#navrh" },
   },
   {
     title: "Roll-upy",
     slug: "roll-upy",
     text: "Na veletrh vám připravíme roll-up i s konstrukcí a přepravní taškou. Máte už vlastní stojan? Vyměníme v něm jen banner.",
     label: "Nacenit roll-up",
-    more: { label: "Konfigurátor roll-upů", href: "/tisk/roll-upy#vyber" },
+    configurator: { label: "Konfigurátor roll-upů", href: "/tisk/roll-upy#vyber" },
     src: "/images/rollupy/galerie.webp",
     alt: "Roll-up s horským motivem u okna galerie",
   },
@@ -122,7 +122,7 @@ const products = [
     label: "Nacenit tisk",
     src: "/images/billboardy/detail.webp",
     alt: "Detail barevného peří na plakátu s modrou rubovou stranou",
-    more: { label: "Konfigurátor ploch", href: "/tisk/billboardy-a-citylighty#zadani" },
+    configurator: { label: "Konfigurátor ploch", href: "/tisk/billboardy-a-citylighty#zadani" },
   },
   {
     title: "POS materiály",
@@ -131,14 +131,14 @@ const products = [
     label: "Nacenit POS materiály",
     src: "/images/pos/regal.webp",
     alt: "Kulatý žlutý wobbler na hraně regálu s limonádami",
-    more: { label: "Konfigurátor POS sady", href: "/tisk/pos-materialy#sada" },
+    configurator: { label: "Konfigurátor POS sady", href: "/tisk/pos-materialy#sada" },
   },
   {
     title: "Tisk fotoobrazů",
     slug: "tisk-fotoobrazu",
     text: "Plátno na rámu, nebo fotka do rámu? Porovnejte obě provedení na stěně a zkontrolujte výřez i rozlišení vlastní fotky.",
     label: "Nacenit fotoobraz",
-    more: { label: "Konfigurátor fotoobrazů", href: "/tisk/tisk-fotoobrazu#zadani" },
+    configurator: { label: "Konfigurátor fotoobrazů", href: "/tisk/tisk-fotoobrazu#zadani" },
     src: "/images/realizace-andante-fotoobrazy-optimized.jpg",
     alt: "Dva fotoobrazy nad postelí v pokoji hotelu Andante",
   },
@@ -247,7 +247,7 @@ function PrintProjects() {
 
 export default function TiskPage() {
   return (
-    <CircleMotion className={`${styles.page} ${print.overview}`}>
+    <CircleMotion className={styles.page}>
       <Breadcrumbs items={[{ label: "Tisk", href: path }]} />
       <ServiceOpening
         eyebrow="Tiskárna v Opavě"

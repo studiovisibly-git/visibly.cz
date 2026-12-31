@@ -93,6 +93,7 @@
 }
 .inquiry { display: flex; grid-area: 2 / 2; line-height: 1.25; }
 .extra:global(.arrow-link) { grid-column: 1 / -1; margin-top: .5rem; font-size: var(--fs-small); color: var(--muted); }
+.configurator:global(.arrow-link) { margin-top: 1rem; color: var(--ink); }
 .inquiry, .extra :global(.link-label) {
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -235,6 +236,7 @@
   .detail :global(.btn)::before { display: none; }
   .inquiry { justify-self: end; text-align: right; text-wrap: balance; }
   .extra:global(.arrow-link) { margin-top: 0; min-height: 2.75rem; }
+  .configurator:global(.arrow-link) { margin-top: .5rem; }
   .copy a { scroll-margin-block: 6rem; }
 }
 @media (max-width: 374px) {
