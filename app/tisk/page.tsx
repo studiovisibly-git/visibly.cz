@@ -9,12 +9,14 @@ import { LinkLabel } from "@/components/LinkLabel";
 import { PhotoViews } from "@/components/PhotoViews";
 import { FinalCta, SectionHead } from "@/components/Sections";
 import { ServiceGuide, ServiceOpening } from "@/components/ServiceHub";
+import { ZnackaVyrobce } from "@/components/TechStrip";
 import styles from "@/components/ServiceHub.module.css";
 import { byMenuOrder } from "@/lib/nav";
 import { poptavkaUrl } from "@/lib/poptavka";
 import { serviceSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 import { ADDRESS_FULL, MAPS_URL, SITE_URL } from "@/lib/site";
+import { technologie } from "@/lib/technologie";
 import { PrintExamples } from "./PrintExamples";
 import { PrintFilm } from "./PrintFilm";
 import print from "./tisk-overview.module.css";
@@ -187,6 +189,31 @@ const faq = [
   },
 ];
 
+function PrintProduction() {
+  return (
+    <section id="jak-tiskneme" className={`container ${print.production}`} aria-labelledby="tisk-technologie" data-pilot-sequence="reading">
+      <div>
+        <h2 className="h2" id="tisk-technologie" data-pilot-enter="heading">Jak tiskneme</h2>
+        <p data-pilot-enter>Plachty, fólie a plakáty tiskneme z role. Na desky i drobné předměty, třeba propisky, tiskneme přímo. Samolepky vyřízneme podle obrysu.</p>
+        <PrintConfigLink className="arrow-link" href="/technologie#dokonceni" data-pilot-enter>
+          <LinkLabel>Laminace, termolis a montáž</LinkLabel>
+        </PrintConfigLink>
+      </div>
+      <nav aria-label="Technologie tisku a řezání" data-pilot-sequence="">
+        {technologie.map(({ slug, brand, navLabel, name }) => (
+          <PrintConfigLink key={slug} href={`/technologie/${slug}`} className={print.machine} prefetch={false} data-pilot-enter>
+            <span className={print.maker} data-brand={brand}>
+              {brand && <ZnackaVyrobce brand={brand} decorative />}
+            </span>
+            <LinkLabel>{navLabel}</LinkLabel>
+            <small>{name}</small>
+          </PrintConfigLink>
+        ))}
+      </nav>
+    </section>
+  );
+}
+
 function PrintProjects() {
   return (
     <section className={`${styles.caseStudy} ${print.projects}`} id="realizace" aria-labelledby="vyroba">
@@ -246,6 +273,7 @@ export default function TiskPage() {
         inquiry={inquiry}
         secondary={{ label: "Tisk pro agentury a grafiky", href: "/pro-agentury" }}
       />
+      <PrintProduction />
       <PrintProjects />
 
       <section id="podklady" className={`container ${styles.questions}`} data-pilot-sequence="reading">

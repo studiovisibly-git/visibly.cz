@@ -54,6 +54,54 @@
 .sample:focus-visible { outline-offset: .375rem; }
 
 .overview [data-service-copy] a:global(.arrow-link) { color: var(--ink); }
+
+.production {
+  display: grid;
+  grid-template-columns: var(--spread);
+  gap: 1.5rem var(--page-grid-gap);
+  margin-top: var(--space);
+  scroll-margin-top: 7rem;
+}
+.production p {
+  max-width: 24em;
+  margin-block: 1.25rem .75rem;
+  font-weight: 500;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.production a:global(.arrow-link) { min-height: 2.75rem; align-items: center; }
+.production nav { border-bottom: 1px solid var(--line); }
+.machine {
+  display: grid;
+  grid-template-columns: clamp(5.5rem, 8vw, 7rem) minmax(0, 1fr) auto;
+  gap: .25rem clamp(1rem, 2.5vw, 2.5rem);
+  align-items: center;
+  padding-block: 1rem;
+  border-top: 1px solid var(--line);
+  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+  line-height: 1.2;
+}
+.machine :global(.link-label) { justify-self: start; letter-spacing: -.02em; }
+.machine :global(.arr) { grid-area: 1 / 3 / 3; }
+.machine small { grid-column: 2; font-size: var(--fs-small); color: var(--muted); font-weight: 500; }
+.maker {
+  grid-area: 1 / 1 / 3;
+  display: grid;
+  place-items: center;
+  height: 2.25rem;
+  background: var(--plate);
+  background: light-dark(transparent, var(--plate));
+  border-radius: 3px;
+}
+.maker img { width: 70%; }
+.maker[data-brand="mutoh"] img, .maker[data-brand="roland"] img { width: 86%; }
+@media (max-width: 720px) {
+  .production { grid-template-columns: minmax(0, 1fr); max-width: 30rem; }
+  .machine { grid-template-columns: clamp(4rem, 20vw, 5.5rem) minmax(0, 1fr) auto; column-gap: .75rem; font-size: 1rem; }
+  .machine small { font-size: .875rem; }
+  .maker { height: 1.875rem; }
+}
+
 .projects dt a:global(.arrow-link) { font-size: inherit; min-height: 2.75rem; align-items: center; }
 .projects dl > div { gap: .25rem; padding-block: .875rem 1.35rem; transition: border-color .45s; }
 .projects:has(input[id="tisk-fasada"]:checked) dl > div:nth-child(1),
