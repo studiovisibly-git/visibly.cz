@@ -353,8 +353,9 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const isBoardPrint = !project && slug === "uv-tisk-na-desky" && oblast === OBLASTI.tisk;
   // Zpět do konfigurátoru se vrací jen původní volby. Rozepsané údaje zůstanou v tomto formuláři.
   const noExtras = !data.termin && !data.odkaz && !data.jmeno && !data.firma && !data.email && !data.telefon;
-  const offerPrintEdit = printBrief && oblastRucne === null && popisRucne === null &&
-    data.rozmer === printBrief.rozmer && data.pocet === printBrief.pocet && noExtras;
+  const editable = printBrief ?? bannerBrief ?? sign ?? (oblast === OBLASTI.polep ? storefront : null);
+  const editHref = editable && oblastRucne === null && popisRucne === null &&
+    data.rozmer === editable.rozmer && data.pocet === editable.pocet && noExtras ? editable.editHref : null;
   const isRollPrint = !project && slug === "solventni-tisk" && oblast === OBLASTI.tisk;
   const isObjectPrint = !project && slug === "potisk-predmetu" && oblast === OBLASTI.tisk && !isTextile;
   const isSticker = !project && slug === "samolepky-a-folie" && oblast === OBLASTI.tisk && !isTextile;
@@ -724,8 +725,9 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
               {!batch && !agency && !project && zdroj && !textile && oblast && oblast === predvyplneno.oblast && (
                 <p className="form-prefill">
                   Výběr ze stránky „<strong>{zdroj}</strong>“.{" "}
-                  {offerPrintEdit ? <RegionalLink href={printBrief.editHref} prefetch={false}>
-                    <u>{isBoardPrint ? "Upravit výběr desky" : "Upravit tisk z role"}</u>
+                  {editHref ? <RegionalLink href={editHref} prefetch={false}>
+                    <u>{bannerBrief ? "Upravit plachtu" : sign ? "Upravit ceduli" : storefront ? "Upravit polep výlohy" :
+                      isBoardPrint ? "Upravit výběr desky" : "Upravit tisk z role"}</u>
                   </RegionalLink> : "Oblast můžete změnit."}
                 </p>
               )}

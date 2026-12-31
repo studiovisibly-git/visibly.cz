@@ -62,6 +62,11 @@ export function SignStudy({ children, selected, choose }: {
   useEffect(() => {
     const node = view.current!;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    if (selected !== null && !touched.current) {
+      touched.current = true;
+      stop();
+      draw(selected);
+    }
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.intersectionRatio < .55) return;
       observer.disconnect();

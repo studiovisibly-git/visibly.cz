@@ -145,6 +145,37 @@ def check_ostrava_services(page, base):
     expect(form).to_contain_text("Jak chcete označit provozovnu v Ostravě?")
 
 
+def check_print(page, base):
+    examples = [
+        ("/tisk/bannery-a-plachty", "cena", "Tisk", "2", "300 × 100 cm", ("oky", "Ostravě", "dopravy")),
+        ("/polepy/polepy-vyloh", "cena", "Polep", "2", "200 × 100 cm", ("Tištěná fólie", "Matná laminace", "montáže")),
+        ("/reklama/reklamni-cedule", "zadani", "Reklama", "5", "120 × 80 cm", ("Dibond", "UV tisk", "3 mm", "odběr v Opavě")),
+    ]
+    for path, anchor, area, initial, size, details in examples:
+        page.goto(base + "/tisk")
+        page.locator(".header .nav[data-ready]").wait_for(state="attached")
+        page.locator(f'#velkoplosny-tisk article a[href^="{path}?"][href$="#{anchor}"]').click()
+        editor = page.locator("#" + anchor)
+        count = editor.locator('input[inputmode="numeric"]')
+        expect(count).to_have_value(initial)
+        count.fill("7")
+        slug = path.rsplit("/", 1)[1]
+        inquiry = editor.locator(f'a.btn[href^="/kontakt?sluzba={slug}&"]')
+        edited = inquiry.get_attribute("href")
+        inquiry.click()
+
+        form = page.locator("form")
+        expect(form.locator('[name="oblast"] option:checked')).to_have_text(area)
+        expect(form.locator('[name="rozmer"]')).to_have_value(size)
+        expect(form.locator('[name="pocet"]')).to_have_value("7")
+        description = form.locator('[name="popis"]').input_value()
+        assert all(text in description for text in details), description
+
+        form.locator(f'.form-prefill a[href^="{path}?"][href$="#{anchor}"]').click()
+        expect(count).to_have_value("7")
+        expect(inquiry).to_have_attribute("href", edited)
+
+
 if __name__ == "__main__":
     url = sys.argv[1].rstrip("/") if len(sys.argv) > 1 else "http://localhost:3000"
     if urlparse(url).hostname not in ("localhost", "127.0.0.1", "::1"):
@@ -157,6 +188,7 @@ if __name__ == "__main__":
             check(page, url)
             check_ostrava(page, url)
             check_ostrava_services(page, url)
+            check_print(page, url)
             print(width, "OK")
             page.close()
         browser.close()
