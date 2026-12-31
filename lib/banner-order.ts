@@ -134,7 +134,6 @@ export function bannerFields(params: Params) {
   const distance = bannerDistance(params);
   return {
     rozmer: size.size, pocet: String(size.count),
-    editHref: config ? bannerConfigHref(config) : null,
     description: (config ? productionBrief(config) : "") + (distance ? `Nápis má být čitelný ze vzdálenosti ${distance} m.\n` : ""),
     question: config ? "Co máme na plachtu vytisknout?" : "Kam banner pověsíte?",
     hint: config

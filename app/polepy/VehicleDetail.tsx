@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ProjectCover } from "@/app/realizace/[slug]/ProjectCover";
 import { ProjectGallery } from "@/app/realizace/[slug]/ProjectGallery";
 import project from "@/app/realizace/[slug]/project.module.css";
-import { ConfigLink } from "@/components/ConfigLink";
 import { LinkLabel } from "@/components/LinkLabel";
 import { SectionHead, WorkCard } from "@/components/Sections";
 import { ProductIndex, ServiceDetail } from "@/components/ServiceDetail";
@@ -51,7 +50,7 @@ function Comparison({ page, quote }: { page: VehicleDetailPage; quote: LinkItem 
         <p>{van
           ? "U dodávky záleží na délce a výšce vozu, počtu oken i členitosti dveří. U flotily spočítáme každý typ zvlášť."
           : "Cenu mění typ fólie i tvar karoserie. Přes zrcátka a prolisy lepíme déle než na rovné dveře."} Návrh grafiky a odstranění starého polepu naceníme podle rozsahu.</p>
-        <ConfigLink className="arrow-link" href="/pruvodce/kolik-stoji-polep-auta#kalkulacka"><LinkLabel>Kalkulačka ceny polepu</LinkLabel></ConfigLink>
+        <Link className="arrow-link" href="/pruvodce/kolik-stoji-polep-auta"><LinkLabel>Kalkulačka ceny polepu</LinkLabel></Link>
       </div>
     </section>
   );

@@ -17,25 +17,3 @@
   .privacy { align-items: start; flex-direction: column; }
   .privacy > div { max-width: none; }
 }
-
-.note { font-weight: 500; }
-.calculator { border-top: 1px solid var(--line); padding-top: 1.25rem; }
-.calculator a {
-  display: grid;
-  grid-template-columns: 1fr 35%;
-  align-items: center;
-  gap: 1rem;
-}
-.calculator img { display: block; width: 100%; height: auto; }
-.calculator h4 { font-size: clamp(1.25rem, 1.7vw, 1.5rem); line-height: 1.15; letter-spacing: -.025em; }
-.calculator p { margin: .5rem 0 1rem; text-wrap: pretty; font-size: var(--fs-small); line-height: 1.4; font-weight: 500; }
-.calculator :global(.btn) { min-height: 2.75rem; }
-.calculator a:is(:hover, :focus-visible) :global(.btn) { color: var(--btn-active-text); }
-.calculator a:is(:hover, :focus-visible) :global(.btn)::before { transform: translate(-50%, -28%); }
-@media (max-width: 960px) {
-  .calculator a { grid-template-columns: 1fr; gap: .75rem; }
-  .calculator a > div { display: contents; }
-  .calculator p { margin: 0; }
-  .calculator img { width: 60%; max-width: 13rem; }
-  .calculator :global(.btn) { order: 1; justify-self: start; }
-}

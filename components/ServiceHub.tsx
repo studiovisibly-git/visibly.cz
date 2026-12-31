@@ -16,7 +16,7 @@ type OpeningProps = {
   inquiry: LinkItem;
   scrollLabel: string;
   scrollHref?: string;
-  hint?: ReactNode;
+  hint: ReactNode;
   children: ReactNode;
 };
 
@@ -32,7 +32,7 @@ export function ServiceOpening({ eyebrow, lines, lead, inquiry, scrollLabel, scr
           <InquiryButton {...inquiry} />
           <ScrollCta href={scrollHref}>{scrollLabel}</ScrollCta>
         </div>
-        {hint && <p className={`hero__hint ${styles.hint}`} data-pilot-enter>{hint}</p>}
+        <p className={`hero__hint ${styles.hint}`} data-pilot-enter>{hint}</p>
       </div>
       {children}
     </section>

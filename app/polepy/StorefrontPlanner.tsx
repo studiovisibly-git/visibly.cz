@@ -1,19 +1,14 @@
 "use client";
 
+import Link from "next/link";
 import { RegionalLink } from "@/components/RegionalLink";
 import { useEffect, useRef, useState } from "react";
 import { LinkLabel } from "@/components/LinkLabel";
 import { SectionHead } from "@/components/Sections";
 import hub from "@/components/ServiceHub.module.css";
-import sheet from "@/components/SheetFields.module.css";
 import sizes from "@/components/SizeStudy.module.css";
 import { registerProductInquiry } from "@/lib/product-inquiry";
-import { epsonPrint, rollLayout } from "@/lib/roll-layout";
-import { solventDeliveries, solventFinishes } from "@/lib/solvent-order";
-import {
-  filmLabels, MAX_PANE_GROUPS, paneValue, printStorefrontHref, readStorefrontConfig, storefrontInquiry,
-  type Film, type PaneInput, type StorefrontOptions,
-} from "@/lib/storefront";
+import { filmLabels, MAX_PANE_GROUPS, paneValue, storefrontInquiry, type Film, type PaneInput } from "@/lib/storefront";
 import type { LinkItem } from "@/lib/types";
 import { StorefrontPreview } from "./StorefrontPreview";
 import styles from "./storefront.module.css";
@@ -25,17 +20,17 @@ const films: { id: Film; text: string }[] = [
   { id: "perforovana", text: "Přes dírkovanou fólii One Way Vision vidíte ven. Po rozsvícení může být vidět i dovnitř." },
 ];
 
-function FilmSelection({ film, onChange, href, bare, onCompare }: {
+function FilmSelection({ film, onChange, href }: {
   film: Film | null;
   onChange: (choice: Film | null) => void;
   href: string;
-  bare: boolean;
-  onCompare: () => void;
 }) {
+  const [bare, setBare] = useState(false);
   const comparison = useRef<HTMLDivElement>(null);
 
   function choose(id: Film | null) {
     onChange(id);
+    setBare(false);
     // Na telefonu jsou volby až pod sklem. Po výběru ukažme výsledek i ovládání.
     const panel = comparison.current;
     if (!panel || !window.matchMedia("(max-width: 800px)").matches) return;
@@ -49,7 +44,7 @@ function FilmSelection({ film, onChange, href, bare, onCompare }: {
       <SectionHead circleMotion title="Jak bude výloha vypadat z ulice?"
         text="Na výloze kavárny si vyzkoušejte čtyři fólie ve dne i po setmění." />
       <div ref={comparison} className={styles.comparison} data-pilot-controls="">
-        <StorefrontPreview film={film} bare={bare} onCompare={onCompare} />
+        <StorefrontPreview film={film} bare={bare} onCompare={() => setBare(!bare)} />
         <div className={styles.options} role="group" aria-label="Fólie pro náhled a poptávku">
           {films.map(({ id, text }) => (
             <button type="button" key={id} data-pilot-enter aria-pressed={film === id} onClick={() => choose(film === id && !bare ? null : id)}>
@@ -66,7 +61,7 @@ function FilmSelection({ film, onChange, href, bare, onCompare }: {
             : bare ? "Výloha bez polepu" : "V ukázce kombinujeme řezané logo a mléčný pruh."}
         </p>
         <div>
-          <a className="arrow-link" href="#cena"><LinkLabel arrow="↓">Zadat rozměry</LinkLabel></a>
+          <Link className="arrow-link" href="#cena"><LinkLabel arrow="↓">Zadat rozměry</LinkLabel></Link>
           <RegionalLink className="btn btn--solid" prefetch={false} href={href}>Poptat polep</RegionalLink>
         </div>
       </div>
@@ -82,51 +77,11 @@ const fields = [
 
 const blankPane = { width: "", height: "", count: "1" };
 
-function RollNotes({ panes }: { panes: PaneInput[] }) {
-  const rows = panes.filter(pane => pane.width && pane.height);
-  return (
-    <div className={styles.roll}>
-      {rows.map((pane, index) => {
-        const { panels, vertical, atLimit } = rollLayout(
-          paneValue("width", pane.width), paneValue("height", pane.height), Number(pane.count), epsonPrint,
-        );
-        return <p key={index}>
-          {rows.length > 1 && <>{pane.width} × {pane.height} cm · </>}
-          {panels === 1 ? "Fólie na každé sklo se vejde na roli v jednom kuse."
-            : <>Na jedno sklo potřebujeme alespoň {panels} {panels < 5 ? "díly" : "dílů"}.{" "}
-              Fólii rozdělíme {vertical ? "svisle" : "vodorovně"}.</>}
-          {atLimit && " Na přesahy už nezbývá rezerva."}
-        </p>;
-      })}
-      <p>Počítáme se šířkou tisku {epsonPrint.widthMm / 10} cm. Přesahy ověříme před výrobou.</p>
-    </div>
-  );
-}
-
 export function StorefrontPlanner({ quote }: { quote: LinkItem }) {
   const [film, setFilm] = useState<Film | null>(null);
-  const [bare, setBare] = useState(false);
-  const [finish, setFinish] = useState<StorefrontOptions["finish"]>("poradit");
-  const [delivery, setDelivery] = useState<StorefrontOptions["delivery"]>();
-  const [prefilled, setPrefilled] = useState<"sample" | "order" | null>(null);
   const [panes, setPanes] = useState([{ ...blankPane, key: 0 }]);
   const nextId = useRef(1);
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const config = readStorefrontConfig(params);
-    if (!config) return;
-    const sample = new URL(printStorefrontHref, window.location.origin).searchParams;
-    setPrefilled([...sample].every(([key, value]) => params.get(key) === value) ? "sample" : "order");
-    setFilm(config.film);
-    setFinish(config.finish ?? "poradit");
-    setDelivery(config.delivery);
-    if (config.panes.length) {
-      setPanes(config.panes.map((pane, key) => ({ ...pane, key })));
-      nextId.current = config.panes.length;
-    }
-  }, []);
-
-  const order = storefrontInquiry(film, panes, { finish, delivery });
+  const order = storefrontInquiry(film, panes);
   const selected = order.href !== quote.href ? order.href : null;
   useEffect(() => {
     if (selected) return registerProductInquiry(selected);
@@ -136,40 +91,18 @@ export function StorefrontPlanner({ quote }: { quote: LinkItem }) {
     setPanes(current => current.map(item => item.key === key ? { ...item, [field]: value } : item));
   }
 
-  function chooseFilm(next: Film | null) {
-    setBare(false);
-    setFilm(next);
-  }
-
   return (
     <div data-inquiry-clearance="">
-      <FilmSelection film={film} onChange={chooseFilm} bare={bare} onCompare={() => setBare(!bare)} href={order.href} />
+      <FilmSelection film={film} onChange={setFilm} href={order.href} />
       <section className={`container ${hub.handover}`} id="cena" data-pilot-sequence="reading">
-        <SectionHead circleMotion title={prefilled ? "Upravte polep výlohy" : "Kolik stojí polep výlohy?"}
-          eyebrow={prefilled === "sample" ? "Vzorová zakázka z přehledu tisku" : undefined} />
-        <div className={styles.calculator} data-pilot-controls="">
+        <SectionHead circleMotion title="Kolik stojí polep výlohy?" />
+        <div className={styles.calculator}>
           <div data-pilot-enter>
-            <h3>Fólie a předání</h3>
-            <label className={sheet.stock}>Druh fólie
-              <select name="folie" value={film ?? ""} onChange={e => chooseFilm(e.target.value as Film || null)}>
-                <option value="">Nechám si poradit</option>
-                {films.map(({ id }) => <option key={id} value={id}>{filmLabels[id]}</option>)}
-              </select>
-            </label>
-            {film === "tistena" && <label className={sheet.stock}>Laminace
-              <select name="laminace" value={finish} onChange={e => setFinish(e.target.value as StorefrontOptions["finish"])}>
-                {Object.entries(solventFinishes).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
-              </select>
-            </label>}
-            <label className={sheet.stock}>Předání
-              <select name="predani" value={delivery ?? ""} onChange={e => setDelivery(e.target.value as StorefrontOptions["delivery"] || undefined)}>
-                <option value="">Domluvíme se</option>
-                {Object.entries(solventDeliveries).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
-              </select>
-            </label>
-            <a className={`arrow-link ${styles.compare}`} href="#varianty"><LinkLabel arrow="↑">Porovnat fólie ve dne i večer</LinkLabel></a>
+            <h3>Co se počítá do ceny</h3>
+            <p>Dvě skla o rozměrech 120 × 200 cm mají dohromady 4,8 m². Když na obě nalepíme jen 60 cm vysoký pruh, pokryjeme 1,44 m².</p>
+            <p>U tištěné fólie rozhoduje plocha, u řezaného loga také počet drobných detailů. Do nabídky zahrneme přípravu grafiky, výrobu, cestu a montáž. Cenu ovlivní i přístup ke sklu a sundání staré reklamy.</p>
           </div>
-          <div className={styles.dimensions} data-pilot-enter>
+          <div data-pilot-enter>
             <h3>Spočítejte plochu skel</h3>
             <p>Změřte sklo bez rámu. Stejně velká skla stačí zadat jednou a upravit počet.</p>
             {panes.map((pane, index) => (
@@ -179,7 +112,7 @@ export function StorefrontPlanner({ quote }: { quote: LinkItem }) {
                 {fields.map(({ name, label, example }) => (
                   <label key={name}>{label}
                     <input inputMode={name === "count" ? "numeric" : "decimal"} autoComplete="off"
-                      autoFocus={pane.key > 0 && !pane.width && name === "width"}
+                      autoFocus={pane.key > 0 && name === "width"}
                       aria-invalid={order.invalid.includes(index) && !paneValue(name, pane[name])}
                       placeholder={example} value={pane[name]}
                       onFocus={event => event.currentTarget.select()}
@@ -202,17 +135,12 @@ export function StorefrontPlanner({ quote }: { quote: LinkItem }) {
                 {order.invalid.length > 0 ? <p id="rozmer-chyba">Doplňte oba rozměry od 1 do 999 cm s nejvýš jedním desetinným místem a celý počet od 1 do 999. Neúplný rozpis se do poptávky nepřenese.</p>
                   : order.area ? <h3>Plocha skel {order.area} m² · {order.count} ks</h3>
                     : <p>Neznáte rozměry? Stačí poslat fotku.</p>}
-                {film === "tistena" && order.area && <RollNotes panes={panes} />}
+                {film && <p>Vybraná varianta · {filmLabels[film]}</p>}
               </div>
               <RegionalLink className="btn btn--solid btn--lg" href={order.href} prefetch={false}>
                 {order.invalid.length ? "Poptat bez rozměrů" : quote.label}
               </RegionalLink>
             </div>
-          </div>
-          <div data-pilot-enter>
-            <h3>Co se počítá do ceny</h3>
-            {!prefilled && <p>Dvě skla o rozměrech 120 × 200 cm mají dohromady 4,8 m². Když na obě nalepíme jen 60 cm vysoký pruh, pokryjeme 1,44 m².</p>}
-            <p>U tištěné fólie rozhoduje plocha, u řezaného loga také počet drobných detailů. Do nabídky zahrneme přípravu grafiky, výrobu, cestu a montáž. Cenu ovlivní i přístup ke sklu a sundání staré reklamy.</p>
           </div>
         </div>
       </section>

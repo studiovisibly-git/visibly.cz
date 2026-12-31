@@ -71,17 +71,9 @@
 }
 .calculator {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  row-gap: 2rem;
   align-items: start;
   max-width: 68rem;
   margin-inline: auto;
-}
-.compare { margin-top: 1rem; min-height: 44px; }
-.roll { margin-top: .75rem; font-size: var(--fs-small); }
-.roll p:last-child { color: var(--muted); }
-@media (min-width: 801px) {
-  .calculator { grid-template-rows: auto 1fr; }
-  .dimensions { grid-area: 1 / 2 / 3 / 3; }
 }
 .calculator p { margin-top: 1rem; }
 .calculator .fields {
@@ -114,6 +106,7 @@
   .options .name { width: 100%; }
   .description { font-size: .9375rem; line-height: 1.35; }
   .choice { max-width: 36rem; margin-inline: auto; margin-top: .75rem; }
+  .calculator { row-gap: 2rem; }
   .calculator p { max-width: none; }
   .calculator .fields { gap: .85rem; }
 }

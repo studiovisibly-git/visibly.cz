@@ -1,5 +1,16 @@
 .inline { text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
 .inline:hover { text-decoration-thickness: 2px; }
+.shortcuts { display: flex; flex-wrap: wrap; gap: .25rem clamp(1rem, 2vw, 2rem); color: var(--ink); }
+.shortcuts a:global(.arrow-link), .series a:global(.arrow-link) {
+  font-size: var(--fs-small);
+  min-height: 2.75rem;
+  align-items: center;
+}
+.shortcuts :global(.link-label), .series :global(.arrow-link .link-label) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .24em;
+}
 .note { font-weight: 500; text-wrap: pretty; }
 
 /* Příklady jsou jeden pás vzorků. Součty a odkazy na úpravu leží na společné ose. */
@@ -42,43 +53,7 @@
 .sample:is(:hover, :focus-visible) :global(.btn)::before { transform: translate(-50%, -28%); }
 .sample:focus-visible { outline-offset: .375rem; }
 
-.check {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: .25rem 1.5rem;
-  flex-wrap: wrap;
-  margin-top: clamp(2rem, 3vw, 3rem);
-  padding-block: 1.25rem;
-  border-block: 1px solid var(--line);
-}
-.check p, .production p { line-height: 1.45; font-weight: 500; text-wrap: pretty; }
-.check a, .production a { align-items: center; min-height: 2.75rem; }
-.check :global(.link-label) {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: .24em;
-}
-
-.production {
-  scroll-margin-top: 7rem;
-  margin-top: var(--space);
-  display: grid;
-  grid-template-columns: var(--spread);
-  gap: 1.5rem var(--page-grid-gap);
-}
-.production p { max-width: 31rem; }
-.production nav { display: grid; margin-top: 1.5rem; }
-.production a:global(.arrow-link) {
-  grid-template-columns: minmax(0, 1fr) auto;
-  width: 100%;
-  border-top: 1px solid var(--line);
-  padding-block: 1.125rem;
-  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
-  letter-spacing: -.015em;
-}
-.production :global(.link-label) { justify-self: start; }
-
+.overview [data-service-copy] a:global(.arrow-link) { color: var(--ink); }
 .projects dt a:global(.arrow-link) { font-size: inherit; min-height: 2.75rem; align-items: center; }
 .projects dl > div { gap: .25rem; padding-block: .875rem 1.35rem; transition: border-color .45s; }
 .projects:has(input[id="tisk-fasada"]:checked) dl > div:nth-child(1),
@@ -106,13 +81,15 @@
   .size { font-size: .875rem; }
 }
 @media (max-width: 720px) {
-  .examples, .production { max-width: 30rem; }
-  .production { grid-template-columns: minmax(0, 1fr); }
-  .check { justify-content: flex-start; }
+  .examples { max-width: 30rem; }
   .series { grid-template-columns: 1fr; gap: 2.5rem; }
   .series article { display: block; }
   .sample { display: block; }
   .sample h3 { margin-top: 1.25rem; font-size: 1.75rem; }
   .size { font-size: 1rem; }
   .size strong { font-size: 1.5rem; }
+}
+@media (max-width: 374px) {
+  .shortcuts { gap: .65rem; }
+  .shortcuts a:global(.arrow-link) { font-size: .875rem; }
 }

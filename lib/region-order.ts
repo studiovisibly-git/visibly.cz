@@ -29,14 +29,11 @@ const products = new Set([
   "/technologie/uv-tisk-na-desky", "/technologie/solventni-tisk",
   "/tisk/velkoformatovy-tisk", "/tisk/bannery-a-plachty", "/tisk/samolepky-a-folie",
   "/tisk/letaky", "/tisk/plakaty", "/tisk/pos-materialy", "/tisk/roll-upy", "/tisk/tiskoviny",
-  "/polepy/polepy-aut", "/polepy/polepy-dodavek", "/polepy/polepy-vyloh", "/polepy/interierove-polepy", "/polepy/rezana-grafika",
-  "/reklama/reklamni-cedule",
+  "/polepy/rezana-grafika", "/polepy/polepy-vyloh", "/reklama/reklamni-cedule", "/polepy/polepy-aut", "/polepy/polepy-dodavek",
 ]);
-// Přehledy mají vlastní poptávku. Kalkulačka i rolový UV tisk předávají město konkrétnímu výrobku.
-const paths = new Set([
-  ...products, "/tisk", "/polepy", "/pruvodce/kolik-stoji-polep-auta", "/pro-agentury", "/technologie/rolovy-uv-tisk",
-]);
-const services = new Set(["tisk", "polepy", ...Array.from(products, path => path.split("/")[2])]);
+// Přehled tisku má vlastní obecnou poptávku. Rolový UV tisk pokračuje do velkoformátu.
+const paths = new Set([...products, "/tisk", "/pro-agentury", "/technologie/rolovy-uv-tisk"]);
+const services = new Set(["tisk", ...Array.from(products, path => path.split("/")[2])]);
 
 type Params = Pick<URLSearchParams, "get" | "getAll" | "has">;
 

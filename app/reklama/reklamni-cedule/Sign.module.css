@@ -90,23 +90,19 @@ figure figcaption.caption { position: static; }
 .tools a { display: inline-flex; align-items: center; min-height: 44px; margin-top: .35rem; }
 .caveat { color: var(--muted); font-size: .925rem; max-width: 63ch; }
 .boards { grid-template-columns: repeat(3,minmax(0,1fr)); margin-bottom: 1.45rem; }
-.boards h3, .bill h3 { font-size: var(--fs-project); line-height: 1.14; letter-spacing: -.025em; }
-.boards p, .brief h2 + p { margin-top: .9rem; }
+.boards h3, .bill h3, .brief h3 { font-size: var(--fs-project); line-height: 1.14; letter-spacing: -.025em; }
+.boards p, .brief h3 + p { margin-top: .9rem; }
 .estimate { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(2.5rem, 7vw, 7.5rem); }
-.preview { margin: 0 0 2.5rem; }
-.preview figcaption { display: grid; gap: .55rem; margin-top: 1rem; text-wrap: pretty; line-height: 1.45; }
-.preview figcaption span { font-size: var(--fs-small); font-weight: 500; }
 .bill h2 { max-width: 11em; }
 .bill p { margin-block: 1.6rem 2.6rem; max-width: 43ch; }
 .bill dl { margin: 1rem 0 0; }
 .bill dl > div { display: grid; grid-template-columns: 24% 1fr; gap: .75rem; border-top: 1px solid var(--line); padding-block: 1.1rem; }
 .bill dd { margin: 0; }
 .bill dt { line-height: 1.5; }
-.brief { min-width: 0; max-width: 36rem; }
+.brief { max-width: 36rem; }
 .brief fieldset { margin: 1.45rem 0 0; padding: 0; border: 0; min-width: 0; }
 .brief legend { padding: 0; margin-bottom: .65rem; }
-.brief fieldset div, .dimensions { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .45rem; }
-.brief fieldset :is([data-options="6"],[data-options="3"]) { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.brief fieldset div, .dimensions { display: flex; gap: .45rem; }
 .brief label { position: relative; min-width: 0; flex: 1; }
 .brief input[type=radio] { position: absolute; inset: 0; margin: 0; cursor: pointer; width: 100%; height: 100%; opacity: 0; }
 .brief label span {
@@ -122,14 +118,12 @@ figure figcaption.caption { position: static; }
 .brief input:focus-visible + span, .brief input[type=text]:focus-visible, .tools :focus-visible,
 .example :focus-visible, .photo:focus-visible, .brief button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .brief input:focus-visible + span { outline-color: var(--ink); }
-.dimensions { margin-top: 1.7rem; row-gap: 1rem; }
-.dimensions label { font-size: var(--fs-small); }
+.dimensions { margin-top: 1.7rem; }
 .dimensions input {
   width: 100%; margin-top: .5rem; height: 52px; border-radius: 0; padding: .5rem .85rem;
   font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line);
 }
 .note { font-size: .89rem; margin-top: .5rem; }
-.note strong { font-size: 1.2rem; }
 .dimensions input[aria-invalid=true] { border-style: dashed; border-color: var(--ink); }
 .dimensions:has([aria-invalid=true]) + .note { color: var(--ink); font-weight: 700; }
 .actions, .chosen { justify-content: flex-start; flex-wrap: wrap; gap: 0 1.45rem; }

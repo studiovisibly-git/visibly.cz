@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { ConfigLink } from "@/components/ConfigLink";
 import { CircleMotion } from "@/components/CircleMotion";
 import { ServiceGuides } from "@/components/ServiceGuides";
 import { CircleFaq } from "@/components/CircleFaq";
@@ -23,7 +22,7 @@ const title = "Polepy aut, výloh a interiérů.";
 const description =
   "Auta a dodávky polepíme v Opavě. Na výlohy a interiéry přijedeme i do Ostravy. Podle fotky navrhneme rozsah polepu a spočítáme cenu.";
 const pickup = "/images/realizace-ps-green-polep-optimized.jpg";
-const inquiry = { label: "Poptat polep", href: poptavkaUrl("polepy") };
+const inquiry = { label: "Poptat polep podle fotografie", href: poptavkaUrl("polepy") };
 
 export const metadata = buildMetadata({
   title: "Polepy aut, dodávek a výloh v Opavě | Visibly",
@@ -110,8 +109,8 @@ function VehicleComparison() {
           </dl>
           <p data-pilot-enter>Pro odhad času a ceny pošlete model vozu a fotky obou boků a zádi.</p>
           <div className={styles.actions} data-inline-inquiry="" data-pilot-enter>
-            <ConfigLink className="btn btn--solid" href={inquiry.href}>{inquiry.label}</ConfigLink>
-            <ConfigLink className="arrow-link" href="/pruvodce/kolik-stoji-polep-auta"><LinkLabel>Orientační ceny polepů aut</LinkLabel></ConfigLink>
+            <Link className="btn btn--solid" href={inquiry.href}>{inquiry.label}</Link>
+            <Link className="arrow-link" href="/pruvodce/kolik-stoji-polep-auta"><LinkLabel>Orientační ceny polepů aut</LinkLabel></Link>
           </div>
         </div>
       </div>
@@ -154,8 +153,8 @@ function ShopWindows() {
       <div className={local.privacy} data-pilot-enter data-inline-inquiry="">
         <p>Chcete soukromí i denní světlo? Mléčná fólie rozostří pohled dovnitř. Často stačí pruh ve výšce očí.</p>
         <div className={styles.actions}>
-          <ConfigLink className="btn btn--solid" href={poptavkaUrl("polepy-vyloh")}>Poptat polep výlohy</ConfigLink>
-          <ConfigLink className="arrow-link" href="/polepy/polepy-vyloh"><LinkLabel>Možnosti polepu výlohy</LinkLabel></ConfigLink>
+          <Link className="btn btn--solid" href={poptavkaUrl("polepy-vyloh")}>Poptat polep výlohy</Link>
+          <Link className="arrow-link" href="/polepy/polepy-vyloh"><LinkLabel>Možnosti polepu výlohy</LinkLabel></Link>
         </div>
       </div>
     </section>

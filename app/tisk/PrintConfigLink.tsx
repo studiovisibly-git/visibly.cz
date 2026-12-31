@@ -9,6 +9,6 @@ function stopPendingScroll() {
   window.scrollTo({ top: window.scrollY, behavior: "instant" });
 }
 
-export function ConfigLink(props: ComponentProps<typeof RegionalLink>) {
+export function PrintConfigLink(props: ComponentProps<typeof RegionalLink>) {
   return <RegionalLink {...props} onNavigate={stopPendingScroll} />;
 }
