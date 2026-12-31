@@ -353,8 +353,10 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
   const isBoardPrint = !project && slug === "uv-tisk-na-desky" && oblast === OBLASTI.tisk;
   // Zpět do konfigurátoru se vrací jen původní volby. Rozepsané údaje zůstanou v tomto formuláři.
   const noExtras = !data.termin && !data.odkaz && !data.jmeno && !data.firma && !data.email && !data.telefon;
-  const offerPrintEdit = printBrief && oblastRucne === null && popisRucne === null &&
-    data.rozmer === printBrief.rozmer && data.pocet === printBrief.pocet && noExtras;
+  const editablePrint = printBrief ?? bannerBrief;
+  const editPrintHref = editablePrint && oblastRucne === null && popisRucne === null &&
+    data.rozmer === editablePrint.rozmer && data.pocet === editablePrint.pocet && noExtras
+    ? editablePrint.editHref : null;
   const isRollPrint = !project && slug === "solventni-tisk" && oblast === OBLASTI.tisk;
   const isObjectPrint = !project && slug === "potisk-predmetu" && oblast === OBLASTI.tisk && !isTextile;
   const isSticker = !project && slug === "samolepky-a-folie" && oblast === OBLASTI.tisk && !isTextile;
@@ -724,8 +726,8 @@ export function LeadForm({ sluzby = {}, textile = false, textileSelection }: {
               {!batch && !agency && !project && zdroj && !textile && oblast && oblast === predvyplneno.oblast && (
                 <p className="form-prefill">
                   Výběr ze stránky „<strong>{zdroj}</strong>“.{" "}
-                  {offerPrintEdit ? <RegionalLink href={printBrief.editHref} prefetch={false}>
-                    <u>{isBoardPrint ? "Upravit výběr desky" : "Upravit tisk z role"}</u>
+                  {editPrintHref ? <RegionalLink href={editPrintHref} prefetch={false}>
+                    <u>{isBanner ? "Upravit plachty" : isBoardPrint ? "Upravit výběr desky" : "Upravit tisk z role"}</u>
                   </RegionalLink> : "Oblast můžete změnit."}
                 </p>
               )}

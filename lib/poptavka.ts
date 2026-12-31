@@ -365,6 +365,25 @@ const printGuideServices: Record<string, string> = {
 };
 const WRAP_GUIDE = "/pruvodce/kolik-stoji-polep-auta";
 
+// Tatáž zakázka se dá upravit přímo v Tisku nebo na stránce technologie.
+const printPlanners = {
+  "solventni-tisk": "/tisk/konfigurator/folie",
+  "uv-tisk-na-desky": "/tisk/konfigurator/desky",
+} as const;
+export type PlannerSource = "tisk" | "technologie";
+
+export function printPlannerLinks(slug: keyof typeof printPlanners, params: URLSearchParams, source: PlannerSource) {
+  const editor = source === "tisk" ? printPlanners[slug] : `/technologie/${slug}`;
+  return {
+    href: `/kontakt?sluzba=${slug}&${params}${source === "tisk" ? "&zdroj=tisk" : ""}#poptavka`,
+    editHref: `${editor}?${params}#kalkulace`,
+  };
+}
+
+export function printPlannerSlug(pathname: string) {
+  return Object.entries(printPlanners).find(([, path]) => path === pathname)?.[0];
+}
+
 function pageTopic(pathname: string) {
   // Podstránky katalogu a realizací přebírají téma nadřazené stránky.
   const path = pathname === CATALOG || pathname.startsWith(CATALOG + "/") ? TEXTILE
@@ -378,13 +397,19 @@ function pageTopic(pathname: string) {
 
 /** Téma stránky pro klientská CTA: text tlačítka a čím předvyplnit formulář. */
 export function tematStranky(pathname: string): { label: string; slug?: string } {
-  const { label, slug } = pageTopic(pathname);
+  const { label, slug } = pageTopic(plannerTopic(pathname));
   return { label, slug };
+}
+
+function plannerTopic(pathname: string) {
+  const planner = printPlannerSlug(pathname);
+  return planner ? `/technologie/${planner}` : pathname;
 }
 
 /** V portfoliu má výběr služby přednost před obecnou poptávkou.
  * URL vybraného modelu ponecháváme celou včetně barvy a kódu. */
-export function temaListy(pathname: string, selection: string | null) {
+export function temaListy(page: string, selection: string | null) {
+  const pathname = plannerTopic(page);
   if (pathname === WRAP_GUIDE && selection?.includes("&kalkulacka=polep&")) {
     for (const slug of ["polepy-aut", "polepy-dodavek"]) {
       if (selection.startsWith(`/kontakt?sluzba=${slug}&rozsah=`)) {

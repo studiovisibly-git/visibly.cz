@@ -1,4 +1,5 @@
 import { printDimension, printSize } from "./print-size";
+import { printPlannerLinks, type PlannerSource } from "./poptavka";
 import { epsonPrint, rollLayout } from "./roll-layout";
 
 const slug = "solventni-tisk";
@@ -37,7 +38,7 @@ function validOptions(input: Record<keyof SolventConfig, string>): input is Solv
     (material === "folie" ? Object.hasOwn(solventFinishes, finish) : finish === "poradit");
 }
 
-export function solventOrder(config: SolventConfig) {
+export function solventOrder(config: SolventConfig, source: PlannerSource = "technologie") {
   const size = printSize(config.width, config.height);
   if (!size || !validOptions(config) || Object.values(solventErrors(config)).some(Boolean)) return null;
   const { w, h } = size;
@@ -48,8 +49,7 @@ export function solventOrder(config: SolventConfig) {
   });
   return {
     w, h, count, size: size.size, ...rollLayout(w, h, count, epsonPrint),
-    href: `/kontakt?sluzba=${slug}&${params}#poptavka`,
-    editHref: `/technologie/${slug}?${params}#kalkulace`,
+    ...printPlannerLinks(slug, params, source),
   };
 }
 
@@ -69,7 +69,7 @@ function parse(params: Params) {
     material: single(params, "material"), finish: single(params, "laminace"), delivery: single(params, "predani"),
   };
   if (!validOptions(config)) return null;
-  const order = solventOrder(config);
+  const order = solventOrder(config, single(params, "zdroj") === "tisk" ? "tisk" : "technologie");
   return order ? { config, order } : null;
 }
 

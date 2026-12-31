@@ -32,7 +32,8 @@ const products = new Set([
   "/polepy/rezana-grafika", "/polepy/polepy-vyloh", "/reklama/reklamni-cedule", "/polepy/polepy-aut", "/polepy/polepy-dodavek",
 ]);
 // Přehled tisku má vlastní obecnou poptávku. Rolový UV tisk pokračuje do velkoformátu.
-const paths = new Set([...products, "/tisk", "/pro-agentury", "/technologie/rolovy-uv-tisk"]);
+const paths = new Set([...products, "/tisk", "/tisk/konfigurator/folie", "/tisk/konfigurator/desky",
+  "/pro-agentury", "/technologie/rolovy-uv-tisk"]);
 const services = new Set(["tisk", ...Array.from(products, path => path.split("/")[2])]);
 
 type Params = Pick<URLSearchParams, "get" | "getAll" | "has">;

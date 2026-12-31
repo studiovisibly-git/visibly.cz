@@ -12,8 +12,8 @@ const fence = {
   spacing: "poradit", delivery: "doprava", ostrava: true,
 } as const;
 const banner = bannerOrder(fence)!;
-const film = solventOrder({ ...defaultSolvent, width: "200", height: "100", quantity: "2", finish: "mat", delivery: "montaz" })!;
-const board = boardOrder({ ...defaultBoard, width: "120", height: "80", quantity: "5", material: "dibond", thickness: "3" })!;
+const film = solventOrder({ ...defaultSolvent, width: "200", height: "100", quantity: "2", finish: "mat", delivery: "montaz" }, "tisk")!;
+const board = boardOrder({ ...defaultBoard, width: "120", height: "80", quantity: "5", material: "dibond", thickness: "3" }, "tisk")!;
 
 const examples = [
   {
@@ -22,8 +22,7 @@ const examples = [
     alt: "Kovové oko ve zpevněném lemu reklamní plachty",
     order: { count: banner.count, size: banner.size, total: banner.area, editHref: bannerConfigHref(fence) },
     text: "Dvě plachty s oky po obvodu a dopravou do Ostravy. Rozteč ok doporučíme podle plotu.",
-    action: "Upravit plachty",
-    process: "Rolový UV tisk do 3,2 m",
+    process: "Jak tiskneme plachty",
     href: "/technologie/rolovy-uv-tisk",
   },
   {
@@ -32,8 +31,7 @@ const examples = [
     alt: "Role bílé fólie se zeleným potiskem",
     order: film,
     text: "Dvě skla vedle sebe. Motiv vytiskneme na samolepicí fólii, ochráníme matnou laminací a nalepíme.",
-    action: "Upravit fólie",
-    process: "Solventní tisk na Epsonu",
+    process: "Jak tiskneme fólie",
     href: "/technologie/solventni-tisk",
   },
   {
@@ -42,8 +40,7 @@ const examples = [
     alt: "Detail hrany dvou potištěných sendvičových desek",
     order: board,
     text: "Pět cedulí pro pobočky vytiskneme přímo na Dibond o tloušťce 3 mm. Vyzvednete si je v Opavě.",
-    action: "Upravit desky",
-    process: "UV tisk na desky",
+    process: "Jak tiskneme na desky",
     href: "/technologie/uv-tisk-na-desky",
   },
 ];
@@ -56,7 +53,7 @@ export function PrintExamples() {
         <p data-pilot-enter>Vyberte si vzorovou zakázku. Rozměry, počty i provedení si v dalším kroku upravíte podle sebe.</p>
       </div>
       <div className={s.series} data-pilot-sequence="reading">
-        {examples.map(({ title, photo, alt, order, text, action, process, href }) => (
+        {examples.map(({ title, photo, alt, order, text, process, href }) => (
           <article key={title} data-pilot-enter>
             <PrintConfigLink href={order.editHref} prefetch={false} className={s.sample}>
               <Media media={{ label: title, variant: "wide", src: `/images/technologie/${photo}.webp`, alt }}
@@ -67,7 +64,7 @@ export function PrintExamples() {
                 <span>{order.count} ks · {order.size}</span>
                 <strong><span className="sr-only">Celkem </span>{order.total} m²</strong>
               </span>
-              <span className="btn"><LinkLabel>{action}</LinkLabel></span>
+              <span className="btn"><LinkLabel>Upravit zakázku</LinkLabel></span>
             </PrintConfigLink>
             <PrintConfigLink href={href} prefetch={false} className="arrow-link"><LinkLabel>{process}</LinkLabel></PrintConfigLink>
           </article>

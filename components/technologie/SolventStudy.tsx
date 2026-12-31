@@ -101,10 +101,10 @@ function fit({ w, h, panels, vertical, atLimit }: Order, material: SolventConfig
     (panels === 2 ? ". Spoj povede " : ". Spoje povedou ") + direction + "." + note + " " + seam;
 }
 
-export function SolventStudy() {
+export function SolventStudy({ printTitle }: { printTitle?: string }) {
   const [selection, select] = useState<SolventConfig | null>(null);
   const config = selection ?? defaultSolvent;
-  const order = solventOrder(config);
+  const order = solventOrder(config, printTitle ? "tisk" : "technologie");
   const errors = solventErrors(config);
   const invalid = fields.find(([key]) => errors[key])?.[0];
   const inquiry = selection && (order?.href ?? "#kalkulace");
@@ -124,11 +124,16 @@ export function SolventStudy() {
 
   return (
     <>
-      <Lamination apply={finish => change({ material: "folie", finish })} />
+      {!printTitle && <Lamination apply={finish => change({ material: "folie", finish })} />}
       <section id="kalkulace" className="tech-frame tech-section" data-pilot-sequence="reading" aria-labelledby="role-title">
         <header className="tech-heading">
-          <h2 id="role-title" data-pilot-enter="heading">Vejde se motiv na roli bez spoje?</h2>
-          <p data-pilot-enter>Počítáme s rolí širokou 162,6 cm. Po odečtení 3 mm z každé strany zbývá na tisk {epsonPrint.widthMm / 10} cm. Vybraný materiál může být užší.</p>
+          {printTitle ? <>
+            <h1 className="h2" id="role-title" data-pilot-enter="heading">{printTitle}</h1>
+            <p data-pilot-enter>Zadejte rozměry jednoho kusu a počet kusů. U fólie si můžete vybrat laminaci i montáž.</p>
+          </> : <>
+            <h2 id="role-title" data-pilot-enter="heading">Vejde se motiv na roli bez spoje?</h2>
+            <p data-pilot-enter>Počítáme s rolí širokou 162,6 cm. Po odečtení 3 mm z každé strany zbývá na tisk {epsonPrint.widthMm / 10} cm. Vybraný materiál může být užší.</p>
+          </>}
         </header>
         <noscript><p>Pro výpočet zapněte JavaScript nebo nám <a href="/kontakt?sluzba=solventni-tisk#poptavka">pošlete rozměry a počet kusů</a>. Dělení ověříme v dílně.</p></noscript>
         <div className={[study.layout, controls.calculator, planner.layout, s.layout].join(" ")} data-pilot-controls="" data-inquiry-clearance="">

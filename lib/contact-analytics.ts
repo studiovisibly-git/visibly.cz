@@ -1,6 +1,7 @@
 "use client";
 
 import { readConsent } from "./consent";
+import { printPlannerSlug } from "./poptavka";
 
 type LeadStep = "lead_form_start" | "lead_form_step_complete" | "lead_form_submit_attempt" | "lead_form_error";
 type ContactEvent = "contact_cta_click" | "contact_phone_click" | "contact_email_click" | "contact_maps_click";
@@ -85,7 +86,7 @@ export function reportContactClick(event: MouseEvent) {
   // Přechod z přehledu není odeslaná poptávka. Pouze kód výrobku a druh
   // odkazu, bez parametrů s rozměry, lokalitou nebo obsahem zadání.
   if ((location.pathname === "/tisk" || location.pathname === "/moravskoslezsky-kraj") && anchor.origin === location.origin && anchor.closest("main")) {
-    const product = /^\/(?:tisk|technologie)\/([^/]+)$/.exec(anchor.pathname)?.[1];
+    const product = printPlannerSlug(anchor.pathname) ?? /^\/(?:tisk|technologie)\/([^/]+)$/.exec(anchor.pathname)?.[1];
     if (product && products.get(product) === "tisk") {
       const example = anchor.dataset.printExample !== undefined || (anchor.closest("#velkoplosny-tisk") && anchor.hash);
       const kind = example ? "example" : anchor.hash ? "configurator" : "detail";

@@ -55,13 +55,14 @@ function Options<T extends string>({ name, label, options, value, onChange }: {
   );
 }
 
-export function BoardPlanner({ selection, change, prefilled }: {
+export function BoardPlanner({ selection, change, prefilled, printTitle }: {
+  printTitle?: string;
   prefilled: boolean;
   selection: BoardConfig | null;
   change: (patch: Partial<BoardConfig>) => void;
 }) {
   const config = selection ?? defaultBoard;
-  const order = boardOrder(config);
+  const order = boardOrder(config, printTitle ? "tisk" : "technologie");
   const errors = boardErrors(config);
   const invalid = fields.find(([key]) => errors[key])?.[0];
   const selected = selection && (order?.href ?? "#kalkulace");
@@ -73,7 +74,8 @@ export function BoardPlanner({ selection, change, prefilled }: {
   return (
     <section className="tech-section tech-frame" id="kalkulace" aria-labelledby="desky-title" data-pilot-sequence="reading">
       <header className="tech-heading">
-        <h2 id="desky-title" data-pilot-enter="heading">Jak velkou desku potřebujete?</h2>
+        {printTitle ? <h1 className="h2" id="desky-title" data-pilot-enter="heading">{printTitle}</h1>
+          : <h2 id="desky-title" data-pilot-enter="heading">Jak velkou desku potřebujete?</h2>}
         <p data-pilot-enter>{prefilled
           ? "Rozměry a počet kusů už máte vyplněné. Zvolte materiál a způsob předání. Pokud si nejste jistí, rádi poradíme."
           : "Zadejte rozměr jednoho kusu. Spočítáme plochu celé série a ukážeme, jak se motiv vejde do tiskové šířky 205 cm."}</p>

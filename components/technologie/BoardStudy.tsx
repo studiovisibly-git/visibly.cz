@@ -191,7 +191,7 @@ function WhiteInk({ apply }: { apply: (choice: Sample) => void }) {
   );
 }
 
-export function BoardStudy({ uses }: { uses: Uses }) {
+export function BoardStudy({ uses, printTitle }: { uses: Uses; printTitle?: never } | { printTitle: string; uses?: never }) {
   // Prohlížení vzorků samo nepřepíše rozpracovanou poptávku.
   const [config, setConfig] = useState<BoardConfig | null>(null);
   const [prefilled, setPrefilled] = useState(false);
@@ -209,9 +209,11 @@ export function BoardStudy({ uses }: { uses: Uses }) {
 
   return (
     <>
-      <Materials uses={uses} apply={change} />
-      <WhiteInk apply={change} />
-      <BoardPlanner prefilled={prefilled} selection={config} change={change} />
+      {uses && <>
+        <Materials uses={uses} apply={change} />
+        <WhiteInk apply={change} />
+      </>}
+      <BoardPlanner prefilled={prefilled} selection={config} change={change} printTitle={printTitle} />
     </>
   );
 }

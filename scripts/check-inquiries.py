@@ -83,6 +83,34 @@ def check(page, base):
     assert all(not el.input_value() for el in fields)
 
 
+def check_print(page, base):
+    examples = [
+        ("/tisk/bannery-a-plachty", "#cena", "2", "300 × 100 cm", "Ostravě"),
+        ("/tisk/konfigurator/folie", "#kalkulace", "2", "200 × 100 cm", "Matná laminace"),
+        ("/tisk/konfigurator/desky", "#kalkulace", "5", "120 × 80 cm", "Tloušťka 3 mm"),
+    ]
+    for index, (path, anchor, count, size, detail) in enumerate(examples):
+        page.goto(base + "/tisk")
+        page.locator(".header .nav[data-ready]").wait_for(state="attached")
+        items = page.locator("#rozcestnik [data-service]")
+        expect(items).to_have_count(12)
+        expect(items.locator('a[href*="#"]').filter(has_text="Konfigurátor")).to_have_count(12)
+        card = page.locator("#velkoplosny-tisk article").nth(index)
+        expect(card.locator('a[href^="/technologie/"]')).to_have_count(1)
+        card.locator(f'a[href^="{path}?"][href$="{anchor}"]').filter(has_text="Upravit zakázku").click()
+        editor = page.locator(anchor)
+        quantity = editor.locator('input[inputmode="numeric"]')
+        expect(quantity).to_have_value(count)
+        quantity.fill("7")
+        editor.locator('a.btn[href*="pocet=7&"]').click()
+        form = page.locator("form")
+        expect(form.locator('[name="pocet"]')).to_have_value("7")
+        expect(form.locator('[name="rozmer"]')).to_have_value(size)
+        assert detail in form.locator('[name="popis"]').input_value()
+        form.locator(f'.form-prefill a[href^="{path}?"]').click()
+        expect(quantity).to_have_value("7")
+
+
 def check_ostrava(page, base):
     # Stejné zachycení požadavků jako při kontrole krajské stránky.
     page.goto(base + "/tiskarna-ostrava#zakazky")
@@ -155,6 +183,7 @@ if __name__ == "__main__":
             page = browser.new_page(viewport={"width": width, "height": 864}, is_mobile=width < 500,
                                     has_touch=width < 500, locale="cs-CZ", service_workers="block")
             check(page, url)
+            check_print(page, url)
             check_ostrava(page, url)
             check_ostrava_services(page, url)
             print(width, "OK")

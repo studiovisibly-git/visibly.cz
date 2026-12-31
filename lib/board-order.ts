@@ -1,4 +1,5 @@
 import { printDimension, printSize } from "./print-size";
+import { printPlannerLinks, type PlannerSource } from "./poptavka";
 
 const slug = "uv-tisk-na-desky";
 export const boardMaterials = {
@@ -56,7 +57,7 @@ function fitMessage(w: number, h: number, own: boolean) {
   return (w > 205 || (w > 199 && h <= 199) ? "Při tisku můžeme motiv otočit. " : "") + note;
 }
 
-export function boardOrder(config: BoardConfig) {
+export function boardOrder(config: BoardConfig, source: PlannerSource = "technologie") {
   const { material, white, supplier, delivery, thickness } = config;
   const size = printSize(config.width, config.height);
   if (!size || Object.values(boardErrors(config)).some(Boolean) ||
@@ -74,8 +75,7 @@ export function boardOrder(config: BoardConfig) {
   });
   return {
     w, h, count, mm, size: size.size, total, fit: fitMessage(w, h, supplier === "vlastni"),
-    href: `/kontakt?sluzba=${slug}&${params}#poptavka`,
-    editHref: `/technologie/${slug}?${params}#kalkulace`,
+    ...printPlannerLinks(slug, params, source),
   };
 }
 
@@ -106,7 +106,7 @@ function parse(params: Params) {
     width: single(params, "sirka"), height: single(params, "vyska"), quantity: single(params, "pocet"),
     thickness: thickness === "poradit" ? "" : thickness, material, white, supplier, delivery,
   };
-  const order = boardOrder(config);
+  const order = boardOrder(config, single(params, "zdroj") === "tisk" ? "tisk" : "technologie");
   return order ? { config, order } : null;
 }
 
