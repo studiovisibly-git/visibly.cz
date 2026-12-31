@@ -30,6 +30,7 @@ export const metadata = buildMetadata({
 const services = [
   {
     title: "Reklamní cedule", slug: "reklamni-cedule", label: "Poptat ceduli",
+    configurator: { label: "Konfigurátor cedule", href: "/reklama/reklamni-cedule#zadani" },
     text: "Čtou zákazníci název firmy z chodníku, nebo z auta? Podle vzdálenosti navrhneme velikost písma a rozměr cedule.",
     src: "/images/realizace-rezani-betonu-hero-optimized.jpg",
     alt: "Černá firemní cedule s kontrastním nápisem Řezání betonu na šedé stěně",
@@ -37,6 +38,7 @@ const services = [
   },
   {
     title: "Světelná reklama", slug: "svetelna-reklama", label: "Poptat světelný nápis",
+    configurator: { label: "Konfigurátor světelné reklamy", href: "/reklama/svetelna-reklama#ukazka" },
     text: "Máte otevřeno i večer? Podle světla u vchodu doporučíme nasvícenou ceduli, světelný box nebo jednotlivá LED písmena.",
     src: "/images/visibly-service-reklama-optimized.jpg",
     alt: "Bodová světla nad prostorovým nápisem hotelu Andante",
@@ -44,6 +46,7 @@ const services = [
   },
   {
     title: "3D loga", slug: "3d-loga", label: "Poptat 3D logo",
+    configurator: { label: "Konfigurátor 3D loga", href: "/reklama/3d-loga#model" },
     text: "Na hladké stěně vynikne i jemný stín písmen. U dřevěných lamel řešíme také to, jak logo překlene mezery.",
     src: "/images/realizace-andante-kavarna-optimized.jpg",
     alt: "Prostorové logo Andante na stěně ze svislých dřevěných lamel",
@@ -51,6 +54,7 @@ const services = [
   },
   {
     title: "Venkovní reklama", slug: "venkovni-reklama", label: "Poptat označení",
+    configurator: { label: "Konfigurátor venkovní reklamy", href: "/reklama/venkovni-reklama#vyber" },
     text: "Kdo jde podél domu, vidí nápis nad vchodem až na poslední chvíli. Výstrč kolmo k fasádě mu ukáže cestu už z dálky.",
     src: "/images/realizace-andante-hero-optimized.jpg",
     alt: "Svislý výložní banner hotelu Andante na nároží domu",
@@ -58,23 +62,27 @@ const services = [
   },
   {
     title: "Interiérová reklama", slug: "interierova-reklama", label: "Poptat reklamu do interiéru",
+    configurator: { label: "Konfigurátor interiérové reklamy", href: "/reklama/interierova-reklama#zadani" },
     text: "Logo na recepci, grafika na stěnu nebo značení prodejny? Pošlete nám fotku prostoru a rozměry plochy. Navrhneme materiál i uchycení.",
     src: "/images/realizace-andante-recepce-optimized.jpg",
     alt: "Bílé logo hotelu Andante na černém recepčním pultu",
   },
   {
     title: "Orientační systémy", slug: "orientacni-systemy", label: "Poptat značení",
+    configurator: { label: "Konfigurátor značení", href: "/reklama/orientacni-systemy#zadani" },
     text: "Kde se návštěvníci poprvé zastaví a rozhlédnou? Právě tam patří směrovka. U dveří pak stačí jméno nebo číslo.",
     src: "/images/realizace-ribenhouse-cedulky-optimized.jpg",
     alt: "Stříbrná tabulka se šipkami k apartmánům 102 a 103",
   },
   {
     title: "Reklamní textil", anchor: "potisk", slug: "reklamni-textil", label: "Poptat potisk textilu",
+    configurator: { label: "Konfigurátor textilu MALFINI", href: "/reklama/reklamni-textil/katalog-malfini#katalog" },
     text: "Pro opavskou firmu PS GREEN jsme potiskli světlá i tmavá trička. Pro svůj tým nám napište počty podle velikostí a kam chcete umístit logo.",
     src: "/images/realizace-ps-green-textil-tiskoviny-optimized.jpg", alt: "Zelené a bílé tričko s logem PS GREEN vedle firemních tiskovin",
   },
   {
     title: "Reklamní předměty", slug: "reklamni-predmety", label: "Poptat reklamní předměty",
+    configurator: { label: "Konfigurátor předmětů", href: "/reklama/reklamni-predmety#vyber" },
     text: "Podle počtu kusů a rozpočtu vám vybereme firemní dárky. Zajistíme dodání i potisk vaším logem.",
     src: "/images/potisk-predmetu-krabicky.webp", alt: "Dvě dřevěné dárkové krabičky se stejným logem a jmény Eva a Jan",
     more: { label: "Potisk vlastních předmětů", href: "/tisk/potisk-predmetu" },
