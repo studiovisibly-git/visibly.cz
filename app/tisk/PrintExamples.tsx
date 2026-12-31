@@ -4,7 +4,7 @@ import { bannerConfigHref, bannerOrder, defaultBanner } from "@/lib/banner-order
 import { boardOrder } from "@/lib/board-order";
 import { printSign, printSignHref } from "@/lib/sign-order";
 import { printPane, printStorefrontHref, storefrontInquiry } from "@/lib/storefront";
-import { PrintConfigLink } from "./PrintConfigLink";
+import { ConfigLink } from "@/components/ConfigLink";
 import s from "./tisk-overview.module.css";
 
 // Stejné údaje pro součty na kartách a pro předvyplnění konkrétního výrobku.
@@ -56,7 +56,7 @@ export function PrintExamples() {
       <div className={s.series} data-pilot-sequence="reading">
         {examples.map(({ title, photo, alt, count, size, total, text, action, href }) => (
           <article key={title} data-pilot-enter>
-            <PrintConfigLink href={href} data-print-example="" prefetch={false} className={s.sample}>
+            <ConfigLink href={href} data-print-example="" prefetch={false} className={s.sample}>
               <Media media={{ label: title, variant: "wide", src: `/images/technologie/${photo}.webp`, alt }}
                 sizes="(max-width: 720px) 92vw, (max-width: 1440px) 31vw, 430px" />
               <h3>{title}</h3>
@@ -66,15 +66,15 @@ export function PrintExamples() {
                 <strong><span className="sr-only">Celkem </span>{total} m²</strong>
               </span>
               <span className="btn"><LinkLabel>{action}</LinkLabel></span>
-            </PrintConfigLink>
+            </ConfigLink>
           </article>
         ))}
       </div>
       <div className={s.check} data-pilot-enter>
         <p>Vejde se váš motiv do jednoho kusu?</p>
-        <PrintConfigLink className="arrow-link" href="/tisk/velkoformatovy-tisk#rozmer">
+        <ConfigLink className="arrow-link" href="/tisk/velkoformatovy-tisk#rozmer">
           <LinkLabel>Ověřit rozměr</LinkLabel>
-        </PrintConfigLink>
+        </ConfigLink>
       </div>
     </section>
   );

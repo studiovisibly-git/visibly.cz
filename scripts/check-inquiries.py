@@ -176,6 +176,39 @@ def check_print(page, base):
         expect(inquiry).to_have_attribute("href", edited)
 
 
+def check_wraps(page, base):
+    page.goto(base + "/moravskoslezsky-kraj")
+    page.locator(".header .nav[data-ready]").wait_for(state="attached")
+    page.locator("main select").select_option(label="Krnov")
+    page.locator('#nabidka a[href="/polepy?lokalita=Krnov"]').click()
+    page.locator('.hero__actions a[href="#rozcestnik"]').click()
+    directory = page.locator("#rozcestnik")
+    expect(directory.locator("h2")).to_be_in_viewport()
+    for slug, anchors in [
+        ("polepy-aut", ["varianty"]), ("polepy-dodavek", ["varianty"]),
+        ("polepy-vyloh", ["varianty", "cena"]), ("interierove-polepy", ["soukromi", "zadani"]),
+        ("rezana-grafika", ["cena"]),
+    ]:
+        detail = f"/polepy/{slug}?lokalita=Krnov"
+        row = directory.locator("article").filter(has=page.locator(f'a[href="{detail}"]'))
+        expect(row.locator(f'a[href="/kontakt?sluzba={slug}&lokalita=Krnov#poptavka"]')).to_be_visible()
+        for anchor in anchors:
+            expect(row.locator(f'a[href="{detail}#{anchor}"]')).to_be_visible()
+
+    directory.locator('a[href="/pruvodce/kolik-stoji-polep-auta?lokalita=Krnov#kalkulacka"]').click()
+    editor = page.locator("#kalkulacka")
+    editor.locator('label:has([name="vozidlo"][value="dodavka"])').click()
+    editor.locator('label:has([name="rozsah"][value="castecny"])').click()
+    editor.locator("#pocet-vozu").fill("3")
+    editor.locator("#odstraneni").check()
+    editor.locator('a.btn[href*="sluzba=polepy-dodavek"][href*="odstraneni=1"]').click()
+    form = page.locator("#poptavka form")
+    expect(form.locator('[name="pocet"]')).to_have_value("3")
+    description = form.locator('[name="popis"]').input_value()
+    for value in ("Krnov", "Dodávka", "částečný polep", "odstranění starého polepu"):
+        assert value in description, description
+
+
 if __name__ == "__main__":
     url = sys.argv[1].rstrip("/") if len(sys.argv) > 1 else "http://localhost:3000"
     if urlparse(url).hostname not in ("localhost", "127.0.0.1", "::1"):
@@ -189,6 +222,7 @@ if __name__ == "__main__":
             check_ostrava(page, url)
             check_ostrava_services(page, url)
             check_print(page, url)
+            check_wraps(page, url)
             print(width, "OK")
             page.close()
         browser.close()

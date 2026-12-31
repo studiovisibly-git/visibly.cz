@@ -4,13 +4,13 @@ import { CircleMotion } from "@/components/CircleMotion";
 import { ServiceGuides } from "@/components/ServiceGuides";
 import { CircleFaq } from "@/components/CircleFaq";
 import { JsonLd } from "@/components/JsonLd";
-import { PrintConfigLink } from "./PrintConfigLink";
+import { ConfigLink } from "@/components/ConfigLink";
 import { LinkLabel } from "@/components/LinkLabel";
 import { PhotoViews } from "@/components/PhotoViews";
 import { FinalCta, SectionHead } from "@/components/Sections";
 import { ServiceOpening } from "@/components/ServiceHub";
 import styles from "@/components/ServiceHub.module.css";
-import { Media } from "@/components/Media";
+import { ProductDirectory, type DirectoryGroup } from "@/components/ProductDirectory";
 import { poptavkaUrl } from "@/lib/poptavka";
 import { serviceSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
@@ -31,7 +31,7 @@ export const metadata = buildMetadata({
   image: "/images/rolovy-uv/stroj.webp",
 });
 
-const groups = [
+const groups: DirectoryGroup[] = [
   {
     title: "Velkoplošný tisk", id: "velke-formaty",
     items: [
@@ -41,7 +41,7 @@ const groups = [
         text: "Plachty s oky, tunely na tyč i síťovina na lešení.",
         src: "/images/realizace-andante-hero-optimized.jpg",
         alt: "Jedenáctimetrový svislý banner hotelu Andante na nároží domu",
-        tool: { label: "Zadat rozměry a pobočky", anchor: "cena" },
+        tools: [{ label: "Zadat rozměry a pobočky", anchor: "cena" }],
       },
       {
         title: "Cedule a desky",
@@ -49,7 +49,7 @@ const groups = [
         text: "Desky na fasádu nebo plot, včetně montáže.",
         src: "/images/realizace-rezani-betonu-hero-optimized.jpg",
         alt: "Černá firemní cedule s bílým nápisem Řezání betonu na šedé stěně",
-        tool: { label: "Zadat rozměry a materiál", anchor: "zadani" },
+        tools: [{ label: "Zadat rozměry a materiál", anchor: "zadani" }],
       },
       {
         title: "Billboardy a citylighty",
@@ -57,7 +57,7 @@ const groups = [
         text: "Plakáty na výlep i do podsvícených vitrín.",
         src: "/images/billboardy/detail.webp",
         alt: "Detail barevného peří na plakátu s modrou rubovou stranou",
-        tool: { label: "Zadat reklamní plochy", anchor: "zadani" },
+        tools: [{ label: "Zadat reklamní plochy", anchor: "zadani" }],
       },
       {
         title: "Velkoformátový tisk",
@@ -65,7 +65,7 @@ const groups = [
         text: "Ověřte si plochu a umístění spojů u vlastního formátu.",
         src: "/images/realizace-reformlab-polep-optimized.jpg",
         alt: "Velkoformátová fotografie přes výlohu studia ReformLab",
-        tool: { label: "Spočítat plochu a dělení", anchor: "rozmer" },
+        tools: [{ label: "Spočítat plochu a dělení", anchor: "rozmer" }],
       },
     ],
   },
@@ -78,7 +78,7 @@ const groups = [
         text: "Etikety a loga na archu nebo vyříznuté podle obrysu.",
         src: "/images/technologie/polep-na-stribrne-folii.webp",
         alt: "Černé logo BBQ ART na stříbrné fólii",
-        tool: { label: "Zadat motivy a počty kusů", anchor: "serie" },
+        tools: [{ label: "Zadat motivy a počty kusů", anchor: "serie" }],
       },
       {
         title: "Polepy výloh",
@@ -86,7 +86,7 @@ const groups = [
         text: "Nápisy na skle, mléčné pruhy i fotografie přes celou výlohu.",
         src: "/images/vylohy-ostrava/montaz.webp",
         alt: "Přes přenosovou fólii přitlačujeme bílé logo kavárny na sklo výlohy",
-        tool: { label: "Porovnat fólie na skle", anchor: "varianty" },
+        tools: [{ label: "Porovnat fólie na skle", anchor: "varianty" }],
       },
       {
         title: "Tapety",
@@ -94,13 +94,13 @@ const groups = [
         text: "Fototapety na míru podle rozměrů vaší stěny.",
         src: "/images/tapety/detail.webp",
         alt: "Návrh květinové tapety na dvou rozvinutých pruzích",
-        tool: { label: "Vyzkoušet motiv tapety", anchor: "navrh" },
+        tools: [{ label: "Vyzkoušet motiv tapety", anchor: "navrh" }],
       },
       {
         title: "Fotoobrazy",
         href: "/tisk/tisk-fotoobrazu",
         text: "Vlastní fotografie na plátně nebo na papíře do rámu.",
-        tool: { label: "Vyzkoušet vlastní fotku", anchor: "zadani" },
+        tools: [{ label: "Vyzkoušet vlastní fotku", anchor: "zadani" }],
         src: "/images/realizace-andante-fotoobrazy-optimized.jpg",
         alt: "Dva fotoobrazy nad postelí v pokoji hotelu Andante",
       },
@@ -115,7 +115,7 @@ const groups = [
         text: "Vizitky pro celý tým, brožury i dárkové poukazy.",
         src: "/images/tiskoviny/vizitky.webp",
         alt: "Tmavě zelené vizitky s lesklým detailem",
-        tool: { label: "Porovnat povrchy vizitek", anchor: "vizitky" },
+        tools: [{ label: "Porovnat povrchy vizitek", anchor: "vizitky" }],
       },
       {
         title: "Letáky",
@@ -123,7 +123,7 @@ const groups = [
         text: "Pozvánky, skládané programy a letáky do stojánků.",
         src: "/images/letaky/serie.webp",
         alt: "Dvě série letáků na trhy v Ostravě a Opavě",
-        tool: { label: "Vyzkoušet skládání", anchor: "skladani" },
+        tools: [{ label: "Vyzkoušet skládání", anchor: "skladani" }],
       },
       {
         title: "Plakáty",
@@ -131,7 +131,7 @@ const groups = [
         text: "Od jednoho plakátu na fotopapíře po sérii na výlep.",
         src: "/images/plakaty/serie.webp",
         alt: "Dvě série jazzových plakátů pro Opavu a Ostravu",
-        tool: { label: "Porovnat formáty plakátů", anchor: "formaty" },
+        tools: [{ label: "Porovnat formáty plakátů", anchor: "formaty" }],
       },
     ],
   },
@@ -142,7 +142,7 @@ const groups = [
         title: "Roll-upy",
         href: "/tisk/roll-upy",
         text: "Nový stojan s taškou nebo výměna grafiky v kazetě.",
-        tool: { label: "Vybrat šířku a konstrukci", anchor: "vyber" },
+        tools: [{ label: "Vybrat šířku a konstrukci", anchor: "vyber" }],
         src: "/images/rollupy/galerie.webp",
         alt: "Roll-up s horským motivem u okna galerie",
       },
@@ -152,13 +152,13 @@ const groups = [
         text: "Pultové displeje, wobblery a stojky do prodejen.",
         src: "/images/pos/regal.webp",
         alt: "Kulatý žlutý wobbler na hraně regálu s limonádami",
-        tool: { label: "Sestavit sadu pro pobočky", anchor: "sada" },
+        tools: [{ label: "Sestavit sadu pro pobočky", anchor: "sada" }],
       },
       {
         title: "Potisk předmětů",
         href: "/tisk/potisk-predmetu",
         text: "Potisk propisek, metrů a štítků včetně bílé barvy a laku.",
-        tool: { label: "Vybrat předmět k potisku", anchor: "varianty" },
+        tools: [{ label: "Vybrat předmět k potisku", anchor: "varianty" }],
         src: "/images/potisk-predmetu-metry.webp",
         alt: "Stejné logo na modrém krytu svinovacího metru a na boku bílého skládacího metru",
       },
@@ -207,50 +207,6 @@ const faq = [
   },
 ];
 
-function PrintDirectory() {
-  return (
-    <section className={`container ${styles.guide} ${print.directory}`} id="rozcestnik" data-inquiry-clearance="" aria-labelledby="vyber">
-      <h2 className="h2" id="vyber" data-pilot-enter="heading">Tisk podle použití</h2>
-      <nav className={print.jumps} aria-label="Skupiny výrobků" data-pilot-enter>
-        {groups.map(group => <a key={group.id} href={`#${group.id}`} className="arrow-link">
-          <LinkLabel arrow="↓">{group.title}</LinkLabel>
-        </a>)}
-      </nav>
-      <div className={print.groups}>
-        {groups.map(group => (
-          <section key={group.id} id={group.id} aria-labelledby={`nadpis-${group.id}`} data-pilot-sequence="reading">
-            <h3 id={`nadpis-${group.id}`} data-pilot-enter>{group.title}</h3>
-            {group.items.map(({ title, href, src, alt, text, tool }) => (
-              <article key={href} data-pilot-enter="card" data-pilot-controls="">
-                <PrintConfigLink className={print.product} href={href} prefetch={false}>
-                  <Media media={{ label: title, variant: "circle", src, alt }} sizes="(max-width: 720px) 72px, 112px" />
-                  <div>
-                    <h4><LinkLabel>{title}</LinkLabel></h4>
-                    <p>{text}</p>
-                  </div>
-                </PrintConfigLink>
-                <div className={print.tools}>
-                  <PrintConfigLink className="arrow-link" href={`${href}#${tool.anchor}`} prefetch={false}>
-                    <LinkLabel>{tool.label}</LinkLabel>
-                  </PrintConfigLink>
-                  <PrintConfigLink data-inquiry="" href={poptavkaUrl(href.split("/").at(-1))} aria-label={`Poptat – ${title}`} prefetch={false}>Poptat</PrintConfigLink>
-                </div>
-              </article>
-            ))}
-          </section>
-        ))}
-      </div>
-      <div className={styles.advice} data-pilot-sequence="reading">
-        <p data-pilot-enter>Nevíte, který materiál vybrat?<br /><span className={print.note}>Pošlete nám fotku místa a přibližné rozměry. Podle povrchu, počasí a doby použití vám doporučíme materiál i uchycení.</span></p>
-        <div className={styles.actions} data-pilot-enter data-inline-inquiry="">
-          <PrintConfigLink className="btn btn--solid" href={inquiry.href}>{inquiry.label}</PrintConfigLink>
-          <PrintConfigLink className="arrow-link" href="/pro-agentury"><LinkLabel>Tisk pro agentury a grafiky</LinkLabel></PrintConfigLink>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function PrintProduction() {
   return (
     <section id="jak-tiskneme" className={`container ${print.production}`} data-pilot-sequence="reading">
@@ -263,9 +219,9 @@ function PrintProduction() {
             ["solventni-tisk", "Solventní tisk fólií na Epsonu"],
             ["uv-tisk-na-desky", "UV tisk na desky"],
           ].map(([slug, label]) => (
-            <PrintConfigLink key={slug} href={`/technologie/${slug}`} className="arrow-link" prefetch={false} data-pilot-enter>
+            <ConfigLink key={slug} href={`/technologie/${slug}`} className="arrow-link" prefetch={false} data-pilot-enter>
               <LinkLabel>{label}</LinkLabel>
-            </PrintConfigLink>
+            </ConfigLink>
           ))}
         </nav>
       </div>
@@ -319,7 +275,13 @@ export default function TiskPage() {
       </ServiceOpening>
 
       <PrintExamples />
-      <PrintDirectory />
+      <ProductDirectory
+        title="Tisk podle použití"
+        groups={groups}
+        inquiry={inquiry}
+        advice={<>Nevíte, který materiál vybrat?<br /><span className={print.note}>Pošlete nám fotku místa a přibližné rozměry. Podle povrchu, počasí a doby použití vám doporučíme materiál i uchycení.</span></>}
+        secondary={{ label: "Tisk pro agentury a grafiky", href: "/pro-agentury" }}
+      />
       <PrintProduction />
       <PrintProjects />
 

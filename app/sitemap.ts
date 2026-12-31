@@ -16,7 +16,7 @@ const contentChanges: Record<string, string> = {
   "/tisk/plakaty": "2026-12-29",
   "/tisk/tiskoviny": "2026-12-29",
   "/pruvodce": "2026-12-29",
-  "/polepy": "2026-12-29",
+  "/polepy": "2026-12-31",
   "/reklama": "2026-12-29",
   "/tiskarna-ostrava": "2026-12-29",
   "/polepy-ostrava": "2026-12-29",
