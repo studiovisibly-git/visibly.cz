@@ -3,6 +3,7 @@
   margin-bottom: var(--space);
 }
 @media (min-width: 992px) {
+  .examples { scroll-margin-top: 8rem; }
   .examples > :global(.section-head) { margin-inline: min(12.5%, 150px); }
 }
 .scene img { object-fit: cover; }

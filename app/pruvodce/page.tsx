@@ -1,6 +1,8 @@
+import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CircleMotion } from "@/components/CircleMotion";
 import { JsonLd } from "@/components/JsonLd";
+import { LinkLabel } from "@/components/LinkLabel";
 import { EditorialList, FinalCta } from "@/components/Sections";
 import { ScrollCta } from "@/components/ScrollCta";
 import { allGuides, guideCategories } from "@/lib/guides";
@@ -46,7 +48,10 @@ export default function PruvodcePage() {
           </h1>
           <div className={s.intro}>
             <p className="hero__sub" data-pilot-enter>Na ukázkách z naší dílny v Opavě uvidíte, jak vybrat materiál, připravit data a za co se vyplatí připlatit.</p>
-            <div data-pilot-enter><ScrollCta href="#temata">Všechny články ({items.length})</ScrollCta></div>
+            <div className={s.actions} data-pilot-enter>
+              <ScrollCta href="#temata">Všechny články ({items.length})</ScrollCta>
+              <Link className="arrow-link" href="/nastroje"><LinkLabel>Kalkulačky a konfigurátory</LinkLabel></Link>
+            </div>
           </div>
         </div>
         <div>

@@ -53,7 +53,7 @@ function Inline({ item }: { item: string | LinkItem }) {
 function Block({ block }: { block: GuideBlock }) {
   if ("study" in block) {
     const Study = studies[block.study];
-    return <Study />;
+    return <div id="nastroj" className={s.tool}><Study /></div>;
   }
   if ("link" in block) return <Link className="arrow-link" href={block.link.href} data-pilot-enter><LinkLabel>{block.link.label}</LinkLabel></Link>;
   if ("h3" in block) return <h3 className="h3" data-pilot-enter>{block.h3}</h3>;

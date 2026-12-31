@@ -1,4 +1,4 @@
-.opening, .reading, .chapter > h2 { scroll-margin-block-start: 8rem; }
+.opening, .reading, .chapter > h2, .tool { scroll-margin-block-start: 8rem; }
 .opening { margin-top: clamp(2.5rem, 3.4vw, 3.5rem); }
 .spread {
   display: grid;
@@ -105,7 +105,7 @@
   background-image: none;
 }
 .chapter .inline:is(:hover, :focus-visible) { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
-.chapter > figure, .chapter > aside { margin-block: 1.2rem; }
+.chapter > figure, .chapter > aside, .tool:has(> figure) { margin-block: 1.2rem; }
 .chapter > a { align-items: center; min-height: 44px; }
 .chapter > a + a { margin-top: -1rem; }
 .list { display: grid; gap: 1rem; padding-left: 1.2em; }
@@ -153,7 +153,7 @@ ol.list { padding-left: 1.75em; list-style: decimal-leading-zero; }
   .contents a { padding-block: .65rem; }
   .contents li { border-bottom: 1px solid var(--line); }
   .track { margin-block: .85rem 0; }
-  .opening, .reading, .chapter > h2 { scroll-margin-block-start: 6rem; }
+  .opening, .reading, .chapter > h2, .tool { scroll-margin-block-start: 6rem; }
 }
 @media (max-width: 760px) {
   .opening { margin-top: 2rem; }

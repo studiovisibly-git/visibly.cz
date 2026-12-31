@@ -120,6 +120,7 @@ export const footerCompanyLinks: LinkItem[] = [
   { label: "Technologie", href: "/technologie" },
   { label: "O nás", href: "/o-nas" },
   { label: "Průvodce", href: "/pruvodce" },
+  { label: "Kalkulačky a konfigurátory", href: "/nastroje" },
   { label: "Pro agentury", href: "/pro-agentury" },
   { label: "Reklamní plochy Opava", href: "/reklamni-plochy-opava" },
   { label: "Kontakt", href: "/kontakt" },
