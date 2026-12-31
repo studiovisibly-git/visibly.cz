@@ -9,10 +9,12 @@ import { LinkLabel } from "./LinkLabel";
 import { Media } from "./Media";
 import { InquiryButton } from "./FinalCta";
 import { ServiceGuides } from "./ServiceGuides";
+import { portfolioHref, ServiceProjects } from "./ServiceProjects";
 import { ScrollCta } from "./ScrollCta";
 import { FinalCta, SectionHead } from "./Sections";
 import { serviceSchema } from "@/lib/schema";
 import { EMAIL, EMAIL_HREF, SITE_URL } from "@/lib/site";
+import { realizaceProSluzbu } from "@/lib/works";
 import type { AgencyDetailPage, BrandingDetailPage, CutDetailPage, InteriorWrapDetailPage, GiftDetailPage, IdentityDetailPage, LetterDetailPage, LightDetailPage, WayfindingDetailPage, OutdoorDetailPage, SignDetailPage, LinkItem, PrintDetailPage, StorefrontDetailPage, VehicleDetailPage, WebDetailPage } from "@/lib/types";
 import hub from "./ServiceHub.module.css";
 import styles from "./ServiceDetail.module.css";
@@ -28,12 +30,48 @@ type DetailProps = {
   children: ReactNode;
 };
 
+// V doplňkové galerii vynecháme zakázky už zobrazené na stránce nebo bez snímku daného výrobku.
+const skipInGallery: Partial<Record<PrintDetailPage["printLayout"] | "textile", string[]>> = {
+  "large-format": ["rezani-betonu", "hotel-andante"],
+  banners: ["hotel-andante", "rezani-betonu", "ribenhouse", "bbq-art"],
+  stickers: ["bbq-art"],
+  flyers: ["witwit"],
+  stationery: ["witwit", "ps-green", "bbq-art"],
+  pos: ["bbq-art", "ribenhouse"],
+  rollups: ["hotel-andante", "ps-green"],
+  textile: ["bbq-art", "ps-green"],
+  photo: ["hotel-andante"],
+};
+
+function excludedProjects(page: DetailProps["page"]) {
+  if ("printLayout" in page) return skipInGallery[page.printLayout] ?? [];
+  if ("interiorProjects" in page) return page.interiorProjects;
+  if ("signProject" in page) return [page.signProject, "ribenhouse"];
+  if ("giftProject" in page) return [page.giftProject, "ps-green", "reformlab"];
+  if ("lightProject" in page) return [page.lightProject];
+  if ("letterProject" in page) return [page.letterProject, "hotel-andante"];
+  if ("identityProject" in page) return [page.identityProject, "linealux", "hotel-andante", "ps-green", "reformlab"];
+  if ("wayfindingProject" in page) return [page.wayfindingProject];
+  if ("brandingProject" in page) return [page.brandingProject, "linealux", "ribenhouse"];
+  if ("outdoorProject" in page) return [page.outdoorProject, "ribenhouse"];
+  if ("webProject" in page) return ["ps-green", "linealux", "reformlab"];
+  return [];
+}
+
 /** Společný rám detailu. Mezi úvod a otázky patří výběr, praktická ukázka a zakázky. */
 export function ServiceDetail({ page, crumbs, quote, aside, wide, children }: DetailProps) {
   const film = page.heroMedia;
   const mark = "heightMark" in page ? page.heightMark : undefined;
   const collection = "printLayout" in page && page.printLayout === "objects";
   const lines = page.h1.split("\n");
+  // Auta, výlohy a řezaná grafika mají vlastní výběr podle štítku i s popisem práce.
+  const ownGallery = "vehicleProject" in page || "storefrontProject" in page || "cutProject" in page;
+  const works = ownGallery ? [] : realizaceProSluzbu(page.slug, []);
+  const excluded = excludedProjects(page);
+  const extra = works.filter(work => !excluded.includes(work.slug));
+  const guides = works.length && !extra.length
+    ? [...page.guides, { label: "Všechny ukázky v portfoliu", href: portfolioHref(page.slug) }]
+    : page.guides;
   return (
     <CircleMotion className={`${hub.page} ${styles.detail}`}>
       <Breadcrumbs items={crumbs} />
@@ -74,10 +112,12 @@ export function ServiceDetail({ page, crumbs, quote, aside, wide, children }: De
 
       {children}
 
+      <ServiceProjects compact slug={page.slug} works={extra} />
+
       <section id="otazky" className={`container ${hub.questions}`} data-pilot-sequence="reading">
         <div className={styles.guides}>
           <SectionHead circleMotion title={page.faqTitle} />
-          <ServiceGuides items={page.guides} />
+          <ServiceGuides items={guides} />
         </div>
         <CircleFaq inSequence name={`${page.slug}-faq`} items={page.faq} />
       </section>

@@ -1,10 +1,12 @@
 import type { MediaSpec, Work } from "./types";
+import { works2026 } from "./works-2026";
+import { portfolioShots } from "./portfolio";
 
 function shot(id: string, label: string, alt: string): MediaSpec {
   return { src: `/images/realizace-${id}-optimized.jpg`, variant: "square", label, alt };
 }
 
-export const works: Work[] = [
+export const featuredWorks: Work[] = [
   {
     slug: "bbq-art",
     client: "BBQ ART BISTRO",
@@ -328,6 +330,8 @@ export const works: Work[] = [
   },
 ];
 
+export const works: Work[] = [...works2026, ...featuredWorks];
+
 export function getWork(slug: string): Work {
   const work = works.find((w) => w.slug === slug);
   if (!work) throw new Error(`Neznámá realizace: ${slug}`);
@@ -339,34 +343,28 @@ export function realizaceSeStitkem(slug: string): Work[] {
   return works.filter((w) => w.stitky.includes(slug));
 }
 
-/**
- * Realizace na podstránku služby.
- *
- * Napřed ty, které tu službu mají ve štítcích — tam je vazba doložená, ne
- * jen redakční. Za nimi zůstane, co bylo u stránky vypsané ručně: ty výběry
- * jsou volnější („tohle je k tématu"), ale na osmi službách jsou jediné,
- * co tam je. Nahradit je štítky by ty stránky vyprázdnilo.
- *
- * Strop čtyři kusy: galerie je dvousloupcová a delší výčet už není ukázka,
- * ale druhé portfolio uprostřed stránky o službě.
- */
-export function realizaceProSluzbu(slug: string, rucne: string[]): Work[] {
-  const podleStitku = realizaceSeStitkem(slug);
-  const zbytek = rucne
-    .map(getWork)
-    .filter((w) => !podleStitku.some((x) => x.slug === w.slug));
-  return [...podleStitku, ...zbytek].slice(0, 4);
+/** Stejná fotka a titulek ve filtru portfolia i na stránce vybrané služby. */
+function exampleFor(work: Work, tag: string): Work {
+  const view = portfolioShots(work).find(v => v.tags.includes(tag));
+  if (!view) return work;
+  const media = [work.hero, work.cover, ...work.sections.flatMap(s => [s.media, s.second])];
+  const hero = media.find(m => m?.src === view.src) ?? work.hero;
+  return { ...work, hero, title: view.title, previewTitle: view.title };
 }
 
-/**
- * Realizace na stránku technologie.
- *
- * Vazba se odvozuje ze štítků: zakázka patří ke stroji, na kterém vznikly
- * její služby. Ruční výčet by se rozešel s realitou hned, jak přibude nová
- * realizace — takhle se doplní sama.
- *
- * Strop stejný jako u služeb: čtyři kusy, dvousloupcová galerie.
- */
-export function realizaceProTechnologii(slugySluzeb: string[]): Work[] {
-  return works.filter((w) => w.stitky.some((s) => slugySluzeb.includes(s))).slice(0, 4);
+// Ruční výběr zůstává pro služby bez přímé ukázky. Nepřimícháváme jej do filtrovaných zakázek.
+export function realizaceProSluzbu(slug: string, rucne: string[]): Work[] {
+  const matched = realizaceSeStitkem(slug);
+  if (!matched.length) return rucne.slice(0, 4).map(getWork);
+  // U širokých kategorií patří na první místa práce, pro které je služba hlavní.
+  if (slug === "samolepky-a-folie" || slug === "polepy-vyloh" || slug === "velkoformatovy-tisk") {
+    matched.sort((a, b) => a.stitky.indexOf(slug) - b.stitky.indexOf(slug));
+  }
+  return matched.slice(0, 4).map(work => exampleFor(work, slug));
+}
+
+/** Ke stroji přiřazujeme pouze zakázky s potvrzeným výrobním postupem. */
+export function realizaceProStroj(slug: string): Work[] {
+  return works.filter(w => w.technologies?.includes(slug)).slice(0, 4)
+    .map(work => exampleFor(work, slug));
 }

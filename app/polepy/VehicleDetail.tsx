@@ -6,6 +6,7 @@ import project from "@/app/realizace/[slug]/project.module.css";
 import { LinkLabel } from "@/components/LinkLabel";
 import { SectionHead, WorkCard } from "@/components/Sections";
 import { ProductIndex, ServiceDetail } from "@/components/ServiceDetail";
+import { PortfolioLink, projectByline } from "@/components/ServiceProjects";
 import hub from "@/components/ServiceHub.module.css";
 import { poptavkaUrl } from "@/lib/poptavka";
 import { ADDRESS_FULL, MAPS_URL } from "@/lib/site";
@@ -85,19 +86,22 @@ function VehicleWork({ page }: { page: VehicleDetailPage }) {
       <SectionHead circleMotion title={van ? "Jak využít bok dodávky?" : "Jak vynikne logo na různých površích?"} />
       <div className={`stagger-gallery ${styles.projects}`}>
         {works.map(work => {
-          const chapter = work.sections.find(s => s.link === page.slug);
           const example = examples[work.slug];
+          // Původní popisky popisují konkrétní záběr (u PS GREEN i jeho výřez).
+          const sample = example ? getWork(work.slug) : work;
+          const chapter = example && sample.sections.find(section => section.link === page.slug);
           return (
             <WorkCard key={work.slug} circleMotion href={`/realizace/${work.slug}`}
               media={work.slug === "ps-green"
-                ? { ...work.hero, alt: "Logo PS GREEN na předních dveřích a kontakt ve žlutém poli na zadních dveřích pick-upu" }
-                : chapter?.media ?? work.hero}
-              eyebrow={`${work.client} · ${work.location}`}
-              title={example?.title ?? chapter?.heading ?? work.title}
-              text={example?.text ?? chapter?.text ?? work.summary} />
+                ? { ...sample.hero, alt: "Logo PS GREEN na předních dveřích a kontakt ve žlutém poli na zadních dveřích pick-upu" }
+                : chapter?.media ?? sample.hero}
+              eyebrow={projectByline(work)}
+              title={example?.title ?? work.previewTitle ?? work.title}
+              text={example?.text ?? work.summary} />
           );
         })}
       </div>
+      <div className={styles.region} data-pilot-enter><PortfolioLink slug={page.slug} /></div>
     </section>
   );
 }

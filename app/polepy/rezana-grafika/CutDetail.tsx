@@ -3,6 +3,7 @@ import { VectorStudy } from "@/app/pruvodce/VectorStudy";
 import { InquiryButton } from "@/components/FinalCta";
 import { LinkLabel } from "@/components/LinkLabel";
 import { PrintPair, ProductIndex, ServiceDetail } from "@/components/ServiceDetail";
+import { PortfolioLink, projectByline } from "@/components/ServiceProjects";
 import { SectionHead, WorkCard } from "@/components/Sections";
 import hub from "@/components/ServiceHub.module.css";
 import { poptavkaUrl } from "@/lib/poptavka";
@@ -79,18 +80,20 @@ export function CutDetail({ page, crumbs }: { page: CutDetailPage; crumbs: LinkI
         <SectionHead title="Řezaná grafika na skle" circleMotion />
         <div className={`stagger-gallery ${wrap.projects}`}>
           {projects.map(work => {
-            const chapter = work.sections.find(section => section.link === page.slug);
             const example = examples[work.slug];
             return (
               <WorkCard key={work.slug} circleMotion href={`/realizace/${work.slug}`}
-                eyebrow={`${work.client} · ${work.location}`} media={chapter?.media ?? work.cover ?? work.hero}
-                title={example?.title ?? chapter?.heading ?? work.title} text={example?.text ?? chapter?.text ?? work.summary} />
+                eyebrow={projectByline(work)} media={work.hero}
+                title={example?.title ?? work.previewTitle ?? work.title} text={example?.text ?? work.summary} />
             );
           })}
         </div>
         <div className={wrap.region} data-pilot-enter>
           <p>Máte vchod mezi dvěma výlohami? Vyfoťte ho i s rámy a klikou. Před řezáním vám ukážeme, na které sklo se vejde celý nápis.</p>
-          <Link className="arrow-link" href="/polepy/polepy-vyloh"><LinkLabel>Vybrat polep výlohy</LinkLabel></Link>
+          <div className={hub.actions}>
+            <Link className="arrow-link" href="/polepy/polepy-vyloh"><LinkLabel>Vybrat polep výlohy</LinkLabel></Link>
+            <PortfolioLink slug={page.slug} />
+          </div>
         </div>
       </section>
     </ServiceDetail>

@@ -4,6 +4,7 @@ import { allServices } from "@/lib/services";
 import { SITE_URL } from "@/lib/site";
 import { technologie } from "@/lib/technologie";
 import { works } from "@/lib/works";
+import { works2026 } from "@/lib/works-2026";
 
 // Datum poslední obsahové úpravy podle historie vydání. Při větší změně
 // stránky ho upravíme se změnou obsahu. Neznámé datum v XML vynecháme.
@@ -49,6 +50,8 @@ const contentChanges: Record<string, string> = {
   "/kontakt": "2026-12-29",
   "/o-nas": "2026-12-29",
   "/pro-agentury": "2026-12-30",
+  "/realizace": "2026-12-31",
+  ...Object.fromEntries(works2026.map((work) => [`/realizace/${work.slug}`, "2026-12-31"])),
   "/realizace/ps-green": "2026-12-28",
   "/webdesign": "2026-12-29",
   "/tisk/tisk-fotoobrazu": "2026-12-29",

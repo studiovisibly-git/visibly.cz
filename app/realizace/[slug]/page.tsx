@@ -12,6 +12,7 @@ import { WorkCard } from "@/components/Sections";
 import { BUSINESS_ID } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
+import { workTechnologies } from "@/lib/portfolio";
 import { stitek, stitky } from "@/lib/stitky";
 import type { MediaSpec, Work } from "@/lib/types";
 import { projectOffer } from "@/lib/workInquiries";
@@ -24,7 +25,7 @@ type Chapter = Work["sections"][number];
 
 function Picture({ media, round = false }: { media: MediaSpec; round?: boolean }) {
   return (
-    <figure data-pilot-enter={round ? "circle" : true} className={round ? styles.round : undefined}>
+    <figure style={media.aspect ? { "--photo-ratio": Math.max(.77, media.aspect) } as CSSProperties : undefined} data-pilot-enter={round ? "circle" : true} className={round ? styles.round : undefined}>
       <a href={media.src} data-picture="" aria-haspopup="dialog" aria-label={`Zvětšit snímek – ${media.label}`}>
         <Media media={{ ...media, variant: round ? "circle" : "square" }} parallax={false} />
         <span className={styles.plus} aria-hidden="true" />
@@ -53,7 +54,7 @@ function Story({ work, section, order }: { work: Work; section: Chapter; order: 
       </div>
       {media && (
         <div className={styles.photos} data-compare={section.compare} data-pilot-sequence="">
-          <Picture media={media} round={!pair && order % 2 === 0 && !action} />
+          <Picture media={media} round={!media.aspect && !pair && order % 2 === 0 && !action} />
           {second && <Picture media={second} />}
         </div>
       )}
@@ -105,6 +106,7 @@ export default async function WorkDetailPage({ params }: { params: Promise<{ slu
     "--zoom": focus.zoom, "--x": `${focus.x}%`, "--y": `${focus.y}%`,
   } as CSSProperties;
   const h1 = work.headline.join(" ");
+  const technologies = workTechnologies(work);
 
   return (
     <CircleMotion className={styles.project}>
@@ -113,7 +115,7 @@ export default async function WorkDetailPage({ params }: { params: Promise<{ slu
         { label: primary.name, href: `/realizace/${slug}` },
       ]} />
       <ProjectGallery key={slug} pictures={pictures}>
-        <article className="container">
+        <article className="container" data-full-images={cover.aspect ? "" : undefined}>
           <div className={styles.opening} data-pilot-opening="">
             <div className={styles.intro} data-pilot-sequence="reading">
               <h1 className="display-l" data-pilot-drift="hero" aria-label={h1}>
@@ -125,18 +127,18 @@ export default async function WorkDetailPage({ params }: { params: Promise<{ slu
                 <ScrollCta href="#pribeh">Jak to vzniklo</ScrollCta>
               </div>
             </div>
-            <ProjectCover cover={cover} detail={detail} crop={crop} label={`Galerie (${pictures.length})`} />
+            <ProjectCover cover={cover} detail={detail} crop={crop} label={`${cover.label.startsWith("Vizualizace") ? "Vizualizace · " : ""}Galerie (${pictures.length})`} />
           </div>
           <dl id="pribeh" className={styles.facts} data-pilot-sequence="reading">
             <div data-pilot-enter>
-              <dt>Služby</dt>
-              <dd>{sluzby.map(s => <Link key={s.slug} href={s.href}>{s.label}</Link>)}</dd>
+              <dt>{technologies.length ? "Služby a technologie" : "Služby"}</dt>
+              <dd>{[...sluzby, ...technologies].map(s => <Link key={s.slug} href={s.href}>{s.label}</Link>)}</dd>
             </div>
             <div data-pilot-enter>
-              <dt>Klient</dt>
+              <dt>{work.clientUrl ? "Klient" : "Zakázka"}</dt>
               <dd>{work.clientUrl ? <a href={work.clientUrl} className="arrow-link"><LinkLabel>{primary.name}</LinkLabel></a> : primary.name}</dd>
             </div>
-            <div data-pilot-enter><dt>Místo a rok</dt><dd>{work.location} · {work.rok}</dd></div>
+            <div data-pilot-enter><dt>Místo a rok</dt><dd>{work.placeLabel ?? work.location} · {work.rok}</dd></div>
           </dl>
           {work.sections.map((s, i) => <Story section={s} order={i} work={work} key={s.heading} />)}
         </article>
@@ -149,7 +151,7 @@ export default async function WorkDetailPage({ params }: { params: Promise<{ slu
         <div className={styles.cards}>
           {work.related.map(getWork).map(other => (
             <WorkCard key={other.slug} href={`/realizace/${other.slug}`} circleMotion
-              eyebrow={`${other.client} · ${other.location}`} title={other.previewTitle ?? other.title} media={other.hero} />
+              eyebrow={`${other.client} · ${other.placeLabel ?? other.location}`} title={(other.hero.label.startsWith("Vizualizace") ? "Vizualizace · " : "") + (other.previewTitle ?? other.title)} media={other.hero} />
           ))}
         </div>
       </section>
@@ -180,18 +182,18 @@ export default async function WorkDetailPage({ params }: { params: Promise<{ slu
           ...(/^\d{4}$/.test(work.rok)
             ? { dateCreated: work.rok, temporalCoverage: work.rok }
             : { temporalCoverage: work.rok.replace(/^(\d{2})(\d{2})[–-](\d{2})$/, "$1$2/$1$3") }),
-          keywords: sluzby.map((s) => s.label).join(", "),
+          keywords: [...sluzby, ...technologies].map((s) => s.label).join(", "),
           about: sluzby.map((s) => ({
             "@type": "Service",
             name: s.label,
             url: `${SITE_URL}${s.href}`,
             provider: { "@id": BUSINESS_ID },
           })),
-          mentions: {
+          mentions: work.clientUrl ? {
             "@type": "Organization",
             name: work.client,
-            ...(work.clientUrl && { url: work.clientUrl }),
-          },
+            url: work.clientUrl,
+          } : undefined,
         }}
       />
     </CircleMotion>

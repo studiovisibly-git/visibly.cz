@@ -6,6 +6,7 @@ import project from "@/app/realizace/[slug]/project.module.css";
 import { LinkLabel } from "@/components/LinkLabel";
 import { SectionHead, WorkCard } from "@/components/Sections";
 import { ProductIndex, ServiceDetail } from "@/components/ServiceDetail";
+import { PortfolioLink, projectByline } from "@/components/ServiceProjects";
 import hub from "@/components/ServiceHub.module.css";
 import { poptavkaUrl } from "@/lib/poptavka";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/site";
@@ -40,18 +41,21 @@ function StorefrontProjects({ page }: { page: StorefrontDetailPage }) {
       <div className={`stagger-gallery ${wrap.projects}`}>
         {works.map(work => {
           const example = examples[work.slug];
-          const chapter = work.sections.find(section => section.link === page.slug || section.action === "primary");
+          const sample = example && (glassPhoto(work.slug) ?? work.sections.find(section => section.action === "primary")?.media);
           return (
             <WorkCard key={work.slug} circleMotion href={`/realizace/${work.slug}`}
-              media={glassPhoto(work.slug) ?? chapter?.media ?? work.hero} eyebrow={`${work.client} · ${work.location}`}
-              title={example?.title ?? chapter?.heading ?? work.title}
-              text={example?.text ?? chapter?.text ?? work.summary} />
+              media={sample ?? work.hero} eyebrow={projectByline(work)}
+              title={example?.title ?? work.previewTitle ?? work.title}
+              text={example?.text ?? work.summary} />
           );
         })}
       </div>
       <div className={wrap.region} data-pilot-enter>
         <p>Do brněnského studia ReformLab se vchází z druhé strany. Na výlohu do pasáže jsme proto vedle fotky cvičení přidali šipky ke vstupu a QR kód pro rezervaci lekce.</p>
-        <Link className="arrow-link" href={`/realizace/${featured.slug}`}><LinkLabel>Polep výlohy ReformLab · {featured.location}</LinkLabel></Link>
+        <div className={hub.actions}>
+          <Link className="arrow-link" href={`/realizace/${featured.slug}`}><LinkLabel>Polep výlohy ReformLab · {featured.placeLabel ?? featured.location}</LinkLabel></Link>
+          <PortfolioLink slug={page.slug} />
+        </div>
       </div>
     </section>
   );

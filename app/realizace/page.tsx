@@ -12,6 +12,7 @@ import { buildMetadata } from "@/lib/seo";
 import { BUSINESS_ID } from "@/lib/schema";
 import { SITE_URL } from "@/lib/site";
 import { stitky } from "@/lib/stitky";
+import type { Work } from "@/lib/types";
 import { works } from "@/lib/works";
 import { Portfolio } from "./Portfolio";
 import styles from "./portfolio.module.css";
@@ -40,9 +41,13 @@ function ViewSwitch() {
   );
 }
 
+function workPlaces(work: Work) {
+  return work.locations?.length ? work.locations : [work.location];
+}
+
 function Filters() {
   const groups = portfolioGroups(works);
-  const places = [...new Set(works.map(work => work.location))].sort((a, b) => a.localeCompare(b, "cs"));
+  const places = [...new Set(works.flatMap(workPlaces))].sort((a, b) => a.localeCompare(b, "cs"));
   return (
     <div className={styles.filters} data-filters="">
       <div className={styles.bar} data-pilot-enter>
@@ -79,7 +84,7 @@ function Filters() {
               <strong>Město</strong>
               {places.map(place => (
                 <button type="button" key={place} data-place={place} aria-pressed="false">
-                  <span className="link-label">{place}</span><sup>{works.filter(w => w.location === place).length}</sup>
+                  <span className="link-label">{place}</span><sup>{works.filter(w => workPlaces(w).includes(place)).length}</sup>
                 </button>
               ))}
             </div>
@@ -200,7 +205,12 @@ export default function RealizacePage() {
                 media={{ src: first.src, variant: "square", label: first.alt }}
                 eyebrow={work.client}
                 title={first.title}
-                portfolio={{ location: work.location, tags: work.stitky, shots, priority: i < 2 }}
+                portfolio={{
+                  location: work.placeLabel ?? work.location,
+                  locations: workPlaces(work),
+                  tags: [...work.stitky, ...(work.technologies ?? [])],
+                  shots, priority: i < 2,
+                }}
               />
             );
           })}

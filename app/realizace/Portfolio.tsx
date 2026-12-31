@@ -9,12 +9,15 @@ import { mountPortfolio } from "./portfolioMotion";
 /** Obsah i odkazy jsou na stránce už v HTML. Stejné ovládání používá přenosný pilot. */
 export function Portfolio({ children, after }: { children: ReactNode; after: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [service, setService] = useState("");
+  const [filter, setFilter] = useState("");
+  const service = filter === "uv-tisk-na-desky" ? "reklamni-cedule"
+    : filter === "solventni-tisk" ? "velkoformatovy-tisk"
+    : filter === "rezaci-ploter" ? "rezana-grafika" : filter;
   useEffect(() => {
     if (service) return registerProductInquiry(poptavkaUrl(service));
   }, [service]);
   useEffect(() => {
-    if (ref.current) return mountPortfolio(ref.current, undefined, setService);
+    if (ref.current) return mountPortfolio(ref.current, undefined, setFilter);
   }, []);
   return (
     <>

@@ -8,6 +8,8 @@ export type MediaSpec = {
   /** Popisek placeholderu — říká, jaká fotografie sem patří. */
   label: string;
   variant: MediaVariant;
+  /** Původní poměr stran pro nezkrácené zobrazení celé fotografie nebo grafiky. */
+  aspect?: number;
   /** Cesta k finální fotografii nebo videu (.mp4) — jinak se zobrazí placeholder. */
   src?: string;
   /** Náhledový obrázek videa. */
@@ -245,6 +247,14 @@ export type Work = {
   previewTitle?: string;
   /** Město, kde zakázka vznikla. Do drobného popisku i do structured dat. */
   location: string;
+  /** Místa s doloženou vazbou na zakázku pro filtr, včetně sídla klienta. */
+  locations?: string[];
+  /** Zobrazený popisek rozlišuje například sídlo od místa výroby. */
+  placeLabel?: string;
+  /** Ověřené technologie, oddělené od štítků služeb. */
+  technologies?: string[];
+  /** Snímek pro konkrétní filtr. Index 0 je hero, dál následují fotografie v kapitolách. */
+  views?: { photo: number; title: string; tags: string[] }[];
   /** Rok realizace — jeden („2023"), nebo rozsah přes zimu („2025–26"). */
   rok: string;
   /** Web klienta. Nepovinný — u některých zakázek prostě není co ukázat. */

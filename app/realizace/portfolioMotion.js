@@ -15,6 +15,7 @@ export function mountPortfolio(root, imageURL = src => src, onService = () => {}
   const places = all("[data-place]");
   const clearPlace = one("[data-clear-place]");
   const serviceLink = one("[data-service-link]");
+  const serviceLabel = one("[data-service-link] .link-label");
   const inquiry = { textil: "reklamni-textil", tisk: "tisk", polepy: "polepy", reklama: "reklama" };
   const modes = all("[data-mode]");
   const gallery = one("[data-gallery]");
@@ -27,7 +28,8 @@ export function mountPortfolio(root, imageURL = src => src, onService = () => {}
   const more = one("[data-more]");
   const cards = all("[data-work]").map(el => ({
     el, tags: el.dataset.work.split(" "), views: JSON.parse(el.dataset.shots),
-    place: el.querySelector("[data-city]").textContent,
+    // The portable HTML pilot may only supply the original single-city label.
+    places: el.dataset.places ? JSON.parse(el.dataset.places) : [el.querySelector("[data-city]").textContent],
     img: el.querySelector("[data-photo] img"), label: el.querySelector("h2 .link-label"),
     detail: el.querySelector("[data-detail]"),
   }));
@@ -121,7 +123,7 @@ export function mountPortfolio(root, imageURL = src => src, onService = () => {}
     card.detail.removeAttribute("data-loaded");
     card.detail.style.backgroundImage = "";
     if (card.img && shot.src && shot.src !== (card.shot ?? card.views[0]).src) {
-      if (shot === card.views[0]) {
+      if (shot.src === card.views[0].src) {
         if (card.srcset) card.img.srcset = card.srcset;
         card.img.src = card.src;
       } else {
@@ -173,8 +175,8 @@ export function mountPortfolio(root, imageURL = src => src, onService = () => {}
     const view = params.get("zobrazeni") === "seznam" ? "seznam" : "galerie";
     const byService = cards.filter(card => !tags.length || card.tags.some(t => tags.includes(t)));
     const city = places.find(b => b.dataset.place.toLocaleLowerCase("cs") === params.get("mesto")
-      && byService.some(card => card.place === b.dataset.place));
-    const local = card => !city || card.place === city.dataset.place;
+      && byService.some(card => card.places.includes(b.dataset.place)));
+    const local = card => !city || card.places.includes(city.dataset.place);
     const matches = byService.filter(local);
     const region = cards.filter(local);
     const filterKey = [service?.dataset.service || active.dataset.filter, city?.dataset.place].join("/");
@@ -211,7 +213,7 @@ export function mountPortfolio(root, imageURL = src => src, onService = () => {}
     });
     places.forEach(b => {
       b.setAttribute("aria-pressed", String(b === city));
-      setCount(b, byService.filter(c => c.place === b.dataset.place).length);
+      setCount(b, byService.filter(c => c.places.includes(b.dataset.place)).length);
     });
     clearPlace.hidden = !city;
     if (city) {
@@ -223,8 +225,10 @@ export function mountPortfolio(root, imageURL = src => src, onService = () => {}
     selection.hidden = !service;
     if (service) {
       const label = service.firstElementChild.textContent;
+      const linkText = active.dataset.filter === "technologie" ? "O technologii" : "O službě";
       serviceLink.href = service.dataset.href;
-      serviceLink.setAttribute("aria-label", "O službě " + label);
+      if (serviceLabel) serviceLabel.textContent = linkText;
+      serviceLink.setAttribute("aria-label", linkText + " " + label);
       selection.querySelector("span").textContent = label;
       selection.querySelector("button").setAttribute("aria-label", "Zrušit filtr " + label);
     }
@@ -309,7 +313,15 @@ export function mountPortfolio(root, imageURL = src => src, onService = () => {}
   const frame = requestAnimationFrame(() => line.setAttribute("data-measured",""));
   return () => {
     controller.abort();
-    shown.forEach(c => c.cover?.remove());
+    // A remount on a filtered URL must capture the original responsive image.
+    for (const card of cards) {
+      card.cover?.remove();
+      card.cover = null;
+      if (card.shot) {
+        showPhoto(card, card.views[0]);
+        updateCaption(card);
+      }
+    }
     cancelAnimationFrame(frame);
     resize.disconnect();
   };

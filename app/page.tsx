@@ -18,7 +18,7 @@ import {
   WorkStrip,
 } from "@/components/Sections";
 import { clientLogos } from "@/lib/clients";
-import { works } from "@/lib/works";
+import { featuredWorks as works } from "@/lib/works";
 import { buildMetadata } from "@/lib/seo";
 import { BUSINESS_ID, localBusinessSchema } from "@/lib/schema";
 import { INQUIRY_URL, PHONE_DISPLAY, PHONE_HREF, SITE_URL } from "@/lib/site";

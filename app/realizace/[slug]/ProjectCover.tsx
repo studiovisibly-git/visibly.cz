@@ -12,7 +12,8 @@ export function ProjectCover({ cover, detail, crop, label }: {
   label: string;
 }) {
   return (
-    <div className={styles.cover} data-pilot-sequence="">
+    <div className={styles.cover} data-pilot-sequence=""
+      style={cover.aspect ? { "--photo-ratio": Math.max(.8, cover.aspect) } as CSSProperties : undefined}>
       <a data-picture="" href={cover.src} aria-haspopup="dialog" data-pilot-enter
         aria-label={`Otevřít galerii – ${cover.label}`}>
         <Media priority media={{ ...cover, variant: "square" }} sizes="(max-width: 760px) 90vw, 46vw" parallax={false} />

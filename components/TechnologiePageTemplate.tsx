@@ -7,6 +7,7 @@ import { BoardStudy } from "@/components/technologie/BoardStudy";
 import { BoardApplications } from "@/components/technologie/BoardApplications";
 import { UvStudy } from "@/components/technologie/UvStudy";
 import { CircleMotion } from "@/components/CircleMotion";
+import { portfolioHref, ServiceProjects } from "@/components/ServiceProjects";
 import { TechnologyBreadcrumbs, TechnologyClose, TechnologyCta, TechnologyIndex, TechnologyLink, TechnologyLogo } from "@/components/technologie/TechnologyElements";
 import { ArtworkPreparation, DetailHighlights, MaterialChoices, SpecificationSheet, TechnologyQuestions } from "@/components/technologie/TechnologyDetailSections";
 import { SolventStudy } from "@/components/technologie/SolventStudy";
@@ -19,6 +20,7 @@ import { PlotterStudy } from "@/components/technologie/PlotterStudy";
 import { solventDetail } from "@/lib/solvent-detail";
 import { getTechnologie, type Technologie } from "@/lib/technologie";
 import { technologyDetails, type TechnologyDetailContent } from "@/lib/technology-detail";
+import { realizaceProStroj } from "@/lib/works";
 import styles from "@/components/technologie/TechnologyDetail.module.css";
 
 function MachineOpening({ tech, detail }: { tech: Technologie; detail: TechnologyDetailContent }) {
@@ -116,6 +118,8 @@ function detailQuestions(tech: Technologie, detail: TechnologyDetailContent) {
 export function TechnologiePageTemplate({ tech }: { tech: Technologie }) {
   const detail = tech.slug === "solventni-tisk" ? solventDetail : technologyDetails[tech.slug];
   const questions = detailQuestions(tech, detail);
+  const works = realizaceProStroj(tech.slug);
+  const extra = works.filter(work => `/realizace/${work.slug}` !== detail.reference?.href);
   return (
     <CircleMotion className="tech-pilot tech-solvent">
       <MachineOpening tech={tech} detail={detail} />
@@ -145,7 +149,9 @@ export function TechnologiePageTemplate({ tech }: { tech: Technologie }) {
       )}
       <SpecificationSheet detail={detail} name={tech.name} />
       <ArtworkPreparation preparation={detail.preparation} />
-      <TechnologyQuestions title="Před poptávkou." items={questions} work={detail.reference} />
+      <ServiceProjects compact slug={tech.slug} works={extra} />
+      <TechnologyQuestions title="Před poptávkou." items={questions} work={detail.reference}
+        portfolio={extra.length ? undefined : portfolioHref(works.length ? tech.slug : undefined)} />
       <TechnologyClose firstLine={detail.close.title[0]} secondLine={detail.close.title[1]}
         text={detail.close.text} href={detail.cta.href} label={detail.cta.label} />
       <JsonLd data={serviceSchema({

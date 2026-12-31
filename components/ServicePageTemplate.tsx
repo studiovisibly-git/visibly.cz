@@ -6,6 +6,7 @@ import { PosSections } from "./PosSections";
 import { StationerySections } from "./StationerySections";
 import { StickerSheet } from "./StickerSheet";
 import { ServiceDetail } from "./ServiceDetail";
+import { portfolioHref, ServiceProjects } from "./ServiceProjects";
 import { OutdoorSections } from "@/app/tisk/billboardy-a-citylighty/OutdoorSections";
 import { Roadside } from "@/app/tisk/billboardy-a-citylighty/Roadside";
 import { PhotoSections } from "@/app/tisk/tisk-fotoobrazu/PhotoSections";
@@ -32,7 +33,6 @@ import { Breadcrumbs } from "./Breadcrumbs";
 import { CircleFaq } from "./CircleFaq";
 import { CircleMotion } from "./CircleMotion";
 import { JsonLd } from "./JsonLd";
-import { Media } from "./Media";
 import { Hero } from "./Hero";
 import {
   Band,
@@ -108,9 +108,9 @@ export function ServicePageTemplate({ page }: { page: ServicePage }) {
     return page.printLayout === "wallpaper" ? <WallpaperProvider>{detail}</WallpaperProvider> : detail;
   }
 
-  /* Realizace se štítkem téhle služby napřed, ručně vypsané za nimi.
-     Detaily v lib/works.ts. */
+  /* Ruční ukázky mají vlastní výběr, dokud není k dispozici přesná shoda. */
   const works = realizaceProSluzbu(page.slug, page.works);
+  const portfolioFilter = works.some(work => work.stitky.includes(page.slug)) ? page.slug : undefined;
   /* Jen na službách, kde o výsledku rozhoduje konkrétní stroj. Který slug
      zmínku dostane, řeší lib/technika.ts — včetně důvodů, proč jinde není. */
   const technika = TECH_NOTES[page.slug];
@@ -191,30 +191,7 @@ export function ServicePageTemplate({ page }: { page: ServicePage }) {
       </section>
 
       {/* Realizace */}
-      {works.length > 0 && (
-        <section className="section section--rule container">
-          <SectionHead circleMotion="reading" eyebrow="Realizace" title="Vyrobeno pro skutečný provoz." indent={0} />
-          <div className="stagger-gallery" data-pilot-sequence>
-            {works.map((work) => (
-              <Link href={`/realizace/${work.slug}`} className="work-card" key={work.slug} data-pilot-enter>
-                <Media media={work.hero} />
-                <div className="work-card__meta">
-                  <span className="eyebrow">
-                    {work.client} · {work.location}
-                  </span>
-                  <h3>{work.title}</h3>
-                  <p>{work.summary}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
-          <p data-pilot-enter style={{ marginTop: "2rem" }}>
-            <Link href="/realizace" className="arrow-link">
-              Další realizace <span className="arr" aria-hidden="true">↗</span>
-            </Link>
-          </p>
-        </section>
-      )}
+      <ServiceProjects works={works} slug={portfolioFilter} />
 
       {/* Proces */}
       <section className="section section--rule container">
@@ -258,7 +235,7 @@ export function ServicePageTemplate({ page }: { page: ServicePage }) {
         circleMotion
         title={page.finalTitle}
         cta={{ label: page.finalCta, href: poptat }}
-        secondary={{ label: "Prohlédnout realizace", href: "/realizace" }}
+        secondary={{ label: "Prohlédnout realizace", href: portfolioHref(portfolioFilter) }}
       />
 
       {/* Structured data: Service + FAQ */}

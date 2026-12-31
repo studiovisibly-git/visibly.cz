@@ -414,6 +414,7 @@ export function WorkCard({
   circleMotion?: boolean;
   portfolio?: {
     location: string;
+    locations: string[];
     tags: string[];
     shots: ReturnType<typeof import("@/lib/portfolio").portfolioShots>;
     priority: boolean;
@@ -422,7 +423,8 @@ export function WorkCard({
   if (portfolio) {
     return (
       <Link href={href} prefetch={false} className="work-card" data-pilot-sequence=""
-        data-work={portfolio.tags.join(" ")} data-shots={JSON.stringify(portfolio.shots)}>
+        data-work={portfolio.tags.join(" ")} data-shots={JSON.stringify(portfolio.shots)}
+        data-places={JSON.stringify(portfolio.locations)}>
         <div data-photo="" data-pilot-enter>
           <Media media={media} priority={portfolio.priority} parallax={false} sizes="(max-width: 767px) 90vw, (max-width: 1280px) 42vw, 520px" />
           <span data-detail="" aria-hidden="true" />

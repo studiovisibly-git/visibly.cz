@@ -28,6 +28,18 @@
 .intro p { margin: clamp(25px, 3vw, 44px) 0 0; max-width: 22em; text-wrap: pretty; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 34px; }
 .intro .actions { margin-top: 2rem; }
+.project [data-full-images] .intro h1 { font-size: min(5.36vw, 77px); }
+.project [data-full-images] :is(.photos, .cover a:first-child) :global(.media) { aspect-ratio: var(--photo-ratio, 1); }
+.project [data-full-images] :is(.photos, .cover a:first-child) :global(.media) img { object-fit: contain; }
+.project [data-full-images] .cover { width: min(100%, calc(100% * var(--photo-ratio, 1) * 1.12)); justify-self: center; }
+@media (max-width: 760px) {
+  .project [data-full-images] .cover { width: auto; }
+}
+.project [data-full-images] .photos :global(.media) { background: #f5f5f3; }
+.project [data-full-images] .photos :global(.media) img[src*=".png"] { background: #fff; }
+@media (max-width: 760px) {
+  .project [data-full-images] .intro h1 { font-size: min(10vw, 60px); }
+}
 .project .actions a, .project :global(.final__actions) a { white-space: normal; text-align: center; text-wrap: balance; }
 .cover { position: relative; }
 .cover a:first-child, .photos a { position: relative; display: block; cursor: zoom-in; }

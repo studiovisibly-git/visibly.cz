@@ -106,10 +106,11 @@ export function ArtworkPreparation({ preparation }: { preparation: TechnologyDet
   );
 }
 
-export function TechnologyQuestions({ title, items, work }: {
+export function TechnologyQuestions({ title, items, work, portfolio }: {
   title: string;
   items: CircleFaqItems;
   work?: TechnologyDetailContent["reference"];
+  portfolio?: string;
 }) {
   return (
     <div className={`tech-section tech-frame tech-lower${work ? "" : " tech-lower--single"}`}>
@@ -118,13 +119,13 @@ export function TechnologyQuestions({ title, items, work }: {
         <CircleFaq inSequence items={items} name="technologie-otazka" />
       </section>
       {work
-        ? <ReferenceWork work={work} />
-        : <TechnologyLink href="/realizace" enter>Prohlédnout realizace</TechnologyLink>}
+        ? <ReferenceWork work={work} portfolio={portfolio} />
+        : portfolio && <TechnologyLink href={portfolio} enter>Prohlédnout realizace</TechnologyLink>}
     </div>
   );
 }
 
-function ReferenceWork({ work }: { work: NonNullable<TechnologyDetailContent["reference"]> }) {
+function ReferenceWork({ work, portfolio }: { work: NonNullable<TechnologyDetailContent["reference"]>; portfolio?: string }) {
   return (
     <section className="tech-work" id="realizace" data-pilot-sequence="reading" aria-label="Ukázka realizace">
       <Link className="work-card" href={work.href}>
@@ -136,7 +137,7 @@ function ReferenceWork({ work }: { work: NonNullable<TechnologyDetailContent["re
           <h2><span className="link-label">{work.title}</span> <span className="arr" aria-hidden="true">↗</span></h2>
         </div>
       </Link>
-      <TechnologyLink href="/realizace" enter>Další realizace</TechnologyLink>
+      {portfolio && <TechnologyLink href={portfolio} enter>Další realizace</TechnologyLink>}
     </section>
   );
 }

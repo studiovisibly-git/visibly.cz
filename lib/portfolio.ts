@@ -14,7 +14,7 @@ const groups = [
 
 export function portfolioGroups(works: Work[]) {
   const tags = vsechnyStitky(works);
-  return groups.map(([slug, label, area]) => {
+  const filters = groups.map(([slug, label, area]) => {
     const services = tags.filter(tag => {
       const service = allServices.find(s => s.slug === tag.slug)!;
       return oblastSluzby(tag.slug, service.hub) === area;
@@ -22,6 +22,22 @@ export function portfolioGroups(works: Work[]) {
     const count = works.filter(w => services.some(s => w.stitky.includes(s.slug))).length;
     return { slug, label, services, count };
   }).filter(group => group.count);
+  const services = technologyFilters.map(t => ({
+    ...t, count: works.filter(w => w.technologies?.includes(t.slug)).length,
+  })).filter(t => t.count);
+  if (!services.length) return filters;
+  const count = works.filter(w => w.technologies?.length).length;
+  return [...filters, { slug: "technologie", label: "Technologie", count, services }];
+}
+
+export const technologyFilters = [
+  { slug: "solventni-tisk", label: "Solventní tisk", href: "/technologie/solventni-tisk" },
+  { slug: "uv-tisk-na-desky", label: "UV tisk na desky", href: "/technologie/uv-tisk-na-desky" },
+  { slug: "rezaci-ploter", label: "Řezací plotr", href: "/technologie/rezaci-ploter" },
+];
+
+export function workTechnologies(work: Work) {
+  return technologyFilters.filter(t => work.technologies?.includes(t.slug));
 }
 
 // Volitelný výběr snímku a titulku. O zařazení do filtru rozhodují výhradně štítky zakázky.
@@ -92,6 +108,24 @@ const closeups: Record<string, string> = {
 
 export function portfolioShots(work: Work) {
   const media = [work.hero, work.cover, ...work.sections.flatMap(s => [s.media, s.second])];
+  const isPreview = (label: string) => label.startsWith("Vizualizace");
+  if (work.views?.length || work.technologies || isPreview(work.hero.label)) {
+    const photos = [work.hero, ...work.sections.flatMap(s => [s.media, s.second])].filter(m => !!m);
+    const overview = {
+      photo: 0, title: work.previewTitle ?? work.title,
+      tags: work.views?.length ? [] : [...work.stitky, ...(work.technologies ?? [])],
+    };
+    const views = [overview, ...(work.views ?? [])];
+    return views.map(({ photo, title, tags }) => {
+      const current = photos[photo];
+      if (!current) throw new Error(`U realizace ${work.slug} chybí snímek ${photo}`);
+      return {
+        src: current.src, alt: current.alt ?? current.label, tags,
+        title: isPreview(current.label) ? `Vizualizace · ${title}` : title,
+        detail: photos.find(m => m.src !== current.src && !isPreview(m.label))?.src,
+      };
+    });
+  }
   function getPhoto(key: string) {
     const photo = media.find(m => m?.src === `/images/realizace-${key}-optimized.jpg`);
     if (!photo) throw new Error(`U realizace ${work.slug} chybí fotografie ${key}`);
